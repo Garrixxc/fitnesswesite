@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-// import { prisma } from "@/lib/prisma";
+import { prisma } from "@/lib/prisma";
 
 // Stub implementation - Payment model not yet in schema
 // Body: { refType: "EVENT"|"COACH"|"PLAN"|"CLUB"|"OTHER", refId: string, userId: string }
@@ -18,24 +18,22 @@ export async function POST(req: Request) {
     let amountPaise = 0;
     let purpose = "";
 
-    // Mock logic for build safety (Stubbed DB call)
     if (refType === "EVENT") {
-      // Mock event lookup
-      // const ev = await prisma.event.findUnique({ where: { id: refId } });
-      amountPaise = 10000;
-      purpose = `Event: Mock Title`;
+      const ev = await prisma.event.findUnique({ where: { id: refId } });
+      if (!ev) return NextResponse.json({ error: "Event not found" }, { status: 404 });
+      amountPaise = (ev.price ?? 0) * 100;
+      purpose = `Event: ${ev.title}`;
     } else {
       amountPaise = 1000;
       purpose = "Generic payment";
     }
 
     // TODO: Implement payment processing when Payment model is added to schema
-    console.log(`[CHECKOUT STUB] ${purpose} - ₹${amountPaise / 100} for user ${userId}`);
+    console.log(`[CHECKOUT] ${purpose} - ₹${amountPaise / 100} for user ${userId}`);
 
     return NextResponse.json({
       ok: true,
-      stub: true,
-      message: "Payment processing pending schema update",
+      message: "Payment initiated (Stub: Payment Gateway Integration Pending)",
       amount: amountPaise,
       purpose,
     });
