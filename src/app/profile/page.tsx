@@ -3,7 +3,8 @@ import { prisma } from '@/lib/prisma';
 import { redirect } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
-import { Calendar, MapPin, Trophy, Target, Zap, TrendingUp, CheckCircle, Clock, Award } from 'lucide-react';
+import { Calendar, MapPin, Trophy, Target, Zap, Award, Edit } from 'lucide-react';
+import ProfileEditForm from './ProfileEditForm';
 
 export default async function ProfilePage() {
   const session = await auth();
@@ -31,26 +32,45 @@ export default async function ProfilePage() {
     redirect('/signin');
   }
 
-  // Calculate stats
-  const totalEvents = user.registrations.length;
-  const confirmedEvents = user.registrations.filter(r => r.status === 'CONFIRMED').length;
-  const upcomingEvents = user.registrations.filter(
-    r => r.status === 'CONFIRMED' && new Date(r.event.startDate) > new Date()
-  ).length;
-  const completedEvents = user.registrations.filter(
-    r => r.status === 'CONFIRMED' && new Date(r.event.startDate) <= new Date()
-  ).length;
-
-  const totalSpent = user.registrations
-    .filter(r => r.payment && r.payment.status === 'COMPLETED')
-    .reduce((sum, r) => sum + (r.payment?.amount || 0), 0);
-
-  // Separate upcoming and past
-  const upcomingRegistrations = user.registrations.filter(
+  // Calculate stats - ONLY count CONFIRMED registrations
+  const confirmedRegistrations = user.registrations.filter(r => r.status === 'CONFIRMED');
+  const totalEvents = confirmedRegistrations.length;
+  const upcomingEvents = confirmedRegistrations.filter(
     r => new Date(r.event.startDate) > new Date()
+  ).length;
+  const completedEvents = confirmedRegistrations.filter(
+    r => new Date(r.event.startDate) <= new Date()
+  ).length;
+
+  const totalSpent = confirmedRegistrations
+    .filter(r => r.payment && r.payment.status === 'COMPLETED')
+    .reduce((sum: number, r: any) => sum + (r.payment?.amount || 0), 0);
+
+  // Separate upcoming and past - ONLY show CONFIRMED registrations
+  const upcomingRegistrations = user.registrations.filter(
+    r => r.status === 'CONFIRMED' && new Date(r.event.startDate) > new Date()
   );
   const pastRegistrations = user.registrations.filter(
-    r => new Date(r.event.startDate) <= new Date()
+    r => r.status === 'CONFIRMED' && new Date(r.event.startDate) <= new Date()
+  );
+
+  // Check if profile is complete
+  const isProfileComplete = !!(
+    user.name &&
+    user.phone &&
+    user.dateOfBirth &&
+    user.gender &&
+    user.addressLine1 &&
+    user.city &&
+    user.state &&
+    user.country &&
+    user.pincode &&
+    user.emergencyContactName &&
+    user.emergencyContactPhone &&
+    user.bloodGroup &&
+    user.idProofType &&
+    user.idProofNumber &&
+    user.tshirtSize
   );
 
   return (
@@ -82,6 +102,15 @@ export default async function ProfilePage() {
                   )}
                 </div>
               </div>
+
+              {/* Profile Completion Warning */}
+              {!isProfileComplete && (
+                <div className="mt-4 rounded-lg border border-yellow-500/30 bg-yellow-500/10 p-3">
+                  <p className="text-sm text-yellow-400">
+                    ⚠️ Complete your profile to register for events
+                  </p>
+                </div>
+              )}
             </div>
             <Link
               href="/events"
@@ -139,7 +168,7 @@ export default async function ProfilePage() {
                   <p className="mt-1 text-3xl font-bold text-yellow-400">₹{totalSpent.toLocaleString()}</p>
                 </div>
                 <div className="rounded-full bg-yellow-500/20 p-3">
-                  <TrendingUp className="h-6 w-6 text-yellow-400" />
+                  <Trophy className="h-6 w-6 text-yellow-400" />
                 </div>
               </div>
             </div>
@@ -149,153 +178,117 @@ export default async function ProfilePage() {
 
       {/* Main Content */}
       <div className="mx-auto max-w-7xl px-6 py-12">
-        {/* Upcoming Events */}
-        {upcomingRegistrations.length > 0 && (
-          <section className="mb-16">
-            <div className="mb-6 flex items-center justify-between">
-              <div>
-                <h2 className="text-3xl font-bold">Your Upcoming Events</h2>
-                <p className="mt-1 text-white/60">Get ready for these amazing experiences!</p>
-              </div>
-            </div>
+        <div className="grid gap-12 lg:grid-cols-3">
+          {/* Left: Registrations (2/3 width) */}
+          <div className="lg:col-span-2">
+            {/* Upcoming Events */}
+            {upcomingRegistrations.length > 0 && (
+              <section className="mb-16">
+                <div className="mb-6">
+                  <h2 className="text-3xl font-bold">Your Upcoming Events</h2>
+                  <p className="mt-1 text-white/60">Get ready for these amazing experiences!</p>
+                </div>
 
-            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-              {upcomingRegistrations.map((registration) => (
-                <Link
-                  key={registration.id}
-                  href={`/events/${registration.event.slug}`}
-                  className="group relative overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-slate-800/50 to-slate-900/50 transition-all hover:border-indigo-500/50 hover:shadow-xl hover:shadow-indigo-500/20"
-                >
-                  {/* Event Image */}
-                  <div className="relative h-48 w-full overflow-hidden bg-slate-800">
-                    {registration.event.coverImage ? (
-                      <Image
-                        src={registration.event.coverImage}
-                        alt={registration.event.title}
-                        fill
-                        className="object-cover transition-transform group-hover:scale-110"
-                      />
-                    ) : (
-                      <div className="flex h-full items-center justify-center bg-gradient-to-br from-indigo-900 to-purple-900">
-                        <span className="text-6xl">
-                          {registration.event.sport === 'RUN' && '🏃'}
-                          {registration.event.sport === 'CYCLING' && '🚴'}
-                          {registration.event.sport === 'SWIM' && '🏊'}
-                          {registration.event.sport === 'TRIATHLON' && '🏊🚴🏃'}
-                        </span>
+                <div className="grid gap-6 md:grid-cols-2">
+                  {upcomingRegistrations.map((registration: any) => (
+                    <Link
+                      key={registration.id}
+                      href={`/events/${registration.event.slug}`}
+                      className="group relative overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-slate-800/50 to-slate-900/50 transition-all hover:border-indigo-500/50 hover:shadow-xl hover:shadow-indigo-500/20"
+                    >
+                      {/* Event Image */}
+                      <div className="relative h-48 w-full overflow-hidden bg-slate-800">
+                        {registration.event.coverImage ? (
+                          <Image
+                            src={registration.event.coverImage}
+                            alt={registration.event.title}
+                            fill
+                            className="object-cover transition-transform group-hover:scale-110"
+                          />
+                        ) : (
+                          <div className="flex h-full items-center justify-center bg-gradient-to-br from-indigo-900 to-purple-900 text-6xl">
+                            🏃
+                          </div>
+                        )}
+                        <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-transparent to-transparent" />
                       </div>
-                    )}
-                    <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-transparent to-transparent" />
 
-                    {/* Status Badge */}
-                    <div className="absolute right-3 top-3">
-                      {registration.status === 'CONFIRMED' ? (
-                        <div className="flex items-center gap-1 rounded-full border border-emerald-500/30 bg-emerald-500/20 px-3 py-1 text-xs font-semibold text-emerald-400 backdrop-blur-sm">
-                          <CheckCircle className="h-3 w-3" />
-                          Confirmed
+                      {/* Event Details */}
+                      <div className="p-6">
+                        <h3 className="text-xl font-bold group-hover:text-indigo-400">{registration.event.title}</h3>
+
+                        {registration.registrationOption && (
+                          <p className="mt-1 text-sm text-indigo-400">
+                            {registration.registrationOption.name}
+                          </p>
+                        )}
+
+                        <div className="mt-4 space-y-2 text-sm text-white/60">
+                          <div className="flex items-center gap-2">
+                            <Calendar className="h-4 w-4" />
+                            {new Date(registration.event.startDate).toLocaleDateString('en-IN', {
+                              weekday: 'short',
+                              day: 'numeric',
+                              month: 'short',
+                              year: 'numeric',
+                            })}
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <MapPin className="h-4 w-4" />
+                            {registration.event.city}, {registration.event.state}
+                          </div>
                         </div>
-                      ) : (
-                        <div className="flex items-center gap-1 rounded-full border border-yellow-500/30 bg-yellow-500/20 px-3 py-1 text-xs font-semibold text-yellow-400 backdrop-blur-sm">
-                          <Clock className="h-3 w-3" />
-                          Pending
-                        </div>
-                      )}
-                    </div>
+
+                        {registration.bibNumber && (
+                          <div className="mt-4 rounded-lg border border-indigo-500/30 bg-indigo-500/10 p-3">
+                            <p className="text-xs text-white/60">Bib Number</p>
+                            <p className="text-2xl font-bold text-indigo-400">{registration.bibNumber}</p>
+                          </div>
+                        )}
+                      </div>
+                    </Link>
+                  ))}
+                </div>
+              </section>
+            )}
+
+            {/* Empty State */}
+            {upcomingRegistrations.length === 0 && (
+              <section className="mb-16">
+                <div className="rounded-2xl border border-dashed border-white/20 bg-white/5 p-12 text-center">
+                  <div className="mx-auto max-w-md">
+                    <div className="text-6xl mb-4">🎯</div>
+                    <h3 className="text-2xl font-bold">No Upcoming Events</h3>
+                    <p className="mt-2 text-white/60">
+                      You haven't registered for any upcoming events yet. Let's change that!
+                    </p>
+                    <Link
+                      href="/events"
+                      className="mt-6 inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-indigo-500 to-purple-600 px-6 py-3 font-semibold text-white shadow-lg shadow-indigo-500/50 transition-all hover:shadow-xl hover:shadow-indigo-500/70"
+                    >
+                      <Zap className="h-4 w-4" />
+                      Explore Events
+                    </Link>
                   </div>
+                </div>
+              </section>
+            )}
 
-                  {/* Event Details */}
-                  <div className="p-6">
-                    <h3 className="text-xl font-bold group-hover:text-indigo-400">{registration.event.title}</h3>
+            {/* Past Events */}
+            {pastRegistrations.length > 0 && (
+              <section>
+                <div className="mb-6">
+                  <h2 className="text-2xl font-bold">Past Events</h2>
+                  <p className="mt-1 text-white/60">Your fitness journey so far</p>
+                </div>
 
-                    {registration.registrationOption && (
-                      <p className="mt-1 text-sm text-indigo-400">
-                        {registration.registrationOption.name}
-                      </p>
-                    )}
-
-                    <div className="mt-4 space-y-2 text-sm text-white/60">
-                      <div className="flex items-center gap-2">
-                        <Calendar className="h-4 w-4" />
-                        {new Date(registration.event.startDate).toLocaleDateString('en-IN', {
-                          weekday: 'short',
-                          day: 'numeric',
-                          month: 'short',
-                          year: 'numeric',
-                        })}
-                      </div>
-                      <div className="flex items-center gap-2">
-                        <MapPin className="h-4 w-4" />
-                        {registration.event.city}, {registration.event.state}
-                      </div>
-                    </div>
-
-                    {registration.bibNumber && (
-                      <div className="mt-4 rounded-lg border border-indigo-500/30 bg-indigo-500/10 p-3">
-                        <p className="text-xs text-white/60">Bib Number</p>
-                        <p className="text-2xl font-bold text-indigo-400">{registration.bibNumber}</p>
-                      </div>
-                    )}
-                  </div>
-                </Link>
-              ))}
-            </div>
-          </section>
-        )}
-
-        {/* Empty State for No Upcoming Events */}
-        {upcomingRegistrations.length === 0 && (
-          <section className="mb-16">
-            <div className="rounded-2xl border border-dashed border-white/20 bg-white/5 p-12 text-center">
-              <div className="mx-auto max-w-md">
-                <div className="text-6xl mb-4">🎯</div>
-                <h3 className="text-2xl font-bold">No Upcoming Events</h3>
-                <p className="mt-2 text-white/60">
-                  You haven't registered for any upcoming events yet. Let's change that!
-                </p>
-                <Link
-                  href="/events"
-                  className="mt-6 inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-indigo-500 to-purple-600 px-6 py-3 font-semibold text-white shadow-lg shadow-indigo-500/50 transition-all hover:shadow-xl hover:shadow-indigo-500/70"
-                >
-                  <Zap className="h-4 w-4" />
-                  Explore Events
-                </Link>
-              </div>
-            </div>
-          </section>
-        )}
-
-        {/* Past Events */}
-        {pastRegistrations.length > 0 && (
-          <section>
-            <div className="mb-6">
-              <h2 className="text-2xl font-bold">Past Events</h2>
-              <p className="mt-1 text-white/60">Your fitness journey so far</p>
-            </div>
-
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {pastRegistrations.map((registration) => (
-                <Link
-                  key={registration.id}
-                  href={`/events/${registration.event.slug}`}
-                  className="group rounded-xl border border-white/10 bg-white/5 p-4 opacity-75 transition-all hover:opacity-100 hover:border-white/20"
-                >
-                  <div className="flex items-start gap-3">
-                    <div className="relative h-16 w-16 flex-shrink-0 overflow-hidden rounded-lg">
-                      {registration.event.coverImage ? (
-                        <Image
-                          src={registration.event.coverImage}
-                          alt={registration.event.title}
-                          fill
-                          className="object-cover"
-                        />
-                      ) : (
-                        <div className="flex h-full items-center justify-center bg-gradient-to-br from-slate-700 to-slate-800 text-2xl">
-                          {registration.event.sport === 'RUN' && '🏃'}
-                          {registration.event.sport === 'CYCLING' && '🚴'}
-                        </div>
-                      )}
-                    </div>
-                    <div className="min-w-0 flex-1">
+                <div className="grid gap-4 sm:grid-cols-3">
+                  {pastRegistrations.map((registration: any) => (
+                    <Link
+                      key={registration.id}
+                      href={`/events/${registration.event.slug}`}
+                      className="group rounded-xl border border-white/10 bg-white/5 p-4 opacity-75 transition-all hover:opacity-100 hover:border-white/20"
+                    >
                       <h4 className="truncate font-semibold group-hover:text-indigo-400">
                         {registration.event.title}
                       </h4>
@@ -308,13 +301,27 @@ export default async function ProfilePage() {
                           year: 'numeric',
                         })}
                       </p>
-                    </div>
-                  </div>
-                </Link>
-              ))}
+                    </Link>
+                  ))}
+                </div>
+              </section>
+            )}
+          </div>
+
+          {/* Right: Profile Edit Form (1/3 width) */}
+          <div className="lg:col-span-1">
+            <div className="sticky top-6">
+              <div className="mb-4 flex items-center gap-2">
+                <Edit className="h-5 w-5 text-indigo-400" />
+                <h2 className="text-2xl font-bold">Edit Profile</h2>
+              </div>
+              <p className="mb-6 text-sm text-white/60">
+                Complete your profile to register for events
+              </p>
+              <ProfileEditForm user={user} />
             </div>
-          </section>
-        )}
+          </div>
+        </div>
       </div>
     </div>
   );
