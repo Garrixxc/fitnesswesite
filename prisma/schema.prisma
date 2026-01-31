@@ -4,8 +4,9 @@ generator client {
 }
 
 datasource db {
-  provider = "postgresql"
-  url      = env("DATABASE_URL")
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
 }
 
 // ---------- Enums ----------
@@ -27,12 +28,22 @@ enum Sport {
 enum RegStatus {
   PENDING
   CONFIRMED
-  REJECTED
   CANCELLED
   WAITLISTED
 }
 
-// ---------- Core models ----------
+enum PaymentStatus {
+  PENDING
+  COMPLETED
+  FAILED
+  REFUNDED
+}
+
+enum RegistrationType {
+  INDIVIDUAL
+  TEAM
+}
+
 // ---------- Core models ----------
 model User {
   id           String   @id @default(cuid())
@@ -42,12 +53,16 @@ model User {
   role         Role     @default(USER)
   passwordHash String?
 
-  // Profile fields (migrated from AthleteProfile)
+  // Email verification
+  emailVerified     DateTime?
+  verificationToken String?
+
+  // Profile fields
   phone           String?
   city            String?
   state           String?
   country         String?
-  gender          String? // simplified from enum for V1
+  gender          String?
   dob             DateTime?
   tshirtSize      String?
   bloodGroup      String?
@@ -63,52 +78,133 @@ model User {
   updatedAt DateTime @updatedAt
 
   @@index([role])
+  @@index([email])
 }
 
 model Event {
   id          String    @id @default(cuid())
   slug        String    @unique
   title       String
-  description String
+  description String    @db.Text
   sport       Sport
-  distanceKm  Float?
+  
+  // Dates
   startDate   DateTime
   endDate     DateTime?
+  registrationDeadline DateTime?
+  
+  // Location
   location    String
   city        String?
+  state       String?
+  venue       String?
+  mapUrl      String?
+  
+  // Images
   coverImage  String?
+  images      String[]  @default([])
+  
+  // Pricing & Capacity
   currency    String    @default("INR")
-  price       Int       @default(0)
   capacity    Int?
+  
+  // Event metadata
+  featured    Boolean   @default(false)
+  published   Boolean   @default(true)
+  tags        String[]  @default([])
+  rating      Float?    @default(0)
+  reviewCount Int       @default(0)
+  
+  // Organizer
+  organizerId    String?
+  organizer      User?   @relation("OrganizerEvents", fields: [organizerId], references: [id])
+  organizerName  String?
+  organizerEmail String?
+  organizerPhone String?
 
-  organizerId String?
-  organizer   User?   @relation("OrganizerEvents", fields: [organizerId], references: [id])
-
-  registrations Registration[]
+  // Relations
+  registrations     Registration[]
+  registrationTypes RegistrationTypeOption[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
   @@index([sport, startDate])
-  @@index([location])
-  @@index([organizerId])
   @@index([city, sport])
+  @@index([featured, published])
+  @@index([slug])
+}
+
+// Registration types (e.g., 5K, 10K, Half Marathon)
+model RegistrationTypeOption {
+  id          String @id @default(cuid())
+  eventId     String
+  event       Event  @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  
+  name        String // "5K Run", "10K Run", "Half Marathon"
+  distanceKm  Float?
+  price       Int
+  capacity    Int?
+  
+  registrations Registration[]
+  
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  
+  @@index([eventId])
 }
 
 model Registration {
   id         String    @id @default(cuid())
   userId     String
   eventId    String
+  
+  // Registration type (distance)
+  registrationTypeId String?
+  registrationType   RegistrationType @default(INDIVIDUAL)
+  
   status     RegStatus @default(PENDING)
   bibNumber  String?
-  paymentRef String?
+  
+  // Team registration
+  teamName   String?
+  teamSize   Int?
 
-  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
-  event Event @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  user               User                    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  event              Event                   @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  registrationOption RegistrationTypeOption? @relation(fields: [registrationTypeId], references: [id])
+  payment            Payment?
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  @@unique([userId, eventId])
+  @@unique([userId, eventId, registrationTypeId])
   @@index([status])
+  @@index([userId])
+  @@index([eventId])
+}
+
+model Payment {
+  id              String    @id @default(cuid())
+  registrationId  String    @unique
+  registration    Registration @relation(fields: [registrationId], references: [id], onDelete: Cascade)
+  
+  amount          Int
+  currency        String    @default("INR")
+  status          PaymentStatus @default(PENDING)
+  
+  // Razorpay details
+  razorpayOrderId    String?
+  razorpayPaymentId  String?
+  razorpaySignature  String?
+  
+  // Metadata
+  paymentMethod String?
+  failureReason String?
+  
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  
+  @@index([status])
+  @@index([razorpayOrderId])
 }

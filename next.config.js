@@ -18,6 +18,10 @@ const nextConfig = {
         protocol: "https",
         hostname: "avatars.githubusercontent.com", // (Optional: GitHub avatars)
       },
+      {
+        protocol: "https",
+        hostname: "images.unsplash.com", // Unsplash images
+      },
     ],
   },
 };
