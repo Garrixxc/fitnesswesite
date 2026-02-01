@@ -237,6 +237,7 @@ model Payment {
 // ---------- Clubs ----------
 model Club {
   id          String   @id @default(cuid())
+  slug        String?  @unique
   name        String
   description String   @db.Text
   logo        String?  // Image URL
@@ -249,6 +250,8 @@ model Club {
   phone       String?
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
+  
+  @@index([slug])
 }
 
 // ---------- Experts ----------

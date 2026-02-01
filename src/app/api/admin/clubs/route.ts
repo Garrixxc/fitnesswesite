@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { auth } from '@/auth';
 import { prisma } from '@/lib/prisma';
+import slugify from 'slugify';
 
 export async function POST(req: NextRequest) {
     try {
@@ -12,9 +13,13 @@ export async function POST(req: NextRequest) {
 
         const data = await req.json();
 
+        // Generate slug from name
+        const slug = slugify(data.name, { lower: true, strict: true });
+
         const club = await prisma.club.create({
             data: {
                 name: data.name,
+                slug,
                 description: data.description || '',
                 logo: data.logo || null,
                 location: data.location || null,
