@@ -15,21 +15,37 @@ export default async function AdminLayout({
 }: {
     children: React.ReactNode;
 }) {
+    console.log('[ADMIN LAYOUT] Starting admin layout check');
     const session = await auth();
+    console.log('[ADMIN LAYOUT] Session:', {
+        hasSession: !!session,
+        hasUser: !!session?.user,
+        userEmail: session?.user?.email,
+        userName: session?.user?.name,
+    });
 
     // Check if user is logged in
     if (!session?.user) {
+        console.log('[ADMIN LAYOUT] No session.user, redirecting to signin');
         redirect('/signin?callbackUrl=/admin');
     }
 
     // Check admin access
-    const isAdmin = session.user.email === process.env.ADMIN_EMAIL;
+    const adminEmail = process.env.ADMIN_EMAIL;
+    const isAdmin = session.user.email === adminEmail;
+
+    console.log('[ADMIN LAYOUT] Admin check:', {
+        userEmail: session.user.email,
+        adminEmail: adminEmail,
+        isAdmin: isAdmin,
+    });
 
     if (!isAdmin) {
+        console.log('[ADMIN LAYOUT] Not admin, redirecting to home');
         redirect('/');
     }
 
-    // At this point, session.user is guaranteed to exist
+    console.log('[ADMIN LAYOUT] Admin check passed, rendering layout');
 
     const navItems = [
         { href: '/admin', icon: LayoutDashboard, label: 'Dashboard' },
