@@ -1,4 +1,4 @@
-# 🚀 Quick Deploy to Vercel - 5 Minutes
+h# 🚀 Quick Deploy to Vercel - 5 Minutes
 
 ## Step 1: Sign Up for Vercel (2 min)
 
