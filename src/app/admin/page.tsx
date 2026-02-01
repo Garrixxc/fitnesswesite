@@ -6,18 +6,16 @@ export default async function AdminDashboard() {
     const session = await auth();
 
     // Get stats
-    const [eventsCount, expertsCount, clubsCount, registrationsCount] = await Promise.all([
+    const [eventsCount, expertsCount, clubsCount] = await Promise.all([
         prisma.event.count(),
         prisma.expert.count(),
         prisma.club.count(),
-        prisma.registration.count({ where: { status: 'CONFIRMED' } }),
     ]);
 
     const stats = [
         { label: 'Total Events', value: eventsCount, icon: Calendar, color: 'from-blue-500 to-cyan-500' },
         { label: 'Experts', value: expertsCount, icon: Users, color: 'from-purple-500 to-pink-500' },
         { label: 'Clubs', value: clubsCount, icon: Building2, color: 'from-orange-500 to-red-500' },
-        { label: 'Registrations', value: registrationsCount, icon: TrendingUp, color: 'from-green-500 to-emerald-500' },
     ];
 
     return (
