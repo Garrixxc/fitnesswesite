@@ -233,3 +233,39 @@ model Payment {
   @@index([status])
   @@index([razorpayOrderId])
 }
+
+// ---------- Clubs ----------
+model Club {
+  id          String   @id @default(cuid())
+  name        String
+  description String   @db.Text
+  logo        String?  // Image URL
+  location    String?
+  website     String?
+  instagram   String?
+  facebook    String?
+  twitter     String?
+  email       String?
+  phone       String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+// ---------- Experts ----------
+model Expert {
+  id          String   @id @default(cuid())
+  name        String
+  title       String   // e.g., "Running Coach", "Nutritionist"
+  bio         String   @db.Text
+  image       String?  // Profile photo URL
+  specialties String[] @default([])
+  experience  String?  // Years of experience
+  instagram   String?
+  facebook    String?
+  twitter     String?
+  linkedin    String?
+  email       String?
+  phone       String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}

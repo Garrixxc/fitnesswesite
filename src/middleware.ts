@@ -1,29 +1,38 @@
-import { NextResponse } from "next/server";
-import { auth } from "@/auth";
+import { NextResponse } from 'next/server';
+import type { NextRequest } from 'next/server';
+import { auth } from '@/auth';
 
-export async function middleware(req: Request) {
-  // Middleware logic
-  const session = await auth();
-  const url = new URL(req.url);
-  const protectedPaths = ["/checkout", "/account"];
+export async function middleware(request: NextRequest) {
+  const { pathname } = request.nextUrl;
 
-  // Security Headers
-  const response = NextResponse.next();
-  response.headers.set("X-Frame-Options", "DENY");
-  response.headers.set("X-Content-Type-Options", "nosniff");
-  response.headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
-  response.headers.set("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
+  // Protect /admin routes
+  if (pathname.startsWith('/admin')) {
+    const session = await auth();
 
-  if (protectedPaths.some((p) => url.pathname.startsWith(p)) && !session?.user) {
-    url.pathname = "/signin";
-    url.searchParams.set("callbackUrl", req.url);
-    return NextResponse.redirect(url);
+    // Check if user is logged in
+    if (!session?.user?.email) {
+      return NextResponse.redirect(new URL('/signin?callbackUrl=/admin', request.url));
+    }
+
+    // Check if user email matches ADMIN_EMAIL
+    const adminEmail = process.env.ADMIN_EMAIL;
+    if (!adminEmail) {
+      console.error('ADMIN_EMAIL environment variable not set!');
+      return NextResponse.redirect(new URL('/', request.url));
+    }
+
+    if (session.user.email !== adminEmail) {
+      // User is logged in but not admin - redirect to home
+      return NextResponse.redirect(new URL('/', request.url));
+    }
+
+    // User is admin, allow access
+    return NextResponse.next();
   }
 
-  return response;
+  return NextResponse.next();
 }
 
-// match all subpaths of /checkout and /account
 export const config = {
-  matcher: ["/checkout/:path*", "/account/:path*"],
+  matcher: ['/admin/:path*'],
 };
