@@ -46,7 +46,7 @@ export default async function SportHub({
     select: {
       id: true, slug: true, title: true, coverImage: true,
       startDate: true, endDate: true, location: true,
-      price: true, currency: true, sport: true,
+      sport: true,
       city: true,
     },
   });
@@ -159,7 +159,7 @@ function EventCard({ e }: {
   e: {
     slug: string; title: string; coverImage?: string | null;
     startDate: Date; endDate?: Date | null; location?: string | null;
-    price: number; currency: string; sport: string;
+    sport: string;
     city?: string | null;
   }
 }) {
@@ -176,11 +176,6 @@ function EventCard({ e }: {
         <div className="absolute left-3 top-3 flex gap-2">
           <Chip>{e.location ?? "TBA"}</Chip>
           <Chip>{e.sport}</Chip>
-        </div>
-        <div className="absolute bottom-3 right-3">
-          <span className="rounded-full bg-white/90 px-2 py-1 text-xs font-semibold text-ink shadow">
-            {e.currency} {formatMoney(e.price)}
-          </span>
         </div>
       </div>
       <div className="p-4">

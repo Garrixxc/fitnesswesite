@@ -70,12 +70,10 @@ export async function POST(req: Request) {
         title,
         slug,
         sport,
-        distanceKm: Number.isFinite(distanceKm ?? NaN) ? distanceKm : null,
         startDate,
         endDate,
         location,
         description,
-        price,
         currency, // stays "INR"
         capacity,
         coverImage,
@@ -83,6 +81,7 @@ export async function POST(req: Request) {
       },
       select: { slug: true },
     });
+
 
     revalidatePath("/events");
     const loc = `/events/${created.slug}`;
