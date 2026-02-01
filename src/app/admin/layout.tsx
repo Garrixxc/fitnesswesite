@@ -18,7 +18,7 @@ export default async function AdminLayout({
     const session = await auth();
 
     // Check if user is logged in
-    if (!session?.user?.email) {
+    if (!session?.user) {
         redirect('/signin?callbackUrl=/admin');
     }
 
