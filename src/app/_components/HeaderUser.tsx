@@ -20,12 +20,25 @@ export default async function HeaderUser() {
     await signOut({ redirectTo: "/" });
   }
 
+  // Check if user is admin
+  const isAdmin = session.user.email === process.env.ADMIN_EMAIL;
+
   return (
     <form action={doSignOut} className="flex items-center gap-3">
       {/* Greeting */}
       <span className="text-white/80">
         Hi, {session.user.name ?? session.user.email}
       </span>
+
+      {/* Admin Button - Only for admin */}
+      {isAdmin && (
+        <Link
+          href="/admin"
+          className="rounded bg-gradient-to-r from-purple-500 to-pink-500 px-3 py-1 text-sm font-semibold text-white hover:from-purple-600 hover:to-pink-600"
+        >
+          Admin
+        </Link>
+      )}
 
       {/* Profile Button */}
       <Link
