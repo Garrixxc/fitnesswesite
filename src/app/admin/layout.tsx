@@ -17,16 +17,19 @@ export default async function AdminLayout({
 }) {
     const session = await auth();
 
-    // Check admin access - using same pattern as HeaderUser which works
-    const isAdmin = session?.user?.email === process.env.ADMIN_EMAIL;
-
-    if (!session?.user) {
+    // Check if user is logged in
+    if (!session?.user?.email) {
         redirect('/signin?callbackUrl=/admin');
     }
+
+    // Check admin access
+    const isAdmin = session.user.email === process.env.ADMIN_EMAIL;
 
     if (!isAdmin) {
         redirect('/');
     }
+
+    // At this point, session.user is guaranteed to exist
 
     const navItems = [
         { href: '/admin', icon: LayoutDashboard, label: 'Dashboard' },
