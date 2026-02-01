@@ -1,3 +1,4 @@
+// Force Vercel redeploy - Prisma client regeneration
 import { auth } from '@/auth';
 import { prisma } from '@/lib/prisma';
 import { Calendar, Users, Building2, TrendingUp } from 'lucide-react';
