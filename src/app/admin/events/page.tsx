@@ -55,13 +55,11 @@ export default async function AdminEventsPage() {
                                 <div className="flex-1">
                                     <div className="flex items-center gap-3">
                                         <h3 className="text-xl font-semibold text-white">{event.title}</h3>
-                                        <span className={`rounded-full px-3 py-1 text-xs font-semibold ${event.status === 'PUBLISHED'
-                                                ? 'bg-green-500/20 text-green-400'
-                                                : event.status === 'DRAFT'
-                                                    ? 'bg-yellow-500/20 text-yellow-400'
-                                                    : 'bg-red-500/20 text-red-400'
+                                        <span className={`rounded-full px-3 py-1 text-xs font-semibold ${event.published
+                                            ? 'bg-green-500/20 text-green-400'
+                                            : 'bg-gray-500/20 text-gray-400'
                                             }`}>
-                                            {event.status}
+                                            {event.published ? 'PUBLISHED' : 'DRAFT'}
                                         </span>
                                     </div>
 
