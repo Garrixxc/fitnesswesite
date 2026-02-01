@@ -17,33 +17,14 @@ export default async function AdminLayout({
 }) {
     const session = await auth();
 
-    // Normalize emails for comparison (case-insensitive, trimmed)
-    const userEmail = session?.user?.email?.toLowerCase().trim();
-    const adminEmail = process.env.ADMIN_EMAIL?.toLowerCase().trim();
+    // Check admin access - using same pattern as HeaderUser which works
+    const isAdmin = session?.user?.email === process.env.ADMIN_EMAIL;
 
-    // Debug logging
-    console.log('Admin Layout Check:', {
-        hasSession: !!session,
-        userEmail: userEmail,
-        adminEmail: adminEmail,
-        rawUserEmail: session?.user?.email,
-        rawAdminEmail: process.env.ADMIN_EMAIL,
-        emailMatch: userEmail === adminEmail,
-    });
-
-    // Double-check admin access
-    if (!session?.user?.email) {
-        console.log('No session or email, redirecting to signin');
+    if (!session?.user) {
         redirect('/signin?callbackUrl=/admin');
     }
 
-    if (!adminEmail) {
-        console.log('ADMIN_EMAIL not set!');
-        redirect('/');
-    }
-
-    if (userEmail !== adminEmail) {
-        console.log('Email mismatch, redirecting to home');
+    if (!isAdmin) {
         redirect('/');
     }
 
