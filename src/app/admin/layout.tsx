@@ -17,8 +17,22 @@ export default async function AdminLayout({
 }) {
     const session = await auth();
 
-    // Double-check admin access (middleware should handle this, but extra safety)
-    if (!session?.user?.email || session.user.email !== process.env.ADMIN_EMAIL) {
+    // Debug logging
+    console.log('Admin Layout Check:', {
+        hasSession: !!session,
+        userEmail: session?.user?.email,
+        adminEmail: process.env.ADMIN_EMAIL,
+        emailMatch: session?.user?.email === process.env.ADMIN_EMAIL,
+    });
+
+    // Double-check admin access
+    if (!session?.user?.email) {
+        console.log('No session or email, redirecting to signin');
+        redirect('/signin?callbackUrl=/admin');
+    }
+
+    if (session.user.email !== process.env.ADMIN_EMAIL) {
+        console.log('Email mismatch, redirecting to home');
         redirect('/');
     }
 
