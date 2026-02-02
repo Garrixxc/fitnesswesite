@@ -7,7 +7,8 @@ import {
     Users,
     Building2,
     LogOut,
-    Menu
+    Menu,
+    Ticket
 } from 'lucide-react';
 
 export default async function AdminLayout({
@@ -52,6 +53,7 @@ export default async function AdminLayout({
         { href: '/admin/events', icon: Calendar, label: 'Events' },
         { href: '/admin/experts', icon: Users, label: 'Experts' },
         { href: '/admin/clubs', icon: Building2, label: 'Clubs' },
+        { href: '/admin/discount-codes', icon: Ticket, label: 'Discount Codes' },
     ];
 
     return (

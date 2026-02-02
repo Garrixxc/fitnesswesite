@@ -150,6 +150,7 @@ model Event {
   // Relations
   registrations     Registration[]
   registrationTypes RegistrationTypeOption[]
+  discountCodes     DiscountCode[] @relation("EventDiscounts")
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -194,6 +195,11 @@ model Registration {
   // Team registration
   teamName   String?
   teamSize   Int?
+  
+  // Discount tracking
+  discountCodeId String?
+  discountCode   DiscountCode? @relation(fields: [discountCodeId], references: [id])
+  discountAmount Float?        @default(0)
 
   user               User                    @relation(fields: [userId], references: [id], onDelete: Cascade)
   event              Event                   @relation(fields: [eventId], references: [id], onDelete: Cascade)
@@ -271,4 +277,49 @@ model Expert {
   phone       String?
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
+}
+
+// ---------- Discount Codes ----------
+model DiscountCode {
+  id          String   @id @default(cuid())
+  code        String   @unique
+  description String?
+  
+  // Discount type
+  type        DiscountType
+  value       Float        // e.g., 10 for 10% or 100 for ₹100 off
+  
+  // Applicability
+  applicableToAllEvents Boolean @default(true)
+  applicableEvents      Event[] @relation("EventDiscounts")
+  minAmount   Float?       // Minimum order amount
+  maxDiscount Float?       // Maximum discount cap (for percentage discounts)
+  
+  // Usage limits
+  usageLimit  Int?         // Total uses allowed (null = unlimited)
+  usageCount  Int          @default(0)
+  perUserLimit Int?        // Uses per user (null = unlimited)
+  
+  // Validity
+  validFrom   DateTime
+  validUntil  DateTime
+  active      Boolean      @default(true)
+  
+  // Tracking
+  createdBy   String       // Admin email
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+  
+  // Relations
+  registrations Registration[]
+  
+  @@index([code])
+  @@index([active])
+  @@index([validFrom])
+  @@index([validUntil])
+}
+
+enum DiscountType {
+  PERCENTAGE
+  FIXED_AMOUNT
 }
