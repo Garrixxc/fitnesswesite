@@ -3,7 +3,7 @@
 import { Sport } from '@prisma/client';
 import Link from 'next/link';
 import Image from 'next/image';
-import { Calendar, MapPin, Users, TrendingUp } from 'lucide-react';
+import { Calendar, MapPin, TrendingUp } from 'lucide-react';
 
 interface EventCardProps {
     event: {
@@ -28,12 +28,12 @@ interface EventCardProps {
 }
 
 const sportColors = {
-    RUN: 'from-orange-500/20 to-red-500/20 border-orange-500/30',
-    CYCLING: 'from-blue-500/20 to-cyan-500/20 border-blue-500/30',
-    SWIM: 'from-cyan-500/20 to-teal-500/20 border-cyan-500/30',
-    TRIATHLON: 'from-purple-500/20 to-pink-500/20 border-purple-500/30',
-    TREK: 'from-green-500/20 to-emerald-500/20 border-green-500/30',
-    OTHER: 'from-gray-500/20 to-slate-500/20 border-gray-500/30',
+    RUN: 'from-accent/20 to-accent/10 border-accent/30',
+    CYCLING: 'from-primary/20 to-primary/10 border-primary/30',
+    SWIM: 'from-primary-300/20 to-primary-400/10 border-primary-300/30',
+    TRIATHLON: 'from-accent-400/20 to-primary/10 border-accent-400/30',
+    TREK: 'from-primary-500/20 to-primary-600/10 border-primary-500/30',
+    OTHER: 'from-muted/20 to-muted/10 border-muted/30',
 };
 
 const sportIcons = {
@@ -52,30 +52,34 @@ export function EventCard({ event }: EventCardProps) {
 
     return (
         <Link href={`/events/${event.slug}`}>
-            <div className="group relative overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-slate-800/50 to-slate-900/50 backdrop-blur-sm transition-all hover:border-white/20 hover:shadow-xl hover:shadow-indigo-500/10">
+            <div className="group relative overflow-hidden rounded-2xl border border-[#1E293B] bg-[#0B1120] shadow-card transition-all duration-300 hover:shadow-card-hover hover:-translate-y-1 hover:border-primary/30">
                 {/* Image */}
-                <div className="relative aspect-[16/9] overflow-hidden bg-slate-800">
+                <div className="relative aspect-[16/9] overflow-hidden bg-[#020617]">
                     {event.coverImage ? (
                         <Image
                             src={event.coverImage}
                             alt={event.title}
                             fill
-                            className="object-cover transition-transform duration-300 group-hover:scale-105"
+                            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                            className="object-cover transition-transform duration-500 group-hover:scale-110"
                         />
                     ) : (
-                        <div className="flex h-full items-center justify-center bg-gradient-to-br from-slate-700 to-slate-800">
-                            <span className="text-6xl">{sportIcons[event.sport]}</span>
+                        <div className="flex h-full items-center justify-center bg-gradient-to-br from-[#0B1120] to-[#020617]">
+                            <span className="text-6xl opacity-50">{sportIcons[event.sport]}</span>
                         </div>
                     )}
 
+                    {/* Gradient overlay */}
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+
                     {/* Sport badge */}
-                    <div className={`absolute left-3 top-3 rounded-full border bg-gradient-to-br px-3 py-1 text-xs font-semibold backdrop-blur-sm ${sportColors[event.sport]}`}>
+                    <div className={`absolute left-3 top-3 rounded-full border bg-gradient-to-br px-3 py-1 text-xs font-semibold backdrop-blur-md ${sportColors[event.sport]}`}>
                         {event.sport}
                     </div>
 
                     {/* Featured badge */}
                     {event.featured && (
-                        <div className="absolute right-3 top-3 flex items-center gap-1 rounded-full border border-yellow-500/30 bg-gradient-to-br from-yellow-500/20 to-orange-500/20 px-3 py-1 text-xs font-semibold backdrop-blur-sm">
+                        <div className="absolute right-3 top-3 flex items-center gap-1 rounded-full border border-accent/30 bg-accent/10 px-3 py-1 text-xs font-semibold text-accent-300 backdrop-blur-md">
                             <TrendingUp className="h-3 w-3" />
                             Featured
                         </div>
@@ -84,18 +88,18 @@ export function EventCard({ event }: EventCardProps) {
 
                 {/* Content */}
                 <div className="p-5">
-                    <h3 className="text-lg font-bold leading-tight group-hover:text-indigo-400 transition-colors">
+                    <h3 className="font-heading text-lg font-bold leading-tight text-white group-hover:text-primary-300 transition-colors">
                         {event.title}
                     </h3>
 
-                    <p className="mt-2 line-clamp-2 text-sm text-slate-400">
+                    <p className="mt-2 line-clamp-2 text-sm text-[#9CA3AF]">
                         {event.description}
                     </p>
 
                     {/* Meta info */}
-                    <div className="mt-4 space-y-2 text-sm text-slate-400">
+                    <div className="mt-4 space-y-2 text-sm text-[#9CA3AF]">
                         <div className="flex items-center gap-2">
-                            <Calendar className="h-4 w-4" />
+                            <Calendar className="h-4 w-4 text-primary-400" />
                             <span>
                                 {eventDate.toLocaleDateString('en-IN', {
                                     day: 'numeric',
@@ -106,7 +110,7 @@ export function EventCard({ event }: EventCardProps) {
                         </div>
 
                         <div className="flex items-center gap-2">
-                            <MapPin className="h-4 w-4" />
+                            <MapPin className="h-4 w-4 text-primary-400" />
                             <span>{event.city || event.location}</span>
                         </div>
                     </div>
@@ -115,21 +119,21 @@ export function EventCard({ event }: EventCardProps) {
                     {event.rating && event.reviewCount > 0 && (
                         <div className="mt-3 flex items-center gap-2 text-sm">
                             <div className="flex items-center gap-1">
-                                <span className="text-yellow-400">★</span>
-                                <span className="font-semibold">{event.rating.toFixed(1)}</span>
+                                <span className="text-accent-400">★</span>
+                                <span className="font-semibold text-white">{event.rating.toFixed(1)}</span>
                             </div>
-                            <span className="text-slate-500">({event.reviewCount} reviews)</span>
+                            <span className="text-[#9CA3AF]">({event.reviewCount} reviews)</span>
                         </div>
                     )}
 
                     {/* Price & CTA */}
                     <div className="mt-4 flex items-center justify-between border-t border-white/10 pt-4">
                         <div>
-                            <div className="text-xs text-slate-500">Starting from</div>
-                            <div className="text-xl font-bold text-indigo-400">₹{minPrice.toLocaleString()}</div>
+                            <div className="text-xs text-[#9CA3AF]">Starting from</div>
+                            <div className="text-xl font-bold text-primary-300">₹{minPrice.toLocaleString()}</div>
                         </div>
 
-                        <button className="rounded-lg bg-indigo-500 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-indigo-400">
+                        <button className="rounded-xl bg-primary px-5 py-2.5 text-sm font-semibold text-white transition-all duration-300 hover:bg-primary/90 hover:shadow-brand hover:-translate-y-0.5">
                             {isUpcoming ? 'Register' : 'View Details'}
                         </button>
                     </div>
