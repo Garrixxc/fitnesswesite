@@ -12,6 +12,8 @@ interface PageProps {
   };
 }
 
+export const revalidate = 60;
+
 export default async function EventsPage({ searchParams }: PageProps) {
   const { sport, city, search } = searchParams;
 
@@ -55,29 +57,30 @@ export default async function EventsPage({ searchParams }: PageProps) {
   });
 
   return (
-    <div className="min-h-screen bg-[rgb(9,15,25)] text-white">
+    <div className="min-h-screen bg-brand-background text-white">
       {/* Hero Section */}
-      <section className="relative isolate">
-        <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(1200px_600px_at_50%_-10%,rgba(99,91,255,.25),transparent_60%)]" />
+      <section className="relative isolate border-b border-white/10">
+        <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(circle_at_30%_50%,rgba(15,118,110,0.15),transparent_50%)]" />
+        <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(circle_at_70%_50%,rgba(249,115,22,0.1),transparent_50%)]" />
 
         <div className="mx-auto max-w-7xl px-6 py-16">
-          <h1 className="text-4xl font-extrabold md:text-5xl">
-            Discover Fitness Events
+          <h1 className="font-heading text-4xl font-extrabold md:text-5xl">
+            Discover <span className="text-gradient-brand">Fitness Events</span>
           </h1>
-          <p className="mt-3 text-lg text-white/70">
+          <p className="mt-3 text-lg text-text-muted">
             Find and register for running, cycling, swimming, and more across India
           </p>
 
           {/* Search Bar */}
           <form method="GET" className="mt-8">
             <div className="relative">
-              <Search className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-white/40" />
+              <Search className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-text-muted" />
               <input
                 type="text"
                 name="search"
                 defaultValue={search}
                 placeholder="Search events by name, location..."
-                className="w-full rounded-xl border border-white/10 bg-white/5 py-4 pl-12 pr-4 text-white placeholder:text-white/40 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/50"
+                className="w-full rounded-xl border border-white/10 bg-white/5 py-4 pl-12 pr-4 text-white placeholder:text-text-muted focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all"
               />
             </div>
           </form>
@@ -85,10 +88,10 @@ export default async function EventsPage({ searchParams }: PageProps) {
       </section>
 
       {/* Filters */}
-      <section className="border-t border-white/10 bg-white/5 backdrop-blur-sm">
+      <section className="border-b border-white/10 bg-white/5 backdrop-blur-sm">
         <div className="mx-auto max-w-7xl px-6 py-6">
           <div className="mb-4">
-            <h2 className="text-sm font-semibold text-white/60">Filter by Sport</h2>
+            <h2 className="text-sm font-semibold text-text-muted">Filter by Sport</h2>
           </div>
           <SportFilter />
         </div>
@@ -99,15 +102,15 @@ export default async function EventsPage({ searchParams }: PageProps) {
         {events.length === 0 ? (
           <div className="flex min-h-[400px] flex-col items-center justify-center text-center">
             <div className="text-6xl mb-4">🔍</div>
-            <h3 className="text-2xl font-bold">No events found</h3>
-            <p className="mt-2 text-white/60">
+            <h3 className="font-heading text-2xl font-bold">No events found</h3>
+            <p className="mt-2 text-text-muted">
               Try adjusting your filters or search query
             </p>
           </div>
         ) : (
           <>
             <div className="mb-6 flex items-center justify-between">
-              <h2 className="text-2xl font-bold">
+              <h2 className="font-heading text-2xl font-bold">
                 {events.length} {events.length === 1 ? 'Event' : 'Events'} Found
               </h2>
             </div>
