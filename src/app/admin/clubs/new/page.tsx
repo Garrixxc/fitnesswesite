@@ -2,13 +2,16 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { toast } from 'sonner';
-import Link from 'next/link';
-import { ArrowLeft, Save } from 'lucide-react';
+import { AdminHeader } from '@/components/admin/AdminHeader';
+import { FormSection } from '@/components/admin/FormSection';
+import { ImageUpload } from '@/components/admin/ImageUpload';
+import { Loader2, Save } from 'lucide-react';
 
 export default function NewClubPage() {
     const router = useRouter();
     const [loading, setLoading] = useState(false);
+    const [error, setError] = useState<string | null>(null);
+
     const [formData, setFormData] = useState({
         name: '',
         description: '',
@@ -25,181 +28,198 @@ export default function NewClubPage() {
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
         setLoading(true);
+        setError(null);
 
         try {
-            const res = await fetch('/api/admin/clubs', {
+            const response = await fetch('/api/admin/clubs', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(formData),
             });
 
-            if (!res.ok) throw new Error('Failed to create club');
+            if (!response.ok) {
+                const data = await response.json();
+                throw new Error(data.error || 'Failed to create club');
+            }
 
-            toast.success('Club created successfully!');
             router.push('/admin/clubs');
-        } catch (error) {
-            toast.error('Failed to create club');
+            router.refresh();
+        } catch (err: any) {
+            setError(err.message);
         } finally {
             setLoading(false);
         }
     };
 
     return (
-        <div className="space-y-6">
-            <div className="flex items-center gap-4">
-                <Link
-                    href="/admin/clubs"
-                    className="rounded-lg border border-white/10 bg-white/5 p-2 text-white hover:bg-white/10"
-                >
-                    <ArrowLeft className="h-5 w-5" />
-                </Link>
-                <div>
-                    <h1 className="text-3xl font-bold text-white">Add New Club</h1>
-                    <p className="mt-1 text-gray-400">Create a new running or fitness club</p>
-                </div>
-            </div>
+        <>
+            <AdminHeader title="Add New Club" description="Add a running or fitness club" />
 
-            <form onSubmit={handleSubmit} className="space-y-6">
-                <div className="rounded-xl border border-white/10 bg-white/5 p-6 backdrop-blur-sm">
-                    <h2 className="mb-4 text-lg font-semibold text-white">Basic Information</h2>
+            <div className="p-8">
+                <form onSubmit={handleSubmit} className="mx-auto max-w-4xl space-y-6">
+                    {error && (
+                        <div className="rounded-xl border border-red-500/30 bg-red-500/10 p-4 text-red-400">
+                            {error}
+                        </div>
+                    )}
 
-                    <div className="space-y-4">
+                    {/* Basic Information */}
+                    <FormSection title="Basic Information" description="Club details">
                         <div>
-                            <label className="block text-sm font-medium text-gray-300">Club Name *</label>
+                            <label className="mb-2 block text-sm font-medium text-white">
+                                Club Name <span className="text-red-400">*</span>
+                            </label>
                             <input
                                 type="text"
                                 required
                                 value={formData.name}
                                 onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                                className="mt-1 w-full rounded-lg border border-white/10 bg-white/5 px-4 py-2 text-white placeholder:text-gray-500 focus:border-orange-500 focus:outline-none"
-                                placeholder="Mumbai Runners Club"
+                                className="w-full rounded-xl border border-card-border bg-card-bg px-4 py-2.5 text-white placeholder-text-muted focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                                placeholder="e.g., Mumbai Runners Club"
                             />
                         </div>
 
                         <div>
-                            <label className="block text-sm font-medium text-gray-300">Description</label>
+                            <label className="mb-2 block text-sm font-medium text-white">
+                                Description <span className="text-red-400">*</span>
+                            </label>
                             <textarea
-                                rows={4}
+                                required
                                 value={formData.description}
                                 onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-                                className="mt-1 w-full rounded-lg border border-white/10 bg-white/5 px-4 py-2 text-white placeholder:text-gray-500 focus:border-orange-500 focus:outline-none"
-                                placeholder="Tell us about the club..."
+                                rows={4}
+                                className="w-full rounded-xl border border-card-border bg-card-bg px-4 py-2.5 text-white placeholder-text-muted focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                                placeholder="Tell us about this club..."
                             />
                         </div>
 
                         <div>
-                            <label className="block text-sm font-medium text-gray-300">Logo URL</label>
-                            <input
-                                type="url"
-                                value={formData.logo}
-                                onChange={(e) => setFormData({ ...formData, logo: e.target.value })}
-                                className="mt-1 w-full rounded-lg border border-white/10 bg-white/5 px-4 py-2 text-white placeholder:text-gray-500 focus:border-orange-500 focus:outline-none"
-                                placeholder="https://example.com/logo.png"
-                            />
-                        </div>
-
-                        <div>
-                            <label className="block text-sm font-medium text-gray-300">Location</label>
+                            <label className="mb-2 block text-sm font-medium text-white">Location</label>
                             <input
                                 type="text"
                                 value={formData.location}
                                 onChange={(e) => setFormData({ ...formData, location: e.target.value })}
-                                className="mt-1 w-full rounded-lg border border-white/10 bg-white/5 px-4 py-2 text-white placeholder:text-gray-500 focus:border-orange-500 focus:outline-none"
-                                placeholder="Mumbai, India"
+                                className="w-full rounded-xl border border-card-border bg-card-bg px-4 py-2.5 text-white placeholder-text-muted focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                                placeholder="e.g., Mumbai, India"
                             />
                         </div>
-                    </div>
-                </div>
+                    </FormSection>
 
-                <div className="rounded-xl border border-white/10 bg-white/5 p-6 backdrop-blur-sm">
-                    <h2 className="mb-4 text-lg font-semibold text-white">Contact & Social Media</h2>
+                    {/* Logo */}
+                    <FormSection title="Club Logo" description="Upload club logo or image">
+                        <ImageUpload
+                            value={formData.logo}
+                            onChange={(url) => setFormData({ ...formData, logo: url })}
+                            folder="clubs"
+                            label="Club Logo"
+                        />
+                    </FormSection>
 
-                    <div className="grid gap-4 sm:grid-cols-2">
+                    {/* Contact Information */}
+                    <FormSection title="Contact Information" description="How to reach this club">
+                        <div className="grid gap-4 sm:grid-cols-2">
+                            <div>
+                                <label className="mb-2 block text-sm font-medium text-white">Email</label>
+                                <input
+                                    type="email"
+                                    value={formData.email}
+                                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                                    className="w-full rounded-xl border border-card-border bg-card-bg px-4 py-2.5 text-white placeholder-text-muted focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                                    placeholder="club@example.com"
+                                />
+                            </div>
+
+                            <div>
+                                <label className="mb-2 block text-sm font-medium text-white">Phone</label>
+                                <input
+                                    type="tel"
+                                    value={formData.phone}
+                                    onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                                    className="w-full rounded-xl border border-card-border bg-card-bg px-4 py-2.5 text-white placeholder-text-muted focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                                    placeholder="+91 98765 43210"
+                                />
+                            </div>
+                        </div>
+
                         <div>
-                            <label className="block text-sm font-medium text-gray-300">Website</label>
+                            <label className="mb-2 block text-sm font-medium text-white">Website</label>
                             <input
                                 type="url"
                                 value={formData.website}
                                 onChange={(e) => setFormData({ ...formData, website: e.target.value })}
-                                className="mt-1 w-full rounded-lg border border-white/10 bg-white/5 px-4 py-2 text-white placeholder:text-gray-500 focus:border-orange-500 focus:outline-none"
+                                className="w-full rounded-xl border border-card-border bg-card-bg px-4 py-2.5 text-white placeholder-text-muted focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
                                 placeholder="https://example.com"
                             />
                         </div>
+                    </FormSection>
 
-                        <div>
-                            <label className="block text-sm font-medium text-gray-300">Email</label>
-                            <input
-                                type="email"
-                                value={formData.email}
-                                onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                                className="mt-1 w-full rounded-lg border border-white/10 bg-white/5 px-4 py-2 text-white placeholder:text-gray-500 focus:border-orange-500 focus:outline-none"
-                                placeholder="contact@club.com"
-                            />
-                        </div>
+                    {/* Social Media */}
+                    <FormSection title="Social Media" description="Social media profiles">
+                        <div className="grid gap-4 sm:grid-cols-3">
+                            <div>
+                                <label className="mb-2 block text-sm font-medium text-white">Instagram</label>
+                                <input
+                                    type="url"
+                                    value={formData.instagram}
+                                    onChange={(e) => setFormData({ ...formData, instagram: e.target.value })}
+                                    className="w-full rounded-xl border border-card-border bg-card-bg px-4 py-2.5 text-white placeholder-text-muted focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                                    placeholder="https://instagram.com/..."
+                                />
+                            </div>
 
-                        <div>
-                            <label className="block text-sm font-medium text-gray-300">Phone</label>
-                            <input
-                                type="tel"
-                                value={formData.phone}
-                                onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                                className="mt-1 w-full rounded-lg border border-white/10 bg-white/5 px-4 py-2 text-white placeholder:text-gray-500 focus:border-orange-500 focus:outline-none"
-                                placeholder="+91 98765 43210"
-                            />
-                        </div>
+                            <div>
+                                <label className="mb-2 block text-sm font-medium text-white">Facebook</label>
+                                <input
+                                    type="url"
+                                    value={formData.facebook}
+                                    onChange={(e) => setFormData({ ...formData, facebook: e.target.value })}
+                                    className="w-full rounded-xl border border-card-border bg-card-bg px-4 py-2.5 text-white placeholder-text-muted focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                                    placeholder="https://facebook.com/..."
+                                />
+                            </div>
 
-                        <div>
-                            <label className="block text-sm font-medium text-gray-300">Instagram</label>
-                            <input
-                                type="text"
-                                value={formData.instagram}
-                                onChange={(e) => setFormData({ ...formData, instagram: e.target.value })}
-                                className="mt-1 w-full rounded-lg border border-white/10 bg-white/5 px-4 py-2 text-white placeholder:text-gray-500 focus:border-orange-500 focus:outline-none"
-                                placeholder="@clubname"
-                            />
+                            <div>
+                                <label className="mb-2 block text-sm font-medium text-white">Twitter</label>
+                                <input
+                                    type="url"
+                                    value={formData.twitter}
+                                    onChange={(e) => setFormData({ ...formData, twitter: e.target.value })}
+                                    className="w-full rounded-xl border border-card-border bg-card-bg px-4 py-2.5 text-white placeholder-text-muted focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                                    placeholder="https://twitter.com/..."
+                                />
+                            </div>
                         </div>
+                    </FormSection>
 
-                        <div>
-                            <label className="block text-sm font-medium text-gray-300">Facebook</label>
-                            <input
-                                type="text"
-                                value={formData.facebook}
-                                onChange={(e) => setFormData({ ...formData, facebook: e.target.value })}
-                                className="mt-1 w-full rounded-lg border border-white/10 bg-white/5 px-4 py-2 text-white placeholder:text-gray-500 focus:border-orange-500 focus:outline-none"
-                                placeholder="facebook.com/clubname"
-                            />
-                        </div>
-
-                        <div>
-                            <label className="block text-sm font-medium text-gray-300">Twitter</label>
-                            <input
-                                type="text"
-                                value={formData.twitter}
-                                onChange={(e) => setFormData({ ...formData, twitter: e.target.value })}
-                                className="mt-1 w-full rounded-lg border border-white/10 bg-white/5 px-4 py-2 text-white placeholder:text-gray-500 focus:border-orange-500 focus:outline-none"
-                                placeholder="@clubname"
-                            />
-                        </div>
+                    {/* Actions */}
+                    <div className="flex gap-4">
+                        <button
+                            type="button"
+                            onClick={() => router.back()}
+                            className="rounded-xl border border-card-border bg-card-bg px-6 py-3 font-semibold text-white transition-all hover:bg-card-border"
+                        >
+                            Cancel
+                        </button>
+                        <button
+                            type="submit"
+                            disabled={loading}
+                            className="flex items-center gap-2 rounded-xl bg-gradient-to-r from-blue-500 to-blue-600 px-6 py-3 font-semibold text-white transition-all hover:shadow-lg hover:shadow-blue-500/20 disabled:opacity-50"
+                        >
+                            {loading ? (
+                                <>
+                                    <Loader2 className="h-5 w-5 animate-spin" />
+                                    Creating...
+                                </>
+                            ) : (
+                                <>
+                                    <Save className="h-5 w-5" />
+                                    Add Club
+                                </>
+                            )}
+                        </button>
                     </div>
-                </div>
-
-                <div className="flex gap-4">
-                    <button
-                        type="submit"
-                        disabled={loading}
-                        className="flex items-center gap-2 rounded-lg bg-gradient-to-r from-orange-500 to-red-500 px-6 py-3 font-semibold text-white hover:from-orange-600 hover:to-red-600 disabled:opacity-50"
-                    >
-                        <Save className="h-5 w-5" />
-                        {loading ? 'Creating...' : 'Create Club'}
-                    </button>
-                    <Link
-                        href="/admin/clubs"
-                        className="rounded-lg border border-white/10 bg-white/5 px-6 py-3 font-semibold text-white hover:bg-white/10"
-                    >
-                        Cancel
-                    </Link>
-                </div>
-            </form>
-        </div>
+                </form>
+            </div>
+        </>
     );
 }

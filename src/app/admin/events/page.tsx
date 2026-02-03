@@ -1,7 +1,8 @@
 import { prisma } from '@/lib/prisma';
 import Link from 'next/link';
-import { Calendar, MapPin, Users, Plus, Pencil, Trash2 } from 'lucide-react';
-import { DeleteEventButton } from './DeleteEventButton';
+import { Calendar, MapPin, Users, Plus, Pencil } from 'lucide-react';
+import { AdminHeader } from '@/components/admin/AdminHeader';
+import { DeleteButton } from '@/components/admin/DeleteButton';
 
 export default async function AdminEventsPage() {
     const events = await prisma.event.findMany({
@@ -10,97 +11,120 @@ export default async function AdminEventsPage() {
                 select: { registrations: true },
             },
         },
-        orderBy: { startDate: 'desc' },
+        orderBy: { createdAt: 'desc' },
     });
 
     return (
-        <div className="space-y-6">
-            {/* Header */}
-            <div className="flex items-center justify-between">
-                <div>
-                    <h1 className="text-3xl font-bold text-white">Events Management</h1>
-                    <p className="mt-2 text-gray-400">Create and manage fitness events</p>
-                </div>
-                <Link
-                    href="/admin/events/new"
-                    className="flex items-center gap-2 rounded-lg bg-gradient-to-r from-blue-500 to-cyan-500 px-4 py-2 font-semibold text-white hover:from-blue-600 hover:to-cyan-600"
-                >
-                    <Plus className="h-5 w-5" />
-                    New Event
-                </Link>
-            </div>
+        <>
+            <AdminHeader
+                title="Events Management"
+                description="Create and manage fitness events"
+            />
 
-            {/* Events List */}
-            {events.length === 0 ? (
-                <div className="rounded-xl border border-white/10 bg-white/5 p-12 text-center backdrop-blur-sm">
-                    <Calendar className="mx-auto h-12 w-12 text-gray-400" />
-                    <h3 className="mt-4 text-lg font-semibold text-white">No events yet</h3>
-                    <p className="mt-2 text-gray-400">Get started by creating your first event</p>
+            <div className="space-y-6 p-8">
+                {/* Header Actions */}
+                <div className="flex items-center justify-between">
+                    <div>
+                        <p className="text-text-muted">
+                            {events.length} {events.length === 1 ? 'event' : 'events'} total
+                        </p>
+                    </div>
                     <Link
                         href="/admin/events/new"
-                        className="mt-4 inline-flex items-center gap-2 rounded-lg bg-blue-500 px-4 py-2 font-semibold text-white hover:bg-blue-600"
+                        className="flex items-center gap-2 rounded-xl bg-gradient-to-r from-primary to-primary/80 px-4 py-2.5 font-semibold text-white transition-all hover:shadow-lg hover:shadow-primary/20"
                     >
                         <Plus className="h-5 w-5" />
-                        Create Event
+                        New Event
                     </Link>
                 </div>
-            ) : (
-                <div className="grid gap-6">
-                    {events.map((event) => (
-                        <div
-                            key={event.id}
-                            className="rounded-xl border border-white/10 bg-white/5 p-6 backdrop-blur-sm transition-colors hover:bg-white/10"
+
+                {/* Events List */}
+                {events.length === 0 ? (
+                    <div className="card-glass flex min-h-[400px] flex-col items-center justify-center p-12 text-center">
+                        <Calendar className="h-16 w-16 text-text-muted" />
+                        <h3 className="mt-4 font-heading text-xl font-semibold text-white">No events yet</h3>
+                        <p className="mt-2 text-text-muted">Get started by creating your first event</p>
+                        <Link
+                            href="/admin/events/new"
+                            className="mt-6 inline-flex items-center gap-2 rounded-xl bg-primary px-6 py-3 font-semibold text-white transition-all hover:bg-primary/90"
                         >
-                            <div className="flex items-start justify-between">
-                                <div className="flex-1">
-                                    <div className="flex items-center gap-3">
-                                        <h3 className="text-xl font-semibold text-white">{event.title}</h3>
-                                        <span className={`rounded-full px-3 py-1 text-xs font-semibold ${event.published
-                                            ? 'bg-green-500/20 text-green-400'
-                                            : 'bg-gray-500/20 text-gray-400'
-                                            }`}>
-                                            {event.published ? 'PUBLISHED' : 'DRAFT'}
-                                        </span>
+                            <Plus className="h-5 w-5" />
+                            Create Event
+                        </Link>
+                    </div>
+                ) : (
+                    <div className="grid gap-4">
+                        {events.map((event) => (
+                            <div
+                                key={event.id}
+                                className="card-glass p-6 transition-all hover:bg-white/[0.03]"
+                            >
+                                <div className="flex items-start justify-between">
+                                    <div className="flex-1">
+                                        <div className="flex items-center gap-3">
+                                            <h3 className="font-heading text-xl font-semibold text-white">
+                                                {event.title}
+                                            </h3>
+                                            <span
+                                                className={`rounded-full px-3 py-1 text-xs font-semibold ${event.published
+                                                        ? 'bg-green-500/20 text-green-400'
+                                                        : 'bg-gray-500/20 text-gray-400'
+                                                    }`}
+                                            >
+                                                {event.published ? 'PUBLISHED' : 'DRAFT'}
+                                            </span>
+                                            {event.featured && (
+                                                <span className="rounded-full bg-accent/20 px-3 py-1 text-xs font-semibold text-accent">
+                                                    FEATURED
+                                                </span>
+                                            )}
+                                        </div>
+
+                                        <div className="mt-3 flex flex-wrap gap-4 text-sm text-text-muted">
+                                            <div className="flex items-center gap-2">
+                                                <Calendar className="h-4 w-4" />
+                                                {new Date(event.startDate).toLocaleDateString('en-IN', {
+                                                    day: 'numeric',
+                                                    month: 'short',
+                                                    year: 'numeric',
+                                                })}
+                                            </div>
+                                            <div className="flex items-center gap-2">
+                                                <MapPin className="h-4 w-4" />
+                                                {event.location}
+                                            </div>
+                                            <div className="flex items-center gap-2">
+                                                <Users className="h-4 w-4" />
+                                                {event._count.registrations} registrations
+                                            </div>
+                                        </div>
+
+                                        {event.description && (
+                                            <p className="mt-3 line-clamp-2 text-text-muted">
+                                                {event.description}
+                                            </p>
+                                        )}
                                     </div>
 
-                                    <div className="mt-3 flex flex-wrap gap-4 text-sm text-gray-400">
-                                        <div className="flex items-center gap-2">
-                                            <Calendar className="h-4 w-4" />
-                                            {new Date(event.startDate).toLocaleDateString('en-IN', {
-                                                day: 'numeric',
-                                                month: 'short',
-                                                year: 'numeric',
-                                            })}
-                                        </div>
-                                        <div className="flex items-center gap-2">
-                                            <MapPin className="h-4 w-4" />
-                                            {event.location}
-                                        </div>
-                                        <div className="flex items-center gap-2">
-                                            <Users className="h-4 w-4" />
-                                            {event._count.registrations} registrations
-                                        </div>
+                                    <div className="flex gap-2">
+                                        <Link
+                                            href={`/admin/events/${event.id}/edit`}
+                                            className="rounded-xl border border-card-border bg-card-bg p-2.5 text-white transition-all hover:bg-card-border"
+                                        >
+                                            <Pencil className="h-5 w-5" />
+                                        </Link>
+                                        <DeleteButton
+                                            id={event.id}
+                                            endpoint="/api/admin/events"
+                                            itemName={event.title}
+                                        />
                                     </div>
-
-                                    {event.description && (
-                                        <p className="mt-3 line-clamp-2 text-gray-400">{event.description}</p>
-                                    )}
-                                </div>
-
-                                <div className="flex gap-2">
-                                    <Link
-                                        href={`/admin/events/${event.id}/edit`}
-                                        className="rounded-lg border border-white/10 bg-white/5 p-2 text-white transition-colors hover:bg-white/10"
-                                    >
-                                        <Pencil className="h-5 w-5" />
-                                    </Link>
-                                    <DeleteEventButton eventId={event.id} eventTitle={event.title} />
                                 </div>
                             </div>
-                        </div>
-                    ))}
-                </div>
-            )}
-        </div>
+                        ))}
+                    </div>
+                )}
+            </div>
+        </>
     );
 }

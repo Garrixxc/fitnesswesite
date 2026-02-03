@@ -1,15 +1,49 @@
-import { NextResponse } from "next/server";
-// Stub import { writeFile } from "fs/promises";
-import { join } from "path";
+import { NextRequest, NextResponse } from 'next/server';
+import { auth } from '@/auth';
+import { uploadImageToS3 } from '@/lib/s3-upload';
 
-// Stub implementation - Supabase configuration required
-export const dynamic = "force-dynamic";
+export async function POST(req: NextRequest) {
+  try {
+    // Check authentication
+    const session = await auth();
+    if (!session?.user?.email || session.user.email !== process.env.ADMIN_EMAIL) {
+      return NextResponse.json(
+        { error: 'Unauthorized' },
+        { status: 401 }
+      );
+    }
 
-export async function POST(req: Request) {
-  console.log("[UPLOAD STUB] File upload pending Supabase configuration");
+    // Get form data
+    const formData = await req.formData();
+    const file = formData.get('file') as File;
+    const folder = (formData.get('folder') as string) || 'uploads';
 
-  return NextResponse.json({
-    stub: true,
-    message: "Upload functionality pending Supabase environment configuration",
-  }, { status: 501 });
+    if (!file) {
+      return NextResponse.json(
+        { error: 'No file provided' },
+        { status: 400 }
+      );
+    }
+
+    // Upload to S3
+    const result = await uploadImageToS3(file, folder);
+
+    if (!result.success) {
+      return NextResponse.json(
+        { error: result.error },
+        { status: 400 }
+      );
+    }
+
+    return NextResponse.json({
+      success: true,
+      url: result.url,
+    });
+  } catch (error: any) {
+    console.error('Upload API error:', error);
+    return NextResponse.json(
+      { error: error.message || 'Failed to upload image' },
+      { status: 500 }
+    );
+  }
 }
