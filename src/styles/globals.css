@@ -26,13 +26,19 @@
     @apply bg-[#020617] text-[#F9FAFB] font-sans antialiased;
   }
 
-  h1, h2, h3, h4, h5, h6 {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
     @apply font-heading;
   }
 }
 
 /* Utility Classes */
 @layer components {
+
   /* Glassmorphism Card */
   .card-glass {
     @apply rounded-2xl border border-white/10 bg-white/5 backdrop-blur-md;
@@ -116,10 +122,33 @@
   .glow-accent {
     @apply shadow-glow-accent;
   }
+
+  /* Admin Panel Utilities */
+  .bg-card-bg {
+    @apply bg-[#111827];
+  }
+
+  .border-card-border {
+    @apply border-[#1F2937];
+  }
+
+  .text-text {
+    @apply text-[#F9FAFB];
+  }
+
+  .text-text-muted {
+    @apply text-[#9CA3AF];
+  }
+
+  .placeholder-text-muted::placeholder {
+    @apply text-[#9CA3AF];
+  }
 }
+
 
 /* Background Utilities */
 @layer utilities {
+
   /* Grid Pattern */
   .bg-grid {
     background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
@@ -136,7 +165,7 @@
   /* Gradient Backgrounds */
   .bg-gradient-radial {
     background: radial-gradient(circle at top left, rgba(15, 118, 110, 0.15), transparent 50%),
-                radial-gradient(circle at bottom right, rgba(249, 115, 22, 0.1), transparent 50%);
+      radial-gradient(circle at bottom right, rgba(249, 115, 22, 0.1), transparent 50%);
   }
 
   .bg-gradient-hero {
