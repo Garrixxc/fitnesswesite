@@ -1,11 +1,16 @@
-'use client';
-
 import Link from 'next/link';
-import { Menu, X } from 'lucide-react';
-import { useState } from 'react';
+import { auth, signOut } from '@/auth';
+import { MobileMenu } from './MobileMenu';
+import { User, LogOut } from 'lucide-react';
 
-export function Navbar() {
-    const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+export async function Navbar() {
+    const session = await auth();
+    const isAdmin = session?.user?.email === process.env.ADMIN_EMAIL;
+
+    async function doSignOut() {
+        'use server';
+        await signOut({ redirectTo: '/' });
+    }
 
     return (
         <header className="sticky top-0 z-50 border-b border-white/10 bg-[#020617]/80 backdrop-blur-xl">
@@ -45,77 +50,60 @@ export function Navbar() {
                     </Link>
                 </nav>
 
-                {/* Desktop Auth (placeholder - will be replaced with actual auth component) */}
-                <div className="hidden items-center gap-4 md:flex">
-                    <Link href="/signin" className="btn-ghost text-sm">
-                        Sign In
-                    </Link>
-                    <Link href="/admin" className="btn-primary text-sm">
-                        Admin
-                    </Link>
-                </div>
-
-                {/* Mobile Menu Button */}
-                <button
-                    onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                    className="md:hidden rounded-lg p-2 text-white/80 transition-colors hover:bg-white/5 hover:text-white"
-                    aria-label="Toggle menu"
-                >
-                    {mobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-                </button>
-            </div>
-
-            {/* Mobile Menu */}
-            {mobileMenuOpen && (
-                <div className="border-t border-white/10 bg-[#0B1120] md:hidden">
-                    <nav className="flex flex-col space-y-1 px-6 py-4">
-                        <Link
-                            href="/events"
-                            className="rounded-lg px-4 py-3 text-sm font-medium text-white/80 transition-colors hover:bg-white/5 hover:text-white"
-                            onClick={() => setMobileMenuOpen(false)}
-                        >
-                            Events
-                        </Link>
-                        <Link
-                            href="/training"
-                            className="rounded-lg px-4 py-3 text-sm font-medium text-white/80 transition-colors hover:bg-white/5 hover:text-white"
-                            onClick={() => setMobileMenuOpen(false)}
-                        >
-                            Training
-                        </Link>
-                        <Link
-                            href="/experts"
-                            className="rounded-lg px-4 py-3 text-sm font-medium text-white/80 transition-colors hover:bg-white/5 hover:text-white"
-                            onClick={() => setMobileMenuOpen(false)}
-                        >
-                            Experts
-                        </Link>
-                        <Link
-                            href="/clubs"
-                            className="rounded-lg px-4 py-3 text-sm font-medium text-white/80 transition-colors hover:bg-white/5 hover:text-white"
-                            onClick={() => setMobileMenuOpen(false)}
-                        >
-                            Clubs
-                        </Link>
-                        <div className="border-t border-white/10 pt-4">
-                            <Link
-                                href="/signin"
-                                className="block rounded-lg px-4 py-3 text-sm font-medium text-white/80 transition-colors hover:bg-white/5 hover:text-white"
-                                onClick={() => setMobileMenuOpen(false)}
-                            >
+                {/* Desktop Auth */}
+                <div className="hidden items-center gap-3 md:flex">
+                    {!session?.user ? (
+                        <>
+                            <Link href="/signin" className="btn-ghost text-sm">
                                 Sign In
                             </Link>
+                            {isAdmin && (
+                                <Link href="/admin" className="btn-primary text-sm">
+                                    Admin
+                                </Link>
+                            )}
+                        </>
+                    ) : (
+                        <form action={doSignOut} className="flex items-center gap-3">
+                            {/* User greeting with indicator */}
+                            <div className="flex items-center gap-2 rounded-lg border border-primary/30 bg-primary/10 px-3 py-2">
+                                <div className="h-2 w-2 rounded-full bg-primary-400 animate-pulse" />
+                                <span className="text-sm font-medium text-white">
+                                    {session.user.name ?? session.user.email?.split('@')[0]}
+                                </span>
+                            </div>
+
+                            {/* Admin Button - Only for admin */}
+                            {isAdmin && (
+                                <Link href="/admin" className="btn-accent text-sm">
+                                    Admin
+                                </Link>
+                            )}
+
+                            {/* Profile Button */}
                             <Link
-                                href="/admin"
-                                className="mt-2 block rounded-xl bg-primary px-4 py-3 text-center text-sm font-semibold text-white transition-colors hover:bg-primary/90"
-                                onClick={() => setMobileMenuOpen(false)}
+                                href="/profile"
+                                className="flex items-center gap-2 rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-sm font-medium text-white transition-colors hover:bg-white/10"
                             >
-                                Admin
+                                <User className="h-4 w-4" />
+                                Profile
                             </Link>
-                        </div>
-                    </nav>
+
+                            {/* Sign out */}
+                            <button
+                                className="flex items-center gap-2 rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-sm font-medium text-white transition-colors hover:bg-red-500/10 hover:border-red-500/30 hover:text-red-400"
+                                type="submit"
+                            >
+                                <LogOut className="h-4 w-4" />
+                                Sign Out
+                            </button>
+                        </form>
+                    )}
                 </div>
-            )}
+
+                {/* Mobile Menu */}
+                <MobileMenu session={session} isAdmin={isAdmin} signOutAction={doSignOut} />
+            </div>
         </header>
     );
 }
