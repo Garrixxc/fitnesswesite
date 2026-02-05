@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import { motion, useScroll, useTransform, useInView, useMotionValue, useSpring } from 'framer-motion';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -26,12 +26,17 @@ type ProfilePageClientProps = {
 };
 
 function useCountUp(target: number, inView: boolean) {
-  const value = useMotionValue(0);
-  const spring = useSpring(value, { stiffness: 120, damping: 20 });
-  if (inView) {
-    value.set(target);
-  }
-  return spring;
+  const base = useMotionValue(0);
+  const spring = useSpring(base, { stiffness: 120, damping: 20 });
+  const rounded = useTransform(spring, (v) => Math.round(v));
+
+  useEffect(() => {
+    if (inView) {
+      base.set(target);
+    }
+  }, [inView, target, base]);
+
+  return rounded;
 }
 
 export function ProfilePageClient({
@@ -257,14 +262,9 @@ function StatPill({ label, handwriting, icon: Icon, color, motionValue, prefix }
       <div className={`flex items-center justify-between rounded-full bg-gradient-to-br ${bgClass} px-4 py-3 shadow-sm`}>
         <div>
           <p className="text-[11px] uppercase tracking-wide text-charcoal/60">{label}</p>
-          <motion.p
-            className="text-lg font-semibold text-charcoal"
-            style={{ opacity: inView ? 1 : 0.5 }}
-          >
+          <motion.p className="text-lg font-semibold text-charcoal" style={{ opacity: inView ? 1 : 0.5 }}>
             {prefix}
-            {motionValue && (
-              <motion.span>{motionValue.to((v: number) => Math.round(v).toLocaleString())}</motion.span>
-            )}
+            <motion.span>{motionValue}</motion.span>
           </motion.p>
         </div>
         <div className="flex flex-col items-end gap-1">
