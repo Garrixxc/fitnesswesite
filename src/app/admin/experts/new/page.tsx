@@ -90,7 +90,7 @@ export default function NewExpertPage() {
                     <FormSection title="Basic Information" description="Expert profile details">
                         <div className="grid gap-4 sm:grid-cols-2">
                             <div>
-                                <label className="mb-2 block text-sm font-medium text-white">
+                                <label className="mb-2 block text-sm font-medium text-charcoal">
                                     Full Name <span className="text-red-400">*</span>
                                 </label>
                                 <input
@@ -98,13 +98,13 @@ export default function NewExpertPage() {
                                     required
                                     value={formData.name}
                                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                                    className="w-full rounded-xl border border-card-border bg-card-bg px-4 py-2.5 text-white placeholder-text-muted focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20"
+                                    className="w-full rounded-xl admin-input px-4 py-2.5"
                                     placeholder="John Doe"
                                 />
                             </div>
 
                             <div>
-                                <label className="mb-2 block text-sm font-medium text-white">
+                                <label className="mb-2 block text-sm font-medium text-charcoal">
                                     Title/Role <span className="text-red-400">*</span>
                                 </label>
                                 <input
@@ -112,14 +112,14 @@ export default function NewExpertPage() {
                                     required
                                     value={formData.title}
                                     onChange={(e) => setFormData({ ...formData, title: e.target.value })}
-                                    className="w-full rounded-xl border border-card-border bg-card-bg px-4 py-2.5 text-white placeholder-text-muted focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20"
+                                    className="w-full rounded-xl admin-input px-4 py-2.5"
                                     placeholder="e.g., Marathon Coach"
                                 />
                             </div>
                         </div>
 
                         <div>
-                            <label className="mb-2 block text-sm font-medium text-white">
+                            <label className="mb-2 block text-sm font-medium text-charcoal">
                                 Bio <span className="text-red-400">*</span>
                             </label>
                             <textarea
@@ -127,20 +127,20 @@ export default function NewExpertPage() {
                                 value={formData.bio}
                                 onChange={(e) => setFormData({ ...formData, bio: e.target.value })}
                                 rows={4}
-                                className="w-full rounded-xl border border-card-border bg-card-bg px-4 py-2.5 text-white placeholder-text-muted focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20"
+                                className="w-full rounded-xl admin-input px-4 py-2.5"
                                 placeholder="Tell us about this expert..."
                             />
                         </div>
 
                         <div>
-                            <label className="mb-2 block text-sm font-medium text-white">
+                            <label className="mb-2 block text-sm font-medium text-charcoal">
                                 Years of Experience
                             </label>
                             <input
                                 type="number"
                                 value={formData.experience}
                                 onChange={(e) => setFormData({ ...formData, experience: e.target.value })}
-                                className="w-full rounded-xl border border-card-border bg-card-bg px-4 py-2.5 text-white placeholder-text-muted focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20"
+                                className="w-full rounded-xl admin-input px-4 py-2.5"
                                 placeholder="10"
                             />
                         </div>
@@ -159,20 +159,20 @@ export default function NewExpertPage() {
                     {/* Specialties */}
                     <FormSection title="Specialties" description="Areas of expertise">
                         <div>
-                            <label className="mb-2 block text-sm font-medium text-white">Add Specialty</label>
+                            <label className="mb-2 block text-sm font-medium text-charcoal">Add Specialty</label>
                             <div className="flex gap-2">
                                 <input
                                     type="text"
                                     value={specialtyInput}
                                     onChange={(e) => setSpecialtyInput(e.target.value)}
                                     onKeyPress={(e) => e.key === 'Enter' && (e.preventDefault(), addSpecialty())}
-                                    className="flex-1 rounded-xl border border-card-border bg-card-bg px-4 py-2.5 text-white placeholder-text-muted focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20"
+                                    className="flex-1 rounded-xl admin-input px-4 py-2.5"
                                     placeholder="e.g., Marathon Training"
                                 />
                                 <button
                                     type="button"
                                     onClick={addSpecialty}
-                                    className="rounded-xl bg-accent px-4 py-2.5 text-white transition-all hover:bg-accent/90"
+                                    className="rounded-xl bg-charcoal px-4 py-2.5 text-white transition-all hover:bg-charcoal/90"
                                 >
                                     <Plus className="h-5 w-5" />
                                 </button>
@@ -190,7 +190,7 @@ export default function NewExpertPage() {
                                         <button
                                             type="button"
                                             onClick={() => removeSpecialty(index)}
-                                            className="hover:text-white"
+                                            className="hover:text-charcoal"
                                         >
                                             <X className="h-4 w-4" />
                                         </button>
@@ -204,23 +204,23 @@ export default function NewExpertPage() {
                     <FormSection title="Contact Information" description="How to reach this expert">
                         <div className="grid gap-4 sm:grid-cols-2">
                             <div>
-                                <label className="mb-2 block text-sm font-medium text-white">Email</label>
+                                <label className="mb-2 block text-sm font-medium text-charcoal">Email</label>
                                 <input
                                     type="email"
                                     value={formData.email}
                                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                                    className="w-full rounded-xl border border-card-border bg-card-bg px-4 py-2.5 text-white placeholder-text-muted focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20"
+                                    className="w-full rounded-xl admin-input px-4 py-2.5"
                                     placeholder="expert@example.com"
                                 />
                             </div>
 
                             <div>
-                                <label className="mb-2 block text-sm font-medium text-white">Phone</label>
+                                <label className="mb-2 block text-sm font-medium text-charcoal">Phone</label>
                                 <input
                                     type="tel"
                                     value={formData.phone}
                                     onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                                    className="w-full rounded-xl border border-card-border bg-card-bg px-4 py-2.5 text-white placeholder-text-muted focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20"
+                                    className="w-full rounded-xl admin-input px-4 py-2.5"
                                     placeholder="+91 98765 43210"
                                 />
                             </div>
@@ -231,45 +231,45 @@ export default function NewExpertPage() {
                     <FormSection title="Social Media" description="Social media profiles">
                         <div className="grid gap-4 sm:grid-cols-2">
                             <div>
-                                <label className="mb-2 block text-sm font-medium text-white">Instagram</label>
+                                <label className="mb-2 block text-sm font-medium text-charcoal">Instagram</label>
                                 <input
                                     type="url"
                                     value={formData.instagram}
                                     onChange={(e) => setFormData({ ...formData, instagram: e.target.value })}
-                                    className="w-full rounded-xl border border-card-border bg-card-bg px-4 py-2.5 text-white placeholder-text-muted focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20"
+                                    className="w-full rounded-xl admin-input px-4 py-2.5"
                                     placeholder="https://instagram.com/..."
                                 />
                             </div>
 
                             <div>
-                                <label className="mb-2 block text-sm font-medium text-white">Facebook</label>
+                                <label className="mb-2 block text-sm font-medium text-charcoal">Facebook</label>
                                 <input
                                     type="url"
                                     value={formData.facebook}
                                     onChange={(e) => setFormData({ ...formData, facebook: e.target.value })}
-                                    className="w-full rounded-xl border border-card-border bg-card-bg px-4 py-2.5 text-white placeholder-text-muted focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20"
+                                    className="w-full rounded-xl admin-input px-4 py-2.5"
                                     placeholder="https://facebook.com/..."
                                 />
                             </div>
 
                             <div>
-                                <label className="mb-2 block text-sm font-medium text-white">Twitter</label>
+                                <label className="mb-2 block text-sm font-medium text-charcoal">Twitter</label>
                                 <input
                                     type="url"
                                     value={formData.twitter}
                                     onChange={(e) => setFormData({ ...formData, twitter: e.target.value })}
-                                    className="w-full rounded-xl border border-card-border bg-card-bg px-4 py-2.5 text-white placeholder-text-muted focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20"
+                                    className="w-full rounded-xl admin-input px-4 py-2.5"
                                     placeholder="https://twitter.com/..."
                                 />
                             </div>
 
                             <div>
-                                <label className="mb-2 block text-sm font-medium text-white">LinkedIn</label>
+                                <label className="mb-2 block text-sm font-medium text-charcoal">LinkedIn</label>
                                 <input
                                     type="url"
                                     value={formData.linkedin}
                                     onChange={(e) => setFormData({ ...formData, linkedin: e.target.value })}
-                                    className="w-full rounded-xl border border-card-border bg-card-bg px-4 py-2.5 text-white placeholder-text-muted focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20"
+                                    className="w-full rounded-xl admin-input px-4 py-2.5"
                                     placeholder="https://linkedin.com/in/..."
                                 />
                             </div>
@@ -281,14 +281,14 @@ export default function NewExpertPage() {
                         <button
                             type="button"
                             onClick={() => router.back()}
-                            className="rounded-xl border border-card-border bg-card-bg px-6 py-3 font-semibold text-white transition-all hover:bg-card-border"
+                            className="rounded-xl border border-charcoal/20 bg-white px-6 py-3 font-semibold text-charcoal transition-all hover:bg-light-grey"
                         >
                             Cancel
                         </button>
                         <button
                             type="submit"
                             disabled={loading}
-                            className="flex items-center gap-2 rounded-xl bg-gradient-to-r from-accent to-accent/80 px-6 py-3 font-semibold text-white transition-all hover:shadow-lg hover:shadow-accent/20 disabled:opacity-50"
+                            className="btn-primary-ac flex items-center gap-2 px-6 py-3 disabled:opacity-50"
                         >
                             {loading ? (
                                 <>

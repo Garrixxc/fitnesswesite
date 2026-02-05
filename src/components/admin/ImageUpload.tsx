@@ -110,14 +110,14 @@ export function ImageUpload({
 
     return (
         <div className="space-y-2">
-            <label className="block text-sm font-medium text-text">
+            <label className="block text-sm font-medium text-charcoal">
                 {label}
                 {required && <span className="ml-1 text-accent">*</span>}
             </label>
 
             {preview ? (
                 <div className="relative">
-                    <div className="relative aspect-video w-full overflow-hidden rounded-2xl border border-card-border bg-card-bg">
+                    <div className="relative aspect-video w-full overflow-hidden rounded-2xl border border-charcoal/10 bg-light-grey">
                         <Image
                             src={preview}
                             alt="Preview"
@@ -143,8 +143,8 @@ export function ImageUpload({
                     className={`
             relative cursor-pointer rounded-2xl border-2 border-dashed p-8 transition-all
             ${dragActive
-                            ? 'border-primary bg-primary/10'
-                            : 'border-card-border bg-card-bg hover:border-primary/50 hover:bg-card-bg/80'
+                            ? 'border-charcoal bg-charcoal/10'
+                            : 'border-charcoal/20 bg-light-grey hover:border-charcoal/40 hover:bg-charcoal/5'
                         }
           `}
                 >
@@ -159,17 +159,17 @@ export function ImageUpload({
                     <div className="flex flex-col items-center gap-3 text-center">
                         {uploading ? (
                             <>
-                                <Loader2 className="h-12 w-12 animate-spin text-primary" />
-                                <p className="text-sm text-text-muted">Uploading...</p>
+                                <Loader2 className="h-12 w-12 animate-spin text-charcoal" />
+                                <p className="text-sm text-charcoal/70">Uploading...</p>
                             </>
                         ) : (
                             <>
-                                <Upload className="h-12 w-12 text-text-muted" />
+                                <Upload className="h-12 w-12 text-charcoal/60" />
                                 <div>
-                                    <p className="font-medium text-text">
+                                    <p className="font-medium text-charcoal">
                                         Drop image here or click to browse
                                     </p>
-                                    <p className="mt-1 text-xs text-text-muted">
+                                    <p className="mt-1 text-xs text-charcoal/70">
                                         JPG, PNG, WEBP • Max 500KB • Min 300×300px
                                     </p>
                                 </div>
@@ -180,14 +180,14 @@ export function ImageUpload({
             )}
 
             {error && (
-                <div className="flex items-center gap-2 rounded-lg border border-red-500/30 bg-red-500/10 p-3 text-sm text-red-400">
+                <div className="flex items-center gap-2 rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700">
                     <AlertCircle className="h-4 w-4 flex-shrink-0" />
                     <p>{error}</p>
                 </div>
             )}
 
             {value && !error && !uploading && (
-                <div className="flex items-center gap-2 text-sm text-primary-300">
+                <div className="flex items-center gap-2 text-sm text-emerald-700">
                     <Check className="h-4 w-4" />
                     <p>Image uploaded successfully</p>
                 </div>

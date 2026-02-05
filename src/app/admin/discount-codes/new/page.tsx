@@ -51,20 +51,20 @@ export default function NewDiscountCodePage() {
             <div className="flex items-center gap-4">
                 <Link
                     href="/admin/discount-codes"
-                    className="rounded-lg border border-white/10 bg-white/5 p-2 text-white hover:bg-white/10"
+                    className="rounded-lg border border-charcoal/10 bg-light-grey p-2 text-charcoal hover:bg-charcoal/5"
                 >
                     <ArrowLeft className="h-5 w-5" />
                 </Link>
                 <div>
-                    <h1 className="text-3xl font-bold text-white">Create Discount Code</h1>
+                    <h1 className="text-3xl font-bold text-charcoal">Create Discount Code</h1>
                     <p className="mt-1 text-gray-400">Set up a new promotional code</p>
                 </div>
             </div>
 
             <form onSubmit={handleSubmit} className="space-y-6">
                 {/* Basic Info */}
-                <div className="rounded-xl border border-white/10 bg-white/5 p-6 backdrop-blur-sm">
-                    <h2 className="mb-4 text-lg font-semibold text-white">Basic Information</h2>
+                <div className="rounded-2xl border border-charcoal/10 bg-white p-6 shadow-sm">
+                    <h2 className="mb-4 text-lg font-semibold text-charcoal">Basic Information</h2>
 
                     <div className="space-y-4">
                         {/* Code */}
@@ -77,7 +77,7 @@ export default function NewDiscountCodePage() {
                                 required
                                 value={formData.code}
                                 onChange={(e) => setFormData({ ...formData, code: e.target.value.toUpperCase() })}
-                                className="mt-1 w-full rounded-lg border border-white/10 bg-white/5 px-4 py-2 font-mono text-white placeholder:text-gray-500 focus:border-orange-500 focus:outline-none"
+                                className="mt-1 w-full rounded-lg admin-input mt-1 w-full px-4 py-2 font-mono"
                                 placeholder="EARLY10"
                             />
                         </div>
@@ -89,7 +89,7 @@ export default function NewDiscountCodePage() {
                                 rows={2}
                                 value={formData.description}
                                 onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-                                className="mt-1 w-full rounded-lg border border-white/10 bg-white/5 px-4 py-2 text-white placeholder:text-gray-500 focus:border-orange-500 focus:outline-none"
+                                className="mt-1 w-full rounded-lg admin-input mt-1 w-full px-4 py-2"
                                 placeholder="Early bird discount for first 100 registrations"
                             />
                         </div>
@@ -97,8 +97,8 @@ export default function NewDiscountCodePage() {
                 </div>
 
                 {/* Discount Details */}
-                <div className="rounded-xl border border-white/10 bg-white/5 p-6 backdrop-blur-sm">
-                    <h2 className="mb-4 text-lg font-semibold text-white">Discount Details</h2>
+                <div className="rounded-2xl border border-charcoal/10 bg-white p-6 shadow-sm">
+                    <h2 className="mb-4 text-lg font-semibold text-charcoal">Discount Details</h2>
 
                     <div className="grid gap-4 sm:grid-cols-2">
                         {/* Type */}
@@ -108,7 +108,7 @@ export default function NewDiscountCodePage() {
                                 required
                                 value={formData.type}
                                 onChange={(e) => setFormData({ ...formData, type: e.target.value as any })}
-                                className="mt-1 w-full rounded-lg border border-white/10 bg-white/5 px-4 py-2 text-white focus:border-orange-500 focus:outline-none"
+                                className="mt-1 w-full rounded-lg admin-input mt-1 w-full px-4 py-2"
                             >
                                 <option value="PERCENTAGE">Percentage</option>
                                 <option value="FIXED_AMOUNT">Fixed Amount</option>
@@ -127,7 +127,7 @@ export default function NewDiscountCodePage() {
                                 min="0"
                                 value={formData.value}
                                 onChange={(e) => setFormData({ ...formData, value: e.target.value })}
-                                className="mt-1 w-full rounded-lg border border-white/10 bg-white/5 px-4 py-2 text-white placeholder:text-gray-500 focus:border-orange-500 focus:outline-none"
+                                className="mt-1 w-full rounded-lg admin-input mt-1 w-full px-4 py-2"
                                 placeholder={formData.type === 'PERCENTAGE' ? '10' : '100'}
                             />
                         </div>
@@ -143,7 +143,7 @@ export default function NewDiscountCodePage() {
                                 min="0"
                                 value={formData.minAmount}
                                 onChange={(e) => setFormData({ ...formData, minAmount: e.target.value })}
-                                className="mt-1 w-full rounded-lg border border-white/10 bg-white/5 px-4 py-2 text-white placeholder:text-gray-500 focus:border-orange-500 focus:outline-none"
+                                className="mt-1 w-full rounded-lg admin-input mt-1 w-full px-4 py-2"
                                 placeholder="500"
                             />
                         </div>
@@ -160,7 +160,7 @@ export default function NewDiscountCodePage() {
                                     min="0"
                                     value={formData.maxDiscount}
                                     onChange={(e) => setFormData({ ...formData, maxDiscount: e.target.value })}
-                                    className="mt-1 w-full rounded-lg border border-white/10 bg-white/5 px-4 py-2 text-white placeholder:text-gray-500 focus:border-orange-500 focus:outline-none"
+                                    className="mt-1 w-full rounded-lg admin-input mt-1 w-full px-4 py-2"
                                     placeholder="200"
                                 />
                             </div>
@@ -169,8 +169,8 @@ export default function NewDiscountCodePage() {
                 </div>
 
                 {/* Usage Limits */}
-                <div className="rounded-xl border border-white/10 bg-white/5 p-6 backdrop-blur-sm">
-                    <h2 className="mb-4 text-lg font-semibold text-white">Usage Limits</h2>
+                <div className="rounded-2xl border border-charcoal/10 bg-white p-6 shadow-sm">
+                    <h2 className="mb-4 text-lg font-semibold text-charcoal">Usage Limits</h2>
 
                     <div className="grid gap-4 sm:grid-cols-2">
                         {/* Total Usage Limit */}
@@ -183,7 +183,7 @@ export default function NewDiscountCodePage() {
                                 min="1"
                                 value={formData.usageLimit}
                                 onChange={(e) => setFormData({ ...formData, usageLimit: e.target.value })}
-                                className="mt-1 w-full rounded-lg border border-white/10 bg-white/5 px-4 py-2 text-white placeholder:text-gray-500 focus:border-orange-500 focus:outline-none"
+                                className="mt-1 w-full rounded-lg admin-input mt-1 w-full px-4 py-2"
                                 placeholder="100"
                             />
                         </div>
@@ -198,7 +198,7 @@ export default function NewDiscountCodePage() {
                                 min="1"
                                 value={formData.perUserLimit}
                                 onChange={(e) => setFormData({ ...formData, perUserLimit: e.target.value })}
-                                className="mt-1 w-full rounded-lg border border-white/10 bg-white/5 px-4 py-2 text-white placeholder:text-gray-500 focus:border-orange-500 focus:outline-none"
+                                className="mt-1 w-full rounded-lg admin-input mt-1 w-full px-4 py-2"
                                 placeholder="1"
                             />
                         </div>
@@ -206,8 +206,8 @@ export default function NewDiscountCodePage() {
                 </div>
 
                 {/* Validity Period */}
-                <div className="rounded-xl border border-white/10 bg-white/5 p-6 backdrop-blur-sm">
-                    <h2 className="mb-4 text-lg font-semibold text-white">Validity Period</h2>
+                <div className="rounded-2xl border border-charcoal/10 bg-white p-6 shadow-sm">
+                    <h2 className="mb-4 text-lg font-semibold text-charcoal">Validity Period</h2>
 
                     <div className="grid gap-4 sm:grid-cols-2">
                         {/* Valid From */}
@@ -218,7 +218,7 @@ export default function NewDiscountCodePage() {
                                 required
                                 value={formData.validFrom}
                                 onChange={(e) => setFormData({ ...formData, validFrom: e.target.value })}
-                                className="mt-1 w-full rounded-lg border border-white/10 bg-white/5 px-4 py-2 text-white focus:border-orange-500 focus:outline-none"
+                                className="mt-1 w-full rounded-lg admin-input mt-1 w-full px-4 py-2"
                             />
                         </div>
 
@@ -230,23 +230,23 @@ export default function NewDiscountCodePage() {
                                 required
                                 value={formData.validUntil}
                                 onChange={(e) => setFormData({ ...formData, validUntil: e.target.value })}
-                                className="mt-1 w-full rounded-lg border border-white/10 bg-white/5 px-4 py-2 text-white focus:border-orange-500 focus:outline-none"
+                                className="mt-1 w-full rounded-lg admin-input mt-1 w-full px-4 py-2"
                             />
                         </div>
                     </div>
                 </div>
 
                 {/* Status */}
-                <div className="rounded-xl border border-white/10 bg-white/5 p-6 backdrop-blur-sm">
+                <div className="rounded-2xl border border-charcoal/10 bg-white p-6 shadow-sm">
                     <label className="flex items-center gap-3">
                         <input
                             type="checkbox"
                             checked={formData.active}
                             onChange={(e) => setFormData({ ...formData, active: e.target.checked })}
-                            className="h-5 w-5 rounded border-white/10 bg-white/5 text-orange-500 focus:ring-2 focus:ring-orange-500/20"
+                            className="h-5 w-5 rounded border-charcoal/20 bg-white text-charcoal focus:ring-2 focus:ring-charcoal/10"
                         />
                         <div>
-                            <span className="font-semibold text-white">Active</span>
+                            <span className="font-semibold text-charcoal">Active</span>
                             <p className="text-sm text-gray-400">Code can be used immediately if active</p>
                         </div>
                     </label>
@@ -257,14 +257,14 @@ export default function NewDiscountCodePage() {
                     <button
                         type="submit"
                         disabled={loading}
-                        className="flex items-center gap-2 rounded-lg bg-gradient-to-r from-orange-500 to-red-500 px-6 py-3 font-semibold text-white hover:from-orange-600 hover:to-red-600 disabled:opacity-50"
+                        className="btn-primary-ac flex items-center gap-2 px-6 py-3 disabled:opacity-50"
                     >
                         <Save className="h-5 w-5" />
                         {loading ? 'Creating...' : 'Create Code'}
                     </button>
                     <Link
                         href="/admin/discount-codes"
-                        className="rounded-lg border border-white/10 bg-white/5 px-6 py-3 font-semibold text-white hover:bg-white/10"
+                        className="rounded-lg border border-charcoal/20 bg-white px-6 py-3 font-semibold text-charcoal hover:bg-light-grey"
                     >
                         Cancel
                     </Link>

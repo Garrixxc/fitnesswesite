@@ -1,29 +1,26 @@
 import { EventCardSkeleton } from '@/components/EventCardSkeleton';
 
 export default function EventsLoading() {
-    return (
-        <main className="min-h-screen bg-[#020617] text-white">
-            <div className="mx-auto max-w-7xl px-6 py-16">
-                {/* Header skeleton */}
-                <div className="mb-8">
-                    <div className="h-10 w-64 skeleton rounded-lg" />
-                    <div className="mt-4 h-4 w-96 skeleton rounded" />
-                </div>
+  return (
+    <main className="min-h-screen bg-white text-charcoal">
+      <div className="mx-auto max-w-7xl px-6 py-16">
+        <div className="mb-8">
+          <div className="h-10 w-64 skeleton-light rounded-lg" />
+          <div className="mt-4 h-4 w-96 skeleton-light rounded" />
+        </div>
 
-                {/* Filters skeleton */}
-                <div className="mb-8 flex gap-4">
-                    <div className="h-10 w-32 skeleton rounded-xl" />
-                    <div className="h-10 w-32 skeleton rounded-xl" />
-                    <div className="h-10 w-32 skeleton rounded-xl" />
-                </div>
+        <div className="mb-8 flex gap-4">
+          <div className="h-10 w-32 skeleton-light rounded-full" />
+          <div className="h-10 w-32 skeleton-light rounded-full" />
+          <div className="h-10 w-32 skeleton-light rounded-full" />
+        </div>
 
-                {/* Events grid skeleton */}
-                <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                    {Array.from({ length: 9 }).map((_, i) => (
-                        <EventCardSkeleton key={i} />
-                    ))}
-                </div>
-            </div>
-        </main>
-    );
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {Array.from({ length: 9 }).map((_, i) => (
+            <EventCardSkeleton key={i} />
+          ))}
+        </div>
+      </div>
+    </main>
+  );
 }

@@ -55,6 +55,11 @@
   .input-field-ac {
     @apply w-full rounded-xl border border-[#E5E5E5] bg-white px-4 py-3 text-charcoal placeholder:text-[#9CA3AF] outline-none transition-all duration-200 focus:border-charcoal focus:ring-2 focus:ring-charcoal/10;
   }
+
+  /* Admin panel form fields (light theme) */
+  .admin-input {
+    @apply w-full rounded-xl border border-charcoal/10 bg-white px-4 py-2.5 text-charcoal placeholder:text-charcoal/50 outline-none transition-all focus:border-charcoal focus:ring-2 focus:ring-charcoal/10;
+  }
 }
 
 @layer utilities {
@@ -69,6 +74,11 @@
   }
   .scrollbar-hide::-webkit-scrollbar {
     display: none;
+  }
+
+  /* Light skeleton for loading states (no blue flash) */
+  .skeleton-light {
+    @apply animate-pulse rounded-md bg-charcoal/10;
   }
 }
 

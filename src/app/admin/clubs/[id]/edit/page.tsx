@@ -108,7 +108,7 @@ export default function EditClubPage({ params }: { params: { id: string } }) {
                     {/* Basic Information */}
                     <FormSection title="Basic Information" description="Club details">
                         <div>
-                            <label className="mb-2 block text-sm font-medium text-white">
+                            <label className="mb-2 block text-sm font-medium text-charcoal">
                                 Club Name <span className="text-red-400">*</span>
                             </label>
                             <input
@@ -116,13 +116,13 @@ export default function EditClubPage({ params }: { params: { id: string } }) {
                                 required
                                 value={formData.name}
                                 onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                                className="w-full rounded-xl border border-card-border bg-card-bg px-4 py-2.5 text-white placeholder-text-muted focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                                className="w-full rounded-xl admin-input px-4 py-2.5"
                                 placeholder="e.g., Mumbai Runners Club"
                             />
                         </div>
 
                         <div>
-                            <label className="mb-2 block text-sm font-medium text-white">
+                            <label className="mb-2 block text-sm font-medium text-charcoal">
                                 Description <span className="text-red-400">*</span>
                             </label>
                             <textarea
@@ -130,18 +130,18 @@ export default function EditClubPage({ params }: { params: { id: string } }) {
                                 value={formData.description}
                                 onChange={(e) => setFormData({ ...formData, description: e.target.value })}
                                 rows={4}
-                                className="w-full rounded-xl border border-card-border bg-card-bg px-4 py-2.5 text-white placeholder-text-muted focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                                className="w-full rounded-xl admin-input px-4 py-2.5"
                                 placeholder="Tell us about this club..."
                             />
                         </div>
 
                         <div>
-                            <label className="mb-2 block text-sm font-medium text-white">Location</label>
+                            <label className="mb-2 block text-sm font-medium text-charcoal">Location</label>
                             <input
                                 type="text"
                                 value={formData.location}
                                 onChange={(e) => setFormData({ ...formData, location: e.target.value })}
-                                className="w-full rounded-xl border border-card-border bg-card-bg px-4 py-2.5 text-white placeholder-text-muted focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                                className="w-full rounded-xl admin-input px-4 py-2.5"
                                 placeholder="e.g., Mumbai, India"
                             />
                         </div>
@@ -161,35 +161,35 @@ export default function EditClubPage({ params }: { params: { id: string } }) {
                     <FormSection title="Contact Information" description="How to reach this club">
                         <div className="grid gap-4 sm:grid-cols-2">
                             <div>
-                                <label className="mb-2 block text-sm font-medium text-white">Email</label>
+                                <label className="mb-2 block text-sm font-medium text-charcoal">Email</label>
                                 <input
                                     type="email"
                                     value={formData.email}
                                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                                    className="w-full rounded-xl border border-card-border bg-card-bg px-4 py-2.5 text-white placeholder-text-muted focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                                    className="w-full rounded-xl admin-input px-4 py-2.5"
                                     placeholder="club@example.com"
                                 />
                             </div>
 
                             <div>
-                                <label className="mb-2 block text-sm font-medium text-white">Phone</label>
+                                <label className="mb-2 block text-sm font-medium text-charcoal">Phone</label>
                                 <input
                                     type="tel"
                                     value={formData.phone}
                                     onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                                    className="w-full rounded-xl border border-card-border bg-card-bg px-4 py-2.5 text-white placeholder-text-muted focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                                    className="w-full rounded-xl admin-input px-4 py-2.5"
                                     placeholder="+91 98765 43210"
                                 />
                             </div>
                         </div>
 
                         <div>
-                            <label className="mb-2 block text-sm font-medium text-white">Website</label>
+                            <label className="mb-2 block text-sm font-medium text-charcoal">Website</label>
                             <input
                                 type="url"
                                 value={formData.website}
                                 onChange={(e) => setFormData({ ...formData, website: e.target.value })}
-                                className="w-full rounded-xl border border-card-border bg-card-bg px-4 py-2.5 text-white placeholder-text-muted focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                                className="w-full rounded-xl admin-input px-4 py-2.5"
                                 placeholder="https://example.com"
                             />
                         </div>
@@ -199,34 +199,34 @@ export default function EditClubPage({ params }: { params: { id: string } }) {
                     <FormSection title="Social Media" description="Social media profiles">
                         <div className="grid gap-4 sm:grid-cols-3">
                             <div>
-                                <label className="mb-2 block text-sm font-medium text-white">Instagram</label>
+                                <label className="mb-2 block text-sm font-medium text-charcoal">Instagram</label>
                                 <input
                                     type="url"
                                     value={formData.instagram}
                                     onChange={(e) => setFormData({ ...formData, instagram: e.target.value })}
-                                    className="w-full rounded-xl border border-card-border bg-card-bg px-4 py-2.5 text-white placeholder-text-muted focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                                    className="w-full rounded-xl admin-input px-4 py-2.5"
                                     placeholder="https://instagram.com/..."
                                 />
                             </div>
 
                             <div>
-                                <label className="mb-2 block text-sm font-medium text-white">Facebook</label>
+                                <label className="mb-2 block text-sm font-medium text-charcoal">Facebook</label>
                                 <input
                                     type="url"
                                     value={formData.facebook}
                                     onChange={(e) => setFormData({ ...formData, facebook: e.target.value })}
-                                    className="w-full rounded-xl border border-card-border bg-card-bg px-4 py-2.5 text-white placeholder-text-muted focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                                    className="w-full rounded-xl admin-input px-4 py-2.5"
                                     placeholder="https://facebook.com/..."
                                 />
                             </div>
 
                             <div>
-                                <label className="mb-2 block text-sm font-medium text-white">Twitter</label>
+                                <label className="mb-2 block text-sm font-medium text-charcoal">Twitter</label>
                                 <input
                                     type="url"
                                     value={formData.twitter}
                                     onChange={(e) => setFormData({ ...formData, twitter: e.target.value })}
-                                    className="w-full rounded-xl border border-card-border bg-card-bg px-4 py-2.5 text-white placeholder-text-muted focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                                    className="w-full rounded-xl admin-input px-4 py-2.5"
                                     placeholder="https://twitter.com/..."
                                 />
                             </div>
@@ -238,14 +238,14 @@ export default function EditClubPage({ params }: { params: { id: string } }) {
                         <button
                             type="button"
                             onClick={() => router.back()}
-                            className="rounded-xl border border-card-border bg-card-bg px-6 py-3 font-semibold text-white transition-all hover:bg-card-border"
+                            className="rounded-xl border border-charcoal/20 bg-white px-6 py-3 font-semibold text-charcoal transition-all hover:bg-light-grey"
                         >
                             Cancel
                         </button>
                         <button
                             type="submit"
                             disabled={loading}
-                            className="flex items-center gap-2 rounded-xl bg-gradient-to-r from-blue-500 to-blue-600 px-6 py-3 font-semibold text-white transition-all hover:shadow-lg hover:shadow-blue-500/20 disabled:opacity-50"
+                            className="flex items-center gap-2 btn-primary-ac px-6 py-3 disabled:opacity-50"
                         >
                             {loading ? (
                                 <>

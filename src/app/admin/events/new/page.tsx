@@ -80,7 +80,7 @@ export default function NewEventPage() {
                     {/* Basic Information */}
                     <FormSection title="Basic Information" description="Event details and description">
                         <div>
-                            <label className="mb-2 block text-sm font-medium text-white">
+                            <label className="mb-2 block text-sm font-medium text-charcoal">
                                 Event Title <span className="text-red-400">*</span>
                             </label>
                             <input
@@ -88,13 +88,13 @@ export default function NewEventPage() {
                                 required
                                 value={formData.title}
                                 onChange={(e) => setFormData({ ...formData, title: e.target.value })}
-                                className="w-full rounded-xl border border-card-border bg-card-bg px-4 py-2.5 text-white placeholder-text-muted focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+                                className="w-full rounded-xl admin-input px-4 py-2.5"
                                 placeholder="e.g., Mumbai Marathon 2024"
                             />
                         </div>
 
                         <div>
-                            <label className="mb-2 block text-sm font-medium text-white">
+                            <label className="mb-2 block text-sm font-medium text-charcoal">
                                 Description <span className="text-red-400">*</span>
                             </label>
                             <textarea
@@ -102,21 +102,21 @@ export default function NewEventPage() {
                                 value={formData.description}
                                 onChange={(e) => setFormData({ ...formData, description: e.target.value })}
                                 rows={4}
-                                className="w-full rounded-xl border border-card-border bg-card-bg px-4 py-2.5 text-white placeholder-text-muted focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+                                className="w-full rounded-xl admin-input px-4 py-2.5"
                                 placeholder="Describe the event..."
                             />
                         </div>
 
                         <div className="grid gap-4 sm:grid-cols-2">
                             <div>
-                                <label className="mb-2 block text-sm font-medium text-white">
+                                <label className="mb-2 block text-sm font-medium text-charcoal">
                                     Sport <span className="text-red-400">*</span>
                                 </label>
                                 <select
                                     required
                                     value={formData.sport}
                                     onChange={(e) => setFormData({ ...formData, sport: e.target.value })}
-                                    className="w-full rounded-xl border border-card-border bg-card-bg px-4 py-2.5 text-white focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+                                    className="w-full rounded-xl admin-input px-4 py-2.5"
                                 >
                                     {SPORTS.map((sport) => (
                                         <option key={sport} value={sport}>
@@ -127,11 +127,11 @@ export default function NewEventPage() {
                             </div>
 
                             <div>
-                                <label className="mb-2 block text-sm font-medium text-white">Currency</label>
+                                <label className="mb-2 block text-sm font-medium text-charcoal">Currency</label>
                                 <select
                                     value={formData.currency}
                                     onChange={(e) => setFormData({ ...formData, currency: e.target.value })}
-                                    className="w-full rounded-xl border border-card-border bg-card-bg px-4 py-2.5 text-white focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+                                    className="w-full rounded-xl admin-input px-4 py-2.5"
                                 >
                                     <option value="INR">INR (₹)</option>
                                     <option value="USD">USD ($)</option>
@@ -144,7 +144,7 @@ export default function NewEventPage() {
                     <FormSection title="Event Dates" description="When is the event happening?">
                         <div className="grid gap-4 sm:grid-cols-3">
                             <div>
-                                <label className="mb-2 block text-sm font-medium text-white">
+                                <label className="mb-2 block text-sm font-medium text-charcoal">
                                     Start Date <span className="text-red-400">*</span>
                                 </label>
                                 <input
@@ -152,22 +152,22 @@ export default function NewEventPage() {
                                     required
                                     value={formData.startDate}
                                     onChange={(e) => setFormData({ ...formData, startDate: e.target.value })}
-                                    className="w-full rounded-xl border border-card-border bg-card-bg px-4 py-2.5 text-white focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+                                    className="w-full rounded-xl admin-input px-4 py-2.5"
                                 />
                             </div>
 
                             <div>
-                                <label className="mb-2 block text-sm font-medium text-white">End Date</label>
+                                <label className="mb-2 block text-sm font-medium text-charcoal">End Date</label>
                                 <input
                                     type="datetime-local"
                                     value={formData.endDate}
                                     onChange={(e) => setFormData({ ...formData, endDate: e.target.value })}
-                                    className="w-full rounded-xl border border-card-border bg-card-bg px-4 py-2.5 text-white focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+                                    className="w-full rounded-xl admin-input px-4 py-2.5"
                                 />
                             </div>
 
                             <div>
-                                <label className="mb-2 block text-sm font-medium text-white">
+                                <label className="mb-2 block text-sm font-medium text-charcoal">
                                     Registration Deadline
                                 </label>
                                 <input
@@ -176,7 +176,7 @@ export default function NewEventPage() {
                                     onChange={(e) =>
                                         setFormData({ ...formData, registrationDeadline: e.target.value })
                                     }
-                                    className="w-full rounded-xl border border-card-border bg-card-bg px-4 py-2.5 text-white focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+                                    className="w-full rounded-xl admin-input px-4 py-2.5"
                                 />
                             </div>
                         </div>
@@ -186,7 +186,7 @@ export default function NewEventPage() {
                     <FormSection title="Location" description="Where is the event taking place?">
                         <div className="grid gap-4 sm:grid-cols-2">
                             <div>
-                                <label className="mb-2 block text-sm font-medium text-white">
+                                <label className="mb-2 block text-sm font-medium text-charcoal">
                                     Location <span className="text-red-400">*</span>
                                 </label>
                                 <input
@@ -194,18 +194,18 @@ export default function NewEventPage() {
                                     required
                                     value={formData.location}
                                     onChange={(e) => setFormData({ ...formData, location: e.target.value })}
-                                    className="w-full rounded-xl border border-card-border bg-card-bg px-4 py-2.5 text-white placeholder-text-muted focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+                                    className="w-full rounded-xl admin-input px-4 py-2.5"
                                     placeholder="e.g., Mumbai, India"
                                 />
                             </div>
 
                             <div>
-                                <label className="mb-2 block text-sm font-medium text-white">City</label>
+                                <label className="mb-2 block text-sm font-medium text-charcoal">City</label>
                                 <input
                                     type="text"
                                     value={formData.city}
                                     onChange={(e) => setFormData({ ...formData, city: e.target.value })}
-                                    className="w-full rounded-xl border border-card-border bg-card-bg px-4 py-2.5 text-white placeholder-text-muted focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+                                    className="w-full rounded-xl admin-input px-4 py-2.5"
                                     placeholder="Mumbai"
                                 />
                             </div>
@@ -213,35 +213,35 @@ export default function NewEventPage() {
 
                         <div className="grid gap-4 sm:grid-cols-2">
                             <div>
-                                <label className="mb-2 block text-sm font-medium text-white">State</label>
+                                <label className="mb-2 block text-sm font-medium text-charcoal">State</label>
                                 <input
                                     type="text"
                                     value={formData.state}
                                     onChange={(e) => setFormData({ ...formData, state: e.target.value })}
-                                    className="w-full rounded-xl border border-card-border bg-card-bg px-4 py-2.5 text-white placeholder-text-muted focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+                                    className="w-full rounded-xl admin-input px-4 py-2.5"
                                     placeholder="Maharashtra"
                                 />
                             </div>
 
                             <div>
-                                <label className="mb-2 block text-sm font-medium text-white">Venue</label>
+                                <label className="mb-2 block text-sm font-medium text-charcoal">Venue</label>
                                 <input
                                     type="text"
                                     value={formData.venue}
                                     onChange={(e) => setFormData({ ...formData, venue: e.target.value })}
-                                    className="w-full rounded-xl border border-card-border bg-card-bg px-4 py-2.5 text-white placeholder-text-muted focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+                                    className="w-full rounded-xl admin-input px-4 py-2.5"
                                     placeholder="Starting point"
                                 />
                             </div>
                         </div>
 
                         <div>
-                            <label className="mb-2 block text-sm font-medium text-white">Google Maps URL</label>
+                            <label className="mb-2 block text-sm font-medium text-charcoal">Google Maps URL</label>
                             <input
                                 type="url"
                                 value={formData.mapUrl}
                                 onChange={(e) => setFormData({ ...formData, mapUrl: e.target.value })}
-                                className="w-full rounded-xl border border-card-border bg-card-bg px-4 py-2.5 text-white placeholder-text-muted focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+                                className="w-full rounded-xl admin-input px-4 py-2.5"
                                 placeholder="https://maps.google.com/..."
                             />
                         </div>
@@ -261,14 +261,14 @@ export default function NewEventPage() {
                     {/* Settings */}
                     <FormSection title="Event Settings" description="Additional configuration">
                         <div>
-                            <label className="mb-2 block text-sm font-medium text-white">
+                            <label className="mb-2 block text-sm font-medium text-charcoal">
                                 Capacity (optional)
                             </label>
                             <input
                                 type="number"
                                 value={formData.capacity}
                                 onChange={(e) => setFormData({ ...formData, capacity: e.target.value })}
-                                className="w-full rounded-xl border border-card-border bg-card-bg px-4 py-2.5 text-white placeholder-text-muted focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+                                className="w-full rounded-xl admin-input px-4 py-2.5"
                                 placeholder="Maximum participants"
                             />
                         </div>
@@ -279,9 +279,9 @@ export default function NewEventPage() {
                                     type="checkbox"
                                     checked={formData.featured}
                                     onChange={(e) => setFormData({ ...formData, featured: e.target.checked })}
-                                    className="h-4 w-4 rounded border-card-border bg-card-bg text-primary focus:ring-2 focus:ring-primary/20"
+                                    className="h-4 w-4 rounded border-charcoal/20 bg-white text-charcoal focus:ring-2 focus:ring-charcoal/10"
                                 />
-                                <span className="text-sm font-medium text-white">Featured Event</span>
+                                <span className="text-sm font-medium text-charcoal">Featured Event</span>
                             </label>
 
                             <label className="flex items-center gap-2">
@@ -289,9 +289,9 @@ export default function NewEventPage() {
                                     type="checkbox"
                                     checked={formData.published}
                                     onChange={(e) => setFormData({ ...formData, published: e.target.checked })}
-                                    className="h-4 w-4 rounded border-card-border bg-card-bg text-primary focus:ring-2 focus:ring-primary/20"
+                                    className="h-4 w-4 rounded border-charcoal/20 bg-white text-charcoal focus:ring-2 focus:ring-charcoal/10"
                                 />
-                                <span className="text-sm font-medium text-white">Publish Event</span>
+                                <span className="text-sm font-medium text-charcoal">Publish Event</span>
                             </label>
                         </div>
                     </FormSection>
@@ -300,32 +300,32 @@ export default function NewEventPage() {
                     <FormSection title="Organizer Information" description="Contact details">
                         <div className="grid gap-4 sm:grid-cols-3">
                             <div>
-                                <label className="mb-2 block text-sm font-medium text-white">Name</label>
+                                <label className="mb-2 block text-sm font-medium text-charcoal">Name</label>
                                 <input
                                     type="text"
                                     value={formData.organizerName}
                                     onChange={(e) => setFormData({ ...formData, organizerName: e.target.value })}
-                                    className="w-full rounded-xl border border-card-border bg-card-bg px-4 py-2.5 text-white placeholder-text-muted focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+                                    className="w-full rounded-xl admin-input px-4 py-2.5"
                                 />
                             </div>
 
                             <div>
-                                <label className="mb-2 block text-sm font-medium text-white">Email</label>
+                                <label className="mb-2 block text-sm font-medium text-charcoal">Email</label>
                                 <input
                                     type="email"
                                     value={formData.organizerEmail}
                                     onChange={(e) => setFormData({ ...formData, organizerEmail: e.target.value })}
-                                    className="w-full rounded-xl border border-card-border bg-card-bg px-4 py-2.5 text-white placeholder-text-muted focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+                                    className="w-full rounded-xl admin-input px-4 py-2.5"
                                 />
                             </div>
 
                             <div>
-                                <label className="mb-2 block text-sm font-medium text-white">Phone</label>
+                                <label className="mb-2 block text-sm font-medium text-charcoal">Phone</label>
                                 <input
                                     type="tel"
                                     value={formData.organizerPhone}
                                     onChange={(e) => setFormData({ ...formData, organizerPhone: e.target.value })}
-                                    className="w-full rounded-xl border border-card-border bg-card-bg px-4 py-2.5 text-white placeholder-text-muted focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+                                    className="w-full rounded-xl admin-input px-4 py-2.5"
                                 />
                             </div>
                         </div>
@@ -336,14 +336,14 @@ export default function NewEventPage() {
                         <button
                             type="button"
                             onClick={() => router.back()}
-                            className="rounded-xl border border-card-border bg-card-bg px-6 py-3 font-semibold text-white transition-all hover:bg-card-border"
+                            className="rounded-xl border border-charcoal/20 bg-white px-6 py-3 font-semibold text-charcoal transition-all hover:bg-light-grey"
                         >
                             Cancel
                         </button>
                         <button
                             type="submit"
                             disabled={loading}
-                            className="flex items-center gap-2 rounded-xl bg-gradient-to-r from-primary to-primary/80 px-6 py-3 font-semibold text-white transition-all hover:shadow-lg hover:shadow-primary/20 disabled:opacity-50"
+                            className="btn-primary-ac flex items-center gap-2 px-6 py-3 disabled:opacity-50"
                         >
                             {loading ? (
                                 <>
