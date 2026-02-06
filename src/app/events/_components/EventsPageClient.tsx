@@ -50,6 +50,9 @@ function toCardData(e: CalendarEvent): EventCardData {
   };
 }
 
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
+import { Calendar as CalendarIcon, X } from 'lucide-react';
+
 export function EventsPageClient() {
   const [filters, setFilters] = useState<EventFiltersState>(defaultFilters);
   const [selectedDate, setSelectedDate] = useState<Date | null>(null);
@@ -112,14 +115,7 @@ export function EventsPageClient() {
   });
 
   const handleSelectDate = useCallback((date: Date) => {
-    setSelectedDate((prev) => {
-      const same =
-        prev &&
-        prev.getDate() === date.getDate() &&
-        prev.getMonth() === date.getMonth() &&
-        prev.getFullYear() === date.getFullYear();
-      return same ? null : date;
-    });
+    setSelectedDate(date);
   }, []);
 
   const cardEvents: EventCardData[] = events.map((e) => toCardData({
@@ -129,72 +125,87 @@ export function EventsPageClient() {
   }));
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-8 md:px-6">
-      {/* Section header */}
-      <header className="text-center">
-        <h1 className="text-3xl font-bold tracking-tight text-charcoal md:text-4xl lg:text-5xl">
-          Discover <span className="font-handwriting text-4xl text-charcoal md:text-5xl">Events</span>
+    <div className="mx-auto max-w-7xl px-4 py-12 md:px-8">
+      {/* Soft Header */}
+      <header className="mb-12 text-center">
+        <h1 className="text-4xl font-bold tracking-tight text-charcoal md:text-6xl">
+          Next <span className="font-handwriting text-5xl md:text-7xl">Challenge</span>
         </h1>
-        <p className="mt-1 font-handwriting text-xl text-charcoal/80 md:text-2xl">
-          Find Your Movement
-        </p>
-        <div className="mx-auto mt-2 h-0.5 w-16 rounded-full bg-charcoal/20" aria-hidden />
+        <p className="mt-2 text-lg text-charcoal/60">Find your movement, discover your community</p>
       </header>
 
       {fetchError && (
-        <div className="mt-6 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-800">
-          <p className="font-medium">Could not load events</p>
-          <p className="mt-1">{fetchError}</p>
-          {fetchError.includes('prisma migrate') && (
-            <p className="mt-2 text-xs">Run: npx prisma migrate deploy</p>
-          )}
+        <div className="mb-8 rounded-2xl bg-red-50 p-4 text-sm text-red-600">
+          {fetchError}
         </div>
       )}
 
-      {/* Calendar as filter - glassy, rounded */}
-      <section className="mt-8">
-        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-white to-light-grey/80 p-4 shadow-[0_4px_24px_-4px_rgba(0,0,0,0.08)] ring-1 ring-charcoal/5 sm:p-6">
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <div>
-              <h2 className="text-sm font-semibold uppercase tracking-wider text-charcoal/60">
-                Pick a date
-              </h2>
-              {selectedDate && (
+      {/* Floating Filter Bar */}
+      <div className="sticky top-6 z-40 mb-12">
+        <div className="mx-auto max-w-fit rounded-full bg-white/70 p-2 shadow-xl backdrop-blur-xl ring-1 ring-charcoal/5">
+          <div className="flex items-center gap-2">
+
+            {/* Date Picker Pill */}
+            <Popover>
+              <PopoverTrigger asChild>
                 <button
                   type="button"
-                  onClick={() => setSelectedDate(null)}
-                  className="mt-1 text-sm font-medium text-charcoal/70 underline hover:text-charcoal"
+                  className={`
+                    flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition-all
+                    ${selectedDate
+                      ? 'bg-charcoal text-white shadow-md'
+                      : 'bg-white text-charcoal/70 hover:bg-light-grey border border-charcoal/10'}
+                  `}
                 >
-                  Clear date filter
+                  <CalendarIcon className="h-4 w-4" />
+                  {selectedDate ? selectedDate.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }) : 'Pick a Date'}
+                  {selectedDate && (
+                    <X
+                      className="ml-1 h-3.5 w-3.5 hover:text-red-300"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setSelectedDate(null);
+                      }}
+                    />
+                  )}
                 </button>
-              )}
-            </div>
+              </PopoverTrigger>
+              <PopoverContent className="w-auto border-none bg-transparent p-0 shadow-none" align="start">
+                <div className="rounded-3xl shadow-2xl overflow-hidden ring-1 ring-black/5">
+                  <EventCalendar
+                    selectedDate={selectedDate}
+                    onSelectDate={handleSelectDate}
+                    onMonthChange={(month) => setCalendarMonth(month)}
+                    eventsByDate={eventsByDate}
+                    loading={loading}
+                  />
+                  {selectedDate && (
+                    <button
+                      onClick={() => setSelectedDate(null)}
+                      className="w-full bg-white border-t border-charcoal/5 py-3 text-sm font-medium text-red-500 hover:bg-red-50 transition-colors"
+                    >
+                      Clear Date
+                    </button>
+                  )}
+                </div>
+              </PopoverContent>
+            </Popover>
+
+            <div className="h-8 w-px bg-charcoal/10" />
+
+            <EventFilters filters={filters} onChange={setFilters} cities={cities} />
           </div>
-          <EventCalendar
-            selectedDate={selectedDate}
-            onSelectDate={handleSelectDate}
-            onMonthChange={(month) => setCalendarMonth(month)}
-            eventsByDate={eventsByDate}
-            loading={loading}
-          />
         </div>
-      </section>
+      </div>
 
-      {/* Filters - floating pill style */}
-      <section className="mt-6">
-        <h2 className="mb-3 text-sm font-semibold uppercase tracking-wider text-charcoal/60">
-          Filters
-        </h2>
-        <div className="flex flex-wrap gap-2 rounded-2xl bg-white/80 py-2">
-          <EventFilters filters={filters} onChange={setFilters} cities={cities} />
+      {/* Event Grid Section */}
+      <section>
+        <div className="mb-8 text-center">
+          <p className="font-handwriting text-2xl text-charcoal/40">
+            Your Next Challenge Awaits
+          </p>
         </div>
-      </section>
 
-      {/* Motivational tag + Event grid */}
-      <section className="mt-10">
-        <p className="mb-6 text-center font-medium text-charcoal/70">
-          Your Next Challenge Awaits
-        </p>
         <EventsGrid events={cardEvents} loading={loading} />
       </section>
     </div>

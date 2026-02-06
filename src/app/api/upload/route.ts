@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { auth } from '@/auth';
-import { uploadImageToS3 } from '@/lib/s3-upload';
+import { uploadImageToSupabase } from '@/lib/supabase-upload';
 
 export async function POST(req: NextRequest) {
   try {
@@ -25,8 +25,8 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // Upload to S3
-    const result = await uploadImageToS3(file, folder);
+    // Upload to Supabase
+    const result = await uploadImageToSupabase(file, folder);
 
     if (!result.success) {
       return NextResponse.json(
