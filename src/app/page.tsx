@@ -2,7 +2,6 @@ import {
   HeroLifestyle,
   QuotesSlider,
   ScrollHighlightSection,
-  ImageStrip,
   AthleteCultureSection,
   MotionBanner,
   SoftCTA,
@@ -16,7 +15,6 @@ export default function HomePage() {
       <HeroLifestyle />
       <QuotesSlider />
       <ScrollHighlightSection />
-      <ImageStrip />
       <AthleteCultureSection />
       <MotionBanner />
       <SoftCTA />
