@@ -71,9 +71,16 @@ You'll get: `https://athletecult.vercel.app`
 Since you have `athletecult.com`:
 
 1. Vercel Dashboard → Your Project → Settings → Domains
-2. Add `athletecult.com`
-3. Update DNS records (Vercel shows exact steps)
-4. Done! Free SSL included
+2. Add `athletecult.com` (if not already there)
+3. For all other domains (like `fitnesswesite.vercel.app`):
+   - Click "Edit" next to the domain
+   - Set "Redirect to" → `athletecult.com`
+   - Status Code → `308 Permanent Redirect`
+
+This tells search engines and browsers that your site has moved permanently.
+
+### 🛡️ Middleware Backup
+I've also implemented a redirect in `src/middleware.ts` that will catch any requests hitting the old Vercel deployment URLs and send them to `https://athletecult.com`.
 
 ---
 
