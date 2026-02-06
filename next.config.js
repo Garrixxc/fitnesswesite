@@ -8,10 +8,6 @@ const nextConfig = {
       },
       {
         protocol: "https",
-        hostname: "*.supabase.co", // Supabase storage
-      },
-      {
-        protocol: "https",
         hostname: "lh3.googleusercontent.com", // Google OAuth avatars
       },
       {
