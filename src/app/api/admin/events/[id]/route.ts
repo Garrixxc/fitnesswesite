@@ -81,6 +81,8 @@ export async function PUT(
             organizerName,
             organizerEmail,
             organizerPhone,
+            organizerWebsiteUrl,
+            registrationTypes: registrationTypesBody,
         } = body;
 
         // Check if event exists
@@ -109,38 +111,82 @@ export async function PUT(
             }
         }
 
-        // Update event
-        const event = await prisma.event.update({
-            where: { id: params.id },
-            data: {
-                slug,
-                title,
-                description,
-                sport: sport as Sport,
-                startDate: startDate ? new Date(startDate) : undefined,
-                endDate: endDate ? new Date(endDate) : null,
-                registrationDeadline: registrationDeadline ? new Date(registrationDeadline) : null,
-                location,
-                city,
-                state,
-                venue,
-                mapUrl,
-                coverImage,
-                images: images || [],
-                currency,
-                capacity,
-                featured,
-                published,
-                tags: tags || [],
-                organizerName,
-                organizerEmail,
-                organizerPhone,
-            },
-            include: {
-                registrationTypes: true,
-            },
-        });
+        // Update event (and optionally replace registration types)
+        if (Array.isArray(registrationTypesBody)) {
+            await prisma.$transaction([
+                prisma.registrationTypeOption.deleteMany({ where: { eventId: params.id } }),
+                prisma.event.update({
+                    where: { id: params.id },
+                    data: {
+                        slug,
+                        title,
+                        description,
+                        sport: sport as Sport,
+                        startDate: startDate ? new Date(startDate) : undefined,
+                        endDate: endDate ? new Date(endDate) : null,
+                        registrationDeadline: registrationDeadline ? new Date(registrationDeadline) : null,
+                        location,
+                        city,
+                        state,
+                        venue,
+                        mapUrl,
+                        coverImage,
+                        images: images || [],
+                        currency,
+                        capacity,
+                        featured,
+                        published,
+                        tags: tags || [],
+                        organizerName,
+                        organizerEmail,
+                        organizerPhone,
+                        organizerWebsiteUrl,
+                        registrationTypes: {
+                            create: registrationTypesBody.map((rt: { name: string; price?: number; distanceKm?: number | null; capacity?: number | null }) => ({
+                                name: rt.name,
+                                price: typeof rt.price === 'number' ? rt.price : 0,
+                                distanceKm: rt.distanceKm ?? null,
+                                capacity: rt.capacity ?? null,
+                            })),
+                        },
+                    },
+                }),
+            ]);
+        } else {
+            await prisma.event.update({
+                where: { id: params.id },
+                data: {
+                    slug,
+                    title,
+                    description,
+                    sport: sport as Sport,
+                    startDate: startDate ? new Date(startDate) : undefined,
+                    endDate: endDate ? new Date(endDate) : null,
+                    registrationDeadline: registrationDeadline ? new Date(registrationDeadline) : null,
+                    location,
+                    city,
+                    state,
+                    venue,
+                    mapUrl,
+                    coverImage,
+                    images: images || [],
+                    currency,
+                    capacity,
+                    featured,
+                    published,
+                    tags: tags || [],
+                    organizerName,
+                    organizerEmail,
+                    organizerPhone,
+                    organizerWebsiteUrl,
+                },
+            });
+        }
 
+        const event = await prisma.event.findUnique({
+            where: { id: params.id },
+            include: { registrationTypes: true },
+        });
         return NextResponse.json(event);
     } catch (error: any) {
         console.error('PUT event error:', error);

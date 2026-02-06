@@ -141,11 +141,12 @@ model Event {
   reviewCount Int       @default(0)
   
   // Organizer
-  organizerId    String?
-  organizer      User?   @relation("OrganizerEvents", fields: [organizerId], references: [id])
-  organizerName  String?
-  organizerEmail String?
-  organizerPhone String?
+  organizerId         String?
+  organizer           User?   @relation("OrganizerEvents", fields: [organizerId], references: [id])
+  organizerName       String?
+  organizerEmail      String?
+  organizerPhone      String?
+  organizerWebsiteUrl String?  // Registration redirect URL
 
   // Relations
   registrations     Registration[]

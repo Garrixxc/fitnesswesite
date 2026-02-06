@@ -99,6 +99,7 @@ export async function POST(req: NextRequest) {
             organizerName,
             organizerEmail,
             organizerPhone,
+            organizerWebsiteUrl,
             registrationTypes,
         } = body;
 
@@ -145,6 +146,7 @@ export async function POST(req: NextRequest) {
                 organizerName,
                 organizerEmail,
                 organizerPhone,
+                organizerWebsiteUrl,
                 registrationTypes: registrationTypes
                     ? {
                         create: registrationTypes.map((rt: any) => ({

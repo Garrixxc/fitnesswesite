@@ -39,10 +39,11 @@ export function LottieOrPlaceholder({ src, className = '', fallback }: Props) {
   }, []);
 
   const dotLottieRefCallback = useCallback(
-    (dotLottie: { addEventListener?: (e: string, fn: () => void) => void } | null) => {
+    (ref: unknown) => {
+      const dotLottie = ref as { addEventListener?: (type: string, fn: () => void) => void } | null;
       if (!dotLottie || typeof dotLottie.addEventListener !== 'function') return;
       try {
-        dotLottie.addEventListener('loadError', handleLoadError);
+        (dotLottie.addEventListener as (type: string, fn: () => void) => void)('loadError', handleLoadError);
       } catch {
         // ignore if event not supported
       }
@@ -60,7 +61,8 @@ export function LottieOrPlaceholder({ src, className = '', fallback }: Props) {
           src={src}
           autoplay
           loop
-          dotLottieRefCallback={dotLottieRefCallback}
+          // eslint-disable-next-line @typescript-eslint/no-explicit-any
+          dotLottieRefCallback={dotLottieRefCallback as any}
         />
       </div>
     </LottieErrorBoundary>
