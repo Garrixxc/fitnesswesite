@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useCallback, Component, type ReactNode } from 'react';
 import dynamic from 'next/dynamic';
 
 const DotLottieReact = dynamic(
@@ -14,22 +14,55 @@ type Props = {
   fallback?: React.ReactNode;
 };
 
+class LottieErrorBoundary extends Component<
+  { fallback?: ReactNode; children: ReactNode },
+  { hasError: boolean }
+> {
+  state = { hasError: false };
+
+  static getDerivedStateFromError() {
+    return { hasError: true };
+  }
+
+  render() {
+    if (this.state.hasError && this.props.fallback) return this.props.fallback;
+    if (this.state.hasError) return null;
+    return this.props.children;
+  }
+}
+
 export function LottieOrPlaceholder({ src, className = '', fallback }: Props) {
   const [error, setError] = useState(false);
+
+  const handleLoadError = useCallback(() => {
+    setError(true);
+  }, []);
+
+  const dotLottieRefCallback = useCallback(
+    (dotLottie: { addEventListener?: (e: string, fn: () => void) => void } | null) => {
+      if (!dotLottie || typeof dotLottie.addEventListener !== 'function') return;
+      try {
+        dotLottie.addEventListener('loadError', handleLoadError);
+      } catch {
+        // ignore if event not supported
+      }
+    },
+    [handleLoadError]
+  );
 
   if (error && fallback) return <>{fallback}</>;
   if (error) return null;
 
   return (
-    <div className={className}>
-      <DotLottieReact
-        src={src}
-        autoplay
-        loop
-        dotLottieRefCallback={(dotLottie) => {
-          dotLottie?.addEventListener?.('loadError', () => setError(true));
-        }}
-      />
-    </div>
+    <LottieErrorBoundary fallback={fallback}>
+      <div className={className}>
+        <DotLottieReact
+          src={src}
+          autoplay
+          loop
+          dotLottieRefCallback={dotLottieRefCallback}
+        />
+      </div>
+    </LottieErrorBoundary>
   );
 }
