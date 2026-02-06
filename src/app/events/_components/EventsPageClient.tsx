@@ -18,7 +18,7 @@ function toLocalDateString(d: Date) {
   return `${y}-${m}-${day}`;
 }
 
-function buildQuery(filters: EventFiltersState, selectedDate: Date | null, dateFrom: Date, dateTo: Date) {
+function buildQuery(filters: EventFiltersState, selectedDate: Date | null, dateFrom?: Date | null, dateTo?: Date | null) {
   const p = new URLSearchParams();
   if (filters.sport) p.set('sport', filters.sport);
   if (filters.city) p.set('city', filters.city);
@@ -28,7 +28,7 @@ function buildQuery(filters: EventFiltersState, selectedDate: Date | null, dateF
   if (filters.raceMood) p.set('raceMood', filters.raceMood);
   if (selectedDate) {
     p.set('date', toLocalDateString(selectedDate));
-  } else {
+  } else if (dateFrom && dateTo) {
     p.set('dateFrom', toLocalDateString(dateFrom));
     p.set('dateTo', toLocalDateString(dateTo));
   }
@@ -68,13 +68,7 @@ export function EventsPageClient() {
 
   const fetchEvents = useCallback(() => {
     setLoading(true);
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);
-    const start = new Date(calendarMonth.getFullYear(), calendarMonth.getMonth(), 1);
-    const end = new Date(calendarMonth.getFullYear(), calendarMonth.getMonth() + 1, 0);
-    const dateFrom = start < today ? today : start;
-    const dateTo = end;
-    const q = buildQuery(filters, selectedDate, dateFrom, dateTo);
+    const q = buildQuery(filters, selectedDate);
     fetch(`/api/events?${q}`)
       .then((res) => res.json())
       .then((data) => {
