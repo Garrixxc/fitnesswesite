@@ -3,43 +3,43 @@ import { Resend } from 'resend';
 const resend = new Resend(process.env.RESEND_API_KEY);
 
 interface SendEmailOptions {
-    to: string;
-    subject: string;
-    html: string;
+  to: string;
+  subject: string;
+  html: string;
 }
 
 export async function sendEmail({ to, subject, html }: SendEmailOptions) {
-    try {
-        const { data, error } = await resend.emails.send({
-            from: process.env.FROM_EMAIL || 'FitnessHub <noreply@yourdomain.com>',
-            to,
-            subject,
-            html,
-        });
+  try {
+    const { data, error } = await resend.emails.send({
+      from: process.env.FROM_EMAIL || 'AthleteCult <noreply@athletecult.com>',
+      to,
+      subject,
+      html,
+    });
 
-        if (error) {
-            console.error('Email send error:', error);
-            throw new Error(error.message);
-        }
-
-        return data;
-    } catch (error) {
-        console.error('Failed to send email:', error);
-        throw error;
+    if (error) {
+      console.error('Email send error:', error);
+      throw new Error(error.message);
     }
+
+    return data;
+  } catch (error) {
+    console.error('Failed to send email:', error);
+    throw error;
+  }
 }
 
 // Email Templates
 export const emailTemplates = {
-    registrationConfirmation: (data: {
-        userName: string;
-        eventTitle: string;
-        eventDate: string;
-        eventLocation: string;
-        registrationType: string;
-        amount: number;
-        bibNumber?: string;
-    }) => `
+  registrationConfirmation: (data: {
+    userName: string;
+    eventTitle: string;
+    eventDate: string;
+    eventLocation: string;
+    registrationType: string;
+    amount: number;
+    bibNumber?: string;
+  }) => `
     <!DOCTYPE html>
     <html>
       <head>
@@ -113,15 +113,15 @@ export const emailTemplates = {
             <p>See you at the event! 🏃‍♂️</p>
           </div>
           <div class="footer">
-            <p>© ${new Date().getFullYear()} FitnessHub. All rights reserved.</p>
-            <p>Questions? Contact us at support@fitnesshub.com</p>
+            <p>© ${new Date().getFullYear()} AthleteCult. All rights reserved.</p>
+            <p>Questions? Contact us at support@athletecult.com</p>
           </div>
         </div>
       </body>
     </html>
   `,
 
-    emailVerification: (data: { userName: string; verificationUrl: string }) => `
+  emailVerification: (data: { userName: string; verificationUrl: string }) => `
     <!DOCTYPE html>
     <html>
       <head>
@@ -141,7 +141,7 @@ export const emailTemplates = {
           </div>
           <div class="content">
             <p>Hi ${data.userName},</p>
-            <p>Welcome to FitnessHub! Please verify your email address to complete your registration.</p>
+            <p>Welcome to AthleteCult! Please verify your email address to complete your registration.</p>
             
             <center>
               <a href="${data.verificationUrl}" class="button">Verify Email Address</a>
@@ -157,14 +157,14 @@ export const emailTemplates = {
             <p>If you didn't create an account, you can safely ignore this email.</p>
           </div>
           <div class="footer">
-            <p>© ${new Date().getFullYear()} FitnessHub. All rights reserved.</p>
+            <p>© ${new Date().getFullYear()} AthleteCult. All rights reserved.</p>
           </div>
         </div>
       </body>
     </html>
   `,
 
-    otpEmail: (data: { userName: string; otp: string }) => `
+  otpEmail: (data: { userName: string; otp: string }) => `
     <!DOCTYPE html>
     <html>
       <head>
@@ -185,7 +185,7 @@ export const emailTemplates = {
           </div>
           <div class="content">
             <p>Hi ${data.userName},</p>
-            <p>Your one-time password (OTP) for FitnessHub is:</p>
+            <p>Your one-time password (OTP) for AthleteCult is:</p>
             
             <div class="otp-box">
               <div class="otp-code">${data.otp}</div>
@@ -196,7 +196,7 @@ export const emailTemplates = {
             <p>If you didn't request this code, please ignore this email or contact support if you have concerns.</p>
           </div>
           <div class="footer">
-            <p>© ${new Date().getFullYear()} FitnessHub. All rights reserved.</p>
+            <p>© ${new Date().getFullYear()} AthleteCult. All rights reserved.</p>
           </div>
         </div>
       </body>

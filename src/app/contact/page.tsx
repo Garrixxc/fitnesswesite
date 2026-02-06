@@ -13,18 +13,18 @@ export default function ContactPage() {
                         <p className="mt-2 text-white/60">
                             For registration issues, refunds, or technical support.
                         </p>
-                        <a href="mailto:support@fitnesshub.in" className="mt-4 inline-block text-primary hover:text-primary-foreground">
-                            support@fitnesshub.in
+                        <a href="mailto:support@athletecult.com" className="mt-4 inline-block text-primary hover:text-primary-foreground">
+                            support@athletecult.com
                         </a>
                     </div>
 
                     <div className="rounded-2xl border border-white/10 bg-white/5 p-6">
                         <h3 className="text-xl font-semibold">Organizers</h3>
                         <p className="mt-2 text-white/60">
-                            Want to list your event on FitnessHub? Reach out to our partnerships team.
+                            Want to list your event on AthleteCult? Reach out to our partnerships team.
                         </p>
-                        <a href="mailto:partners@fitnesshub.in" className="mt-4 inline-block text-primary hover:text-primary-foreground">
-                            partners@fitnesshub.in
+                        <a href="mailto:partners@athletecult.com" className="mt-4 inline-block text-primary hover:text-primary-foreground">
+                            partners@athletecult.com
                         </a>
                     </div>
                 </div>

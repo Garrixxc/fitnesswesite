@@ -40,7 +40,7 @@ NEXT_PUBLIC_RAZORPAY_KEY_ID=rzp_test_SAdqBvmYckFujM
 
 ## Your Live URL
 
-You'll get: `https://fitnesswesite.vercel.app`
+You'll get: `https://athletecult.vercel.app`
 
 (or similar - Vercel may add a random suffix if name is taken)
 
@@ -59,19 +59,19 @@ You'll get: `https://fitnesswesite.vercel.app`
 ### Update OAuth Redirect URLs:
 
 **Google Cloud Console:**
-- Add: `https://your-app.vercel.app/api/auth/callback/google`
+- Add: `https://athletecult.vercel.app/api/auth/callback/google`
 
 **Razorpay Dashboard:**
-- Add webhook: `https://your-app.vercel.app/api/razorpay/webhook`
+- Add webhook: `https://athletecult.vercel.app/api/razorpay/webhook`
 
 ---
 
-## 🌐 Add Custom Domain Later
+## 🌐 Add Custom Domain
 
-When you buy a domain:
+Since you have `athletecult.com`:
 
 1. Vercel Dashboard → Your Project → Settings → Domains
-2. Add your domain (e.g., `runwithus.com`)
+2. Add `athletecult.com`
 3. Update DNS records (Vercel shows exact steps)
 4. Done! Free SSL included
 
@@ -80,29 +80,29 @@ When you buy a domain:
 ## 💰 Cost
 
 - **Vercel**: FREE forever (hobby tier)
-- **Database**: ~$15/month (AWS RDS - already paying)
-- **Domain**: ~$12/year (when you buy one)
+- **Database**: ~$15/month (AWS RDS)
+- **Domain**: `athletecult.com` (already purchased)
 
 ---
 
 ## 🆘 Troubleshooting
 
 ### Build fails?
-→ Check environment variables are all added
+→ Check environment variables are all added.
 
 ### Database error?
-→ Verify `DATABASE_URL` is correct
+→ Verify `DATABASE_URL` is correct.
 
 ### Auth not working?
-→ Update Google OAuth redirect URLs
+→ Update Google OAuth redirect URLs.
 
 ### Need help?
-→ Check Vercel deployment logs
+→ Check Vercel deployment logs.
 
 ---
 
 ## 🎉 That's It!
 
-Your site will be live at `https://your-app.vercel.app` in 5 minutes!
+Your site will be live at `https://athletecult.com`!
 
 Every time you push to GitHub, Vercel auto-deploys. No manual work needed! 🚀

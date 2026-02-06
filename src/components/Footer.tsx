@@ -12,7 +12,7 @@ export function Footer() {
                     <div className="lg:col-span-2">
                         <Link href="/" className="inline-flex items-center gap-2">
                             <span className="font-heading text-2xl font-bold text-white">
-                                Fitness<span className="text-primary-300">Hub</span>
+                                Athlete<span className="text-primary-300">Cult</span>
                             </span>
                         </Link>
                         <p className="mt-4 max-w-md text-sm text-[#9CA3AF]">
@@ -175,7 +175,7 @@ export function Footer() {
                 {/* Bottom Bar */}
                 <div className="mt-12 border-t border-white/10 pt-8 text-center">
                     <p className="text-sm text-[#9CA3AF]">
-                        © {currentYear} FitnessHub. All rights reserved. Built with passion for athletes.
+                        © {currentYear} AthleteCult. All rights reserved. Built with passion for athletes.
                     </p>
                 </div>
             </div>

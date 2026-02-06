@@ -17,7 +17,7 @@ export default function SignInPage() {
       <div className="w-full max-w-md">
         <div className="text-center mb-8">
           <h1 className="text-4xl font-extrabold">Welcome Back</h1>
-          <p className="mt-2 text-white/60">Sign in to continue to FitnessHub</p>
+          <p className="mt-2 text-white/60">Sign in to continue to AthleteCult</p>
         </div>
 
         <div className="rounded-2xl border border-white/10 bg-gradient-to-br from-slate-800/50 to-slate-900/50 p-8 backdrop-blur-sm">
