@@ -37,10 +37,18 @@ export async function GET(req: NextRequest) {
         const [events, total] = await Promise.all([
             prisma.event.findMany({
                 where,
-                include: {
-                    _count: {
-                        select: { registrations: true },
-                    },
+                select: {
+                    id: true,
+                    slug: true,
+                    title: true,
+                    sport: true,
+                    startDate: true,
+                    location: true,
+                    city: true,
+                    published: true,
+                    featured: true,
+                    createdAt: true,
+                    _count: { select: { registrations: true } },
                     registrationTypes: true,
                 },
                 orderBy: { createdAt: 'desc' },
@@ -121,47 +129,110 @@ export async function POST(req: NextRequest) {
             counter++;
         }
 
-        // Create event with registration types
-        const event = await prisma.event.create({
-            data: {
-                slug,
-                title,
-                description,
-                sport: sport as Sport,
-                startDate: new Date(startDate),
-                endDate: endDate ? new Date(endDate) : null,
-                registrationDeadline: registrationDeadline ? new Date(registrationDeadline) : null,
-                location,
-                city,
-                state,
-                venue,
-                mapUrl,
-                coverImage,
-                images: images || [],
-                currency: currency || 'INR',
-                capacity,
-                featured: featured || false,
-                published: published !== undefined ? published : true,
-                tags: tags || [],
-                organizerName,
-                organizerEmail,
-                organizerPhone,
-                organizerWebsiteUrl,
-                registrationTypes: registrationTypes
-                    ? {
-                        create: registrationTypes.map((rt: any) => ({
-                            name: rt.name,
-                            distanceKm: rt.distanceKm,
-                            price: rt.price,
-                            capacity: rt.capacity,
-                        })),
-                    }
-                    : undefined,
-            },
-            include: {
-                registrationTypes: true,
-            },
-        });
+        const createDataWithUrl = {
+            slug,
+            title,
+            description,
+            sport: sport as Sport,
+            startDate: new Date(startDate),
+            endDate: endDate ? new Date(endDate) : null,
+            registrationDeadline: registrationDeadline ? new Date(registrationDeadline) : null,
+            location,
+            city,
+            state,
+            venue,
+            mapUrl,
+            coverImage,
+            images: images || [],
+            currency: currency || 'INR',
+            capacity,
+            featured: featured || false,
+            published: published !== undefined ? published : true,
+            tags: tags || [],
+            organizerName,
+            organizerEmail,
+            organizerPhone,
+            organizerWebsiteUrl: organizerWebsiteUrl !== undefined && organizerWebsiteUrl !== null ? String(organizerWebsiteUrl).trim() || null : null,
+            registrationTypes: registrationTypes
+                ? {
+                    create: registrationTypes.map((rt: any) => ({
+                        name: rt.name,
+                        distanceKm: rt.distanceKm,
+                        price: rt.price,
+                        capacity: rt.capacity,
+                    })),
+                }
+                : undefined,
+        };
+
+        let event: any;
+        try {
+            event = await prisma.event.create({
+                data: createDataWithUrl,
+                select: {
+                    id: true,
+                    slug: true,
+                    title: true,
+                    description: true,
+                    sport: true,
+                    startDate: true,
+                    endDate: true,
+                    registrationDeadline: true,
+                    location: true,
+                    city: true,
+                    state: true,
+                    venue: true,
+                    mapUrl: true,
+                    coverImage: true,
+                    images: true,
+                    currency: true,
+                    capacity: true,
+                    featured: true,
+                    published: true,
+                    tags: true,
+                    organizerName: true,
+                    organizerEmail: true,
+                    organizerPhone: true,
+                    organizerWebsiteUrl: true,
+                    registrationTypes: true,
+                },
+            });
+        } catch (createErr: any) {
+            const msg = String(createErr?.message ?? '');
+            if (/Unknown column|organizerWebsiteUrl|does not exist|column.*not/i.test(msg)) {
+                const { organizerWebsiteUrl: _u, ...createDataWithoutUrl } = createDataWithUrl;
+                event = await prisma.event.create({
+                    data: createDataWithoutUrl,
+                    select: {
+                        id: true,
+                        slug: true,
+                        title: true,
+                        description: true,
+                        sport: true,
+                        startDate: true,
+                        endDate: true,
+                        registrationDeadline: true,
+                        location: true,
+                        city: true,
+                        state: true,
+                        venue: true,
+                        mapUrl: true,
+                        coverImage: true,
+                        images: true,
+                        currency: true,
+                        capacity: true,
+                        featured: true,
+                        published: true,
+                        tags: true,
+                        organizerName: true,
+                        organizerEmail: true,
+                        organizerPhone: true,
+                        registrationTypes: true,
+                    },
+                });
+                event = { ...event, organizerWebsiteUrl: null };
+            } else throw createErr;
+        }
 
         return NextResponse.json(event, { status: 201 });
     } catch (error: any) {

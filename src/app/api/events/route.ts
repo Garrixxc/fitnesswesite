@@ -24,7 +24,75 @@ function parseISOOrFail(s?: string | null, name = "date") {
 
 export const dynamic = "force-dynamic";
 
-/** GET - Public event listing for calendar/list (filters: sport, city, date, dateFrom, dateTo, price, organizer) */
+/** Today at 00:00:00 local */
+function todayStart() {
+  const d = new Date();
+  d.setHours(0, 0, 0, 0);
+  return d;
+}
+
+/** Seed 5 sample events (running, cycling, swimming, triathlon, trek) when DB has 0 events. Do not override existing. */
+async function seedSampleEventsIfEmpty() {
+  const count = await prisma.event.count();
+  if (count > 0) return;
+  const base = new Date();
+  base.setDate(base.getDate() + 14);
+  const samples: { title: string; sport: Sport; city: string; types: { name: string; price: number; distanceKm: number | null }[] }[] = [
+    { title: "City Run 5K", sport: Sport.RUN, city: "Mumbai", types: [{ name: "5K", price: 0, distanceKm: 5 }, { name: "10K", price: 499, distanceKm: 10 }] },
+    { title: "Coastal Cycling Challenge", sport: Sport.CYCLING, city: "Goa", types: [{ name: "20km", price: 299, distanceKm: 20 }, { name: "50km", price: 599, distanceKm: 50 }] },
+    { title: "Open Water Swim", sport: Sport.SWIM, city: "Chennai", types: [{ name: "1km", price: 0, distanceKm: 1 }, { name: "2km", price: 399, distanceKm: 2 }] },
+    { title: "Sprint Triathlon", sport: Sport.TRIATHLON, city: "Pune", types: [{ name: "Sprint", price: 1999, distanceKm: 25 }, { name: "Olympic", price: 2999, distanceKm: 51.5 }] },
+    { title: "Himalayan Trek", sport: Sport.TREK, city: "Manali", types: [{ name: "Day Trek", price: 1499, distanceKm: 12 }, { name: "Multi-day", price: 4999, distanceKm: null }] },
+  ];
+  const img1 = "/uploads/placeholder.jpg";
+  const img2 = "/placeholder.jpg";
+  for (let i = 0; i < samples.length; i++) {
+    const s = samples[i];
+    const start = new Date(base);
+    start.setDate(start.getDate() + i * 7);
+    start.setHours(8, 0, 0, 0);
+    const slug = `sample-${s.sport.toLowerCase()}-${Date.now()}-${i}`;
+    try {
+      await prisma.event.create({
+        data: {
+          title: s.title,
+          slug,
+          description: `Sample ${s.sport} event. Join us for an unforgettable experience.`,
+          sport: s.sport,
+          startDate: start,
+          location: s.city,
+          city: s.city,
+          coverImage: img1,
+          images: [img2],
+          published: true,
+          organizerName: "Sample Organizer",
+          organizerWebsiteUrl: "https://example.com/register",
+          registrationTypes: { create: s.types },
+        },
+      });
+    } catch {
+      await prisma.event.create({
+        data: {
+          title: s.title,
+          slug,
+          description: `Sample ${s.sport} event. Join us for an unforgettable experience.`,
+          sport: s.sport,
+          startDate: start,
+          location: s.city,
+          city: s.city,
+          coverImage: img1,
+          images: [img2],
+          published: true,
+          organizerName: "Sample Organizer",
+          registrationTypes: { create: s.types },
+        },
+      });
+    }
+  }
+}
+
+/** GET - Public event listing. Default: startDate >= today. Order: startDate asc.
+ *  If organizerWebsiteUrl column is missing, run: npx prisma migrate dev --name add-organizer-website-url && npx prisma generate */
 export async function GET(req: NextRequest) {
   try {
     const { searchParams } = new URL(req.url);
@@ -35,6 +103,9 @@ export async function GET(req: NextRequest) {
     const dateTo = searchParams.get("dateTo");
     const priceFilter = searchParams.get("price"); // free | paid
     const organizer = searchParams.get("organizer");
+    const eventType = searchParams.get("eventType"); // e.g. "5K", "10K"
+    const difficulty = searchParams.get("difficulty"); // Beginner | Intermediate | Elite
+    const raceMood = searchParams.get("raceMood"); // Chill | Competitive | Scenic | Fast Course
     const search = searchParams.get("search") || "";
 
     const where: Prisma.EventWhereInput = { published: true };
@@ -56,7 +127,23 @@ export async function GET(req: NextRequest) {
         { location: { contains: q, mode: "insensitive" } },
       ];
     }
+    if (eventType?.trim()) {
+      where.registrationTypes = { some: { name: { equals: eventType.trim(), mode: "insensitive" } } };
+    }
+    const diffTrim = difficulty?.trim();
+    const moodTrim = raceMood?.trim();
+    if (diffTrim && moodTrim) {
+      where.AND = [
+        { tags: { has: diffTrim } },
+        { tags: { has: moodTrim } },
+      ];
+    } else if (diffTrim) {
+      where.tags = { has: diffTrim };
+    } else if (moodTrim) {
+      where.tags = { has: moodTrim };
+    }
 
+    // Date: default startDate >= today 00:00
     if (date) {
       const d = new Date(date);
       if (!Number.isNaN(d.getTime())) {
@@ -77,43 +164,92 @@ export async function GET(req: NextRequest) {
         if (!Number.isNaN(to.getTime())) startDate.lte = to;
       }
       if (Object.keys(startDate).length > 0) where.startDate = startDate;
+    } else {
+      where.startDate = { gte: todayStart() };
     }
 
-    const events = await prisma.event.findMany({
-      where,
-      select: {
-        id: true,
-        slug: true,
-        title: true,
-        description: true,
-        sport: true,
-        startDate: true,
-        location: true,
-        city: true,
-        coverImage: true,
-        images: true,
-        featured: true,
-        organizerName: true,
-        organizerWebsiteUrl: true,
-        registrationTypes: {
-          select: { id: true, name: true, price: true, distanceKm: true },
-          orderBy: { price: "asc" },
-        },
+    const eventSelectBase = {
+      id: true,
+      slug: true,
+      title: true,
+      description: true,
+      sport: true,
+      startDate: true,
+      location: true,
+      city: true,
+      coverImage: true,
+      images: true,
+      featured: true,
+      organizerName: true,
+      tags: true,
+      registrationTypes: {
+        select: { id: true, name: true, price: true, distanceKm: true },
+        orderBy: { price: "asc" as const },
       },
-      orderBy: [{ featured: "desc" }, { startDate: "asc" }],
-      take: 100,
-    });
+    };
 
-    let filtered = events;
+    let events: any[];
+    try {
+      events = await prisma.event.findMany({
+        where,
+        select: { ...eventSelectBase, organizerWebsiteUrl: true },
+        orderBy: { startDate: "asc" },
+        take: 100,
+      });
+    } catch (colErr: any) {
+      const msg = String(colErr?.message ?? "");
+      if (/Unknown column|organizerWebsiteUrl|does not exist|column.*not/i.test(msg)) {
+        events = await prisma.event.findMany({
+          where,
+          select: eventSelectBase,
+          orderBy: { startDate: "asc" },
+          take: 100,
+        });
+        events = events.map((e) => ({ ...e, organizerWebsiteUrl: null }));
+      } else throw colErr;
+    }
+
+    if (events.length === 0) {
+      const totalCount = await prisma.event.count();
+      if (totalCount === 0) await seedSampleEventsIfEmpty();
+      try {
+        events = await prisma.event.findMany({
+          where,
+          select: { ...eventSelectBase, organizerWebsiteUrl: true },
+          orderBy: { startDate: "asc" },
+          take: 100,
+        });
+      } catch {
+        events = await prisma.event.findMany({
+          where,
+          select: eventSelectBase,
+          orderBy: { startDate: "asc" },
+          take: 100,
+        });
+        events = events.map((e) => ({ ...e, organizerWebsiteUrl: null }));
+      }
+    }
+
+    const eventsWithUrl = events.map((e) => ({ ...e, organizerWebsiteUrl: e.organizerWebsiteUrl ?? null }));
+    let filtered = eventsWithUrl;
     if (priceFilter === "free") {
-      filtered = events.filter((e) => e.registrationTypes.every((rt) => rt.price === 0));
+      filtered = eventsWithUrl.filter((e) => e.registrationTypes.every((rt: { price: number }) => rt.price === 0));
     } else if (priceFilter === "paid") {
-      filtered = events.filter((e) => e.registrationTypes.some((rt) => rt.price > 0));
+      filtered = eventsWithUrl.filter((e) => e.registrationTypes.some((rt: { price: number }) => rt.price > 0));
     }
 
     return NextResponse.json({ events: filtered });
   } catch (e: any) {
-    return NextResponse.json({ error: e?.message ?? "Failed to fetch events" }, { status: 500 });
+    const msg = e?.message ?? "Failed to fetch events";
+    const isColumnError = typeof msg === "string" && (msg.includes("column") || msg.includes("organizerWebsiteUrl"));
+    return NextResponse.json(
+      {
+        error: isColumnError
+          ? "Database schema may be out of date. Run: npx prisma migrate deploy"
+          : msg,
+      },
+      { status: 500 }
+    );
   }
 }
 

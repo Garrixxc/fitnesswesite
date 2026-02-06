@@ -1,5 +1,25 @@
 import { Sport } from '@prisma/client';
 
+/** Sport colors: Running=teal, Cycling=orange, Swimming=blue, Triathlon=purple */
+export const SPORT_COLORS: Record<Sport, string> = {
+  RUN: 'sport-run',
+  CYCLING: 'sport-cycling',
+  SWIM: 'sport-swim',
+  TRIATHLON: 'sport-triathlon',
+  TREK: 'sport-trek',
+  OTHER: 'sport-other',
+};
+
+/** Hex colors for sport badges/dots (no Tailwind class needed) */
+export const SPORT_COLOR_HEX: Record<Sport, string> = {
+  RUN: '#0d9488',
+  CYCLING: '#ea580c',
+  SWIM: '#2563eb',
+  TRIATHLON: '#7c3aed',
+  TREK: '#16a34a',
+  OTHER: '#64748b',
+};
+
 export const SPORT_LABELS: Record<Sport, string> = {
   RUN: 'Running',
   CYCLING: 'Cycling',
@@ -53,3 +73,18 @@ export const SPORT_OPTIONS = Object.entries(SPORT_LABELS).map(([value, label]) =
 export function getEventTypesForSport(sport: Sport) {
   return EVENT_TYPES_BY_SPORT[sport] ?? EVENT_TYPES_BY_SPORT.OTHER;
 }
+
+/** Difficulty (stored in tags) */
+export const DIFFICULTY_OPTIONS = [
+  { value: 'Beginner', label: 'Beginner' },
+  { value: 'Intermediate', label: 'Intermediate' },
+  { value: 'Elite', label: 'Elite' },
+] as const;
+
+/** Race mood (stored in tags) */
+export const RACE_MOOD_OPTIONS = [
+  { value: 'Chill', label: 'Chill' },
+  { value: 'Competitive', label: 'Competitive' },
+  { value: 'Scenic', label: 'Scenic' },
+  { value: 'Fast Course', label: 'Fast Course' },
+] as const;

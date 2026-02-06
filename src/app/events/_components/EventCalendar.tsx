@@ -3,7 +3,7 @@
 import { useState, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
-import { SPORT_LABELS } from '@/lib/events-constants';
+import { SPORT_LABELS, SPORT_COLORS } from '@/lib/events-constants';
 import type { Sport } from '@prisma/client';
 
 const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
@@ -16,7 +16,9 @@ export type CalendarEvent = {
   startDate: string;
   city: string | null;
   coverImage: string | null;
+  images: string[];
   featured: boolean;
+  organizerWebsiteUrl: string | null;
   registrationTypes: { id: string; name: string; price: number }[];
 };
 
@@ -88,7 +90,7 @@ export function EventCalendar({
   };
 
   return (
-    <div className="rounded-3xl border border-charcoal/10 bg-[#F5F5F5] p-4 shadow-[0_4px_24px_-4px_rgba(0,0,0,0.06)] sm:p-6">
+    <div className="rounded-2xl border border-charcoal/5 bg-white/60 p-4 shadow-sm sm:p-6">
       <div className="mb-4 flex items-center justify-between">
         <h3 className="text-lg font-semibold text-charcoal">{monthLabel}</h3>
         <div className="flex gap-1">
@@ -131,7 +133,10 @@ export function EventCalendar({
             {weeks.flat().map((cell, i) => {
               if (!cell) return <div key={`e-${i}`} className="aspect-square" />;
               const key = toDateKey(cell);
-              const hasEvents = (eventsByDate[key]?.length ?? 0) > 0;
+              const dayEvents = eventsByDate[key] ?? [];
+              const hasEvents = dayEvents.length > 0;
+              const firstSport = dayEvents[0]?.sport;
+              const dotColorHex = firstSport === 'RUN' ? '#0d9488' : firstSport === 'CYCLING' ? '#ea580c' : firstSport === 'SWIM' ? '#2563eb' : firstSport === 'TRIATHLON' ? '#7c3aed' : firstSport === 'TREK' ? '#16a34a' : 'rgba(17,17,17,0.5)';
               const selected =
                 selectedDate &&
                 cell.getDate() === selectedDate.getDate() &&
@@ -146,14 +151,14 @@ export function EventCalendar({
                   className={`
                     relative flex flex-col items-center justify-center aspect-square rounded-xl text-sm font-medium transition-all duration-200
                     ${selected ? 'bg-charcoal text-white shadow-md' : ''}
-                    ${today && !selected ? 'ring-2 ring-charcoal/40 ring-offset-2 ring-offset-[#F5F5F5]' : ''}
+                    ${today && !selected ? 'ring-2 ring-charcoal/30 ring-offset-2 ring-offset-white' : ''}
                     ${!selected ? 'hover:bg-white hover:shadow-sm text-charcoal' : ''}
                     ${hasEvents && !selected ? 'font-semibold' : ''}
                   `}
                 >
                   {cell.getDate()}
                   {hasEvents && !selected && (
-                    <span className="mt-0.5 h-1 w-1 rounded-full bg-charcoal/50" />
+                    <span className="mt-0.5 h-1.5 w-1.5 rounded-full" style={{ backgroundColor: dotColorHex }} />
                   )}
                 </button>
               );

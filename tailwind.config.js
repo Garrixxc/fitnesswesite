@@ -52,6 +52,13 @@ module.exports = {
         ring: '#111111',
         card: { DEFAULT: '#FFFFFF', foreground: '#111111' },
         destructive: { DEFAULT: '#EF4444', foreground: '#FFFFFF' },
+        // Sport colors (calendar dots & badges)
+        'sport-run': '#0d9488',
+        'sport-cycling': '#ea580c',
+        'sport-swim': '#2563eb',
+        'sport-triathlon': '#7c3aed',
+        'sport-trek': '#16a34a',
+        'sport-other': '#64748b',
       },
       fontFamily: {
         sans: ['Urbanist', 'Inter', 'SF Pro Text', 'system-ui', 'sans-serif'],

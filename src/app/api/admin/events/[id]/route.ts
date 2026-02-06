@@ -22,16 +22,77 @@ export async function GET(
             return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
         }
 
-        const event = await prisma.event.findUnique({
-            where: { id: params.id },
-            include: {
-                registrationTypes: true,
-                discountCodes: true,
-                _count: {
-                    select: { registrations: true },
+        let event: any;
+        try {
+            event = await prisma.event.findUnique({
+                where: { id: params.id },
+                select: {
+                    id: true,
+                    slug: true,
+                    title: true,
+                    description: true,
+                    sport: true,
+                    startDate: true,
+                    endDate: true,
+                    registrationDeadline: true,
+                    location: true,
+                    city: true,
+                    state: true,
+                    venue: true,
+                    mapUrl: true,
+                    coverImage: true,
+                    images: true,
+                    currency: true,
+                    capacity: true,
+                    featured: true,
+                    published: true,
+                    tags: true,
+                    organizerName: true,
+                    organizerEmail: true,
+                    organizerPhone: true,
+                    organizerWebsiteUrl: true,
+                    registrationTypes: true,
+                    discountCodes: true,
+                    _count: { select: { registrations: true } },
                 },
-            },
-        });
+            });
+        } catch (colErr: any) {
+            const msg = String(colErr?.message ?? '');
+            if (/Unknown column|organizerWebsiteUrl|does not exist|column.*not/i.test(msg)) {
+                event = await prisma.event.findUnique({
+                    where: { id: params.id },
+                    select: {
+                        id: true,
+                        slug: true,
+                        title: true,
+                        description: true,
+                        sport: true,
+                        startDate: true,
+                        endDate: true,
+                        registrationDeadline: true,
+                        location: true,
+                        city: true,
+                        state: true,
+                        venue: true,
+                        mapUrl: true,
+                        coverImage: true,
+                        images: true,
+                        currency: true,
+                        capacity: true,
+                        featured: true,
+                        published: true,
+                        tags: true,
+                        organizerName: true,
+                        organizerEmail: true,
+                        organizerPhone: true,
+                        registrationTypes: true,
+                        discountCodes: true,
+                        _count: { select: { registrations: true } },
+                    },
+                });
+                if (event) event = { ...event, organizerWebsiteUrl: null };
+            } else throw colErr;
+        }
 
         if (!event) {
             return NextResponse.json({ error: 'Event not found' }, { status: 404 });
@@ -111,82 +172,134 @@ export async function PUT(
             }
         }
 
-        // Update event (and optionally replace registration types)
-        if (Array.isArray(registrationTypesBody)) {
-            await prisma.$transaction([
-                prisma.registrationTypeOption.deleteMany({ where: { eventId: params.id } }),
-                prisma.event.update({
-                    where: { id: params.id },
-                    data: {
-                        slug,
-                        title,
-                        description,
-                        sport: sport as Sport,
-                        startDate: startDate ? new Date(startDate) : undefined,
-                        endDate: endDate ? new Date(endDate) : null,
-                        registrationDeadline: registrationDeadline ? new Date(registrationDeadline) : null,
-                        location,
-                        city,
-                        state,
-                        venue,
-                        mapUrl,
-                        coverImage,
-                        images: images || [],
-                        currency,
-                        capacity,
-                        featured,
-                        published,
-                        tags: tags || [],
-                        organizerName,
-                        organizerEmail,
-                        organizerPhone,
-                        organizerWebsiteUrl,
-                        registrationTypes: {
-                            create: registrationTypesBody.map((rt: { name: string; price?: number; distanceKm?: number | null; capacity?: number | null }) => ({
-                                name: rt.name,
-                                price: typeof rt.price === 'number' ? rt.price : 0,
-                                distanceKm: rt.distanceKm ?? null,
-                                capacity: rt.capacity ?? null,
-                            })),
+        const updateDataWithUrl: Record<string, unknown> = {
+            slug,
+            title,
+            description,
+            sport: sport as Sport,
+            startDate: startDate ? new Date(startDate) : undefined,
+            endDate: endDate ? new Date(endDate) : null,
+            registrationDeadline: registrationDeadline ? new Date(registrationDeadline) : null,
+            location,
+            city,
+            state,
+            venue,
+            mapUrl,
+            coverImage,
+            images: images || [],
+            currency,
+            capacity,
+            featured,
+            published,
+            tags: tags || [],
+            organizerName,
+            organizerEmail,
+            organizerPhone,
+            organizerWebsiteUrl: organizerWebsiteUrl !== undefined && organizerWebsiteUrl !== null ? String(organizerWebsiteUrl).trim() || null : undefined,
+        };
+
+        const updateDataWithoutUrl = { ...updateDataWithUrl };
+        delete updateDataWithoutUrl.organizerWebsiteUrl;
+
+        const doUpdate = (data: Record<string, unknown>) => {
+            if (Array.isArray(registrationTypesBody)) {
+                return prisma.$transaction([
+                    prisma.registrationTypeOption.deleteMany({ where: { eventId: params.id } }),
+                    prisma.event.update({
+                        where: { id: params.id },
+                        data: {
+                            ...data,
+                            registrationTypes: {
+                                create: registrationTypesBody.map((rt: { name: string; price?: number; distanceKm?: number | null; capacity?: number | null }) => ({
+                                    name: rt.name,
+                                    price: typeof rt.price === 'number' ? rt.price : 0,
+                                    distanceKm: rt.distanceKm ?? null,
+                                    capacity: rt.capacity ?? null,
+                                })),
+                            },
                         },
-                    },
-                }),
-            ]);
-        } else {
-            await prisma.event.update({
+                    }),
+                ]);
+            }
+            return prisma.event.update({
                 where: { id: params.id },
-                data: {
-                    slug,
-                    title,
-                    description,
-                    sport: sport as Sport,
-                    startDate: startDate ? new Date(startDate) : undefined,
-                    endDate: endDate ? new Date(endDate) : null,
-                    registrationDeadline: registrationDeadline ? new Date(registrationDeadline) : null,
-                    location,
-                    city,
-                    state,
-                    venue,
-                    mapUrl,
-                    coverImage,
-                    images: images || [],
-                    currency,
-                    capacity,
-                    featured,
-                    published,
-                    tags: tags || [],
-                    organizerName,
-                    organizerEmail,
-                    organizerPhone,
-                    organizerWebsiteUrl,
-                },
+                data,
             });
+        };
+
+        try {
+            await doUpdate(updateDataWithUrl);
+        } catch (err: any) {
+            const msg = String(err?.message ?? '');
+            if (/Unknown column|organizerWebsiteUrl|does not exist|column.*not/i.test(msg)) {
+                await doUpdate(updateDataWithoutUrl);
+            } else throw err;
         }
 
-        const event = await prisma.event.findUnique({
-            where: { id: params.id },
-            include: { registrationTypes: true },
-        });
+        let event: any;
+        try {
+            event = await prisma.event.findUnique({
+                where: { id: params.id },
+                select: {
+                    id: true,
+                    slug: true,
+                    title: true,
+                    description: true,
+                    sport: true,
+                    startDate: true,
+                    endDate: true,
+                    registrationDeadline: true,
+                    location: true,
+                    city: true,
+                    state: true,
+                    venue: true,
+                    mapUrl: true,
+                    coverImage: true,
+                    images: true,
+                    currency: true,
+                    capacity: true,
+                    featured: true,
+                    published: true,
+                    tags: true,
+                    organizerName: true,
+                    organizerEmail: true,
+                    organizerPhone: true,
+                    organizerWebsiteUrl: true,
+                    registrationTypes: true,
+                },
+            });
+        } catch {
+            event = await prisma.event.findUnique({
+                where: { id: params.id },
+                select: {
+                    id: true,
+                    slug: true,
+                    title: true,
+                    description: true,
+                    sport: true,
+                    startDate: true,
+                    endDate: true,
+                    registrationDeadline: true,
+                    location: true,
+                    city: true,
+                    state: true,
+                    venue: true,
+                    mapUrl: true,
+                    coverImage: true,
+                    images: true,
+                    currency: true,
+                    capacity: true,
+                    featured: true,
+                    published: true,
+                    tags: true,
+                    organizerName: true,
+                    organizerEmail: true,
+                    organizerPhone: true,
+                    registrationTypes: true,
+                },
+            });
+            if (event) event = { ...event, organizerWebsiteUrl: null };
+        }
         return NextResponse.json(event);
     } catch (error: any) {
         console.error('PUT event error:', error);

@@ -18,10 +18,13 @@ export default async function AdminDashboard() {
   const recentEvents = await prisma.event.findMany({
     take: 5,
     orderBy: { createdAt: 'desc' },
-    include: {
-      _count: {
-        select: { registrations: true },
-      },
+    select: {
+      id: true,
+      title: true,
+      startDate: true,
+      location: true,
+      published: true,
+      _count: { select: { registrations: true } },
     },
   });
 

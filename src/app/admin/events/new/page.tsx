@@ -6,7 +6,7 @@ import { AdminHeader } from '@/components/admin/AdminHeader';
 import { FormSection } from '@/components/admin/FormSection';
 import { ImageUpload } from '@/components/admin/ImageUpload';
 import { Loader2, Save } from 'lucide-react';
-import { SPORT_OPTIONS, getEventTypesForSport } from '@/lib/events-constants';
+import { SPORT_OPTIONS, getEventTypesForSport, DIFFICULTY_OPTIONS, RACE_MOOD_OPTIONS } from '@/lib/events-constants';
 import type { Sport } from '@prisma/client';
 
 export default function NewEventPage() {
@@ -38,6 +38,8 @@ export default function NewEventPage() {
     organizerEmail: '',
     organizerPhone: '',
     organizerWebsiteUrl: '',
+    difficulty: '',
+    raceMood: '',
   });
 
   const eventTypeOptions = getEventTypesForSport(formData.sport);
@@ -68,6 +70,7 @@ export default function NewEventPage() {
           : [{ name: 'General', price, distanceKm: null, capacity: null }];
 
       const images = formData.image2 ? [formData.image2] : [];
+      const tags = [formData.difficulty, formData.raceMood].filter(Boolean);
 
       const res = await fetch('/api/admin/events', {
         method: 'POST',
@@ -94,6 +97,7 @@ export default function NewEventPage() {
           organizerEmail: formData.organizerEmail || null,
           organizerPhone: formData.organizerPhone || null,
           organizerWebsiteUrl: formData.organizerWebsiteUrl?.trim() || null,
+          tags,
           registrationTypes,
         }),
       });
@@ -183,6 +187,34 @@ export default function NewEventPage() {
                 onChange={(e) => setFormData({ ...formData, defaultPrice: e.target.value })}
                 className="admin-input w-full max-w-[140px] rounded-xl px-4 py-2.5"
               />
+            </div>
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div>
+                <label className="mb-2 block text-sm font-medium text-charcoal">Difficulty (for filters)</label>
+                <select
+                  value={formData.difficulty}
+                  onChange={(e) => setFormData({ ...formData, difficulty: e.target.value })}
+                  className="admin-input w-full rounded-xl px-4 py-2.5"
+                >
+                  <option value="">None</option>
+                  {DIFFICULTY_OPTIONS.map((o) => (
+                    <option key={o.value} value={o.value}>{o.label}</option>
+                  ))}
+                </select>
+              </div>
+              <div>
+                <label className="mb-2 block text-sm font-medium text-charcoal">Race mood (for filters)</label>
+                <select
+                  value={formData.raceMood}
+                  onChange={(e) => setFormData({ ...formData, raceMood: e.target.value })}
+                  className="admin-input w-full rounded-xl px-4 py-2.5"
+                >
+                  <option value="">None</option>
+                  {RACE_MOOD_OPTIONS.map((o) => (
+                    <option key={o.value} value={o.value}>{o.label}</option>
+                  ))}
+                </select>
+              </div>
             </div>
             <div>
               <label className="mb-2 block text-sm font-medium text-charcoal">Description</label>
@@ -311,15 +343,18 @@ export default function NewEventPage() {
                   className="admin-input w-full rounded-xl px-4 py-2.5"
                 />
               </div>
-              <div>
-                <label className="mb-2 block text-sm font-medium text-charcoal">Organizer website (registration URL)</label>
+              <div className="rounded-xl border-2 border-charcoal/10 bg-amber-50/50 p-4">
+                <label className="mb-2 block text-sm font-semibold text-charcoal">
+                  Registration URL <span className="font-normal text-charcoal/60">(where users go when they click &quot;Register&quot;)</span>
+                </label>
                 <input
                   type="url"
                   value={formData.organizerWebsiteUrl}
                   onChange={(e) => setFormData({ ...formData, organizerWebsiteUrl: e.target.value })}
                   className="admin-input w-full rounded-xl px-4 py-2.5"
-                  placeholder="https://..."
+                  placeholder="https://your-registration-page.com"
                 />
+                <p className="mt-1.5 text-xs text-charcoal/60">Leave empty to hide the Register button.</p>
               </div>
               <div>
                 <label className="mb-2 block text-sm font-medium text-charcoal">Email</label>

@@ -9,14 +9,52 @@ interface PageProps {
   params: { slug: string };
 }
 
+async function getEvent(slug: string) {
+  try {
+    const e = await prisma.event.findUnique({
+      where: { slug },
+      include: {
+        registrationTypes: { orderBy: [{ distanceKm: 'asc' }, { price: 'asc' }] },
+        organizer: { select: { name: true, email: true } },
+      },
+    });
+    if (!e) return null;
+    return e;
+  } catch (err: unknown) {
+    const msg = String(err && typeof (err as any).message === 'string' ? (err as any).message : '');
+    if (/Unknown column|organizerWebsiteUrl|does not exist|column.*not/i.test(msg)) {
+      const e = await prisma.event.findUnique({
+        where: { slug },
+        select: {
+          id: true,
+          slug: true,
+          title: true,
+          sport: true,
+          startDate: true,
+          endDate: true,
+          city: true,
+          state: true,
+          venue: true,
+          location: true,
+          coverImage: true,
+          images: true,
+          description: true,
+          organizerName: true,
+          organizerEmail: true,
+          organizerPhone: true,
+          registrationTypes: { orderBy: [{ distanceKm: 'asc' }, { price: 'asc' }] },
+          organizer: { select: { name: true, email: true } },
+        },
+      });
+      if (!e) return null;
+      return { ...e, organizerWebsiteUrl: null as string | null };
+    }
+    throw err;
+  }
+}
+
 export default async function EventDetailPage({ params }: PageProps) {
-  const event = await prisma.event.findUnique({
-    where: { slug: params.slug },
-    include: {
-      registrationTypes: { orderBy: [{ distanceKm: 'asc' }, { price: 'asc' }] },
-      organizer: { select: { name: true, email: true } },
-    },
-  });
+  const event = await getEvent(params.slug);
 
   if (!event) notFound();
 
@@ -45,7 +83,13 @@ export default async function EventDetailPage({ params }: PageProps) {
         {/* Summary */}
         <div className="mt-8">
           <div className="flex flex-wrap gap-2">
-            <span className="rounded-full border border-charcoal/15 bg-light-grey px-3 py-1 text-sm font-semibold text-charcoal">
+            <span
+              className="rounded-full px-3 py-1 text-sm font-semibold text-white"
+              style={{
+                backgroundColor:
+                  event.sport === 'RUN' ? '#0d9488' : event.sport === 'CYCLING' ? '#ea580c' : event.sport === 'SWIM' ? '#2563eb' : event.sport === 'TRIATHLON' ? '#7c3aed' : event.sport === 'TREK' ? '#16a34a' : '#64748b',
+              }}
+            >
               {SPORT_LABELS[event.sport]}
             </span>
             {event.registrationTypes.slice(0, 5).map((rt) => (
