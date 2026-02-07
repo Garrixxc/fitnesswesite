@@ -31,7 +31,7 @@ export function FooterAthleteCult() {
               <Twitter className="h-5 w-5" />
             </a>
             <a
-              href="https://instagram.com"
+              href="https://www.instagram.com/athletecult?igsh=NTc4MTIwNjQ2YQ%3D%3D&utm_source=qr"
               target="_blank"
               rel="noopener noreferrer"
               className="text-charcoal/60 transition-colors hover:text-charcoal"

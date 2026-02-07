@@ -39,7 +39,7 @@ export function Footer() {
                                 <Twitter className="h-5 w-5" />
                             </a>
                             <a
-                                href="https://instagram.com"
+                                href="https://www.instagram.com/athletecult?igsh=NTc4MTIwNjQ2YQ%3D%3D&utm_source=qr"
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="rounded-lg p-2 text-white/60 transition-colors hover:bg-white/5 hover:text-primary-300"
