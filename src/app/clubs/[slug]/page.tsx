@@ -18,35 +18,40 @@ export default async function ClubDetailPage({ params }: { params: { slug: strin
     }
 
     return (
-        <div className="min-h-screen bg-gradient-to-br from-gray-900 via-black to-gray-900">
+        <div className="min-h-screen bg-warm-beige/30 text-charcoal">
             {/* Header */}
-            <section className="border-b border-white/10 bg-gradient-to-br from-orange-500/10 via-transparent to-red-500/10 px-6 py-12">
-                <div className="mx-auto max-w-5xl">
+            <section className="relative overflow-hidden border-b border-charcoal/10 bg-white pb-16 pt-12 md:pb-24 md:pt-20">
+                <div className="absolute inset-0 -z-10 bg-grid-light opacity-60" />
+                <div className="mx-auto max-w-5xl px-6">
                     <Link
                         href="/clubs"
-                        className="inline-flex items-center gap-2 text-gray-400 transition-colors hover:text-white"
+                        className="group inline-flex items-center gap-2 text-sm font-bold uppercase tracking-widest text-charcoal/40 transition-colors hover:text-charcoal"
                     >
-                        <ArrowLeft className="h-4 w-4" />
+                        <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-1" />
                         Back to Clubs
                     </Link>
 
-                    <div className="mt-8 flex flex-col items-center gap-6 sm:flex-row sm:items-start">
+                    <div className="mt-10 flex flex-col items-center gap-8 sm:flex-row sm:items-end">
                         {/* Logo */}
                         {club.logo && (
-                            <img
-                                src={club.logo}
-                                alt={club.name}
-                                className="h-32 w-32 rounded-xl object-cover ring-4 ring-white/10"
-                            />
+                            <div className="relative h-40 w-40 overflow-hidden rounded-3xl bg-white shadow-2xl shadow-charcoal/5 ring-1 ring-charcoal/5">
+                                <img
+                                    src={club.logo}
+                                    alt={club.name}
+                                    className="h-full w-full object-cover transition-transform duration-500 hover:scale-110"
+                                />
+                            </div>
                         )}
 
                         {/* Info */}
                         <div className="flex-1 text-center sm:text-left">
-                            <h1 className="text-4xl font-bold text-white sm:text-5xl">{club.name}</h1>
+                            <h1 className="text-4xl font-bold tracking-tight text-charcoal sm:text-6xl">{club.name}</h1>
                             {club.location && (
-                                <div className="mt-3 flex items-center justify-center gap-2 text-gray-400 sm:justify-start">
-                                    <MapPin className="h-5 w-5 text-orange-400" />
-                                    <span className="text-lg">{club.location}</span>
+                                <div className="mt-4 flex items-center justify-center gap-2 text-charcoal/50 sm:justify-start">
+                                    <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-warm-beige/50">
+                                        <MapPin className="h-4 w-4 text-primary" />
+                                    </div>
+                                    <span className="text-xl font-medium">{club.location}</span>
                                 </div>
                             )}
                         </div>
@@ -55,39 +60,46 @@ export default async function ClubDetailPage({ params }: { params: { slug: strin
             </section>
 
             {/* Content */}
-            <section className="px-6 py-16">
-                <div className="mx-auto max-w-5xl space-y-8">
+            <section className="px-6 py-16 md:py-24">
+                <div className="mx-auto max-w-5xl space-y-12">
                     {/* Description */}
-                    <div className="rounded-xl border border-white/10 bg-white/5 p-8 backdrop-blur-sm">
-                        <h2 className="text-2xl font-bold text-white">About</h2>
-                        <p className="mt-4 whitespace-pre-wrap text-lg leading-relaxed text-gray-300">
+                    <div className="rounded-3xl border border-charcoal/10 bg-white p-8 shadow-2xl shadow-charcoal/5 md:p-12">
+                        <div className="mb-6 flex items-center gap-3">
+                            <div className="h-1.5 w-8 rounded-full bg-primary" />
+                            <h2 className="text-sm font-bold uppercase tracking-widest text-charcoal/40">About the Club</h2>
+                        </div>
+                        <p className="whitespace-pre-wrap text-xl leading-relaxed text-charcoal/80">
                             {club.description}
                         </p>
                     </div>
 
                     {/* Contact & Social */}
-                    <div className="grid gap-8 sm:grid-cols-2">
+                    <div className="grid gap-12 sm:grid-cols-2">
                         {/* Contact Info */}
                         {(club.email || club.phone || club.website) && (
-                            <div className="rounded-xl border border-white/10 bg-white/5 p-8 backdrop-blur-sm">
-                                <h2 className="text-2xl font-bold text-white">Contact</h2>
-                                <div className="mt-4 space-y-3">
+                            <div className="rounded-3xl border border-charcoal/10 bg-white p-8 shadow-2xl shadow-charcoal/5">
+                                <h2 className="mb-6 text-xl font-bold tracking-tight text-charcoal">Get in Touch</h2>
+                                <div className="space-y-4">
                                     {club.email && (
                                         <a
                                             href={`mailto:${club.email}`}
-                                            className="flex items-center gap-3 text-gray-300 transition-colors hover:text-orange-400"
+                                            className="group flex items-center gap-4 text-charcoal/70 transition-colors hover:text-primary"
                                         >
-                                            <Mail className="h-5 w-5 text-orange-400" />
-                                            {club.email}
+                                            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-warm-beige/50 group-hover:bg-primary/10 transition-colors">
+                                                <Mail className="h-5 w-5 text-primary" />
+                                            </div>
+                                            <span className="font-medium">{club.email}</span>
                                         </a>
                                     )}
                                     {club.phone && (
                                         <a
                                             href={`tel:${club.phone}`}
-                                            className="flex items-center gap-3 text-gray-300 transition-colors hover:text-orange-400"
+                                            className="group flex items-center gap-4 text-charcoal/70 transition-colors hover:text-primary"
                                         >
-                                            <Phone className="h-5 w-5 text-orange-400" />
-                                            {club.phone}
+                                            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-warm-beige/50 group-hover:bg-primary/10 transition-colors">
+                                                <Phone className="h-5 w-5 text-primary" />
+                                            </div>
+                                            <span className="font-medium">{club.phone}</span>
                                         </a>
                                     )}
                                     {club.website && (
@@ -95,10 +107,12 @@ export default async function ClubDetailPage({ params }: { params: { slug: strin
                                             href={club.website}
                                             target="_blank"
                                             rel="noopener noreferrer"
-                                            className="flex items-center gap-3 text-gray-300 transition-colors hover:text-orange-400"
+                                            className="group flex items-center gap-4 text-charcoal/70 transition-colors hover:text-primary"
                                         >
-                                            <Globe className="h-5 w-5 text-orange-400" />
-                                            Visit Website
+                                            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-warm-beige/50 group-hover:bg-primary/10 transition-colors">
+                                                <Globe className="h-5 w-5 text-primary" />
+                                            </div>
+                                            <span className="font-medium text-primary underline underline-offset-4">Visit Official Website</span>
                                         </a>
                                     )}
                                 </div>
@@ -107,18 +121,20 @@ export default async function ClubDetailPage({ params }: { params: { slug: strin
 
                         {/* Social Media */}
                         {(club.instagram || club.facebook || club.twitter) && (
-                            <div className="rounded-xl border border-white/10 bg-white/5 p-8 backdrop-blur-sm">
-                                <h2 className="text-2xl font-bold text-white">Social Media</h2>
-                                <div className="mt-4 space-y-3">
+                            <div className="rounded-3xl border border-charcoal/10 bg-white p-8 shadow-2xl shadow-charcoal/5">
+                                <h2 className="mb-6 text-xl font-bold tracking-tight text-charcoal">Social Presence</h2>
+                                <div className="space-y-4">
                                     {club.instagram && (
                                         <a
                                             href={club.instagram.startsWith('http') ? club.instagram : `https://instagram.com/${club.instagram.replace('@', '')}`}
                                             target="_blank"
                                             rel="noopener noreferrer"
-                                            className="flex items-center gap-3 text-gray-300 transition-colors hover:text-orange-400"
+                                            className="group flex items-center gap-4 text-charcoal/70 transition-colors hover:text-primary"
                                         >
-                                            <Instagram className="h-5 w-5 text-orange-400" />
-                                            Instagram
+                                            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-warm-beige/50 group-hover:bg-primary/10 transition-colors">
+                                                <Instagram className="h-5 w-5 text-primary" />
+                                            </div>
+                                            <span className="font-medium">Instagram</span>
                                         </a>
                                     )}
                                     {club.facebook && (
@@ -126,10 +142,12 @@ export default async function ClubDetailPage({ params }: { params: { slug: strin
                                             href={club.facebook.startsWith('http') ? club.facebook : `https://facebook.com/${club.facebook}`}
                                             target="_blank"
                                             rel="noopener noreferrer"
-                                            className="flex items-center gap-3 text-gray-300 transition-colors hover:text-orange-400"
+                                            className="group flex items-center gap-4 text-charcoal/70 transition-colors hover:text-primary"
                                         >
-                                            <Facebook className="h-5 w-5 text-orange-400" />
-                                            Facebook
+                                            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-warm-beige/50 group-hover:bg-primary/10 transition-colors">
+                                                <Facebook className="h-5 w-5 text-primary" />
+                                            </div>
+                                            <span className="font-medium">Facebook</span>
                                         </a>
                                     )}
                                     {club.twitter && (
@@ -137,10 +155,12 @@ export default async function ClubDetailPage({ params }: { params: { slug: strin
                                             href={club.twitter.startsWith('http') ? club.twitter : `https://twitter.com/${club.twitter.replace('@', '')}`}
                                             target="_blank"
                                             rel="noopener noreferrer"
-                                            className="flex items-center gap-3 text-gray-300 transition-colors hover:text-orange-400"
+                                            className="group flex items-center gap-4 text-charcoal/70 transition-colors hover:text-primary"
                                         >
-                                            <Twitter className="h-5 w-5 text-orange-400" />
-                                            Twitter
+                                            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-warm-beige/50 group-hover:bg-primary/10 transition-colors">
+                                                <Twitter className="h-5 w-5 text-primary" />
+                                            </div>
+                                            <span className="font-medium">X (formerly Twitter)</span>
                                         </a>
                                     )}
                                 </div>
@@ -149,22 +169,34 @@ export default async function ClubDetailPage({ params }: { params: { slug: strin
                     </div>
 
                     {/* Join CTA */}
-                    <div className="rounded-xl border border-orange-500/20 bg-gradient-to-r from-orange-500/10 to-red-500/10 p-8 text-center backdrop-blur-sm">
-                        <h2 className="text-2xl font-bold text-white">Interested in Joining?</h2>
-                        <p className="mt-2 text-gray-300">
-                            Reach out to {club.name} using the contact information above!
-                        </p>
-                        {club.website && (
-                            <a
-                                href={club.website}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="mt-6 inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-orange-500 to-red-500 px-8 py-3 font-semibold text-white transition-all hover:from-orange-600 hover:to-red-600 hover:shadow-lg hover:shadow-orange-500/50"
-                            >
-                                Visit Website
-                                <Globe className="h-5 w-5" />
-                            </a>
-                        )}
+                    <div className="relative overflow-hidden rounded-[2.5rem] bg-charcoal p-12 text-center shadow-2xl">
+                        <div className="absolute inset-0 bg-grid-white opacity-[0.03]" />
+                        <div className="relative z-10">
+                            <h2 className="text-3xl font-bold tracking-tight text-white md:text-4xl">Interested in joining {club.name}?</h2>
+                            <p className="mx-auto mt-4 max-w-lg text-white/60">
+                                Connect with the community and start your journey with one of the most active clubs.
+                            </p>
+                            <div className="mt-10 flex flex-wrap items-center justify-center gap-6">
+                                {club.website && (
+                                    <a
+                                        href={club.website}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="inline-flex items-center gap-2 rounded-full bg-white px-8 py-4 font-bold text-charcoal transition-all hover:pr-10 active:scale-95"
+                                    >
+                                        Visit Website
+                                        <Globe className="h-5 w-5" />
+                                    </a>
+                                )}
+                                <a
+                                    href={`mailto:${club.email}`}
+                                    className="inline-flex items-center gap-2 rounded-full border border-white/20 px-8 py-4 font-bold text-white transition-colors hover:bg-white/5"
+                                >
+                                    Email Club
+                                    <Mail className="h-5 w-5" />
+                                </a>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </section>
