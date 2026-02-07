@@ -11,18 +11,16 @@ export default async function ExpertsPage() {
     });
 
     return (
-        <div className="min-h-screen bg-brand-background">
+        <div className="min-h-screen bg-warm-beige/30 text-charcoal">
             {/* Hero Section */}
-            <section className="relative overflow-hidden border-b border-white/10 bg-gradient-to-br from-primary/10 via-transparent to-accent/5 px-6 py-20">
-                <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_50%,rgba(15,118,110,0.15),transparent_50%)]" />
-                <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_50%,rgba(249,115,22,0.1),transparent_50%)]" />
-
-                <div className="relative mx-auto max-w-7xl">
+            <section className="relative overflow-hidden border-b border-charcoal/10 bg-white pb-16 pt-12 md:pb-24 md:pt-20">
+                <div className="absolute inset-0 -z-10 bg-grid-light opacity-60" />
+                <div className="relative mx-auto max-w-7xl px-6">
                     <div className="text-center">
-                        <h1 className="font-heading text-5xl font-bold text-white sm:text-6xl lg:text-7xl">
-                            Meet Our <span className="text-gradient-brand">Experts</span>
+                        <h1 className="text-5xl font-bold tracking-tight text-charcoal sm:text-7xl lg:text-8xl">
+                            Meet Our <span className="font-handwriting text-primary">Experts</span>
                         </h1>
-                        <p className="mx-auto mt-6 max-w-2xl text-xl text-text-muted">
+                        <p className="mx-auto mt-6 max-w-2xl text-xl text-charcoal/60">
                             Connect with certified coaches, nutritionists, and sports professionals who can help you achieve your fitness goals.
                         </p>
                     </div>
@@ -30,45 +28,45 @@ export default async function ExpertsPage() {
             </section>
 
             {/* Experts Grid */}
-            <section className="px-6 py-16">
+            <section className="px-6 py-16 md:py-24">
                 <div className="mx-auto max-w-7xl">
                     {experts.length === 0 ? (
-                        <div className="card-glass p-12 text-center">
-                            <Award className="mx-auto h-16 w-16 text-text-muted" />
-                            <h3 className="mt-4 font-heading text-2xl font-semibold text-white">No experts yet</h3>
-                            <p className="mt-2 text-text-muted">Check back soon for fitness professionals!</p>
+                        <div className="rounded-[2rem] border border-charcoal/10 bg-white p-16 text-center shadow-2xl shadow-charcoal/5">
+                            <Award className="mx-auto h-16 w-16 text-charcoal/20" />
+                            <h3 className="mt-6 text-2xl font-bold text-charcoal">No experts yet</h3>
+                            <p className="mt-2 text-charcoal/50">Check back soon for fitness professionals!</p>
                         </div>
                     ) : (
                         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
                             {experts.map((expert) => (
                                 <div
                                     key={expert.id}
-                                    className="group card-glass overflow-hidden transition-all hover:scale-[1.02] hover:shadow-card-hover"
+                                    className="group relative flex flex-col overflow-hidden rounded-[2.5rem] border border-charcoal/10 bg-white shadow-2xl shadow-charcoal/5 transition-all hover:shadow-charcoal/10 hover:-translate-y-1"
                                 >
                                     {/* Expert Image */}
                                     {expert.image && (
-                                        <div className="relative aspect-square overflow-hidden">
+                                        <div className="relative aspect-square overflow-hidden bg-warm-beige/20">
                                             <Image
                                                 src={expert.image}
                                                 alt={expert.name}
                                                 fill
-                                                className="object-cover transition-transform duration-300 group-hover:scale-110"
+                                                className="object-cover transition-transform duration-500 group-hover:scale-110"
                                                 sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                                             />
-                                            <div className="absolute inset-0 bg-gradient-to-t from-brand-surface via-transparent to-transparent opacity-60" />
+                                            <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent opacity-0 transition-opacity group-hover:opacity-100" />
                                         </div>
                                     )}
 
-                                    <div className="p-6">
+                                    <div className="flex flex-1 flex-col p-8">
                                         {/* Name & Title */}
-                                        <h3 className="font-heading text-2xl font-bold text-white group-hover:text-primary-300">
+                                        <h3 className="text-2xl font-bold text-charcoal transition-colors group-hover:text-primary">
                                             {expert.name}
                                         </h3>
-                                        <p className="mt-1 text-sm font-medium text-accent">{expert.title}</p>
+                                        <p className="mt-2 text-sm font-bold uppercase tracking-widest text-accent">{expert.title}</p>
 
                                         {/* Experience */}
                                         {expert.experience && (
-                                            <div className="mt-3 inline-flex items-center gap-2 rounded-lg bg-primary/10 px-3 py-1 text-sm font-medium text-primary-300">
+                                            <div className="mt-4 inline-flex w-fit items-center gap-2 rounded-xl bg-primary/10 px-4 py-2 text-sm font-bold text-primary">
                                                 <Award className="h-4 w-4" />
                                                 {expert.experience} experience
                                             </div>
@@ -76,96 +74,98 @@ export default async function ExpertsPage() {
 
                                         {/* Bio */}
                                         {expert.bio && (
-                                            <p className="mt-4 line-clamp-3 text-sm text-text-muted">
+                                            <p className="mt-6 line-clamp-3 text-sm leading-relaxed text-charcoal/60">
                                                 {expert.bio}
                                             </p>
                                         )}
 
                                         {/* Specialties */}
                                         {expert.specialties && expert.specialties.length > 0 && (
-                                            <div className="mt-4 flex flex-wrap gap-2">
+                                            <div className="mt-6 flex flex-wrap gap-2">
                                                 {expert.specialties.slice(0, 3).map((specialty, idx) => (
                                                     <span
                                                         key={idx}
-                                                        className="rounded-lg border border-white/10 bg-white/5 px-2 py-1 text-xs font-medium text-white"
+                                                        className="rounded-full border border-charcoal/5 bg-warm-beige/30 px-3 py-1 text-xs font-bold text-charcoal/60"
                                                     >
                                                         {specialty}
                                                     </span>
                                                 ))}
                                                 {expert.specialties.length > 3 && (
-                                                    <span className="rounded-lg border border-white/10 bg-white/5 px-2 py-1 text-xs font-medium text-text-muted">
+                                                    <span className="rounded-full border border-charcoal/5 bg-warm-beige/30 px-3 py-1 text-xs font-bold text-charcoal/30">
                                                         +{expert.specialties.length - 3} more
                                                     </span>
                                                 )}
                                             </div>
                                         )}
 
-                                        {/* Contact & Social */}
-                                        <div className="mt-6 space-y-3 border-t border-white/10 pt-4">
-                                            {/* Email & Phone */}
-                                            <div className="space-y-2">
-                                                {expert.email && (
-                                                    <a
-                                                        href={`mailto:${expert.email}`}
-                                                        className="flex items-center gap-2 text-sm text-text-muted transition-colors hover:text-primary-300"
-                                                    >
-                                                        <Mail className="h-4 w-4" />
-                                                        {expert.email}
-                                                    </a>
-                                                )}
-                                                {expert.phone && (
-                                                    <a
-                                                        href={`tel:${expert.phone}`}
-                                                        className="flex items-center gap-2 text-sm text-text-muted transition-colors hover:text-primary-300"
-                                                    >
-                                                        <Phone className="h-4 w-4" />
-                                                        {expert.phone}
-                                                    </a>
-                                                )}
-                                            </div>
+                                        <div className="mt-auto pt-8">
+                                            {/* Contact & Social */}
+                                            <div className="space-y-4 border-t border-charcoal/5 pt-6">
+                                                {/* Email & Phone */}
+                                                <div className="space-y-3">
+                                                    {expert.email && (
+                                                        <a
+                                                            href={`mailto:${expert.email}`}
+                                                            className="flex items-center gap-3 text-sm font-medium text-charcoal/60 transition-colors hover:text-primary"
+                                                        >
+                                                            <Mail className="h-4 w-4 text-primary/40" />
+                                                            {expert.email}
+                                                        </a>
+                                                    )}
+                                                    {expert.phone && (
+                                                        <a
+                                                            href={`tel:${expert.phone}`}
+                                                            className="flex items-center gap-3 text-sm font-medium text-charcoal/60 transition-colors hover:text-primary"
+                                                        >
+                                                            <Phone className="h-4 w-4 text-primary/40" />
+                                                            {expert.phone}
+                                                        </a>
+                                                    )}
+                                                </div>
 
-                                            {/* Social Links */}
-                                            <div className="flex gap-2">
-                                                {expert.instagram && (
-                                                    <a
-                                                        href={expert.instagram}
-                                                        target="_blank"
-                                                        rel="noopener noreferrer"
-                                                        className="rounded-lg bg-white/5 p-2 text-text-muted transition-colors hover:bg-primary/20 hover:text-primary-300"
-                                                    >
-                                                        <Instagram className="h-4 w-4" />
-                                                    </a>
-                                                )}
-                                                {expert.facebook && (
-                                                    <a
-                                                        href={expert.facebook}
-                                                        target="_blank"
-                                                        rel="noopener noreferrer"
-                                                        className="rounded-lg bg-white/5 p-2 text-text-muted transition-colors hover:bg-primary/20 hover:text-primary-300"
-                                                    >
-                                                        <Facebook className="h-4 w-4" />
-                                                    </a>
-                                                )}
-                                                {expert.twitter && (
-                                                    <a
-                                                        href={expert.twitter}
-                                                        target="_blank"
-                                                        rel="noopener noreferrer"
-                                                        className="rounded-lg bg-white/5 p-2 text-text-muted transition-colors hover:bg-primary/20 hover:text-primary-300"
-                                                    >
-                                                        <Twitter className="h-4 w-4" />
-                                                    </a>
-                                                )}
-                                                {expert.linkedin && (
-                                                    <a
-                                                        href={expert.linkedin}
-                                                        target="_blank"
-                                                        rel="noopener noreferrer"
-                                                        className="rounded-lg bg-white/5 p-2 text-text-muted transition-colors hover:bg-primary/20 hover:text-primary-300"
-                                                    >
-                                                        <Linkedin className="h-4 w-4" />
-                                                    </a>
-                                                )}
+                                                {/* Social Links */}
+                                                <div className="flex gap-3">
+                                                    {expert.instagram && (
+                                                        <a
+                                                            href={expert.instagram}
+                                                            target="_blank"
+                                                            rel="noopener noreferrer"
+                                                            className="flex h-10 w-10 items-center justify-center rounded-xl bg-warm-beige/50 text-charcoal transition-all hover:bg-primary-500 hover:text-white"
+                                                        >
+                                                            <Instagram className="h-4 w-4" />
+                                                        </a>
+                                                    )}
+                                                    {expert.facebook && (
+                                                        <a
+                                                            href={expert.facebook}
+                                                            target="_blank"
+                                                            rel="noopener noreferrer"
+                                                            className="flex h-10 w-10 items-center justify-center rounded-xl bg-warm-beige/50 text-charcoal transition-all hover:bg-primary-500 hover:text-white"
+                                                        >
+                                                            <Facebook className="h-4 w-4" />
+                                                        </a>
+                                                    )}
+                                                    {expert.twitter && (
+                                                        <a
+                                                            href={expert.twitter}
+                                                            target="_blank"
+                                                            rel="noopener noreferrer"
+                                                            className="flex h-10 w-10 items-center justify-center rounded-xl bg-warm-beige/50 text-charcoal transition-all hover:bg-primary-500 hover:text-white"
+                                                        >
+                                                            <Twitter className="h-4 w-4" />
+                                                        </a>
+                                                    )}
+                                                    {expert.linkedin && (
+                                                        <a
+                                                            href={expert.linkedin}
+                                                            target="_blank"
+                                                            rel="noopener noreferrer"
+                                                            className="flex h-10 w-10 items-center justify-center rounded-xl bg-warm-beige/50 text-charcoal transition-all hover:bg-primary-500 hover:text-white"
+                                                        >
+                                                            <Linkedin className="h-4 w-4" />
+                                                        </a>
+                                                    )}
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
@@ -177,16 +177,21 @@ export default async function ExpertsPage() {
             </section>
 
             {/* CTA Section */}
-            <section className="border-t border-white/10 px-6 py-16">
-                <div className="mx-auto max-w-4xl text-center">
-                    <h2 className="font-heading text-3xl font-bold text-white sm:text-4xl">
+            <section className="px-6 py-20 md:py-32">
+                <div className="mx-auto max-w-5xl rounded-[3rem] bg-charcoal p-12 text-center shadow-2xl md:p-24">
+                    <div className="flex justify-center mb-8">
+                        <div className="flex h-20 w-20 items-center justify-center rounded-[2rem] bg-white shadow-2xl">
+                            <Award className="h-10 w-10 text-primary" />
+                        </div>
+                    </div>
+                    <h2 className="text-3xl font-bold tracking-tight text-white md:text-5xl">
                         Are You a Fitness Professional?
                     </h2>
-                    <p className="mt-4 text-lg text-text-muted">
-                        Join our network of experts and help athletes achieve their goals.
+                    <p className="mx-auto mt-6 max-w-xl text-lg text-white/60">
+                        Join our network of elite experts and help athletes elevate their performance to the next level.
                     </p>
-                    <Link href="/admin/experts/new" className="btn-primary mt-8 inline-block">
-                        Apply to Join
+                    <Link href="/admin/experts/new" className="mt-12 inline-flex items-center gap-3 rounded-full bg-white px-10 py-5 font-bold text-charcoal transition-all hover:bg-warm-beige active:scale-95">
+                        Apply to Join the Cult
                     </Link>
                 </div>
             </section>
