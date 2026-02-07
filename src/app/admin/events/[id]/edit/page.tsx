@@ -9,6 +9,23 @@ import { Loader2, Save } from 'lucide-react';
 import { SPORT_OPTIONS, getEventTypesForSport, DIFFICULTY_OPTIONS, RACE_MOOD_OPTIONS } from '@/lib/events-constants';
 import type { Sport } from '@prisma/client';
 
+const CURRENCY_OPTIONS = [
+  { value: 'INR', label: 'INR (₹)', symbol: '₹' },
+  { value: 'USD', label: 'USD ($)', symbol: '$' },
+  { value: 'EUR', label: 'EUR (€)', symbol: '€' },
+  { value: 'GBP', label: 'GBP (£)', symbol: '£' },
+];
+
+const getCurrencySymbol = (currency: string) => {
+  const symbols: Record<string, string> = {
+    INR: '₹',
+    USD: '$',
+    EUR: '€',
+    GBP: '£',
+  };
+  return symbols[currency] || currency;
+};
+
 export default function EditEventPage({ params }: { params: { id: string } }) {
   const router = useRouter();
   const [loading, setLoading] = useState(false);
@@ -113,11 +130,11 @@ export default function EditEventPage({ params }: { params: { id: string } }) {
       const registrationTypes =
         formData.eventTypeNames.length > 0
           ? formData.eventTypeNames.map((name) => ({
-              name,
-              price,
-              distanceKm: null,
-              capacity: null,
-            }))
+            name,
+            price,
+            distanceKm: null,
+            capacity: null,
+          }))
           : [{ name: 'General', price, distanceKm: null, capacity: null }];
       const images = formData.image2 ? [formData.image2] : [];
       const tags = [formData.difficulty, formData.raceMood].filter(Boolean);
@@ -224,26 +241,41 @@ export default function EditEventPage({ params }: { params: { id: string } }) {
                     key={opt.value}
                     type="button"
                     onClick={() => toggleEventType(opt.label)}
-                    className={`rounded-full px-4 py-2 text-sm font-medium transition-all ${
-                      formData.eventTypeNames.includes(opt.label)
+                    className={`rounded-full px-4 py-2 text-sm font-medium transition-all ${formData.eventTypeNames.includes(opt.label)
                         ? 'bg-charcoal text-white'
                         : 'border border-charcoal/20 bg-white text-charcoal hover:bg-light-grey'
-                    }`}
+                      }`}
                   >
                     {opt.label}
                   </button>
                 ))}
               </div>
             </div>
-            <div>
-              <label className="mb-2 block text-sm font-medium text-charcoal">Default price (₹)</label>
-              <input
-                type="number"
-                min={0}
-                value={formData.defaultPrice}
-                onChange={(e) => setFormData({ ...formData, defaultPrice: e.target.value })}
-                className="admin-input w-full max-w-[140px] rounded-xl px-4 py-2.5"
-              />
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div>
+                <label className="mb-2 block text-sm font-medium text-charcoal">Default price ({getCurrencySymbol(formData.currency)})</label>
+                <input
+                  type="number"
+                  min={0}
+                  value={formData.defaultPrice}
+                  onChange={(e) => setFormData({ ...formData, defaultPrice: e.target.value })}
+                  className="admin-input w-full max-w-[140px] rounded-xl px-4 py-2.5"
+                />
+              </div>
+              <div>
+                <label className="mb-2 block text-sm font-medium text-charcoal">Currency</label>
+                <select
+                  value={formData.currency}
+                  onChange={(e) => setFormData({ ...formData, currency: e.target.value })}
+                  className="admin-input w-full rounded-xl px-4 py-2.5"
+                >
+                  {CURRENCY_OPTIONS.map((opt) => (
+                    <option key={opt.value} value={opt.value}>
+                      {opt.label}
+                    </option>
+                  ))}
+                </select>
+              </div>
             </div>
             <div className="grid gap-4 sm:grid-cols-2">
               <div>

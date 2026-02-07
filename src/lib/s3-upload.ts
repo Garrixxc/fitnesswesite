@@ -29,17 +29,16 @@ export interface UploadResult {
 
 /**
  * Validate image file
- * - Max size: 500KB
+ * - Max size: 2MB
  * - Formats: JPG, PNG, WEBP
- * - Min resolution: 300x300
  */
 export async function validateImage(file: File): Promise<ImageValidationResult> {
     try {
-        // Check file size (500KB = 512000 bytes)
-        if (file.size > 512000) {
+        // Check file size (2MB = 2097152 bytes)
+        if (file.size > 2097152) {
             return {
                 valid: false,
-                error: 'File size must be less than 500KB',
+                error: 'File size must be less than 2MB',
                 size: file.size,
             };
         }
@@ -58,18 +57,8 @@ export async function validateImage(file: File): Promise<ImageValidationResult> 
         const arrayBuffer = await file.arrayBuffer();
         const buffer = Buffer.from(arrayBuffer);
 
-        // Get image metadata
+        // Get image metadata for optimization
         const metadata = await sharp(buffer).metadata();
-
-        // Check minimum resolution
-        if (!metadata.width || !metadata.height || metadata.width < 300 || metadata.height < 300) {
-            return {
-                valid: false,
-                error: 'Image must be at least 300x300 pixels',
-                width: metadata.width,
-                height: metadata.height,
-            };
-        }
 
         return {
             valid: true,
