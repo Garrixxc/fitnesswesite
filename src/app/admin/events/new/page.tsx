@@ -184,8 +184,8 @@ export default function NewEventPage() {
                     type="button"
                     onClick={() => toggleEventType(opt.label)}
                     className={`rounded-full px-4 py-2 text-sm font-medium transition-all ${formData.eventTypeNames.includes(opt.label)
-                        ? 'bg-charcoal text-white'
-                        : 'border border-charcoal/20 bg-white text-charcoal hover:bg-light-grey'
+                      ? 'bg-charcoal text-white'
+                      : 'border border-charcoal/20 bg-white text-charcoal hover:bg-light-grey'
                       }`}
                   >
                     {opt.label}
@@ -200,6 +200,7 @@ export default function NewEventPage() {
                 <input
                   type="number"
                   min={0}
+                  step="0.01"
                   value={formData.defaultPrice}
                   onChange={(e) => setFormData({ ...formData, defaultPrice: e.target.value })}
                   className="admin-input w-full max-w-[140px] rounded-xl px-4 py-2.5"
