@@ -115,7 +115,7 @@ export async function uploadImageToS3(file: File, folder: string = 'uploads'): P
             Key: filename,
             Body: optimizedBuffer,
             ContentType: file.type,
-            ACL: 'public-read', // Make file publicly accessible
+            // ACL removed - using bucket policy for public access instead
         });
 
         await s3Client.send(command);
