@@ -190,7 +190,7 @@ export default async function ExpertsPage() {
                     <p className="mx-auto mt-6 max-w-xl text-lg text-white/60">
                         Join our network of elite experts and help athletes elevate their performance to the next level.
                     </p>
-                    <Link href="/admin/experts/new" className="mt-12 inline-flex items-center gap-3 rounded-full bg-white px-10 py-5 font-bold text-charcoal transition-all hover:bg-warm-beige active:scale-95">
+                    <Link href="/contact?type=expert" className="mt-12 inline-flex items-center gap-3 rounded-full bg-white px-10 py-5 font-bold text-charcoal transition-all hover:bg-warm-beige active:scale-95">
                         Apply to Join the Cult
                     </Link>
                 </div>

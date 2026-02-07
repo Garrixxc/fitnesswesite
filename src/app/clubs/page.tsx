@@ -1,7 +1,7 @@
 import { prisma } from '@/lib/prisma';
 import Image from 'next/image';
 import Link from 'next/link';
-import { Building2, MapPin, Globe, Mail, Phone, Instagram, Facebook, Twitter, Users } from 'lucide-react';
+import { Building2, MapPin, Globe, Mail, Phone, Instagram, Facebook, Twitter, Users, ArrowRight } from 'lucide-react';
 
 export const revalidate = 60;
 
@@ -11,18 +11,16 @@ export default async function ClubsPage() {
     });
 
     return (
-        <div className="min-h-screen bg-brand-background">
+        <div className="min-h-screen bg-warm-beige/30 text-charcoal">
             {/* Hero Section */}
-            <section className="relative overflow-hidden border-b border-white/10 bg-gradient-to-br from-primary/10 via-transparent to-accent/5 px-6 py-20">
-                <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_50%,rgba(15,118,110,0.15),transparent_50%)]" />
-                <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_50%,rgba(249,115,22,0.1),transparent_50%)]" />
-
-                <div className="relative mx-auto max-w-7xl">
+            <section className="relative overflow-hidden border-b border-charcoal/10 bg-white pb-16 pt-12 md:pb-24 md:pt-20">
+                <div className="absolute inset-0 -z-10 bg-grid-light opacity-60" />
+                <div className="relative mx-auto max-w-7xl px-6">
                     <div className="text-center">
-                        <h1 className="font-heading text-5xl font-bold text-white sm:text-6xl lg:text-7xl">
-                            Clubs & <span className="text-gradient-brand">Communities</span>
+                        <h1 className="text-5xl font-bold tracking-tight text-charcoal sm:text-7xl lg:text-8xl">
+                            Clubs & <span className="font-handwriting text-primary">Communities</span>
                         </h1>
-                        <p className="mx-auto mt-6 max-w-2xl text-xl text-text-muted">
+                        <p className="mx-auto mt-6 max-w-2xl text-xl text-charcoal/60">
                             Find your squad. Join local running, cycling, and fitness clubs across India.
                         </p>
                     </div>
@@ -30,13 +28,13 @@ export default async function ClubsPage() {
             </section>
 
             {/* Clubs Grid */}
-            <section className="px-6 py-16">
+            <section className="px-6 py-16 md:py-24">
                 <div className="mx-auto max-w-7xl">
                     {clubs.length === 0 ? (
-                        <div className="card-glass p-12 text-center">
-                            <Building2 className="mx-auto h-16 w-16 text-text-muted" />
-                            <h3 className="mt-4 font-heading text-2xl font-semibold text-white">No clubs yet</h3>
-                            <p className="mt-2 text-text-muted">Check back soon for local fitness clubs!</p>
+                        <div className="rounded-[2.5rem] border border-charcoal/10 bg-white p-16 text-center shadow-2xl shadow-charcoal/5">
+                            <Building2 className="mx-auto h-16 w-16 text-charcoal/20" />
+                            <h3 className="mt-6 text-2xl font-bold text-charcoal">No clubs yet</h3>
+                            <p className="mt-2 text-charcoal/50">Check back soon for local fitness clubs!</p>
                         </div>
                     ) : (
                         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
@@ -44,89 +42,84 @@ export default async function ClubsPage() {
                                 <Link
                                     key={club.id}
                                     href={`/clubs/${club.slug || club.id}`}
-                                    className="group card-glass overflow-hidden transition-all hover:scale-[1.02] hover:shadow-card-hover"
+                                    className="group flex flex-col overflow-hidden rounded-[2.5rem] border border-charcoal/10 bg-white shadow-2xl shadow-charcoal/5 transition-all hover:shadow-charcoal/10 hover:-translate-y-1"
                                 >
                                     {/* Club Logo/Image */}
                                     {club.logo && (
-                                        <div className="relative aspect-[16/9] overflow-hidden bg-brand-surface">
+                                        <div className="relative aspect-[16/9] overflow-hidden bg-warm-beige/20">
                                             <Image
                                                 src={club.logo}
                                                 alt={club.name}
                                                 fill
-                                                className="object-cover transition-transform duration-300 group-hover:scale-110"
+                                                className="object-cover transition-transform duration-500 group-hover:scale-110"
                                                 sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                                             />
-                                            <div className="absolute inset-0 bg-gradient-to-t from-brand-surface via-transparent to-transparent opacity-60" />
+                                            <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent opacity-0 transition-opacity group-hover:opacity-100" />
 
                                             {/* Location Badge */}
                                             {club.location && (
-                                                <div className="absolute bottom-4 left-4 flex items-center gap-2 rounded-lg border border-white/20 bg-black/60 px-3 py-1.5 text-sm font-medium text-white backdrop-blur-sm">
-                                                    <MapPin className="h-4 w-4 text-primary-300" />
+                                                <div className="absolute bottom-4 left-4 flex items-center gap-2 rounded-xl bg-charcoal/80 px-3 py-1.5 text-xs font-bold text-white backdrop-blur-md">
+                                                    <MapPin className="h-3.5 w-3.5 text-primary" />
                                                     {club.location}
                                                 </div>
                                             )}
                                         </div>
                                     )}
 
-                                    <div className="p-6">
+                                    <div className="flex flex-1 flex-col p-8">
                                         {/* Club Name */}
-                                        <h3 className="font-heading text-2xl font-bold text-white group-hover:text-primary-300 transition-colors">
+                                        <h3 className="text-2xl font-bold text-charcoal transition-colors group-hover:text-primary">
                                             {club.name}
                                         </h3>
 
                                         {/* Description */}
                                         {club.description && (
-                                            <p className="mt-3 line-clamp-3 text-sm text-text-muted">
+                                            <p className="mt-4 line-clamp-3 text-sm leading-relaxed text-charcoal/60">
                                                 {club.description}
                                             </p>
                                         )}
 
-                                        {/* Contact Info */}
-                                        <div className="mt-6 space-y-2 border-t border-white/10 pt-4">
-                                            {club.email && (
-                                                <div className="flex items-center gap-2 text-sm text-text-muted">
-                                                    <Mail className="h-4 w-4 text-primary-300" />
-                                                    {club.email}
-                                                </div>
-                                            )}
-                                            {club.phone && (
-                                                <div className="flex items-center gap-2 text-sm text-text-muted">
-                                                    <Phone className="h-4 w-4 text-primary-300" />
-                                                    {club.phone}
-                                                </div>
-                                            )}
-                                        </div>
+                                        <div className="mt-auto pt-8">
+                                            {/* Contact Info */}
+                                            <div className="space-y-3 border-t border-charcoal/5 pt-6">
+                                                {club.email && (
+                                                    <div className="flex items-center gap-3 text-sm font-medium text-charcoal/60">
+                                                        <Mail className="h-4 w-4 text-primary/40" />
+                                                        {club.email}
+                                                    </div>
+                                                )}
+                                                {club.phone && (
+                                                    <div className="flex items-center gap-3 text-sm font-medium text-charcoal/60">
+                                                        <Phone className="h-4 w-4 text-primary/40" />
+                                                        {club.phone}
+                                                    </div>
+                                                )}
+                                            </div>
 
-                                        {/* Social Links */}
-                                        <div className="mt-4 flex gap-2">
-                                            {club.website && (
-                                                <div className="rounded-lg bg-white/5 p-2 text-text-muted transition-colors group-hover:bg-primary/20 group-hover:text-primary-300">
-                                                    <Globe className="h-4 w-4" />
-                                                </div>
-                                            )}
-                                            {club.instagram && (
-                                                <div className="rounded-lg bg-white/5 p-2 text-text-muted transition-colors group-hover:bg-primary/20 group-hover:text-primary-300">
-                                                    <Instagram className="h-4 w-4" />
-                                                </div>
-                                            )}
-                                            {club.facebook && (
-                                                <div className="rounded-lg bg-white/5 p-2 text-text-muted transition-colors group-hover:bg-primary/20 group-hover:text-primary-300">
-                                                    <Facebook className="h-4 w-4" />
-                                                </div>
-                                            )}
-                                            {club.twitter && (
-                                                <div className="rounded-lg bg-white/5 p-2 text-text-muted transition-colors group-hover:bg-primary/20 group-hover:text-primary-300">
-                                                    <Twitter className="h-4 w-4" />
-                                                </div>
-                                            )}
-                                        </div>
+                                            {/* Social Links */}
+                                            <div className="mt-6 flex gap-3">
+                                                {club.website && (
+                                                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-warm-beige/50 text-charcoal transition-colors group-hover:bg-primary group-hover:text-white">
+                                                        <Globe className="h-4 w-4" />
+                                                    </div>
+                                                )}
+                                                {club.instagram && (
+                                                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-warm-beige/50 text-charcoal transition-colors group-hover:bg-primary group-hover:text-white">
+                                                        <Instagram className="h-4 w-4" />
+                                                    </div>
+                                                )}
+                                                {club.facebook && (
+                                                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-warm-beige/50 text-charcoal transition-colors group-hover:bg-primary group-hover:text-white">
+                                                        <Facebook className="h-4 w-4" />
+                                                    </div>
+                                                )}
+                                            </div>
 
-                                        {/* View Details Arrow */}
-                                        <div className="mt-4 flex items-center gap-2 text-sm font-semibold text-primary-300 opacity-0 transition-opacity group-hover:opacity-100">
-                                            View Details
-                                            <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                                            </svg>
+                                            {/* View Details Arrow */}
+                                            <div className="mt-6 flex items-center gap-2 text-sm font-bold text-primary opacity-0 transition-opacity group-hover:opacity-100">
+                                                View Community
+                                                <ArrowRight className="h-4 w-4" />
+                                            </div>
                                         </div>
                                     </div>
                                 </Link>
@@ -137,15 +130,20 @@ export default async function ClubsPage() {
             </section>
 
             {/* CTA Section */}
-            <section className="border-t border-white/10 px-6 py-16">
-                <div className="mx-auto max-w-4xl text-center">
-                    <h2 className="font-heading text-3xl font-bold text-white sm:text-4xl">
+            <section className="px-6 py-20 md:py-32">
+                <div className="mx-auto max-w-5xl rounded-[3rem] bg-charcoal p-12 text-center shadow-2xl md:p-24">
+                    <div className="flex justify-center mb-8">
+                        <div className="flex h-20 w-20 items-center justify-center rounded-[2rem] bg-white shadow-2xl">
+                            <Building2 className="h-10 w-10 text-primary" />
+                        </div>
+                    </div>
+                    <h2 className="text-3xl font-bold tracking-tight text-white md:text-5xl">
                         Want to List Your Club?
                     </h2>
-                    <p className="mt-4 text-lg text-text-muted">
-                        Grow your community by joining India's premier fitness platform.
+                    <p className="mx-auto mt-6 max-w-xl text-lg text-white/60">
+                        Grow your community by joining India's premier fitness platform and reach miles together.
                     </p>
-                    <Link href="/admin/clubs/new" className="btn-primary mt-8 inline-block">
+                    <Link href="/contact?type=club" className="mt-12 inline-flex items-center gap-3 rounded-full bg-white px-10 py-5 font-bold text-charcoal transition-all hover:bg-warm-beige active:scale-95">
                         Add Your Club
                     </Link>
                 </div>

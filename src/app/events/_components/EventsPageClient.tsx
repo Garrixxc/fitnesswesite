@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useCallback, useEffect } from 'react';
+import Link from 'next/link';
 import { EventCalendar } from './EventCalendar';
 import { EventFilters, defaultFilters, type EventFiltersState } from './EventFilters';
 import { EventsGrid } from './EventsGrid';
@@ -201,6 +202,26 @@ export function EventsPageClient() {
         </div>
 
         <EventsGrid events={cardEvents} loading={loading} />
+      </section>
+
+      {/* CTA Section */}
+      <section className="mt-32 px-6">
+        <div className="mx-auto max-w-5xl rounded-[3rem] bg-charcoal p-12 text-center shadow-2xl md:p-24">
+          <div className="flex justify-center mb-8">
+            <div className="flex h-20 w-20 items-center justify-center rounded-[2rem] bg-white shadow-2xl">
+              <CalendarIcon className="h-10 w-10 text-primary" />
+            </div>
+          </div>
+          <h2 className="text-3xl font-bold tracking-tight text-white md:text-5xl">
+            Organizing an Event?
+          </h2>
+          <p className="mx-auto mt-6 max-w-xl text-lg text-white/60">
+            Put your race on the map. Reach India's most active community of runners, cyclists, and fitness enthusiasts.
+          </p>
+          <Link href="/contact?type=event" className="mt-12 inline-flex items-center gap-3 rounded-full bg-white px-10 py-5 font-bold text-charcoal transition-all hover:bg-warm-beige active:scale-95">
+            List Your Event
+          </Link>
+        </div>
       </section>
     </div>
   );
