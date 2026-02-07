@@ -46,6 +46,12 @@ export async function Navbar() {
           >
             Clubs
           </Link>
+          <Link
+            href="/calculators"
+            className="text-sm font-medium text-charcoal/80 transition-colors hover:text-charcoal"
+          >
+            Calculators
+          </Link>
         </nav>
 
         <div className="hidden items-center gap-3 md:flex">

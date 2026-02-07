@@ -60,6 +60,13 @@ export function MobileMenu({ session, isAdmin, signOutAction }: MobileMenuProps)
               >
                 Clubs
               </Link>
+              <Link
+                href="/calculators"
+                className="rounded-lg px-4 py-3 text-sm font-medium text-charcoal/80 transition-colors hover:bg-light-grey hover:text-charcoal"
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                Calculators
+              </Link>
 
               <div className="border-t border-charcoal/10 pt-4">
                 {!session?.user ? (
