@@ -6,11 +6,16 @@ import Link from 'next/link';
 import { PaceCalculator } from '@/components/calculators/PaceCalculator';
 import { BMICalculator } from '@/components/calculators/BMICalculator';
 import { BMRCalculator } from '@/components/calculators/BMRCalculator';
+import { OneRepMaxCalculator } from '@/components/calculators/OneRepMaxCalculator';
+import { CalorieCalculator } from '@/components/calculators/CalorieCalculator';
+import { Dumbbell, Target } from 'lucide-react';
 
 const CALCULATORS = [
     { id: 'pace', title: 'Running Pace', icon: FastForward, description: 'Calculate your pace, time, or distance for any run.' },
     { id: 'bmi', title: 'Body Mass Index', icon: User, description: 'Determine your BMI category based on your height and weight.' },
     { id: 'bmr', title: 'Metabolic Rate (BMR)', icon: Flame, description: 'Estimate your daily calorie needs for maintenance or weight goals.' },
+    { id: '1rm', title: 'One Rep Max', icon: Dumbbell, description: 'Estimate your maximum lifting capacity based on reps.' },
+    { id: 'burn', title: 'Calorie Burn', icon: Target, description: 'Calculate calories burned during various sports activities.' },
 ];
 
 export default function CalculatorsPage() {
@@ -54,8 +59,8 @@ export default function CalculatorsPage() {
                                     key={calc.id}
                                     onClick={() => setActiveTab(calc.id)}
                                     className={`group flex flex-1 min-w-[200px] items-center gap-4 rounded-3xl border p-6 text-left transition-all ${isActive
-                                            ? 'border-primary bg-white shadow-xl shadow-primary/5 ring-1 ring-primary'
-                                            : 'border-charcoal/10 bg-white/50 hover:bg-white hover:border-charcoal/20'
+                                        ? 'border-primary bg-white shadow-xl shadow-primary/5 ring-1 ring-primary'
+                                        : 'border-charcoal/10 bg-white/50 hover:bg-white hover:border-charcoal/20'
                                         }`}
                                 >
                                     <div className={`flex h-12 w-12 items-center justify-center rounded-2xl transition-colors ${isActive ? 'bg-primary text-white' : 'bg-warm-beige/50 text-charcoal group-hover:bg-warm-beige'
@@ -86,6 +91,8 @@ export default function CalculatorsPage() {
                             {activeTab === 'pace' && <PaceCalculator />}
                             {activeTab === 'bmi' && <BMICalculator />}
                             {activeTab === 'bmr' && <BMRCalculator />}
+                            {activeTab === '1rm' && <OneRepMaxCalculator />}
+                            {activeTab === 'burn' && <CalorieCalculator />}
                         </div>
                     </div>
 

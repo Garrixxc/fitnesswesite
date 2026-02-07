@@ -14,23 +14,32 @@ export function PaceCalculator() {
     const [lastModified, setLastModified] = useState<'time' | 'distance' | 'pace'>('time');
 
     const calculate = () => {
-        const totalSeconds = (parseInt(hours || '0') * 3600) + (parseInt(minutes || '0') * 60) + parseInt(seconds || '0');
-        const dist = parseFloat(distance || '0');
-        const paceTotalSeconds = (parseInt(paceMinutes || '0') * 60) + parseInt(paceSeconds || '0');
+        const h = parseInt(hours || '0');
+        const m = parseInt(minutes || '0');
+        const s = parseInt(seconds || '0');
+        const totalSeconds = (h * 3600) + (m * 60) + s;
 
-        if (lastModified === 'pace' && dist > 0) {
-            // Calculate Time
-            const calculatedSeconds = paceTotalSeconds * dist;
-            setHours(Math.floor(calculatedSeconds / 3600).toString() || '');
-            setMinutes(Math.floor((calculatedSeconds % 3600) / 60).toString() || '');
-            setSeconds(Math.floor(calculatedSeconds % 60).toString() || '');
-        } else if (lastModified === 'time' && dist > 0) {
-            // Calculate Pace
+        const dist = parseFloat(distance || '0');
+
+        const pm = parseInt(paceMinutes || '0');
+        const ps = parseInt(paceSeconds || '0');
+        const paceTotalSeconds = (pm * 60) + ps;
+
+        // If we have Time and Distance, calculate Pace
+        if (totalSeconds > 0 && dist > 0 && (lastModified === 'time' || lastModified === 'distance')) {
             const pacePerUnit = totalSeconds / dist;
             setPaceMinutes(Math.floor(pacePerUnit / 60).toString());
             setPaceSeconds(Math.floor(pacePerUnit % 60).toString().padStart(2, '0'));
-        } else if (lastModified === 'distance' && paceTotalSeconds > 0) {
-            // Calculate Distance
+        }
+        // If we have Pace and Distance, calculate Time
+        else if (paceTotalSeconds > 0 && dist > 0 && lastModified === 'pace') {
+            const calculatedTotalSeconds = paceTotalSeconds * dist;
+            setHours(Math.floor(calculatedTotalSeconds / 3600).toString() || '');
+            setMinutes(Math.floor((calculatedTotalSeconds % 3600) / 60).toString() || '');
+            setSeconds(Math.floor(calculatedTotalSeconds % 60).toString() || '');
+        }
+        // If we have Time and Pace, calculate Distance
+        else if (totalSeconds > 0 && paceTotalSeconds > 0 && (lastModified === 'time' || lastModified === 'pace')) {
             const calculatedDist = totalSeconds / paceTotalSeconds;
             setDistance(calculatedDist.toFixed(2));
         }
