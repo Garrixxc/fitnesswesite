@@ -71,7 +71,7 @@ export default function AboutPage() {
                             </p>
 
                             <p>
-                                The founder wanted a single place where runners, cyclists, triathletes, and everyday fitness lovers can discover events, experts, and inspiration — all in one beautiful, simple platform.
+                                The founder wanted a single place where runners, cyclists, triathletes, and everyday fitness lovers can discover events, experts, and inspiration, all in one beautiful, simple platform.
                             </p>
 
                             <p>
@@ -87,7 +87,7 @@ export default function AboutPage() {
                             </p>
 
                             <p>
-                                Whether you're training for your first 5K or your tenth Ironman, AthleteCult is here to fuel your journey — every step, every pedal, every stroke of the way.
+                                Whether you're training for your first 5K or your tenth Ironman, AthleteCult is here to fuel your journey. Every step, every pedal, every stroke of the way.
                             </p>
                         </div>
                     </motion.div>
@@ -253,7 +253,7 @@ export default function AboutPage() {
                                     <span className="font-handwriting text-4xl text-[#4CC7B0] md:text-5xl">
                                         {value.highlight}
                                     </span>{' '}
-                                    <span className="text-charcoal/40">—</span>{' '}
+                                    <span className="text-charcoal/40">·</span>{' '}
                                     <span className="text-2xl font-normal text-charcoal/70 md:text-3xl">
                                         {value.description}
                                     </span>
@@ -276,7 +276,7 @@ export default function AboutPage() {
                     >
                         <div className="flex-shrink-0">
                             <DotLottieReact
-                                src="/animations/about.lottie"
+                                src="/animations/fistbump.lottie"
                                 loop
                                 autoplay
                                 className="h-48 w-48 md:h-60 md:w-60"
@@ -284,7 +284,7 @@ export default function AboutPage() {
                         </div>
                         <div>
                             <p className="text-3xl font-bold leading-tight text-charcoal md:text-4xl lg:text-5xl">
-                                Made for athletes who show up —{' '}
+                                Made for athletes who show up,{' '}
                                 <span className="font-handwriting text-[#4CC7B0]">
                                     every single day.
                                 </span>
@@ -309,7 +309,7 @@ export default function AboutPage() {
                             <h3 className="text-xl font-bold text-charcoal">A Note from the Founder</h3>
                         </div>
                         <p className="text-lg leading-relaxed text-charcoal/80 md:text-xl">
-                            "AthleteCult was created to bring all athletes — beginners to elite — onto one clean, beautiful platform where passion meets purpose. Every feature, every design choice, every line of code is built with one question in mind: Does this help athletes move forward?"
+                            "AthleteCult was created to bring all athletes, from beginners to elite, onto one clean, beautiful platform where passion meets purpose. Every feature, every design choice, every line of code is built with one question in mind: Does this help athletes move forward?"
                         </p>
                     </motion.div>
                 </div>
