@@ -6,16 +6,16 @@ import Link from 'next/link';
 import { PaceCalculator } from '@/components/calculators/PaceCalculator';
 import { BMICalculator } from '@/components/calculators/BMICalculator';
 import { BMRCalculator } from '@/components/calculators/BMRCalculator';
-import { OneRepMaxCalculator } from '@/components/calculators/OneRepMaxCalculator';
-import { CalorieCalculator } from '@/components/calculators/CalorieCalculator';
-import { Dumbbell, Target } from 'lucide-react';
+import { MacroCalculator } from '@/components/calculators/MacroCalculator';
+import { HeartRateCalculator } from '@/components/calculators/HeartRateCalculator';
+import { Utensils, Heart } from 'lucide-react';
 
 const CALCULATORS = [
     { id: 'pace', title: 'Running Pace', icon: FastForward, description: 'Calculate your pace, time, or distance for any run.' },
     { id: 'bmi', title: 'Body Mass Index', icon: User, description: 'Determine your BMI category based on your height and weight.' },
     { id: 'bmr', title: 'Metabolic Rate (BMR)', icon: Flame, description: 'Estimate your daily calorie needs for maintenance or weight goals.' },
-    { id: '1rm', title: 'One Rep Max', icon: Dumbbell, description: 'Estimate your maximum lifting capacity based on reps.' },
-    { id: 'burn', title: 'Calorie Burn', icon: Target, description: 'Calculate calories burned during various sports activities.' },
+    { id: 'macros', title: 'Macro Calculator', icon: Utensils, description: 'Calculate your ideal protein, carb, and fat distribution.' },
+    { id: 'zones', title: 'Heart Rate Zones', icon: Heart, description: 'Identify your optimal training zones for better performance.' },
 ];
 
 export default function CalculatorsPage() {
@@ -91,8 +91,8 @@ export default function CalculatorsPage() {
                             {activeTab === 'pace' && <PaceCalculator />}
                             {activeTab === 'bmi' && <BMICalculator />}
                             {activeTab === 'bmr' && <BMRCalculator />}
-                            {activeTab === '1rm' && <OneRepMaxCalculator />}
-                            {activeTab === 'burn' && <CalorieCalculator />}
+                            {activeTab === 'macros' && <MacroCalculator />}
+                            {activeTab === 'zones' && <HeartRateCalculator />}
                         </div>
                     </div>
 
