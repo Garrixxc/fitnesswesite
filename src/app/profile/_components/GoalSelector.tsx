@@ -1,11 +1,11 @@
 'use client';
 
 const GOALS = [
-    { value: 'just-start', label: 'Just start', emoji: '🌱' },
-    { value: 'get-fitter', label: 'Get fitter', emoji: '💪' },
-    { value: 'race-fast', label: 'Race fast', emoji: '⚡' },
-    { value: 'explore-scenic', label: 'Explore scenic', emoji: '🏞️' },
-    { value: 'train-big-event', label: 'Train for a big event', emoji: '🎯' },
+    { value: 'just-start', label: 'Just start' },
+    { value: 'get-fitter', label: 'Get fitter' },
+    { value: 'race-fast', label: 'Race fast' },
+    { value: 'explore-scenic', label: 'Explore scenic' },
+    { value: 'train-big-event', label: 'Train for a big event' },
 ];
 
 interface GoalSelectorProps {
@@ -31,7 +31,6 @@ export function GoalSelector({ selected, onChange }: GoalSelectorProps) {
                             }
             `}
                     >
-                        <span className="text-lg">{goal.emoji}</span>
                         <span>{goal.label}</span>
                     </button>
                 );

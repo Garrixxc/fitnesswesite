@@ -4,14 +4,14 @@ import { useState } from 'react';
 import { Check } from 'lucide-react';
 
 const SPORTS = [
-    { value: 'RUNNING', label: 'Running', emoji: '🏃' },
-    { value: 'CYCLING', label: 'Cycling', emoji: '🚴' },
-    { value: 'SWIMMING', label: 'Swimming', emoji: '🏊' },
-    { value: 'TRIATHLON', label: 'Triathlon', emoji: '🏊🚴🏃' },
-    { value: 'TREK', label: 'Trek', emoji: '🥾' },
-    { value: 'GYM', label: 'Gym', emoji: '💪' },
-    { value: 'YOGA', label: 'Yoga', emoji: '🧘' },
-    { value: 'OTHER', label: 'Other', emoji: '⚡' },
+    { value: 'RUNNING', label: 'Running' },
+    { value: 'CYCLING', label: 'Cycling' },
+    { value: 'SWIMMING', label: 'Swimming' },
+    { value: 'TRIATHLON', label: 'Triathlon' },
+    { value: 'TREK', label: 'Trek' },
+    { value: 'GYM', label: 'Gym' },
+    { value: 'YOGA', label: 'Yoga' },
+    { value: 'OTHER', label: 'Other' },
 ];
 
 interface SportChipsProps {
@@ -45,7 +45,6 @@ export function SportChips({ selected, onChange }: SportChipsProps) {
                             }
             `}
                     >
-                        <span className="text-lg">{sport.emoji}</span>
                         <span>{sport.label}</span>
                         {isSelected && (
                             <Check className="h-4 w-4" />
