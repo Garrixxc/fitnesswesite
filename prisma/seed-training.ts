@@ -1,0 +1,338 @@
+import { PrismaClient, Sport, FitnessLevel, WorkoutType, WorkoutIntensity } from '@prisma/client';
+
+const prisma = new PrismaClient();
+
+async function seedTrainingPlans() {
+    console.log('🏃 Seeding training plans...');
+
+    // Delete existing to make truly idempotent
+    await prisma.trainingWorkout.deleteMany({});
+    await prisma.trainingWeek.deleteMany({});
+    await prisma.trainingPlan.deleteMany({});
+
+    // 1. 5K Beginner - 8 weeks
+    const fiveKBeginner = await prisma.trainingPlan.create({
+        data: {
+            title: '5K Beginner',
+            slug: '5k-beginner',
+            sport: Sport.RUN,
+            level: FitnessLevel.BEGINNER,
+            description: 'Perfect for first-time runners. Get from couch to 5K in 8 weeks with our structured plan.',
+            goal: 'Complete your first 5K race with confidence using walk-run intervals and gradual progression.',
+            durationWeeks: 8,
+            daysPerWeekMin: 3,
+            daysPerWeekMax: 4,
+            tags: ['Walk-Run', 'Beginner-Friendly', 'First Race'],
+            focusAreas: ['Walk-run intervals', 'Gradual progression', 'Rest day guidance', 'Nutrition tips'],
+            isPublished: true,
+        },
+    });
+
+    // Create weeks and workouts for 5K Beginner
+    for (let week = 1; week <= 8; week++) {
+        const weekData = await prisma.trainingWeek.create({
+            data: {
+                planId: fiveKBeginner.id,
+                weekNumber: week,
+                keySessions: week <= 2 ? ['Walk 2min, Run 1min'] : week <= 4 ? ['Walk 1min, Run 2min'] : ['Run 3-5min intervals'],
+                longRunMetric: `${Math.min(20 + week * 2, 30)} minutes`,
+                notes: week === 1 ? 'Start slow and focus on completing the time rather than speed.' : week === 8 ? 'Peak week! Trust your training.' : 'Gradually increasing run intervals.',
+            },
+        });
+
+        const workouts = [
+            { day: 1, type: WorkoutType.EASY, duration: `${15 + week * 2}min`, intensity: WorkoutIntensity.EASY, desc: 'Walk-run intervals. Warm up with 5min walk.' },
+            { day: 3, type: WorkoutType.EASY, duration: `${15 + week * 2}min`, intensity: WorkoutIntensity.EASY, desc: 'Walk-run intervals. Focus on consistent pace.' },
+            { day: 5, type: WorkoutType.LONG, duration: `${20 + week * 2}min`, intensity: WorkoutIntensity.EASY, desc: 'Long walk-run. Go at your own pace.' },
+        ];
+
+        await prisma.trainingWorkout.createMany({
+            data: workouts.map(w => ({
+                planId: fiveKBeginner.id,
+                weekId: weekData.id,
+                dayOfWeek: w.day,
+                workoutType: w.type,
+                durationOrDistance: w.duration,
+                intensity: w.intensity,
+                description: w.desc,
+            })),
+        });
+    }
+
+    // 2. 10K Intermediate - 10 weeks
+    const tenKIntermediate = await prisma.trainingPlan.create({
+        data: {
+            title: '10K Intermediate',
+            slug: '10k-intermediate',
+            sport: Sport.RUN,
+            level: FitnessLevel.INTERMEDIATE,
+            description: 'Build endurance and speed for your first or fastest 10K race.',
+            goal: 'Complete a 10K race with improved speed and endurance using tempo runs and interval training.',
+            durationWeeks: 10,
+            daysPerWeekMin: 4,
+            daysPerWeekMax: 5,
+            tags: ['Speed Work', '10K Training', 'Intervals'],
+            focusAreas: ['Tempo runs', 'Interval training', 'Long runs', 'Recovery protocols'],
+            isPublished: true,
+        },
+    });
+
+    for (let week = 1; week <= 10; week++) {
+        const weekData = await prisma.trainingWeek.create({
+            data: {
+                planId: tenKIntermediate.id,
+                weekNumber: week,
+                keySessions: week <= 3 ? ['Easy runs', 'Tempo 20min'] : week <= 7 ? ['Tempo 30min', 'Intervals 6x400m'] : ['Tempo 25min', 'Race pace'],
+                longRunMetric: `${6 + week}km`,
+                notes: week === 1 ? 'Build your aerobic base with easy running.' : week === 10 ? 'Taper week - trust your training!' : 'Balanced training with speed and endurance.',
+            },
+        });
+
+        const workouts = [
+            { day: 1, type: WorkoutType.EASY, duration: `${30 + week}min`, intensity: WorkoutIntensity.EASY, desc: 'Easy recovery run. Conversational pace.' },
+            { day: 2, type: week <= 5 ? WorkoutType.TEMPO : WorkoutType.INTERVAL, duration: week <= 5 ? `${20 + week * 2}min` : `6x400m`, intensity: WorkoutIntensity.MODERATE, desc: week <= 5 ? 'Tempo at comfortably hard pace.' : 'Fast intervals with 200m recovery jog.' },
+            { day: 4, type: WorkoutType.EASY, duration: `${35 + week}min`, intensity: WorkoutIntensity.EASY, desc: 'Easy midweek run.' },
+            { day: 6, type: WorkoutType.LONG, duration: `${6 + week}km`, intensity: WorkoutIntensity.EASY, desc: 'Long run at easy pace. Build endurance.' },
+        ];
+
+        await prisma.trainingWorkout.createMany({
+            data: workouts.map(w => ({
+                planId: tenKIntermediate.id,
+                weekId: weekData.id,
+                dayOfWeek: w.day,
+                workoutType: w.type,
+                durationOrDistance: w.duration,
+                intensity: w.intensity,
+                description: w.desc,
+            })),
+        });
+    }
+
+    // 3. Half Marathon - 12 weeks
+    const halfMarathon = await prisma.trainingPlan.create({
+        data: {
+            title: 'Half Marathon',
+            slug: 'half-marathon',
+            sport: Sport.RUN,
+            level: FitnessLevel.INTERMEDIATE,
+            description: 'Conquer 21.1K with confidence. Structured training for your half marathon goal.',
+            goal: 'Successfully complete a half marathon with progressive long runs and smart pacing strategy.',
+            durationWeeks: 12,
+            daysPerWeekMin: 4,
+            daysPerWeekMax: 6,
+            tags: ['Half Marathon', 'Endurance', 'Race Strategy'],
+            focusAreas: ['Progressive long runs', 'Speed work', 'Hill training', 'Race strategy'],
+            isPublished: true,
+        },
+    });
+
+    for (let week = 1; week <= 12; week++) {
+        const weekData = await prisma.trainingWeek.create({
+            data: {
+                planId: halfMarathon.id,
+                weekNumber: week,
+                keySessions: week <= 4 ? ['Easy runs', 'Tempo 30min'] : week <= 8 ? ['Long run', 'Tempo 40min', 'Hills'] : ['Long run', 'Race pace', 'Easy'],
+                longRunMetric: `${10 + week}km`,
+                notes: week === 1 ? 'Build your base with consistent easy running.' : week === 12 ? 'Race week! Taper and stay fresh.' : 'Progressive loading with variety.',
+            },
+        });
+
+        const workouts = [
+            { day: 1, type: WorkoutType.EASY, duration: `${40 + week * 2}min`, intensity: WorkoutIntensity.EASY, desc: 'Easy run to start the week.' },
+            { day: 2, type: week % 2 === 0 ? WorkoutType.TEMPO : WorkoutType.INTERVAL, duration: week % 2 === 0 ? `35min` : `5x1km`, intensity: WorkoutIntensity.MODERATE, desc: week % 2 === 0 ? 'Tempo at half marathon pace.' : '1km intervals at 10K pace with 2min recovery.' },
+            { day: 4, type: WorkoutType.EASY, duration: `45min`, intensity: WorkoutIntensity.EASY, desc: 'Recovery run.' },
+            { day: 5, type: week % 3 === 0 ? WorkoutType.CROSS_TRAIN : WorkoutType.EASY, duration: `30-40min`, intensity: WorkoutIntensity.EASY, desc: week % 3 === 0 ? 'Cross-training: cycling or swimming.' : 'Easy shake-out run.' },
+            { day: 0, type: WorkoutType.LONG, duration: `${10 + week}km`, intensity: WorkoutIntensity.EASY, desc: 'Long run at easy pace. Practice nutrition and hydration.' },
+        ];
+
+        await prisma.trainingWorkout.createMany({
+            data: workouts.map(w => ({
+                planId: halfMarathon.id,
+                weekId: weekData.id,
+                dayOfWeek: w.day,
+                workoutType: w.type,
+                durationOrDistance: w.duration,
+                intensity: w.intensity,
+                description: w.desc,
+            })),
+        });
+    }
+
+    // 4. Marathon Advanced - 16 weeks
+    const marathonAdvanced = await prisma.trainingPlan.create({
+        data: {
+            title: 'Marathon Advanced',
+            slug: 'marathon-advanced',
+            sport: Sport.RUN,
+            level: FitnessLevel.ADVANCED,
+            description: 'Elite-level training for experienced runners targeting a marathon PR.',
+            goal: 'Achieve a personal best marathon time with high-mileage training and quality workouts.',
+            durationWeeks: 16,
+            daysPerWeekMin: 5,
+            daysPerWeekMax: 6,
+            tags: ['Marathon', 'PR Training', 'High Mileage'],
+            focusAreas: ['High mileage weeks', 'Quality workouts', 'Taper strategy', 'Mental preparation'],
+            isPublished: true,
+        },
+    });
+
+    for (let week = 1; week <= 16; week++) {
+        const weekData = await prisma.trainingWeek.create({
+            data: {
+                planId: marathonAdvanced.id,
+                weekNumber: week,
+                keySessions: week <= 6 ? ['Base building', 'Tempo 40min'] : week <= 12 ? ['Long run', 'Marathon pace', 'Intervals'] : ['Taper', 'Race pace', 'Easy'],
+                longRunMetric: `${18 + week}km`,
+                notes: week === 1 ? 'Solid base building phase.' : week === 16 ? 'Race week! Stay fresh and confident.' : week >= 14 ? 'Taper intelligently.' : 'Peak training phase.',
+            },
+        });
+
+        const workouts = [
+            { day: 1, type: WorkoutType.EASY, duration: `60min`, intensity: WorkoutIntensity.EASY, desc: 'Easy recovery run.' },
+            { day: 2, type: WorkoutType.TEMPO, duration: `${30 + Math.min(week * 2, 60)}min`, intensity: WorkoutIntensity.MODERATE, desc: 'Tempo run at marathon effort or slightly faster.' },
+            { day: 3, type: WorkoutType.EASY, duration: `45min`, intensity: WorkoutIntensity.EASY, desc: 'Easy midweek run.' },
+            { day: 4, type: week % 2 === 0 ? WorkoutType.INTERVAL : WorkoutType.TEMPO, duration: week % 2 === 0 ? `8x800m` : `50min`, intensity: WorkoutIntensity.HARD, desc: week % 2 === 0 ? '800m intervals at 5K pace with 2min recovery.' : 'Sustained tempo effort.' },
+            { day: 5, type: WorkoutType.EASY, duration: `40min`, intensity: WorkoutIntensity.EASY, desc: 'Recovery shake-out.' },
+            { day: 0, type: WorkoutType.LONG, duration: `${18 + week}km`, intensity: week >= 14 ? WorkoutIntensity.EASY : WorkoutIntensity.MODERATE, desc: 'Long run with marathon pace segments. Practice race nutrition.' },
+        ];
+
+        await prisma.trainingWorkout.createMany({
+            data: workouts.map(w => ({
+                planId: marathonAdvanced.id,
+                weekId: weekData.id,
+                dayOfWeek: w.day,
+                workoutType: w.type,
+                durationOrDistance: w.duration,
+                intensity: w.intensity,
+                description: w.desc,
+            })),
+        });
+    }
+
+    // 5. Sprint Triathlon - 12 weeks
+    const sprintTriathlon = await prisma.trainingPlan.create({
+        data: {
+            title: 'Sprint Triathlon',
+            slug: 'sprint-triathlon',
+            sport: Sport.TRIATHLON,
+            level: FitnessLevel.INTERMEDIATE,
+            description: 'Master swim-bike-run with our comprehensive triathlon training program.',
+            goal: 'Complete your first sprint triathlon (750m swim, 20km bike, 5km run) with confidence and efficiency.',
+            durationWeeks: 12,
+            daysPerWeekMin: 5,
+            daysPerWeekMax: 6,
+            tags: ['Triathlon', 'Swim-Bike-Run', 'Multisport'],
+            focusAreas: ['Swim technique', 'Bike endurance', 'Brick workouts', 'Transition practice'],
+            isPublished: true,
+        },
+    });
+
+    for (let week = 1; week <= 12; week++) {
+        const weekData = await prisma.trainingWeek.create({
+            data: {
+                planId: sprintTriathlon.id,
+                weekNumber: week,
+                keySessions: week <= 4 ? ['Swim drills', 'Bike endurance', 'Easy run'] : week <= 8 ? ['Swim intervals', 'Bike tempo', 'Brick workout'] : ['Race pace', 'Transitions', 'Taper'],
+                longRunMetric: week <= 4 ? 'Build base' : week <= 8 ? 'Bike 30-40km' : 'Brick workouts',
+                notes: week === 1 ? 'Focus on technique in all three disciplines.' : week === 12 ? 'Race week! Practice transitions and stay fresh.' : 'Balanced multisport training.',
+            },
+        });
+
+        const workouts = [
+            { day: 1, type: WorkoutType.SWIM, duration: `${20 + week * 2}min`, intensity: WorkoutIntensity.EASY, desc: 'Swim drills and technique work. Focus on efficiency.' },
+            { day: 2, type: WorkoutType.BIKE, duration: `${40 + week * 3}min`, intensity: WorkoutIntensity.MODERATE, desc: 'Bike endurance ride at steady pace.' },
+            { day: 3, type: WorkoutType.EASY, duration: `${25 + week}min`, intensity: WorkoutIntensity.EASY, desc: 'Easy recovery run.' },
+            { day: 4, type: WorkoutType.SWIM, duration: `${25 + week * 2}min`, intensity: week % 2 === 0 ? WorkoutIntensity.MODERATE : WorkoutIntensity.EASY, desc: week % 2 === 0 ? 'Swim intervals at race pace with rest.' : 'Endurance swim at comfortable pace.' },
+            { day: 5, type: WorkoutType.BRICK, duration: `Bike ${20 + week * 2}min + Run ${15 + week}min`, intensity: WorkoutIntensity.MODERATE, desc: 'Brick workout: bike at race effort followed immediately by transition run.' },
+            { day: 0, type: week % 2 === 0 ? WorkoutType.BIKE : WorkoutType.EASY, duration: week % 2 === 0 ? `${50 + week * 3}min` : `${30 + week * 2}min`, intensity: WorkoutIntensity.EASY, desc: week % 2 === 0 ? 'Long bike ride at comfortable pace.' : 'Long easy run for endurance.' },
+        ];
+
+        await prisma.trainingWorkout.createMany({
+            data: workouts.map(w => ({
+                planId: sprintTriathlon.id,
+                weekId: weekData.id,
+                dayOfWeek: w.day,
+                workoutType: w.type,
+                durationOrDistance: w.duration,
+                intensity: w.intensity,
+                description: w.desc,
+            })),
+        });
+    }
+
+    // 6. Ultra Marathon - 20 weeks
+    const ultraMarathon = await prisma.trainingPlan.create({
+        data: {
+            title: 'Ultra Marathon',
+            slug: 'ultra-marathon',
+            sport: Sport.RUN,
+            level: FitnessLevel.ADVANCED,
+            description: 'Prepare for distances beyond the marathon with specialized ultra training.',
+            goal: 'Build the endurance and mental toughness required for ultra-distance running (50km+).',
+            durationWeeks: 20,
+            daysPerWeekMin: 5,
+            daysPerWeekMax: 7,
+            tags: ['Ultra Distance', 'Endurance', 'Mental Toughness'],
+            focusAreas: ['Back-to-back long runs', 'Nutrition strategy', 'Mental toughness', 'Recovery focus'],
+            isPublished: true,
+        },
+    });
+
+    for (let week = 1; week <= 20; week++) {
+        const weekData = await prisma.trainingWeek.create({
+            data: {
+                planId: ultraMarathon.id,
+                weekNumber: week,
+                keySessions: week <= 8 ? ['Base building', 'Long runs'] : week <= 16 ? ['Back-to-back longs', 'Mountain/hills'] : ['Taper', 'Race prep'],
+                longRunMetric: `${20 + week * 2}km`,
+                notes: week === 1 ? 'Start building ultra-specific aerobic base.' : week === 20 ? 'Ultra race week! Trust months of training.' : week >= 18 ? 'Smart taper for ultra distance.' : 'Volume building with recovery focus.',
+            },
+        });
+
+        const workouts = [
+            { day: 1, type: WorkoutType.EASY, duration: `60-75min`, intensity: WorkoutIntensity.EASY, desc: 'Easy recovery run. Stay conversational.' },
+            { day: 2, type: week % 3 === 0 ? WorkoutType.TEMPO : WorkoutType.EASY, duration: week % 3 === 0 ? `60min` : `60min`, intensity: week % 3 === 0 ? WorkoutIntensity.MODERATE : WorkoutIntensity.EASY, desc: week % 3 === 0 ? 'Tempo run at marathon effort.' : 'Steady easy run.' },
+            { day: 3, type: WorkoutType.EASY, duration: `45-60min`, intensity: WorkoutIntensity.EASY, desc: 'Easy midweek run with gentle rolling terrain if possible.' },
+            { day: 4, type: week % 2 === 0 ? WorkoutType.CROSS_TRAIN : WorkoutType.EASY, duration: `45min`, intensity: WorkoutIntensity.EASY, desc: week % 2 === 0 ? 'Active recovery: hiking, cycling, or swimming.' : 'Easy recovery run.' },
+            { day: 5, type: WorkoutType.EASY, duration: `40-50min`, intensity: WorkoutIntensity.EASY, desc: 'Easy pre-long-run shake-out.' },
+            { day: 6, type: WorkoutType.LONG, duration: `${20 + week * 2}km`, intensity: WorkoutIntensity.EASY, desc: 'Long run. Practice ultra pace and nutrition. Include hills if race has elevation.' },
+            { day: 0, type: week % 2 === 0 ? WorkoutType.LONG : WorkoutType.REST, duration: week % 2 === 0 ? `${12 + week}km` : 'Rest', intensity: week % 2 === 0 ? WorkoutIntensity.EASY : WorkoutIntensity.EASY, desc: week % 2 === 0 ? 'Back-to-back long run. Build resilience on tired legs.' : 'Complete rest or very light activity.' },
+        ].filter(w => w.type !== WorkoutType.REST);
+
+        await prisma.trainingWorkout.createMany({
+            data: workouts.map(w => ({
+                planId: ultraMarathon.id,
+                weekId: weekData.id,
+                dayOfWeek: w.day,
+                workoutType: w.type,
+                durationOrDistance: w.duration,
+                intensity: w.intensity,
+                description: w.desc,
+            })),
+        });
+    }
+
+    console.log('✅ Training plans seeded successfully!');
+}
+
+async function main() {
+    try {
+        await seedTrainingPlans();
+    } catch (error) {
+        console.error('Error seeding training plans:', error);
+        throw error;
+    } finally {
+        await prisma.$disconnect();
+    }
+}
+
+// Only run if this file is executed directly
+if (require.main === module) {
+    main()
+        .catch((e) => {
+            console.error(e);
+            process.exit(1);
+        });
+}
+
+export { seedTrainingPlans };

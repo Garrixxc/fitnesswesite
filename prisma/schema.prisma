@@ -44,6 +44,33 @@ enum RegistrationType {
   TEAM
 }
 
+enum FitnessLevel {
+  BEGINNER
+  INTERMEDIATE
+  ADVANCED
+  ELITE
+}
+
+enum WorkoutType {
+  EASY
+  TEMPO
+  INTERVAL
+  LONG
+  REST
+  CROSS_TRAIN
+  STRENGTH
+  SWIM
+  BIKE
+  BRICK
+}
+
+enum WorkoutIntensity {
+  EASY
+  MODERATE
+  HARD
+}
+
+
 // ---------- Core models ----------
 model User {
   id           String  @id @default(cuid())
@@ -98,6 +125,8 @@ model User {
   // Relations
   organized     Event[]          @relation("OrganizerEvents")
   registrations Registration[]
+  savedTrainingPlans UserSavedPlan[]
+
   preferences   UserPreferences?
   savedEvents   SavedEvent[]
 
@@ -387,4 +416,90 @@ model SavedEvent {
   @@unique([userId, eventId])
   @@index([userId])
   @@index([eventId])
+}
+
+// ---------- Training Plans ----------
+model TrainingPlan {
+  id          String       @id @default(cuid())
+  title       String
+  slug        String       @unique
+  sport       Sport
+  level       FitnessLevel
+  description String?      @db.Text
+  goal        String       @db.Text
+
+  // Duration and frequency
+  durationWeeks  Int
+  daysPerWeekMin Int
+  daysPerWeekMax Int
+
+  // Metadata
+  tags        String[]
+  focusAreas  String[]
+  coverImage  String?
+  isPublished Boolean  @default(false)
+
+  // Relations
+  weeks   TrainingWeek[]
+  workouts TrainingWorkout[]
+  savedBy UserSavedPlan[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([slug])
+  @@index([sport, level, isPublished])
+}
+
+model TrainingWeek {
+  id         String @id @default(cuid())
+  planId     String
+  weekNumber Int
+
+  // Weekly info
+  keySessions   String[]
+  longRunMetric String?
+  notes         String? @db.Text
+
+  // Relations
+  plan     TrainingPlan      @relation(fields: [planId], references: [id], onDelete: Cascade)
+  workouts TrainingWorkout[]
+
+  @@unique([planId, weekNumber])
+  @@index([planId])
+}
+
+model TrainingWorkout {
+  id        String @id @default(cuid())
+  planId    String
+  weekId    String
+  dayOfWeek Int // 0-6 (Sunday-Saturday)
+
+  // Workout details
+  workoutType        WorkoutType
+  durationOrDistance String
+  intensity          WorkoutIntensity
+  description        String           @db.Text
+
+  // Relations
+  plan TrainingPlan @relation(fields: [planId], references: [id], onDelete: Cascade)
+  week TrainingWeek @relation(fields: [weekId], references: [id], onDelete: Cascade)
+
+  @@index([planId, weekId])
+  @@index([weekId, dayOfWeek])
+}
+
+model UserSavedPlan {
+  id        String   @id @default(cuid())
+  userId    String
+  planId    String
+  createdAt DateTime @default(now())
+
+  // Relations
+  user User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  plan TrainingPlan @relation(fields: [planId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, planId])
+  @@index([userId])
+  @@index([planId])
 }
