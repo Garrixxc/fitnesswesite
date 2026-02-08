@@ -38,6 +38,27 @@ export async function GET(req: Request) {
                 name: true,
                 image: true,
                 preferences: true,
+                savedEvents: {
+                    include: {
+                        event: {
+                            select: {
+                                id: true,
+                                slug: true,
+                                title: true,
+                                sport: true,
+                                startDate: true,
+                                location: true,
+                                city: true,
+                                coverImage: true,
+                            },
+                        },
+                    },
+                    orderBy: {
+                        event: {
+                            startDate: 'asc',
+                        },
+                    },
+                },
             },
         });
 
@@ -46,6 +67,12 @@ export async function GET(req: Request) {
         }
 
         const completeness = calculateCompleteness(user.preferences);
+
+        // Find next upcoming event from saved events
+        const now = new Date();
+        const nextEvent = user.savedEvents.find(
+            (se) => new Date(se.event.startDate) > now
+        )?.event || null;
 
         return NextResponse.json({
             user: {
@@ -68,7 +95,13 @@ export async function GET(req: Request) {
                 },
                 availability: [],
                 mantra: null,
+                isPublic: false,
+                publicProfileSlug: null,
+                trainingFocus: null,
+                monthIntention: null,
             },
+            savedEvents: user.savedEvents,
+            nextEvent,
             completeness,
         });
     } catch (e: any) {
@@ -98,11 +131,22 @@ export async function PUT(req: Request) {
         // Get user ID
         const user = await prisma.user.findUnique({
             where: { email: session.user.email },
-            select: { id: true },
+            select: { id: true, name: true },
         });
 
         if (!user) {
             return NextResponse.json({ error: 'User not found' }, { status: 404 });
+        }
+
+        // Generate public profile slug if making profile public and no slug exists
+        let publicProfileSlug = body.publicProfileSlug;
+        if (body.isPublic && !publicProfileSlug) {
+            const baseName = (body.displayName || user.name || 'athlete')
+                .toLowerCase()
+                .replace(/[^a-z0-9]+/g, '-')
+                .replace(/(^-|-$)/g, '');
+            const randomSuffix = Math.random().toString(36).substring(2, 8);
+            publicProfileSlug = `${baseName}-${randomSuffix}`;
         }
 
         // Upsert preferences
@@ -123,6 +167,10 @@ export async function PUT(req: Request) {
                 },
                 availability: body.availability || [],
                 mantra: body.mantra || null,
+                isPublic: body.isPublic || false,
+                publicProfileSlug: publicProfileSlug || null,
+                trainingFocus: body.trainingFocus || null,
+                monthIntention: body.monthIntention || null,
             },
             update: {
                 displayName: body.displayName,
@@ -134,6 +182,10 @@ export async function PUT(req: Request) {
                 notifications: body.notifications,
                 availability: body.availability,
                 mantra: body.mantra,
+                isPublic: body.isPublic,
+                publicProfileSlug: body.isPublic ? publicProfileSlug : null,
+                trainingFocus: body.trainingFocus,
+                monthIntention: body.monthIntention,
             },
         });
 

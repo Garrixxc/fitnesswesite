@@ -18,6 +18,27 @@ export default async function ProfilePage() {
       name: true,
       image: true,
       preferences: true,
+      savedEvents: {
+        include: {
+          event: {
+            select: {
+              id: true,
+              slug: true,
+              title: true,
+              sport: true,
+              startDate: true,
+              location: true,
+              city: true,
+              coverImage: true,
+            },
+          },
+        },
+        orderBy: {
+          event: {
+            startDate: 'asc',
+          },
+        },
+      },
     },
   });
 
@@ -61,6 +82,10 @@ export default async function ProfilePage() {
     },
     availability: user.preferences.availability,
     mantra: user.preferences.mantra,
+    isPublic: user.preferences.isPublic,
+    publicProfileSlug: user.preferences.publicProfileSlug,
+    trainingFocus: user.preferences.trainingFocus,
+    monthIntention: user.preferences.monthIntention,
   } : {
     displayName: user.name,
     homeCity: null,
@@ -75,9 +100,28 @@ export default async function ProfilePage() {
     },
     availability: [],
     mantra: null,
+    isPublic: false,
+    publicProfileSlug: null,
+    trainingFocus: null,
+    monthIntention: null,
   };
 
   const completeness = calculateCompleteness(preferences);
+
+  // Serialize saved events dates to strings for client component
+  const savedEventsWithSerializedDates = user.savedEvents.map((se) => ({
+    ...se,
+    event: {
+      ...se.event,
+      startDate: se.event.startDate.toISOString(),
+    },
+  }));
+
+  // Find next upcoming event
+  const now = new Date();
+  const nextEvent = savedEventsWithSerializedDates.find(
+    (se) => new Date(se.event.startDate) > now
+  )?.event || null;
 
   return (
     <ProfilePageClient
@@ -88,6 +132,8 @@ export default async function ProfilePage() {
         image: user.image,
       }}
       initialPreferences={preferences}
+      initialSavedEvents={savedEventsWithSerializedDates}
+      initialNextEvent={nextEvent}
       initialCompleteness={completeness}
     />
   );

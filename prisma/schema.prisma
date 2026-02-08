@@ -99,6 +99,7 @@ model User {
   organized     Event[]          @relation("OrganizerEvents")
   registrations Registration[]
   preferences   UserPreferences?
+  savedEvents   SavedEvent[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -153,6 +154,7 @@ model Event {
   registrations     Registration[]
   registrationTypes RegistrationTypeOption[]
   discountCodes     DiscountCode[]           @relation("EventDiscounts")
+  savedBy           SavedEvent[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -351,8 +353,38 @@ model UserPreferences {
   availability String[] @default([]) // ["Weekends", "Weekdays", "Early mornings"]
   mantra       String?  @db.Text
 
+  // Public Profile
+  isPublic          Boolean @default(false)
+  publicProfileSlug String? @unique
+
+  // My Season
+  trainingFocus  String? // "Building base", "Speed work", "Race prep", etc.
+  monthIntention String? @db.Text
+
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
   @@index([userId])
+  @@index([publicProfileSlug])
+}
+
+// ---------- Saved Events (Wishlist) ----------
+model SavedEvent {
+  id      String @id @default(cuid())
+  userId  String
+  eventId String
+
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  event Event @relation(fields: [eventId], references: [id], onDelete: Cascade)
+
+  // Reminder settings (future-ready for notifications)
+  reminderDays Int? // 7, 14, or 30 days before event
+  reminded     Boolean @default(false)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([userId, eventId])
+  @@index([userId])
+  @@index([eventId])
 }
