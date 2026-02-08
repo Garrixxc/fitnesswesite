@@ -93,34 +93,34 @@ export function WeekAccordion({ weeks }: Props) {
                                                     <div className="flex items-center gap-2">
                                                         <span className="font-semibold text-charcoal">
                                                             {workout.workoutType === WORKOUT_TYPE.EASY
-                                                                ? '🏃 Easy Run'
+                                                                ? 'Easy Run'
                                                                 : workout.workoutType === 'TEMPO'
-                                                                    ? '⚡ Tempo'
+                                                                    ? 'Tempo'
                                                                     : workout.workoutType === 'INTERVAL'
-                                                                        ? '🔥 Intervals'
+                                                                        ? 'Intervals'
                                                                         : workout.workoutType === 'LONG'
-                                                                            ? '🎯 Long Run'
+                                                                            ? 'Long Run'
                                                                             : workout.workoutType === 'SWIM'
-                                                                                ? '🏊 Swim'
+                                                                                ? 'Swim'
                                                                                 : workout.workoutType === 'BIKE'
-                                                                                    ? '🚴 Bike'
+                                                                                    ? 'Bike'
                                                                                     : workout.workoutType === 'BRICK'
-                                                                                        ? '🧱 Brick'
+                                                                                        ? 'Brick'
                                                                                         : workout.workoutType === 'CROSS_TRAIN'
-                                                                                            ? '🏋️ Cross Train'
+                                                                                            ? 'Cross Train'
                                                                                             : workout.workoutType === 'STRENGTH'
-                                                                                                ? '💪 Strength'
-                                                                                                : '📝 ' + workout.workoutType}
+                                                                                                ? 'Strength'
+                                                                                                : workout.workoutType}
                                                         </span>
                                                         <span className="text-sm font-medium text-charcoal/60">
                                                             {workout.durationOrDistance}
                                                         </span>
                                                         <span
                                                             className={`rounded-full px-2 py-0.5 text-xs font-bold ${workout.intensity === 'EASY'
-                                                                    ? 'bg-green-100 text-green-700'
-                                                                    : workout.intensity === 'MODERATE'
-                                                                        ? 'bg-yellow-100 text-yellow-700'
-                                                                        : 'bg-red-100 text-red-700'
+                                                                ? 'bg-green-100 text-green-700'
+                                                                : workout.intensity === 'MODERATE'
+                                                                    ? 'bg-yellow-100 text-yellow-700'
+                                                                    : 'bg-red-100 text-red-700'
                                                                 }`}
                                                         >
                                                             {workout.intensity}

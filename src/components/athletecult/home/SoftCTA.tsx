@@ -22,7 +22,7 @@ export function SoftCTA() {
             Your story starts now.
           </p>
           <Link
-            href="/events"
+            href="/profile"
             className="btn-primary-ac group mt-8 inline-flex items-center gap-2"
           >
             Get Started
