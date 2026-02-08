@@ -2,6 +2,7 @@ import { auth } from '@/auth';
 import { redirect } from 'next/navigation';
 import { AdminSidebar } from '@/components/admin/AdminSidebar';
 import { AdminHeader } from '@/components/admin/AdminHeader';
+import { AdminMobileNav } from '@/components/admin/AdminMobileNav';
 
 export default async function AdminLayout({
   children,
@@ -24,7 +25,14 @@ export default async function AdminLayout({
   return (
     <div className="min-h-screen bg-light-grey">
       <AdminSidebar />
-      <main className="pl-64">
+
+      {/* Mobile header - only visible on mobile */}
+      <div className="sticky top-0 z-40 flex items-center justify-between border-b border-charcoal/10 bg-white px-4 py-3 md:hidden">
+        <h1 className="font-heading text-lg font-bold text-charcoal">Admin Panel</h1>
+        <AdminMobileNav />
+      </div>
+
+      <main className="md:pl-64">
         <div className="min-h-screen">{children}</div>
       </main>
     </div>

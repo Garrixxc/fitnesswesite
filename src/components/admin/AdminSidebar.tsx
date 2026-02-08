@@ -24,7 +24,7 @@ export function AdminSidebar() {
   const pathname = usePathname();
 
   return (
-    <aside className="fixed left-0 top-0 z-40 h-screen w-64 border-r border-charcoal/10 bg-white">
+    <aside className="fixed left-0 top-0 z-40 hidden h-screen w-64 border-r border-charcoal/10 bg-white md:block">
       <div className="flex h-16 items-center border-b border-charcoal/10 px-6">
         <Link href="/admin" className="flex items-center gap-2">
           <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-charcoal">
@@ -43,11 +43,10 @@ export function AdminSidebar() {
             <Link
               key={item.name}
               href={item.href}
-              className={`group flex items-center justify-between rounded-xl px-4 py-3 text-sm font-medium transition-all ${
-                isActive
+              className={`group flex items-center justify-between rounded-xl px-4 py-3 text-sm font-medium transition-all ${isActive
                   ? 'bg-charcoal/10 text-charcoal'
                   : 'text-charcoal/70 hover:bg-charcoal/5 hover:text-charcoal'
-              }`}
+                }`}
             >
               <div className="flex items-center gap-3">
                 <Icon className={`h-5 w-5 ${isActive ? 'text-charcoal' : 'text-charcoal/60'}`} />
