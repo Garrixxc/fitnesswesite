@@ -99,7 +99,7 @@ export function ProfilePageClient({
   };
 
   return (
-    <div className="min-h-screen bg-[#f6f6f3]">
+    <div className="min-h-screen bg-[#f6f6f3] pb-24 md:pb-0">
       {/* Hero Header */}
       <section className="border-b border-charcoal/10 bg-white">
         <div className="mx-auto max-w-7xl px-6 py-8 md:py-12">

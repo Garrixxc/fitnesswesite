@@ -116,7 +116,6 @@ export function MobileMenu({ session, isAdmin, signOutAction }: MobileMenuProps)
                       <button
                         type="submit"
                         className="flex w-full items-center justify-center gap-2 rounded-lg border border-charcoal/10 bg-white px-4 py-3 text-sm font-medium text-charcoal hover:bg-red-50 hover:text-red-700"
-                        onClick={() => setMobileMenuOpen(false)}
                       >
                         <LogOut className="h-4 w-4" />
                         Sign Out
