@@ -280,72 +280,15 @@ export function CultCard({
             </div>
 
             {/* Actions */}
-            <div className="space-y-3">
-                {/* Make Public Toggle */}
-                <div className="flex items-center justify-between rounded-2xl border border-charcoal/10 bg-white p-4">
-                    <div>
-                        <p className="text-sm font-semibold text-charcoal">Make my CultCard public</p>
-                        <p className="mt-0.5 text-xs text-charcoal/60">
-                            {isPublic ? 'Anyone with the link can view' : 'Only you can see this'}
-                        </p>
-                    </div>
-                    <button
-                        type="button"
-                        role="switch"
-                        aria-checked={isPublic}
-                        onClick={() => onTogglePublic(!isPublic)}
-                        className={`
-              relative inline-flex h-7 w-12 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2
-              ${isPublic ? 'bg-primary' : 'bg-charcoal/20'}
-            `}
-                    >
-                        <span
-                            className={`
-                pointer-events-none inline-block h-6 w-6 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out
-                ${isPublic ? 'translate-x-5' : 'translate-x-0'}
-              `}
-                        />
-                    </button>
-                </div>
-
-                {/* Action Buttons */}
-                <div className="grid gap-3 sm:grid-cols-2">
-                    <button
-                        type="button"
-                        onClick={handleDownload}
-                        className="flex items-center justify-center gap-2 rounded-full border-2 border-charcoal bg-white px-6 py-3 font-semibold text-charcoal transition-all hover:bg-charcoal hover:text-white active:scale-95"
-                    >
-                        <Download className="h-4 w-4" />
-                        Download Image
-                    </button>
-
-                    <button
-                        type="button"
-                        onClick={handleCopyLink}
-                        disabled={!isPublic}
-                        className={`
-              flex items-center justify-center gap-2 rounded-full px-6 py-3 font-semibold transition-all active:scale-95
-              ${isPublic
-                                ? 'bg-primary text-white hover:bg-primary/90'
-                                : 'cursor-not-allowed bg-charcoal/10 text-charcoal/40'
-                            }
-            `}
-                    >
-                        <LinkIcon className="h-4 w-4" />
-                        Copy Public Link
-                    </button>
-                </div>
-
-                {isPublic && publicProfileSlug && (
-                    <div className="rounded-xl bg-primary/5 p-3 text-center">
-                        <p className="text-xs text-charcoal/60">
-                            Your public profile:{' '}
-                            <span className="font-mono font-semibold text-primary">
-                                /athlete/{publicProfileSlug}
-                            </span>
-                        </p>
-                    </div>
-                )}
+            <div>
+                <button
+                    type="button"
+                    onClick={handleDownload}
+                    className="w-full flex items-center justify-center gap-2 rounded-full bg-charcoal px-6 py-3 font-semibold text-white transition-all hover:bg-charcoal/90 active:scale-95"
+                >
+                    <Download className="h-4 w-4" />
+                    Download Image
+                </button>
             </div>
         </div>
     );
