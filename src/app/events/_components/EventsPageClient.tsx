@@ -124,7 +124,7 @@ export function EventsPageClient() {
       {/* Soft Header */}
       <header className="mb-12 text-center">
         <h1 className="text-4xl font-bold tracking-tight text-charcoal md:text-6xl">
-          Next <span className="font-handwriting text-5xl md:text-7xl">Challenge</span>
+          Next <span className="font-handwriting text-primary text-5xl md:text-7xl">Challenge</span>
         </h1>
         <p className="mt-2 text-lg text-charcoal/60">Find your movement, discover your community</p>
       </header>

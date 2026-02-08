@@ -69,7 +69,7 @@ function ContactForm() {
                     <input
                         required
                         type="text"
-                        placeholder="Gaurav Salvi"
+                        placeholder="Usain Bolt"
                         className="w-full rounded-2xl border border-charcoal/10 bg-warm-beige/20 px-6 py-4 font-bold text-charcoal outline-none transition-all focus:border-primary focus:ring-1 focus:ring-primary"
                     />
                 </div>
@@ -80,7 +80,7 @@ function ContactForm() {
                 <input
                     required
                     type="email"
-                    placeholder="gaurav@athletecult.com"
+                    placeholder="usain.bolt@speedster.com"
                     className="w-full rounded-2xl border border-charcoal/10 bg-warm-beige/20 px-6 py-4 font-bold text-charcoal outline-none transition-all focus:border-primary focus:ring-1 focus:ring-primary"
                 />
             </div>

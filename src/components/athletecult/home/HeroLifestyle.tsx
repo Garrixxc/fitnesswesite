@@ -75,13 +75,13 @@ export function HeroLifestyle() {
               Explore AthleteCult
               <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-0.5" />
             </Link>
-            <a
-              href="#story"
+            <Link
+              href="/about"
               className="inline-flex items-center gap-2 rounded-full border-2 border-charcoal/20 bg-white px-6 py-3.5 text-sm font-semibold text-charcoal transition-all hover:border-charcoal/40 hover:bg-light-grey"
             >
               Why We Exist
               <Sparkles className="h-4 w-4" />
-            </a>
+            </Link>
           </motion.div>
         </motion.div>
 
