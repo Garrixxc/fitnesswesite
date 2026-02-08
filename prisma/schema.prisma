@@ -46,11 +46,11 @@ enum RegistrationType {
 
 // ---------- Core models ----------
 model User {
-  id           String   @id @default(cuid())
-  email        String   @unique
+  id           String  @id @default(cuid())
+  email        String  @unique
   name         String?
   image        String?
-  role         Role     @default(USER)
+  role         Role    @default(USER)
   passwordHash String?
 
   // Email verification
@@ -58,46 +58,47 @@ model User {
   verificationToken String?
 
   // Basic Profile
-  phone           String?
-  dateOfBirth     DateTime?
-  gender          String? // MALE, FEMALE, OTHER
-  nationality     String?
-  
+  phone       String?
+  dateOfBirth DateTime?
+  gender      String? // MALE, FEMALE, OTHER
+  nationality String?
+
   // Address Details
-  addressLine1    String?
-  addressLine2    String?
-  city            String?
-  state           String?
-  country         String?
-  pincode         String?
-  
+  addressLine1 String?
+  addressLine2 String?
+  city         String?
+  state        String?
+  country      String?
+  pincode      String?
+
   // Emergency Contact (Required for races)
-  emergencyContactName   String?
-  emergencyContactPhone  String?
+  emergencyContactName     String?
+  emergencyContactPhone    String?
   emergencyContactRelation String?
-  
+
   // Medical Information
-  bloodGroup      String? // A+, A-, B+, B-, AB+, AB-, O+, O-
+  bloodGroup        String? // A+, A-, B+, B-, AB+, AB-, O+, O-
   medicalConditions String? @db.Text // Any medical conditions
-  allergies       String? @db.Text // Allergies
-  medications     String? @db.Text // Current medications
-  
+  allergies         String? @db.Text // Allergies
+  medications       String? @db.Text // Current medications
+
   // ID Proof (for verification)
   idProofType     String? // AADHAAR, PASSPORT, DRIVING_LICENSE, PAN
   idProofNumber   String?
   idProofDocument String? // URL to uploaded document
-  
+
   // Race-specific preferences
   tshirtSize      String? // XS, S, M, L, XL, XXL, XXXL
   runningCategory String? // BEGINNER, INTERMEDIATE, ADVANCED, ELITE
-  
+
   // Professional Info (optional)
-  occupation      String?
-  organization    String?
-  
+  occupation   String?
+  organization String?
+
   // Relations
-  organized     Event[]        @relation("OrganizerEvents")
+  organized     Event[]          @relation("OrganizerEvents")
   registrations Registration[]
+  preferences   UserPreferences?
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -107,51 +108,51 @@ model User {
 }
 
 model Event {
-  id          String    @id @default(cuid())
-  slug        String    @unique
+  id          String @id @default(cuid())
+  slug        String @unique
   title       String
-  description String    @db.Text
+  description String @db.Text
   sport       Sport
-  
+
   // Dates
-  startDate   DateTime
-  endDate     DateTime?
+  startDate            DateTime
+  endDate              DateTime?
   registrationDeadline DateTime?
-  
+
   // Location
-  location    String
-  city        String?
-  state       String?
-  venue       String?
-  mapUrl      String?
-  
+  location String
+  city     String?
+  state    String?
+  venue    String?
+  mapUrl   String?
+
   // Images
-  coverImage  String?
-  images      String[]  @default([])
-  
+  coverImage String?
+  images     String[] @default([])
+
   // Pricing & Capacity
-  currency    String    @default("INR")
-  capacity    Int?
-  
+  currency String @default("INR")
+  capacity Int?
+
   // Event metadata
-  featured    Boolean   @default(false)
-  published   Boolean   @default(true)
-  tags        String[]  @default([])
-  rating      Float?    @default(0)
-  reviewCount Int       @default(0)
-  
+  featured    Boolean  @default(false)
+  published   Boolean  @default(true)
+  tags        String[] @default([])
+  rating      Float?   @default(0)
+  reviewCount Int      @default(0)
+
   // Organizer
   organizerId         String?
   organizer           User?   @relation("OrganizerEvents", fields: [organizerId], references: [id])
   organizerName       String?
   organizerEmail      String?
   organizerPhone      String?
-  organizerWebsiteUrl String?  // Registration redirect URL
+  organizerWebsiteUrl String? // Registration redirect URL
 
   // Relations
   registrations     Registration[]
   registrationTypes RegistrationTypeOption[]
-  discountCodes     DiscountCode[] @relation("EventDiscounts")
+  discountCodes     DiscountCode[]           @relation("EventDiscounts")
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -164,39 +165,39 @@ model Event {
 
 // Registration types (e.g., 5K, 10K, Half Marathon)
 model RegistrationTypeOption {
-  id          String @id @default(cuid())
-  eventId     String
-  event       Event  @relation(fields: [eventId], references: [id], onDelete: Cascade)
-  
-  name        String // "5K Run", "10K Run", "Half Marathon"
-  distanceKm  Float?
-  price       Int
-  capacity    Int?
-  
+  id      String @id @default(cuid())
+  eventId String
+  event   Event  @relation(fields: [eventId], references: [id], onDelete: Cascade)
+
+  name       String // "5K Run", "10K Run", "Half Marathon"
+  distanceKm Float?
+  price      Int
+  capacity   Int?
+
   registrations Registration[]
-  
+
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
-  
+
   @@index([eventId])
 }
 
 model Registration {
-  id         String    @id @default(cuid())
-  userId     String
-  eventId    String
-  
+  id      String @id @default(cuid())
+  userId  String
+  eventId String
+
   // Registration type (distance)
   registrationTypeId String?
   registrationType   RegistrationType @default(INDIVIDUAL)
-  
-  status     RegStatus @default(PENDING)
-  bibNumber  String?
-  
+
+  status    RegStatus @default(PENDING)
+  bibNumber String?
+
   // Team registration
-  teamName   String?
-  teamSize   Int?
-  
+  teamName String?
+  teamSize Int?
+
   // Discount tracking
   discountCodeId String?
   discountCode   DiscountCode? @relation(fields: [discountCodeId], references: [id])
@@ -217,26 +218,26 @@ model Registration {
 }
 
 model Payment {
-  id              String    @id @default(cuid())
-  registrationId  String    @unique
-  registration    Registration @relation(fields: [registrationId], references: [id], onDelete: Cascade)
-  
-  amount          Int
-  currency        String    @default("INR")
-  status          PaymentStatus @default(PENDING)
-  
+  id             String       @id @default(cuid())
+  registrationId String       @unique
+  registration   Registration @relation(fields: [registrationId], references: [id], onDelete: Cascade)
+
+  amount   Int
+  currency String        @default("INR")
+  status   PaymentStatus @default(PENDING)
+
   // Razorpay details
-  razorpayOrderId    String?
-  razorpayPaymentId  String?
-  razorpaySignature  String?
-  
+  razorpayOrderId   String?
+  razorpayPaymentId String?
+  razorpaySignature String?
+
   // Metadata
   paymentMethod String?
   failureReason String?
-  
+
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
-  
+
   @@index([status])
   @@index([razorpayOrderId])
 }
@@ -247,7 +248,7 @@ model Club {
   slug        String?  @unique
   name        String
   description String   @db.Text
-  logo        String?  // Image URL
+  logo        String? // Image URL
   location    String?
   website     String?
   instagram   String?
@@ -257,7 +258,7 @@ model Club {
   phone       String?
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
-  
+
   @@index([slug])
 }
 
@@ -265,11 +266,11 @@ model Club {
 model Expert {
   id          String   @id @default(cuid())
   name        String
-  title       String   // e.g., "Running Coach", "Nutritionist"
+  title       String // e.g., "Running Coach", "Nutritionist"
   bio         String   @db.Text
-  image       String?  // Profile photo URL
+  image       String? // Profile photo URL
   specialties String[] @default([])
-  experience  String?  // Years of experience
+  experience  String? // Years of experience
   instagram   String?
   facebook    String?
   twitter     String?
@@ -282,38 +283,38 @@ model Expert {
 
 // ---------- Discount Codes ----------
 model DiscountCode {
-  id          String   @id @default(cuid())
-  code        String   @unique
+  id          String  @id @default(cuid())
+  code        String  @unique
   description String?
-  
+
   // Discount type
-  type        DiscountType
-  value       Float        // e.g., 10 for 10% or 100 for ₹100 off
-  
+  type  DiscountType
+  value Float // e.g., 10 for 10% or 100 for ₹100 off
+
   // Applicability
   applicableToAllEvents Boolean @default(true)
   applicableEvents      Event[] @relation("EventDiscounts")
-  minAmount   Float?       // Minimum order amount
-  maxDiscount Float?       // Maximum discount cap (for percentage discounts)
-  
+  minAmount             Float? // Minimum order amount
+  maxDiscount           Float? // Maximum discount cap (for percentage discounts)
+
   // Usage limits
-  usageLimit  Int?         // Total uses allowed (null = unlimited)
-  usageCount  Int          @default(0)
-  perUserLimit Int?        // Uses per user (null = unlimited)
-  
+  usageLimit   Int? // Total uses allowed (null = unlimited)
+  usageCount   Int  @default(0)
+  perUserLimit Int? // Uses per user (null = unlimited)
+
   // Validity
-  validFrom   DateTime
-  validUntil  DateTime
-  active      Boolean      @default(true)
-  
+  validFrom  DateTime
+  validUntil DateTime
+  active     Boolean  @default(true)
+
   // Tracking
-  createdBy   String       // Admin email
-  createdAt   DateTime     @default(now())
-  updatedAt   DateTime     @updatedAt
-  
+  createdBy String // Admin email
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
   // Relations
   registrations Registration[]
-  
+
   @@index([code])
   @@index([active])
   @@index([validFrom])
@@ -323,4 +324,35 @@ model DiscountCode {
 enum DiscountType {
   PERCENTAGE
   FIXED_AMOUNT
+}
+
+// ---------- User Preferences ----------
+model UserPreferences {
+  id     String @id @default(cuid())
+  userId String @unique
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  // Core preferences
+  displayName String?
+  homeCity    String?
+
+  // Sports & Event Types (stored as JSON)
+  sports            String[] @default([]) // ["RUNNING", "CYCLING", "SWIMMING"]
+  eventTypesBySport Json?    @default("{}") // {"RUNNING": ["5K", "10K"], "CYCLING": ["50K"]}
+
+  // Goals & Level
+  goal         String? // "Just start", "Get fitter", "Race fast", etc.
+  fitnessLevel String? // "Beginner", "Intermediate", "Advanced"
+
+  // Notifications (JSON)
+  notifications Json? @default("{\"newEventsInCity\": true, \"newEventsInSports\": true, \"featuredEvents\": false}")
+
+  // Optional fields
+  availability String[] @default([]) // ["Weekends", "Weekdays", "Early mornings"]
+  mantra       String?  @db.Text
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([userId])
 }

@@ -5,6 +5,78 @@ import { revalidatePath } from 'next/cache';
 
 export const dynamic = 'force-dynamic';
 
+// Calculate profile completeness percentage
+function calculateCompleteness(preferences: any): number {
+    if (!preferences) return 0;
+
+    let filled = 0;
+    let total = 7; // Total important fields
+
+    if (preferences.displayName) filled++;
+    if (preferences.homeCity) filled++;
+    if (preferences.sports && preferences.sports.length > 0) filled++;
+    if (preferences.goal) filled++;
+    if (preferences.fitnessLevel) filled++;
+    if (preferences.eventTypesBySport && Object.keys(preferences.eventTypesBySport).length > 0) filled++;
+    if (preferences.notifications) filled++;
+
+    return Math.round((filled / total) * 100);
+}
+
+export async function GET(req: Request) {
+    try {
+        const session = await auth();
+        if (!session?.user?.email) {
+            return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+        }
+
+        const user = await prisma.user.findUnique({
+            where: { email: session.user.email },
+            select: {
+                id: true,
+                email: true,
+                name: true,
+                image: true,
+                preferences: true,
+            },
+        });
+
+        if (!user) {
+            return NextResponse.json({ error: 'User not found' }, { status: 404 });
+        }
+
+        const completeness = calculateCompleteness(user.preferences);
+
+        return NextResponse.json({
+            user: {
+                id: user.id,
+                email: user.email,
+                name: user.name,
+                image: user.image,
+            },
+            preferences: user.preferences || {
+                displayName: user.name,
+                homeCity: null,
+                sports: [],
+                eventTypesBySport: {},
+                goal: null,
+                fitnessLevel: null,
+                notifications: {
+                    newEventsInCity: true,
+                    newEventsInSports: true,
+                    featuredEvents: false,
+                },
+                availability: [],
+                mantra: null,
+            },
+            completeness,
+        });
+    } catch (e: any) {
+        console.error('GET /api/account/profile error:', e);
+        return NextResponse.json({ error: 'Failed to fetch profile' }, { status: 500 });
+    }
+}
+
 export async function PUT(req: Request) {
     try {
         const session = await auth();
@@ -14,54 +86,68 @@ export async function PUT(req: Request) {
 
         const body = await req.json();
 
-        // Update user with all comprehensive fields
-        await prisma.user.update({
+        // Validate required fields
+        if (body.sports && !Array.isArray(body.sports)) {
+            return NextResponse.json({ error: 'Sports must be an array' }, { status: 400 });
+        }
+
+        if (body.availability && !Array.isArray(body.availability)) {
+            return NextResponse.json({ error: 'Availability must be an array' }, { status: 400 });
+        }
+
+        // Get user ID
+        const user = await prisma.user.findUnique({
             where: { email: session.user.email },
-            data: {
-                // Basic Info
-                name: body.name,
-                phone: body.phone,
-                dateOfBirth: body.dateOfBirth ? new Date(body.dateOfBirth) : null,
-                gender: body.gender,
-                nationality: body.nationality,
+            select: { id: true },
+        });
 
-                // Address
-                addressLine1: body.addressLine1,
-                addressLine2: body.addressLine2,
-                city: body.city,
-                state: body.state,
-                country: body.country,
-                pincode: body.pincode,
+        if (!user) {
+            return NextResponse.json({ error: 'User not found' }, { status: 404 });
+        }
 
-                // Emergency Contact
-                emergencyContactName: body.emergencyContactName,
-                emergencyContactPhone: body.emergencyContactPhone,
-                emergencyContactRelation: body.emergencyContactRelation,
-
-                // Medical
-                bloodGroup: body.bloodGroup,
-                medicalConditions: body.medicalConditions,
-                allergies: body.allergies,
-                medications: body.medications,
-
-                // ID Proof
-                idProofType: body.idProofType,
-                idProofNumber: body.idProofNumber,
-
-                // Race Preferences
-                tshirtSize: body.tshirtSize,
-                runningCategory: body.runningCategory,
-
-                // Professional
-                occupation: body.occupation,
-                organization: body.organization,
+        // Upsert preferences
+        const preferences = await prisma.userPreferences.upsert({
+            where: { userId: user.id },
+            create: {
+                userId: user.id,
+                displayName: body.displayName || null,
+                homeCity: body.homeCity || null,
+                sports: body.sports || [],
+                eventTypesBySport: body.eventTypesBySport || {},
+                goal: body.goal || null,
+                fitnessLevel: body.fitnessLevel || null,
+                notifications: body.notifications || {
+                    newEventsInCity: true,
+                    newEventsInSports: true,
+                    featuredEvents: false,
+                },
+                availability: body.availability || [],
+                mantra: body.mantra || null,
+            },
+            update: {
+                displayName: body.displayName,
+                homeCity: body.homeCity,
+                sports: body.sports,
+                eventTypesBySport: body.eventTypesBySport,
+                goal: body.goal,
+                fitnessLevel: body.fitnessLevel,
+                notifications: body.notifications,
+                availability: body.availability,
+                mantra: body.mantra,
             },
         });
 
+        const completeness = calculateCompleteness(preferences);
+
         revalidatePath('/profile');
-        return NextResponse.json({ ok: true });
+
+        return NextResponse.json({
+            ok: true,
+            preferences,
+            completeness,
+        });
     } catch (e: any) {
-        console.error(e);
+        console.error('PUT /api/account/profile error:', e);
         return NextResponse.json({ error: 'Failed to update profile' }, { status: 500 });
     }
 }

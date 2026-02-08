@@ -12,15 +12,12 @@ export default async function ProfilePage() {
 
   const user = await prisma.user.findUnique({
     where: { email: session.user.email },
-    include: {
-      registrations: {
-        include: {
-          event: true,
-          registrationOption: true,
-          payment: true,
-        },
-        orderBy: { createdAt: 'desc' },
-      },
+    select: {
+      id: true,
+      email: true,
+      name: true,
+      image: true,
+      preferences: true,
     },
   });
 
@@ -28,41 +25,70 @@ export default async function ProfilePage() {
     redirect('/signin');
   }
 
-  const confirmedRegistrations = user.registrations.filter((r) => r.status === 'CONFIRMED');
-  const totalEvents = confirmedRegistrations.length;
-  const upcomingEvents = confirmedRegistrations.filter(
-    (r) => new Date(r.event.startDate) > new Date(),
-  ).length;
-  const completedEvents = confirmedRegistrations.filter(
-    (r) => new Date(r.event.startDate) <= new Date(),
-  ).length;
+  // Calculate profile completeness
+  function calculateCompleteness(preferences: any): number {
+    if (!preferences) return 0;
 
-  const totalSpent = confirmedRegistrations
-    .filter((r) => r.payment && r.payment.status === 'COMPLETED')
-    .reduce((sum: number, r: any) => sum + (r.payment?.amount || 0), 0);
+    let filled = 0;
+    let total = 7;
 
-  const upcomingRegistrations = user.registrations.filter(
-    (r) => r.status === 'CONFIRMED' && new Date(r.event.startDate) > new Date(),
-  );
-  const pastRegistrations = user.registrations.filter(
-    (r) => r.status === 'CONFIRMED' && new Date(r.event.startDate) <= new Date(),
-  );
+    if (preferences.displayName) filled++;
+    if (preferences.homeCity) filled++;
+    if (preferences.sports && preferences.sports.length > 0) filled++;
+    if (preferences.goal) filled++;
+    if (preferences.fitnessLevel) filled++;
+    if (preferences.eventTypesBySport && Object.keys(preferences.eventTypesBySport).length > 0) filled++;
+    if (preferences.notifications) filled++;
+
+    return Math.round((filled / total) * 100);
+  }
+
+  const preferences = user.preferences ? {
+    displayName: user.preferences.displayName,
+    homeCity: user.preferences.homeCity,
+    sports: user.preferences.sports,
+    eventTypesBySport: (user.preferences.eventTypesBySport as Record<string, string[]>) || {},
+    goal: user.preferences.goal,
+    fitnessLevel: user.preferences.fitnessLevel,
+    notifications: (user.preferences.notifications as {
+      newEventsInCity: boolean;
+      newEventsInSports: boolean;
+      featuredEvents: boolean;
+    }) || {
+      newEventsInCity: true,
+      newEventsInSports: true,
+      featuredEvents: false,
+    },
+    availability: user.preferences.availability,
+    mantra: user.preferences.mantra,
+  } : {
+    displayName: user.name,
+    homeCity: null,
+    sports: [],
+    eventTypesBySport: {},
+    goal: null,
+    fitnessLevel: null,
+    notifications: {
+      newEventsInCity: true,
+      newEventsInSports: true,
+      featuredEvents: false,
+    },
+    availability: [],
+    mantra: null,
+  };
+
+  const completeness = calculateCompleteness(preferences);
 
   return (
     <ProfilePageClient
-      user={{
+      initialUser={{
+        id: user.id,
+        email: user.email,
         name: user.name,
-        email: user.email!,
         image: user.image,
-        city: user.city,
-        state: user.state,
       }}
-      totalEvents={totalEvents}
-      upcomingEvents={upcomingEvents}
-      completedEvents={completedEvents}
-      totalSpent={totalSpent}
-      upcomingRegistrations={upcomingRegistrations}
-      pastRegistrations={pastRegistrations}
+      initialPreferences={preferences}
+      initialCompleteness={completeness}
     />
   );
 }
