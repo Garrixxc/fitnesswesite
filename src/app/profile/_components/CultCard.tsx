@@ -193,10 +193,9 @@ export function CultCard({
                                     {sports.slice(0, 3).map((sport) => (
                                         <div
                                             key={sport}
-                                            className="flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-xs font-medium text-white backdrop-blur-sm"
+                                            className="rounded-full bg-white/10 px-3 py-1 text-xs font-medium text-white backdrop-blur-sm"
                                         >
-                                            <span className="text-sm">{SPORTS_EMOJI[sport]}</span>
-                                            <span>{sport.charAt(0) + sport.slice(1).toLowerCase()}</span>
+                                            {sport.charAt(0) + sport.slice(1).toLowerCase()}
                                         </div>
                                     ))}
                                 </div>

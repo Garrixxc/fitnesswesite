@@ -3,14 +3,13 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Image from 'next/image';
-import { MapPin, User as UserIcon, Sparkles, Heart, Bell, Calendar } from 'lucide-react';
+import { MapPin, User as UserIcon, Sparkles, Heart, Calendar } from 'lucide-react';
 import { toast } from 'sonner';
 import { CultCard } from './_components/CultCard';
 import { SportChips } from './_components/SportChips';
 import { EventTypeChips } from './_components/EventTypeChips';
 import { GoalSelector } from './_components/GoalSelector';
 import { FitnessLevelSelector } from './_components/FitnessLevelSelector';
-import { NotificationPreferences } from './_components/NotificationPreferences';
 import { ProfileCompleteness } from './_components/ProfileCompleteness';
 
 type UserData = {
@@ -285,22 +284,7 @@ export function ProfilePageClient({
                   </div>
                 </div>
 
-                {/* Card 4: Notifications */}
-                <div className="rounded-3xl border border-charcoal/10 bg-white p-6 shadow-sm md:p-8">
-                  <div className="mb-6 flex items-center gap-3">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10">
-                      <Bell className="h-5 w-5 text-primary" />
-                    </div>
-                    <h3 className="text-lg font-bold text-charcoal">Notifications</h3>
-                  </div>
-
-                  <NotificationPreferences
-                    notifications={formData.notifications}
-                    onChange={(notifications) => setFormData({ ...formData, notifications })}
-                  />
-                </div>
-
-                {/* Card 5: Optional Preferences */}
+                {/* Card 4: Optional Preferences */}
                 <div className="rounded-3xl border border-charcoal/10 bg-white p-6 shadow-sm md:p-8">
                   <div className="mb-6 flex items-center gap-3">
                     <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10">
