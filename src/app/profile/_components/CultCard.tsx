@@ -98,10 +98,26 @@ export function CultCard({
         if (!cardRef.current) return;
 
         try {
+            // Clone the node to avoid modifying the original
             const dataUrl = await toPng(cardRef.current, {
                 quality: 1,
-                pixelRatio: 2,
-                backgroundColor: '#ffffff',
+                pixelRatio: 3, // Higher resolution for mobile
+                cacheBust: true,
+                skipAutoScale: true,
+                style: {
+                    transform: 'scale(1)',
+                    transformOrigin: 'top left',
+                },
+                filter: (node) => {
+                    // Skip problematic elements that cause rendering issues
+                    const exclusionClasses = ['backdrop-blur-sm'];
+                    if (node.classList) {
+                        return !exclusionClasses.some(className =>
+                            node.classList.contains(className)
+                        );
+                    }
+                    return true;
+                },
             });
 
             const link = document.createElement('a');
@@ -132,8 +148,13 @@ export function CultCard({
             {/* Visual Card */}
             <div
                 ref={cardRef}
-                className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-charcoal via-charcoal/95 to-charcoal p-8 shadow-2xl"
-                style={{ aspectRatio: '9/16', width: '100%', maxWidth: '400px' }}
+                className="relative overflow-hidden rounded-3xl bg-charcoal"
+                style={{
+                    aspectRatio: '9/16',
+                    width: '100%',
+                    maxWidth: '400px',
+                    padding: '32px',
+                }}
             >
                 {/* Sport Illustration - Background */}
                 <div
