@@ -381,7 +381,7 @@ export function ProfilePageClient({
       </section>
 
       {/* Sticky Save Button - Mobile */}
-      <div className="fixed bottom-0 left-0 right-0 border-t border-charcoal/10 bg-white p-4 shadow-lg md:hidden">
+      <div className="fixed bottom-0 left-0 right-0 z-50 border-t border-charcoal/10 bg-white p-4 shadow-lg md:hidden">
         <button
           type="button"
           onClick={handleSave}
