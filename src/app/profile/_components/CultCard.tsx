@@ -98,26 +98,10 @@ export function CultCard({
         if (!cardRef.current) return;
 
         try {
-            // Clone the node to avoid modifying the original
             const dataUrl = await toPng(cardRef.current, {
                 quality: 1,
-                pixelRatio: 3, // Higher resolution for mobile
+                pixelRatio: 3,
                 cacheBust: true,
-                skipAutoScale: true,
-                style: {
-                    transform: 'scale(1)',
-                    transformOrigin: 'top left',
-                },
-                filter: (node) => {
-                    // Skip problematic elements that cause rendering issues
-                    const exclusionClasses = ['backdrop-blur-sm'];
-                    if (node.classList) {
-                        return !exclusionClasses.some(className =>
-                            node.classList.contains(className)
-                        );
-                    }
-                    return true;
-                },
             });
 
             const link = document.createElement('a');
