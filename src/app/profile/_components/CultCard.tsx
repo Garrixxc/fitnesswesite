@@ -137,7 +137,7 @@ export function CultCard({
                     aspectRatio: '9/16',
                     width: '100%',
                     maxWidth: '400px',
-                    padding: '32px',
+                    padding: '40px 32px',
                 }}
             >
                 {/* Sport Illustration - Background */}
@@ -153,32 +153,14 @@ export function CultCard({
 
                 {/* Content */}
                 <div className="relative flex h-full flex-col justify-between">
-                    {/* Top Section - Avatar & Name */}
-                    <div className="space-y-4">
-                        {/* Avatar */}
-                        <div className="mx-auto h-20 w-20 overflow-hidden rounded-full border-4 border-primary/30 shadow-lg">
-                            {image ? (
-                                <Image
-                                    src={image}
-                                    alt={displayName || 'Athlete'}
-                                    width={80}
-                                    height={80}
-                                    className="h-full w-full object-cover"
-                                />
-                            ) : (
-                                <div className="flex h-full w-full items-center justify-center bg-primary/20 text-2xl font-bold text-white">
-                                    {(displayName || 'A').charAt(0).toUpperCase()}
-                                </div>
-                            )}
-                        </div>
-
-                        {/* Name */}
+                    {/* Top Section - Name & Location */}
+                    <div className="space-y-2">
                         <div className="text-center">
-                            <h2 className="text-2xl font-bold tracking-tight text-white">
+                            <h2 className="text-3xl font-bold tracking-tight text-white">
                                 {displayName || 'Athlete'}
                             </h2>
                             {homeCity && (
-                                <p className="mt-1 flex items-center justify-center gap-1 text-sm text-white/60">
+                                <p className="mt-2 flex items-center justify-center gap-1 text-sm text-white/60">
                                     <MapPin className="h-3.5 w-3.5" />
                                     {homeCity}
                                 </p>
@@ -272,7 +254,7 @@ export function CultCard({
                     </div>
 
                     {/* Bottom Section - Mantra & Branding */}
-                    <div className="space-y-3">
+                    <div className="space-y-4">
                         {/* Mantra */}
                         {mantra && (
                             <div className="rounded-2xl border border-primary/20 bg-primary/5 p-3 text-center backdrop-blur-sm">
