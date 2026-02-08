@@ -137,7 +137,7 @@ export function CultCard({
                     aspectRatio: '9/16',
                     width: '100%',
                     maxWidth: '400px',
-                    padding: '40px 32px',
+                    padding: '48px 28px',
                 }}
             >
                 {/* Sport Illustration - Background */}
@@ -148,20 +148,29 @@ export function CultCard({
                 />
 
                 {/* Accent Lines */}
-                <div className="absolute left-0 top-0 h-1 w-20 bg-primary" />
-                <div className="absolute bottom-0 right-0 h-1 w-20 bg-primary" />
+                <div className="absolute left-0 top-12 h-1 w-16 bg-primary" />
+                <div className="absolute bottom-12 right-0 h-1 w-16 bg-primary" />
 
                 {/* Content */}
                 <div className="relative flex h-full flex-col justify-between">
-                    {/* Top Section - Name & Location */}
-                    <div className="space-y-2">
+                    {/* Top Section - Branding & Name */}
+                    <div className="space-y-4">
+                        {/* Branding at Top */}
                         <div className="text-center">
-                            <h2 className="text-3xl font-bold tracking-tight text-white">
+                            <p className="font-handwriting text-xl text-primary">AthleteCult</p>
+                            <p className="text-[9px] font-medium uppercase tracking-widest text-white/40">
+                                CultCard
+                            </p>
+                        </div>
+
+                        {/* Name */}
+                        <div className="text-center">
+                            <h2 className="text-2xl font-bold tracking-tight text-white">
                                 {displayName || 'Athlete'}
                             </h2>
                             {homeCity && (
-                                <p className="mt-2 flex items-center justify-center gap-1 text-sm text-white/60">
-                                    <MapPin className="h-3.5 w-3.5" />
+                                <p className="mt-1 flex items-center justify-center gap-1 text-xs text-white/60">
+                                    <MapPin className="h-3 w-3" />
                                     {homeCity}
                                 </p>
                             )}
@@ -169,18 +178,18 @@ export function CultCard({
                     </div>
 
                     {/* Middle Section - Stats Grid */}
-                    <div className="space-y-3">
+                    <div className="space-y-2">
                         {/* Sports */}
                         {sports.length > 0 && (
-                            <div className="rounded-2xl border border-white/10 bg-white/5 p-3 backdrop-blur-sm">
-                                <p className="mb-2 text-center text-xs font-bold uppercase tracking-wider text-white/50">
+                            <div className="rounded-xl border border-white/10 bg-white/5 p-2.5">
+                                <p className="mb-1.5 text-center text-[10px] font-bold uppercase tracking-wider text-white/50">
                                     Sports
                                 </p>
-                                <div className="flex flex-wrap justify-center gap-2">
+                                <div className="flex flex-wrap justify-center gap-1.5">
                                     {sports.slice(0, 3).map((sport) => (
                                         <div
                                             key={sport}
-                                            className="rounded-full bg-white/10 px-3 py-1 text-xs font-medium text-white backdrop-blur-sm"
+                                            className="rounded-full bg-white/10 px-2.5 py-0.5 text-[10px] font-medium text-white"
                                         >
                                             {sport.charAt(0) + sport.slice(1).toLowerCase()}
                                         </div>
@@ -192,23 +201,23 @@ export function CultCard({
                         {/* Goal & Level */}
                         <div className="grid grid-cols-2 gap-2">
                             {goal && (
-                                <div className="rounded-xl border border-white/10 bg-white/5 p-2.5 backdrop-blur-sm">
+                                <div className="rounded-xl border border-white/10 bg-white/5 p-2">
                                     <div className="flex items-center justify-center gap-1 text-white/50">
-                                        <Target className="h-3 w-3" />
-                                        <p className="text-[10px] font-bold uppercase tracking-wider">Goal</p>
+                                        <Target className="h-2.5 w-2.5" />
+                                        <p className="text-[9px] font-bold uppercase tracking-wider">Goal</p>
                                     </div>
-                                    <p className="mt-1 text-center text-xs font-semibold text-white">
+                                    <p className="mt-0.5 text-center text-[10px] font-semibold text-white">
                                         {goal.split('-').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ')}
                                     </p>
                                 </div>
                             )}
                             {fitnessLevel && (
-                                <div className="rounded-xl border border-white/10 bg-white/5 p-2.5 backdrop-blur-sm">
+                                <div className="rounded-xl border border-white/10 bg-white/5 p-2">
                                     <div className="flex items-center justify-center gap-1 text-white/50">
-                                        <Zap className="h-3 w-3" />
-                                        <p className="text-[10px] font-bold uppercase tracking-wider">Level</p>
+                                        <Zap className="h-2.5 w-2.5" />
+                                        <p className="text-[9px] font-bold uppercase tracking-wider">Level</p>
                                     </div>
-                                    <p className="mt-1 text-center text-xs font-semibold text-white">
+                                    <p className="mt-0.5 text-center text-[10px] font-semibold text-white">
                                         {fitnessLevel}
                                     </p>
                                 </div>
@@ -217,21 +226,21 @@ export function CultCard({
 
                         {/* Event Types */}
                         {allEventTypes.length > 0 && (
-                            <div className="rounded-xl border border-white/10 bg-white/5 p-2.5 backdrop-blur-sm">
-                                <p className="mb-1.5 text-center text-[10px] font-bold uppercase tracking-wider text-white/50">
+                            <div className="rounded-xl border border-white/10 bg-white/5 p-2">
+                                <p className="mb-1 text-center text-[9px] font-bold uppercase tracking-wider text-white/50">
                                     Interested In
                                 </p>
-                                <div className="flex flex-wrap justify-center gap-1.5">
+                                <div className="flex flex-wrap justify-center gap-1">
                                     {allEventTypes.slice(0, 4).map((type, idx) => (
                                         <span
                                             key={idx}
-                                            className="rounded-full bg-primary/20 px-2 py-0.5 text-[10px] font-medium text-primary"
+                                            className="rounded-full bg-primary/20 px-2 py-0.5 text-[9px] font-medium text-primary"
                                         >
                                             {type}
                                         </span>
                                     ))}
                                     {allEventTypes.length > 4 && (
-                                        <span className="rounded-full bg-white/10 px-2 py-0.5 text-[10px] font-medium text-white/60">
+                                        <span className="rounded-full bg-white/10 px-2 py-0.5 text-[9px] font-medium text-white/60">
                                             +{allEventTypes.length - 4}
                                         </span>
                                     )}
@@ -241,36 +250,31 @@ export function CultCard({
 
                         {/* Availability */}
                         {availability.length > 0 && (
-                            <div className="rounded-xl border border-white/10 bg-white/5 p-2.5 backdrop-blur-sm">
+                            <div className="rounded-xl border border-white/10 bg-white/5 p-2">
                                 <div className="flex items-center justify-center gap-1 text-white/50">
-                                    <Calendar className="h-3 w-3" />
-                                    <p className="text-[10px] font-bold uppercase tracking-wider">Available</p>
+                                    <Calendar className="h-2.5 w-2.5" />
+                                    <p className="text-[9px] font-bold uppercase tracking-wider">Available</p>
                                 </div>
-                                <p className="mt-1 text-center text-xs text-white">
+                                <p className="mt-0.5 text-center text-[10px] text-white">
                                     {availability.join(', ')}
                                 </p>
                             </div>
                         )}
                     </div>
 
-                    {/* Bottom Section - Mantra & Branding */}
-                    <div className="space-y-4">
-                        {/* Mantra */}
-                        {mantra && (
-                            <div className="rounded-2xl border border-primary/20 bg-primary/5 p-3 text-center backdrop-blur-sm">
+                    {/* Bottom Section - Mantra Only */}
+                    <div>
+                        {mantra ? (
+                            <div className="rounded-xl border border-primary/20 bg-primary/5 p-3 text-center">
                                 <p className="font-handwriting text-sm italic text-white">
                                     "{mantra}"
                                 </p>
                             </div>
+                        ) : (
+                            <div className="text-center">
+                                <p className="text-xs text-white/30">athletecult.com</p>
+                            </div>
                         )}
-
-                        {/* Branding */}
-                        <div className="text-center">
-                            <p className="font-handwriting text-2xl text-primary">AthleteCult</p>
-                            <p className="mt-0.5 text-[10px] font-medium uppercase tracking-widest text-white/40">
-                                CultCard
-                            </p>
-                        </div>
                     </div>
                 </div>
             </div>
