@@ -18,6 +18,10 @@ const nextConfig = {
         protocol: "https",
         hostname: "images.unsplash.com", // Unsplash images
       },
+      {
+        protocol: "https",
+        hostname: "fitnesshub-uploads.s3.us-west-2.amazonaws.com", // S3 uploaded images
+      },
     ],
   },
 };

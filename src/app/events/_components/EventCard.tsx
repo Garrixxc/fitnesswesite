@@ -37,15 +37,16 @@ interface EventCardProps {
 export function EventCard({ event, index = 0 }: EventCardProps) {
   const imgs = [event.coverImage, ...(event.images || [])].filter(Boolean).slice(0, 2) as string[];
   const sportHex = SPORT_COLOR_HEX[event.sport] ?? '#64748b';
-  const dateStr = new Date(event.startDate).toLocaleDateString('en-IN', {
+  const dateStr = new Date(event.startDate).toLocaleDateString('en-US', {
     weekday: 'short',
     day: 'numeric',
     month: 'short',
     year: 'numeric',
   });
-  const timeStr = new Date(event.startDate).toLocaleTimeString('en-IN', {
-    hour: '2-digit',
+  const timeStr = new Date(event.startDate).toLocaleTimeString('en-US', {
+    hour: 'numeric',
     minute: '2-digit',
+    hour12: true,
   });
   const registerUrl = event.organizerWebsiteUrl?.trim()
     ? (event.organizerWebsiteUrl.startsWith('http') ? event.organizerWebsiteUrl : `https://${event.organizerWebsiteUrl}`)
