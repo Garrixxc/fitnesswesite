@@ -99,7 +99,7 @@ export function ProfilePageClient({
   };
 
   return (
-    <div className="min-h-screen bg-[#f6f6f3] pb-24 md:pb-0">
+    <div className="min-h-screen bg-[#f6f6f3] pb-32 md:pb-0">
       {/* Hero Header */}
       <section className="border-b border-charcoal/10 bg-white">
         <div className="mx-auto max-w-7xl px-6 py-8 md:py-12">
@@ -381,12 +381,12 @@ export function ProfilePageClient({
       </section>
 
       {/* Sticky Save Button - Mobile */}
-      <div className="fixed bottom-0 left-0 right-0 z-50 border-t border-charcoal/10 bg-white p-4 shadow-lg md:hidden">
+      <div className="sticky bottom-0 left-0 right-0 z-50 mt-8 border-t border-charcoal/10 bg-white p-4 shadow-lg md:hidden" style={{ paddingBottom: 'max(1rem, env(safe-area-inset-bottom))' }}>
         <button
           type="button"
           onClick={handleSave}
           disabled={loading}
-          className="w-full rounded-full bg-charcoal py-4 font-bold text-white transition-all active:scale-95 disabled:opacity-50"
+          className="w-full rounded-full bg-charcoal py-4 font-bold text-white shadow-xl transition-all active:scale-95 disabled:opacity-50"
         >
           {loading ? 'Saving...' : 'Save Preferences'}
         </button>
