@@ -311,6 +311,105 @@ async function seedTrainingPlans() {
             })),
         });
     }
+    // 7. Swimming for Beginners - 4 weeks
+    const swimmingBeginner = await prisma.trainingPlan.create({
+        data: {
+            title: 'Swimming for Beginners',
+            slug: 'swimming-beginner',
+            sport: Sport.SWIM,
+            level: FitnessLevel.BEGINNER,
+            description: 'Master the basics of swimming technique and build your first 500m of continuous swimming.',
+            goal: 'Develop efficient breathing, body position, and stroke technique over 4 weeks.',
+            durationWeeks: 4,
+            daysPerWeekMin: 3,
+            daysPerWeekMax: 3,
+            tags: ['Technique', 'Beginner', 'Low Impact'],
+            focusAreas: ['Breathing technique', 'Body position', 'Stroke drills', 'Building endurance'],
+            isPublished: true,
+        },
+    });
+
+    for (let week = 1; week <= 4; week++) {
+        const weekData = await prisma.trainingWeek.create({
+            data: {
+                planId: swimmingBeginner.id,
+                weekNumber: week,
+                keySessions: week <= 2 ? ['Breathing drills', 'Body position'] : ['Endurance sets', 'Continuous swim'],
+                longRunMetric: `${week * 100}m`,
+                notes: week === 1 ? 'Focus on exhaling underwater and staying relaxed.' : 'Great progress, focus on smooth strokes.',
+            },
+        });
+
+        const workouts = [
+            { day: 1, type: WorkoutType.SWIM, duration: '30min', intensity: WorkoutIntensity.EASY, desc: 'Technique focus: Breathing and kick drills.' },
+            { day: 3, type: WorkoutType.SWIM, duration: '35min', intensity: WorkoutIntensity.EASY, desc: 'Stroke drills: Finger-tip drag and catch focus.' },
+            { day: 5, type: WorkoutType.SWIM, duration: `${week * 100}m`, intensity: WorkoutIntensity.MODERATE, desc: 'Main set: 4-6 x 25m with 30s rest. Focus on form.' },
+        ];
+
+        await prisma.trainingWorkout.createMany({
+            data: workouts.map(w => ({
+                planId: swimmingBeginner.id,
+                weekId: weekData.id,
+                dayOfWeek: w.day,
+                workoutType: w.type,
+                durationOrDistance: w.duration,
+                intensity: w.intensity,
+                description: w.desc,
+            })),
+        });
+    }
+
+    // 8. Cycling Base Builder - 6 weeks
+    const cyclingBaseBuilder = await prisma.trainingPlan.create({
+        data: {
+            title: 'Cycling Base Builder',
+            slug: 'cycling-base-builder',
+            sport: Sport.CYCLING,
+            level: FitnessLevel.BEGINNER,
+            description: 'Build your aerobic foundation and get comfortable for longer rides.',
+            goal: 'Develop a solid aerobic base and improve pedaling efficiency over 6 weeks.',
+            durationWeeks: 6,
+            daysPerWeekMin: 3,
+            daysPerWeekMax: 4,
+            tags: ['Endurance', 'Base Building', 'Cycling'],
+            focusAreas: ['Aerobic capacity', 'Pedaling cadence', 'Endurance rides', 'Recovery'],
+            isPublished: true,
+        },
+    });
+
+    for (let week = 1; week <= 6; week++) {
+        const weekData = await prisma.trainingWeek.create({
+            data: {
+                planId: cyclingBaseBuilder.id,
+                weekNumber: week,
+                keySessions: week % 2 === 0 ? ['Cadence drills', 'Long ride'] : ['Steady state', 'Long ride'],
+                longRunMetric: `${30 + week * 5}km`,
+                notes: week === 4 ? 'Recovery week. Keep the intensity very low.' : 'Focus on a consistent high cadence (85-95 RPM).',
+            },
+        });
+
+        const workouts = [
+            { day: 2, type: WorkoutType.BIKE, duration: '45min', intensity: WorkoutIntensity.EASY, desc: 'Steady ride. Focus on smooth pedaling.' },
+            { day: 4, type: WorkoutType.BIKE, duration: '60min', intensity: WorkoutIntensity.MODERATE, desc: 'Cadence drills: 5 x 2min high cadence with 2min recovery.' },
+            { day: 6, type: WorkoutType.BIKE, duration: `${30 + week * 5}km`, intensity: WorkoutIntensity.EASY, desc: 'Long weekend ride. Conversational pace.' },
+        ];
+
+        if (week % 2 === 0) {
+            workouts.push({ day: 0, type: WorkoutType.CROSS_TRAIN, duration: '30min', intensity: WorkoutIntensity.EASY, desc: 'Light core and mobility session.' });
+        }
+
+        await prisma.trainingWorkout.createMany({
+            data: workouts.map(w => ({
+                planId: cyclingBaseBuilder.id,
+                weekId: weekData.id,
+                dayOfWeek: w.day,
+                workoutType: w.type,
+                durationOrDistance: w.duration,
+                intensity: w.intensity,
+                description: w.desc,
+            })),
+        });
+    }
 
     console.log('✅ Training plans seeded successfully!');
 }
