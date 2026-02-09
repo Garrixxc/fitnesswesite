@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
-import { auth } from '@/auth';
+import { authEdge } from '@/auth.edge';
 
 export async function middleware(request: NextRequest) {
   const host = request.headers.get('host');
@@ -22,8 +22,8 @@ export async function middleware(request: NextRequest) {
     return NextResponse.redirect(url, 301);
   }
 
-  // Check authentication status
-  const session = await auth();
+  // Check authentication status using edge-compatible auth
+  const session = await authEdge();
 
   // Redirect authenticated users away from sign-in page
   if (pathname === '/signin' && session?.user) {
@@ -53,4 +53,3 @@ export async function middleware(request: NextRequest) {
 export const config = {
   matcher: ['/((?!api|_next/static|_next/image|favicon.ico).*)'],
 };
-
