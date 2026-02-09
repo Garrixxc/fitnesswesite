@@ -22,6 +22,16 @@ export async function middleware(request: NextRequest) {
     return NextResponse.redirect(url, 301);
   }
 
+  // Check authentication status
+  const session = await auth();
+
+  // Redirect authenticated users away from sign-in page
+  if (pathname === '/signin' && session?.user) {
+    const callbackUrl = url.searchParams.get('callbackUrl') || '/';
+    const redirectUrl = new URL(callbackUrl, request.url);
+    return NextResponse.redirect(redirectUrl);
+  }
+
   // Protected routes that require authentication
   const protectedRoutes = ['/training', '/calculators', '/profile'];
 
@@ -29,9 +39,6 @@ export async function middleware(request: NextRequest) {
   const isProtectedRoute = protectedRoutes.some(route => pathname.startsWith(route));
 
   if (isProtectedRoute) {
-    // Check authentication status
-    const session = await auth();
-
     if (!session?.user) {
       // Redirect to sign-in with callback URL
       const signInUrl = new URL('/signin', request.url);
@@ -46,3 +53,4 @@ export async function middleware(request: NextRequest) {
 export const config = {
   matcher: ['/((?!api|_next/static|_next/image|favicon.ico).*)'],
 };
+

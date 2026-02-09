@@ -15,9 +15,9 @@ export default function SignInPage() {
   // Redirect authenticated users to their destination
   useEffect(() => {
     if (status === 'authenticated' && session?.user) {
-      router.replace(callbackUrl);
+      window.location.href = callbackUrl;
     }
-  }, [status, session, router, callbackUrl]);
+  }, [status, session, callbackUrl]);
 
   const handleGoogleSignIn = () => {
     signIn('google', { callbackUrl });
