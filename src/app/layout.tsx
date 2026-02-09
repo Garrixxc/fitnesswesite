@@ -8,6 +8,9 @@ import { ToastProvider } from "@/components/ToastProvider";
 import { Providers } from "@/components/Providers";
 import { CookieConsent } from "@/components/CookieConsent";
 
+// Force dynamic rendering to ensure session is always fresh
+export const dynamic = 'force-dynamic';
+
 export const metadata: Metadata = {
   title: "AthleteCult – Fuel Your Performance. Every Step of the Way.",
   description: "Discover and register for running, cycling, swimming, and triathlon events. Join a community that moves.",

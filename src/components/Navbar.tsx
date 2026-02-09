@@ -3,6 +3,10 @@ import { auth, signOut } from '@/auth';
 import { MobileMenu } from './MobileMenu';
 import { User, LogOut } from 'lucide-react';
 
+// Force dynamic rendering to ensure session is always fresh
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
+
 export async function Navbar() {
   const session = await auth();
   const isAdmin = session?.user?.email === process.env.ADMIN_EMAIL;
