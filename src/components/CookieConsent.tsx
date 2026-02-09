@@ -22,25 +22,31 @@ export function CookieConsent() {
 
     const initializeAnalytics = () => {
         // Google Analytics initialization
-        // Replace 'G-XXXXXXXXXX' with your actual GA4 measurement ID
         const measurementId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
 
         if (measurementId && typeof window !== 'undefined') {
+            // Check if already loaded
+            if ((window as any).gtag) return;
+
+            // Initialize dataLayer first
+            window.dataLayer = window.dataLayer || [];
+
+            // Define gtag function globally
+            (window as any).gtag = function (...args: any[]) {
+                window.dataLayer.push(arguments);
+            };
+
+            // Initialize with current time
+            (window as any).gtag('js', new Date());
+            (window as any).gtag('config', measurementId, {
+                anonymize_ip: true,
+            });
+
             // Load Google Analytics script
             const script = document.createElement('script');
             script.src = `https://www.googletagmanager.com/gtag/js?id=${measurementId}`;
             script.async = true;
             document.head.appendChild(script);
-
-            // Initialize dataLayer
-            window.dataLayer = window.dataLayer || [];
-            function gtag(...args: any[]) {
-                window.dataLayer.push(args);
-            }
-            gtag('js', new Date());
-            gtag('config', measurementId, {
-                anonymize_ip: true, // Anonymize IP for privacy
-            });
         }
     };
 
