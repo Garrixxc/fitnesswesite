@@ -340,7 +340,7 @@ async function seedTrainingPlans() {
             },
         });
 
-        const workouts = [
+        const workouts: { day: number; type: WorkoutType; duration: string; intensity: WorkoutIntensity; desc: string }[] = [
             { day: 1, type: WorkoutType.SWIM, duration: '30min', intensity: WorkoutIntensity.EASY, desc: 'Technique focus: Breathing and kick drills.' },
             { day: 3, type: WorkoutType.SWIM, duration: '35min', intensity: WorkoutIntensity.EASY, desc: 'Stroke drills: Finger-tip drag and catch focus.' },
             { day: 5, type: WorkoutType.SWIM, duration: `${week * 100}m`, intensity: WorkoutIntensity.MODERATE, desc: 'Main set: 4-6 x 25m with 30s rest. Focus on form.' },
@@ -388,7 +388,7 @@ async function seedTrainingPlans() {
             },
         });
 
-        const workouts = [
+        const workouts: { day: number; type: WorkoutType; duration: string; intensity: WorkoutIntensity; desc: string }[] = [
             { day: 2, type: WorkoutType.BIKE, duration: '45min', intensity: WorkoutIntensity.EASY, desc: 'Steady ride. Focus on smooth pedaling.' },
             { day: 4, type: WorkoutType.BIKE, duration: '60min', intensity: WorkoutIntensity.MODERATE, desc: 'Cadence drills: 5 x 2min high cadence with 2min recovery.' },
             { day: 6, type: WorkoutType.BIKE, duration: `${30 + week * 5}km`, intensity: WorkoutIntensity.EASY, desc: 'Long weekend ride. Conversational pace.' },
