@@ -1,45 +1,17 @@
 'use client';
 
-import { useRouter, useSearchParams } from 'next/navigation';
-import { signIn, useSession } from 'next-auth/react';
+import { useSearchParams } from 'next/navigation';
+import { signIn } from 'next-auth/react';
 import { Trophy } from 'lucide-react';
 import Link from 'next/link';
-import { useEffect } from 'react';
 
 export default function SignInPage() {
-  const router = useRouter();
   const searchParams = useSearchParams();
   const callbackUrl = searchParams.get('callbackUrl') || '/';
-  const { data: session, status } = useSession();
-
-  // Redirect authenticated users to their destination
-  useEffect(() => {
-    if (status === 'authenticated' && session?.user) {
-      window.location.href = callbackUrl;
-    }
-  }, [status, session, callbackUrl]);
 
   const handleGoogleSignIn = () => {
     signIn('google', { callbackUrl });
   };
-
-  // Show loading state while checking session
-  if (status === 'loading') {
-    return (
-      <div className="min-h-screen bg-warm-beige/30 flex items-center justify-center">
-        <div className="text-charcoal/60">Loading...</div>
-      </div>
-    );
-  }
-
-  // If authenticated, show redirecting message (useEffect will handle redirect)
-  if (status === 'authenticated') {
-    return (
-      <div className="min-h-screen bg-warm-beige/30 flex items-center justify-center">
-        <div className="text-charcoal/60">Redirecting...</div>
-      </div>
-    );
-  }
 
   // Determine context-aware message based on callback URL
   const getContextMessage = () => {
