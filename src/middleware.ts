@@ -25,23 +25,15 @@ export async function middleware(request: NextRequest) {
   // Protected routes that require authentication
   const protectedRoutes = ['/training', '/calculators', '/profile'];
 
-  // Check if current path is protected OR if user is trying to access signin while logged in
+  // Check if current path is protected
   const isProtectedRoute = protectedRoutes.some(route => pathname.startsWith(route));
-  const isSigninPage = pathname === '/signin';
 
-  if (isProtectedRoute || isSigninPage) {
+  if (isProtectedRoute) {
     // Check authentication status
     const session = await auth();
 
-    // If on sign-in page and authenticated, redirect to callback URL
-    if (isSigninPage && session?.user) {
-      const callbackUrl = url.searchParams.get('callbackUrl') || '/';
-      const redirectUrl = new URL(callbackUrl, request.url);
-      return NextResponse.redirect(redirectUrl);
-    }
-
     // If protected route and not authenticated, redirect to sign-in
-    if (isProtectedRoute && !session?.user) {
+    if (!session?.user) {
       const signInUrl = new URL('/signin', request.url);
       signInUrl.searchParams.set('callbackUrl', pathname);
       return NextResponse.redirect(signInUrl);
