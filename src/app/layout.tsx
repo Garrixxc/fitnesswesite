@@ -7,6 +7,7 @@ import { MobileBottomNav } from "@/components/athletecult/MobileBottomNav";
 import { ToastProvider } from "@/components/ToastProvider";
 import { Providers } from "@/components/Providers";
 import { CookieConsent } from "@/components/CookieConsent";
+import { Analytics } from "@vercel/analytics/react";
 
 // Force dynamic rendering to ensure session is always fresh
 export const dynamic = 'force-dynamic';
@@ -36,6 +37,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
           <CookieConsent />
         </Providers>
+
+        {/* Vercel Analytics - loads automatically in production */}
+        <Analytics />
       </body>
     </html>
   );
