@@ -1,9 +1,11 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
+import { auth } from '@/auth';
 
 export async function middleware(request: NextRequest) {
   const host = request.headers.get('host');
   const url = request.nextUrl.clone();
+  const pathname = url.pathname;
 
   // Enforce athletecult.com or www.athletecult.com in production
   // Allow localhost for development
@@ -18,6 +20,24 @@ export async function middleware(request: NextRequest) {
     url.host = 'athletecult.com';
     url.protocol = 'https';
     return NextResponse.redirect(url, 301);
+  }
+
+  // Protected routes that require authentication
+  const protectedRoutes = ['/training', '/calculators', '/profile'];
+
+  // Check if current path is protected
+  const isProtectedRoute = protectedRoutes.some(route => pathname.startsWith(route));
+
+  if (isProtectedRoute) {
+    // Check authentication status
+    const session = await auth();
+
+    if (!session?.user) {
+      // Redirect to sign-in with callback URL
+      const signInUrl = new URL('/signin', request.url);
+      signInUrl.searchParams.set('callbackUrl', pathname);
+      return NextResponse.redirect(signInUrl);
+    }
   }
 
   return NextResponse.next();

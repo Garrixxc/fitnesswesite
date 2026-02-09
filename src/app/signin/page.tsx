@@ -14,6 +14,20 @@ export default function SignInPage() {
     signIn('google', { callbackUrl });
   };
 
+  // Determine context-aware message based on callback URL
+  const getContextMessage = () => {
+    if (callbackUrl.startsWith('/training')) {
+      return 'Sign in to access training plans and start your journey';
+    }
+    if (callbackUrl.startsWith('/calculators')) {
+      return 'Sign in to use our fitness calculators and tools';
+    }
+    if (callbackUrl.startsWith('/profile')) {
+      return 'Sign in to view and manage your profile';
+    }
+    return 'Sign in to continue your journey with AthleteCult';
+  };
+
   return (
     <div className="min-h-screen bg-warm-beige/30 text-charcoal flex flex-col items-center justify-center px-6 py-12">
       <div className="w-full max-w-md">
@@ -24,7 +38,7 @@ export default function SignInPage() {
           <h1 className="text-4xl font-bold tracking-tight text-charcoal md:text-5xl">
             Welcome <span className="font-handwriting text-5xl md:text-6xl text-primary">Back</span>
           </h1>
-          <p className="mt-4 text-charcoal/60">Sign in to continue your journey with AthleteCult</p>
+          <p className="mt-4 text-charcoal/60">{getContextMessage()}</p>
         </div>
 
         <div className="rounded-4xl border border-charcoal/10 bg-white p-8 shadow-2xl shadow-charcoal/5 backdrop-blur-xl">
