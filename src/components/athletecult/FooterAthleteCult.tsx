@@ -57,6 +57,8 @@ export function FooterAthleteCult() {
           <Link href="/clubs" className="hover:text-charcoal">Clubs</Link>
           <Link href="/experts" className="hover:text-charcoal">Experts</Link>
           <Link href="/calculators" className="hover:text-charcoal">Calculators</Link>
+          <Link href="/privacy" className="hover:text-charcoal">Privacy</Link>
+          <Link href="/terms" className="hover:text-charcoal">Terms</Link>
         </div>
         <p className="mt-6 text-center text-sm text-charcoal/50">
           © {year} AthleteCult. All rights reserved.

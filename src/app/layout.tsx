@@ -6,6 +6,7 @@ import { FooterAthleteCult } from "@/components/athletecult/FooterAthleteCult";
 import { MobileBottomNav } from "@/components/athletecult/MobileBottomNav";
 import { ToastProvider } from "@/components/ToastProvider";
 import { Providers } from "@/components/Providers";
+import { CookieConsent } from "@/components/CookieConsent";
 
 export const metadata: Metadata = {
   title: "AthleteCult – Fuel Your Performance. Every Step of the Way.",
@@ -29,6 +30,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <FooterAthleteCult />
 
           <MobileBottomNav />
+
+          <CookieConsent />
         </Providers>
       </body>
     </html>
