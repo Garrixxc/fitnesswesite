@@ -20,10 +20,14 @@ export async function Navbar() {
     <header className="sticky top-0 z-50 border-b border-charcoal/10 bg-white/95 backdrop-blur-md">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
         <Link href="/" className="inline-flex items-center gap-2">
-          <svg width="32" height="32" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" className="shrink-0">
-            <circle cx="72" cy="18" r="7" fill="currentColor" />
-            <path d="M52 32L65 25L75 42M42 55L52 32L45 50L30 45M52 75L65 55L52 32M42 55L20 80H10"
-              stroke="currentColor" strokeWidth="8" strokeLinecap="round" strokeLinejoin="round" />
+          <svg width="30" height="30" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" className="shrink-0">
+            <circle cx="40" cy="12" r="5.5" fill="currentColor" />
+            <path d="M30 22L38 18L44 28" stroke="currentColor" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
+            <path d="M30 22L22 36" stroke="currentColor" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
+            <path d="M30 22L36 38" stroke="currentColor" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
+            <path d="M22 36L16 32" stroke="currentColor" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
+            <path d="M36 38L44 50L50 48" stroke="currentColor" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
+            <path d="M36 38L26 52L14 56" stroke="currentColor" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
           <span className="text-xl font-bold tracking-tight text-charcoal">
             Athlete<span className="font-handwriting text-2xl">Cult</span>
