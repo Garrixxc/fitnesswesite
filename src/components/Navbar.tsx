@@ -20,13 +20,11 @@ export async function Navbar() {
     <header className="sticky top-0 z-50 border-b border-charcoal/10 bg-white/95 backdrop-blur-md">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
         <Link href="/" className="inline-flex items-center gap-2">
-          <svg width="30" height="30" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" className="shrink-0">
-            <circle cx="40" cy="10" r="5" fill="currentColor" />
-            <line x1="36" y1="18" x2="26" y2="34" stroke="currentColor" strokeWidth="5.5" strokeLinecap="round" />
-            <polyline points="20,28 34,22 46,16" fill="none" stroke="currentColor" strokeWidth="4.5" strokeLinecap="round" strokeLinejoin="round" />
-            <line x1="34" y1="22" x2="22" y2="18" fill="none" stroke="currentColor" strokeWidth="4.5" strokeLinecap="round" />
-            <polyline points="26,34 38,44 50,40" fill="none" stroke="currentColor" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
-            <polyline points="26,34 16,46 6,52" fill="none" stroke="currentColor" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
+          <svg width="30" height="30" viewBox="0 0 167 132" xmlns="http://www.w3.org/2000/svg" className="shrink-0">
+            <g transform="translate(0,132) scale(0.1,-0.1)" fill="currentColor" stroke="none">
+              <path d="M1015 1124 c-34 -37 -34 -102 -1 -141 20 -23 32 -28 69 -28 80 0 128 75 93 143 -20 39 -44 52 -96 52 -31 0 -47 -6 -65 -26z" />
+              <path d="M635 925 c-40 -43 -79 -88 -85 -101 -17 -30 -6 -54 24 -54 18 0 43 20 92 75 l68 74 45 -6 c25 -3 52 -9 59 -12 14 -8 -131 -227 -233 -351 l-62 -75 -169 -5 c-93 -3 -175 -9 -181 -13 -18 -11 -16 -44 3 -51 33 -13 351 -49 376 -43 15 4 67 45 116 92 49 47 92 85 95 85 17 0 179 -84 183 -95 3 -7 -20 -64 -51 -125 -62 -125 -68 -163 -24 -168 22 -3 32 6 61 50 81 123 148 246 148 270 0 33 -33 61 -133 113 -42 22 -77 43 -77 47 0 8 61 94 97 137 l22 26 44 -47 c28 -31 52 -48 67 -48 13 0 55 24 95 55 89 68 107 88 99 109 -11 29 -57 18 -120 -29 -32 -24 -62 -45 -65 -45 -4 0 -24 25 -45 55 -36 53 -96 109 -140 133 -12 6 -70 14 -129 18 l-107 7 -73 -78z" />
+            </g>
           </svg>
           <span className="text-xl font-bold tracking-tight text-charcoal">
             Athlete<span className="font-handwriting text-2xl">Cult</span>
