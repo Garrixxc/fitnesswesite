@@ -20,6 +20,11 @@ export async function Navbar() {
     <header className="sticky top-0 z-50 border-b border-charcoal/10 bg-white/95 backdrop-blur-md">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
         <Link href="/" className="inline-flex items-center gap-2">
+          <svg width="32" height="32" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" className="shrink-0">
+            <circle cx="72" cy="18" r="7" fill="currentColor" />
+            <path d="M52 32L65 25L75 42M42 55L52 32L45 50L30 45M52 75L65 55L52 32M42 55L20 80H10"
+              stroke="currentColor" strokeWidth="8" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
           <span className="text-xl font-bold tracking-tight text-charcoal">
             Athlete<span className="font-handwriting text-2xl">Cult</span>
           </span>
