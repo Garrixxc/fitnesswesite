@@ -21,12 +21,12 @@ export async function Navbar() {
       <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
         <Link href="/" className="inline-flex items-center gap-2">
           <svg width="30" height="30" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" className="shrink-0">
-            <circle cx="38" cy="11" r="5" fill="currentColor" />
-            <path d="M32 20L28 36" stroke="currentColor" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
-            <path d="M32 20L42 26L48 22" stroke="currentColor" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
-            <path d="M32 24L22 20" stroke="currentColor" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
-            <path d="M28 36L40 46L50 44" stroke="currentColor" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
-            <path d="M28 36L18 50L10 54" stroke="currentColor" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
+            <circle cx="40" cy="10" r="5" fill="currentColor" />
+            <line x1="36" y1="18" x2="26" y2="34" stroke="currentColor" strokeWidth="5.5" strokeLinecap="round" />
+            <polyline points="20,28 34,22 46,16" fill="none" stroke="currentColor" strokeWidth="4.5" strokeLinecap="round" strokeLinejoin="round" />
+            <line x1="34" y1="22" x2="22" y2="18" fill="none" stroke="currentColor" strokeWidth="4.5" strokeLinecap="round" />
+            <polyline points="26,34 38,44 50,40" fill="none" stroke="currentColor" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
+            <polyline points="26,34 16,46 6,52" fill="none" stroke="currentColor" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
           <span className="text-xl font-bold tracking-tight text-charcoal">
             Athlete<span className="font-handwriting text-2xl">Cult</span>

@@ -1,16 +1,15 @@
 <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <!-- White background for browser search bar -->
-  <rect width="64" height="64" rx="8" fill="white"/>
+  <rect width="64" height="64" rx="12" fill="white"/>
   <!-- Head -->
-  <circle cx="38" cy="11" r="5" fill="#1a1a1a"/>
-  <!-- Torso -->
-  <path d="M32 20L28 36" stroke="#1a1a1a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-  <!-- Front arm (reaching forward) -->
-  <path d="M32 20L42 26L48 22" stroke="#1a1a1a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-  <!-- Back arm -->
-  <path d="M32 24L22 20" stroke="#1a1a1a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-  <!-- Front leg (extended forward) -->
-  <path d="M28 36L40 46L50 44" stroke="#1a1a1a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-  <!-- Back leg (trailing behind) -->
-  <path d="M28 36L18 50L10 54" stroke="#1a1a1a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="40" cy="10" r="5" fill="#1a1a1a"/>
+  <!-- Torso (forward lean) -->
+  <line x1="36" y1="18" x2="26" y2="34" stroke="#1a1a1a" stroke-width="5.5" stroke-linecap="round"/>
+  <!-- Front arm reaching forward-up -->
+  <polyline points="20,28 34,22 46,16" fill="none" stroke="#1a1a1a" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Back arm reaching back -->
+  <line x1="34" y1="22" x2="22" y2="18" fill="none" stroke="#1a1a1a" stroke-width="4.5" stroke-linecap="round"/>
+  <!-- Front leg striding forward -->
+  <polyline points="26,34 38,44 50,40" fill="none" stroke="#1a1a1a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Back leg trailing behind -->
+  <polyline points="26,34 16,46 6,52" fill="none" stroke="#1a1a1a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
