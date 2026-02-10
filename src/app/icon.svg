@@ -2,15 +2,15 @@
   <!-- White background for browser search bar -->
   <rect width="64" height="64" rx="8" fill="white"/>
   <!-- Head -->
-  <circle cx="40" cy="12" r="5.5" fill="#1a1a1a"/>
-  <!-- Body and limbs - running figure -->
-  <path d="M30 22L38 18L44 28" stroke="#1a1a1a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M30 22L22 36" stroke="#1a1a1a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M30 22L36 38" stroke="#1a1a1a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="38" cy="11" r="5" fill="#1a1a1a"/>
+  <!-- Torso -->
+  <path d="M32 20L28 36" stroke="#1a1a1a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Front arm (reaching forward) -->
+  <path d="M32 20L42 26L48 22" stroke="#1a1a1a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
   <!-- Back arm -->
-  <path d="M22 36L16 32" stroke="#1a1a1a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-  <!-- Front leg -->
-  <path d="M36 38L44 50L50 48" stroke="#1a1a1a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-  <!-- Back leg -->
-  <path d="M36 38L26 52L14 56" stroke="#1a1a1a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M32 24L22 20" stroke="#1a1a1a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Front leg (extended forward) -->
+  <path d="M28 36L40 46L50 44" stroke="#1a1a1a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Back leg (trailing behind) -->
+  <path d="M28 36L18 50L10 54" stroke="#1a1a1a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
