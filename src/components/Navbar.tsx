@@ -10,8 +10,12 @@ export const revalidate = 0;
 export async function Navbar() {
   const session = await auth();
   const role = session?.user && (session.user as any).role;
-  const isAdmin = role === 'ADMIN';
-  const isOrganizer = role === 'ORGANIZER' || isAdmin;
+  const userEmail = session?.user?.email?.toLowerCase().trim();
+  const adminEmail = process.env.ADMIN_EMAIL?.toLowerCase().trim();
+
+  // Robust admin check: role-based OR email-based fallback (ensuring boolean)
+  const isAdmin = !!(role === 'ADMIN' || (userEmail && userEmail === adminEmail));
+  const isOrganizer = !!(role === 'ORGANIZER' || isAdmin);
 
   async function doSignOut() {
     'use server';

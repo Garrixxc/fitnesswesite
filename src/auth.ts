@@ -40,10 +40,13 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
      * Put our Prisma user id into the token (token.uid)
      * and keep name/image up to date.
      */
-    async jwt({ token, trigger, session, account, profile }) {
+    async jwt({ token, trigger, session }) {
       // On first sign in or whenever we have an email, ensure user exists in our DB.
       if (token?.email) {
         const email = token.email.toLowerCase();
+        // Check if this is the admin email - use trim() for safety
+        const adminEmail = process.env.ADMIN_EMAIL?.toLowerCase().trim();
+        const isAdminEmail = adminEmail && email === adminEmail;
 
         // Upsert user in our Prisma schema
         const dbUser = await prisma.user.upsert({
@@ -56,17 +59,18 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
             image:
               (trigger === "update" ? session?.user?.image : token.picture) ??
               undefined,
+            // If they are admin by email but not in DB, upgrade them
+            role: isAdminEmail ? "ADMIN" : undefined,
           },
           create: {
             email,
             name: token.name ?? "",
             image: token.picture ?? null,
-            // role defaults to USER by schema; nothing else required
+            role: isAdminEmail ? "ADMIN" : "USER",
           },
         });
 
         // Stash our Prisma user id and role on the token.
-        // (Do NOT rely on token.sub when you don't use a NextAuth adapter.)
         (token as any).uid = dbUser.id;
         (token as any).role = dbUser.role;
         token.name = dbUser.name ?? token.name;
@@ -74,7 +78,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
       }
 
       // If the session was explicitly updated from the client,
-      // mirror those fields to the token so the upsert above can pick them next time
+      // mirror those fields to the token
       if (trigger === "update" && session?.user) {
         token.name = session.user.name ?? token.name;
         token.picture = (session.user as any).image ?? token.picture;
@@ -87,20 +91,33 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
      * Expose our Prisma id on the session as session.user.id
      */
     async session({ session, token }) {
-      // Ensure user object exists
       session.user = session.user || ({} as any);
 
       (session.user as any).id = (token as any).uid ?? token.sub ?? null;
-      (session.user as any).role = (token as any).role ?? 'USER';
+
+      const role = (token as any).role;
+      const userEmail = token.email?.toLowerCase().trim();
+      const adminEmail = process.env.ADMIN_EMAIL?.toLowerCase().trim();
+
+      // Robust admin check: role-based OR email-based fallback
+      const isAdmin =
+        role === "ADMIN" || (userEmail && userEmail === adminEmail);
+      const isOrganizer = role === "ORGANIZER" || isAdmin;
+
+      (session.user as any).role = isAdmin
+        ? "ADMIN"
+        : isOrganizer
+          ? "ORGANIZER"
+          : "USER";
       session.user.name = token.name ?? session.user.name ?? null;
-      // next-auth v5 puts the picture on token.picture
-      (session.user as any).image = (token as any).picture ?? (session.user as any).image ?? null;
+      (session.user as any).image =
+        (token as any).picture ?? (session.user as any).image ?? null;
 
       return session;
     },
   },
 
   pages: {
-    signIn: "/signin", // optional nice route you already have
+    signIn: "/signin",
   },
 });
