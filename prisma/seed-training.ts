@@ -411,6 +411,199 @@ async function seedTrainingPlans() {
         });
     }
 
+    // 9. 5K Advanced (Sub-20) - 12 weeks
+    const fiveKAdvanced = await prisma.trainingPlan.create({
+        data: {
+            title: '5K Advanced (Sub-20)',
+            slug: '5k-advanced-sub-20',
+            sport: Sport.RUN,
+            level: FitnessLevel.ADVANCED,
+            description: 'Break the 20-minute barrier. Intense speed work and metabolic conditioning.',
+            goal: 'Run a sub-20 minute 5K using advanced interval training and threshold development.',
+            durationWeeks: 12,
+            daysPerWeekMin: 5,
+            daysPerWeekMax: 6,
+            tags: ['Speed', 'Sub-20', 'High Intensity'],
+            focusAreas: ['Sprint intervals', 'Threshold runs', 'Running economy', 'Strategic tapering'],
+            isPublished: true,
+        },
+    });
+
+    for (let week = 1; week <= 12; week++) {
+        const weekData = await prisma.trainingWeek.create({
+            data: {
+                planId: fiveKAdvanced.id,
+                weekNumber: week,
+                keySessions: ['Intervals 12x400m', 'Threshold run 20min'],
+                longRunMetric: `${10 + week}km`,
+                notes: 'Focus on perfect form during high-speed intervals.',
+            },
+        });
+
+        const workouts = [
+            { day: 1, type: WorkoutType.EASY, duration: '45min', intensity: WorkoutIntensity.EASY, desc: 'Recovery run.' },
+            { day: 2, type: WorkoutType.INTERVAL, duration: '12x400m', intensity: WorkoutIntensity.HARD, desc: '400m at 5K goal pace with 90s recovery.' },
+            { day: 4, type: WorkoutType.TEMPO, duration: '20min', intensity: WorkoutIntensity.MODERATE, desc: 'Threshold efforts at conversational limit.' },
+            { day: 6, type: WorkoutType.LONG, duration: `${10 + week}km`, intensity: WorkoutIntensity.MODERATE, desc: 'Long run with late speed acceleration.' },
+        ];
+
+        await prisma.trainingWorkout.createMany({
+            data: workouts.map(w => ({
+                planId: fiveKAdvanced.id,
+                weekId: weekData.id,
+                dayOfWeek: w.day,
+                workoutType: w.type,
+                durationOrDistance: w.duration,
+                intensity: w.intensity,
+                description: w.desc,
+            })),
+        });
+    }
+
+    // 10. 10K Beginner - 10 weeks
+    const tenKBeginnerPlan = await prisma.trainingPlan.create({
+        data: {
+            title: '10K Beginner',
+            slug: '10k-beginner-plan',
+            sport: Sport.RUN,
+            level: FitnessLevel.BEGINNER,
+            description: 'Step up from 5K to 10K. Consistent progress and injury prevention.',
+            goal: 'Finish your first 10K race strong with a mix of running and recovery.',
+            durationWeeks: 10,
+            daysPerWeekMin: 3,
+            daysPerWeekMax: 4,
+            tags: ['Progressive', 'First 10K', 'Foundation'],
+            focusAreas: ['Aerobic base', 'Steady state', 'Running frequency'],
+            isPublished: true,
+        },
+    });
+
+    for (let week = 1; week <= 10; week++) {
+        const weekData = await prisma.trainingWeek.create({
+            data: {
+                planId: tenKBeginnerPlan.id,
+                weekNumber: week,
+                keySessions: ['Steady Run 5km', 'Long Run'],
+                longRunMetric: `${5 + week * 0.5}km`,
+                notes: 'Build volume gradually to avoid shin splints.',
+            },
+        });
+
+        const workouts = [
+            { day: 1, type: WorkoutType.EASY, duration: '30min', intensity: WorkoutIntensity.EASY, desc: 'Easy steady run.' },
+            { day: 3, type: WorkoutType.EASY, duration: '35min', intensity: WorkoutIntensity.EASY, desc: 'Mid-week aerobic conditioning.' },
+            { day: 5, type: WorkoutType.LONG, duration: `${5 + week * 0.5}km`, intensity: WorkoutIntensity.EASY, desc: 'The long run of the week. Focus on distance.' },
+        ];
+
+        await prisma.trainingWorkout.createMany({
+            data: workouts.map(w => ({
+                planId: tenKBeginnerPlan.id,
+                weekId: weekData.id,
+                dayOfWeek: w.day,
+                workoutType: w.type,
+                durationOrDistance: w.duration,
+                intensity: w.intensity,
+                description: w.desc,
+            })),
+        });
+    }
+
+    // 11. 100km Century Ride - 12 weeks
+    const centuryRidePlan = await prisma.trainingPlan.create({
+        data: {
+            title: '100km Century Ride',
+            slug: '100km-century-ride',
+            sport: Sport.CYCLING,
+            level: FitnessLevel.INTERMEDIATE,
+            description: 'Train for the milestone 100km ride. Endurance, fueling, and strategy.',
+            goal: 'Complete a 100km cycling event with efficient pacing and localized endurance.',
+            durationWeeks: 12,
+            daysPerWeekMin: 4,
+            daysPerWeekMax: 5,
+            tags: ['Century', 'Endurance', 'Milestone'],
+            focusAreas: ['Long rides', 'Climbing legs', 'Fatigue resistance', 'Fueling strategy'],
+            isPublished: true,
+        },
+    });
+
+    for (let week = 1; week <= 12; week++) {
+        const weekData = await prisma.trainingWeek.create({
+            data: {
+                planId: centuryRidePlan.id,
+                weekNumber: week,
+                keySessions: ['Intervals 4x10min', 'Century long ride'],
+                longRunMetric: `${40 + week * 5}km`,
+                notes: 'Practice eating every 45 minutes on the bike.',
+            },
+        });
+
+        const workouts = [
+            { day: 2, type: WorkoutType.BIKE, duration: '60min', intensity: WorkoutIntensity.MODERATE, desc: 'Hill repeats or seated power work.' },
+            { day: 4, type: WorkoutType.BIKE, duration: '75min', intensity: WorkoutIntensity.EASY, desc: 'Steady recovery spin.' },
+            { day: 6, type: WorkoutType.LONG, duration: `${40 + week * 5}km`, intensity: WorkoutIntensity.MODERATE, desc: 'The main ride. Build to 100km peak.' },
+        ];
+
+        await prisma.trainingWorkout.createMany({
+            data: workouts.map(w => ({
+                planId: centuryRidePlan.id,
+                weekId: weekData.id,
+                dayOfWeek: w.day,
+                workoutType: w.type,
+                durationOrDistance: w.duration,
+                intensity: w.intensity,
+                description: w.desc,
+            })),
+        });
+    }
+
+    // 12. 20km Beginner Ride - 4 weeks
+    const beginnerRide20km = await prisma.trainingPlan.create({
+        data: {
+            title: '20km Beginner Ride',
+            slug: '20km-beginner-ride',
+            sport: Sport.CYCLING,
+            level: FitnessLevel.BEGINNER,
+            description: 'Building confidence on the bike. Short, consistent rides.',
+            goal: 'Ride 20km continuously while feeling strong and confident.',
+            durationWeeks: 4,
+            daysPerWeekMin: 3,
+            daysPerWeekMax: 3,
+            tags: ['Beginner', 'Short Distance', 'Fitness'],
+            focusAreas: ['Bike handling', 'Consistent spinning', 'Gradual distance'],
+            isPublished: true,
+        },
+    });
+
+    for (let week = 1; week <= 4; week++) {
+        const weekData = await prisma.trainingWeek.create({
+            data: {
+                planId: beginnerRide20km.id,
+                weekNumber: week,
+                keySessions: ['Steady spin 8-12km', 'Weekend ride'],
+                longRunMetric: `${10 + week * 2.5}km`,
+                notes: 'Focus on being comfortable on the saddle.',
+            },
+        });
+
+        const workouts = [
+            { day: 2, type: WorkoutType.BIKE, duration: '10km', intensity: WorkoutIntensity.EASY, desc: 'Flat terrain, easy cadence.' },
+            { day: 4, type: WorkoutType.BIKE, duration: '12km', intensity: WorkoutIntensity.EASY, desc: 'Steady spinning.' },
+            { day: 6, type: WorkoutType.LONG, duration: `${10 + week * 2.5}km`, intensity: WorkoutIntensity.MODERATE, desc: 'Focus on finishing the distance.' },
+        ];
+
+        await prisma.trainingWorkout.createMany({
+            data: workouts.map(w => ({
+                planId: beginnerRide20km.id,
+                weekId: weekData.id,
+                dayOfWeek: w.day,
+                workoutType: w.type,
+                durationOrDistance: w.duration,
+                intensity: w.intensity,
+                description: w.desc,
+            })),
+        });
+    }
+
     console.log('✅ Training plans seeded successfully!');
 }
 
