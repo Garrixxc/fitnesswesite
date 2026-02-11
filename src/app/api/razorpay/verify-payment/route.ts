@@ -64,25 +64,24 @@ export async function POST(req: NextRequest) {
 
         // Send confirmation email
         try {
-            const { sendEmail, emailTemplates } = await import('@/lib/email');
+            const { sendEmail, getRegistrationConfirmationHtml } = await import('@/lib/email');
+
+            const eventDate = registration.event.startDate.toLocaleDateString('en-IN', {
+                weekday: 'long',
+                day: 'numeric',
+                month: 'long',
+                year: 'numeric',
+            });
 
             await sendEmail({
                 to: registration.email,
                 subject: `Registration Confirmed: ${registration.event.title}`,
-                html: emailTemplates.registrationConfirmation({
-                    userName: registration.name || 'Athlete',
-                    eventTitle: registration.event.title,
-                    eventDate: registration.event.startDate.toLocaleDateString('en-IN', {
-                        weekday: 'long',
-                        day: 'numeric',
-                        month: 'long',
-                        year: 'numeric',
-                    }),
-                    eventLocation: registration.event.location,
-                    registrationType: registration.registrationOption?.name || 'Standard',
-                    amount: registration.payment?.amount || 0,
-                    bibNumber: registration.bibNumber || undefined,
-                }),
+                html: getRegistrationConfirmationHtml(
+                    registration.event.title,
+                    registration.name || 'Athlete',
+                    eventDate,
+                    registration.event.location
+                ),
             });
         } catch (emailError) {
             console.error('Failed to send confirmation email:', emailError);
