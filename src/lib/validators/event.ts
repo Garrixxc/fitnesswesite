@@ -4,6 +4,11 @@ import { z } from "zod";
 // --- Sport enum values ---
 const SPORT_VALUES = ["RUN", "CYCLING", "SWIM", "TRIATHLON", "TREK", "OTHER"] as const;
 
+// Helper to handle empty strings as null for optional fields
+const nullishString = z.preprocess((val) => (val === "" ? null : val), z.string().optional().nullable());
+const optionalUrl = z.preprocess((val) => (val === "" ? null : val), z.string().url().optional().nullable());
+const optionalEmail = z.preprocess((val) => (val === "" ? null : val), z.string().email().optional().nullable());
+
 // --- Create event schema ---
 export const CreateEventSchema = z
     .object({
@@ -18,10 +23,10 @@ export const CreateEventSchema = z
         sport: z.enum(SPORT_VALUES),
         // Location
         location: z.string().min(2, "Location is required"),
-        city: z.string().optional().nullable(),
-        state: z.string().optional().nullable(),
-        venue: z.string().optional().nullable(),
-        mapUrl: z.string().url().optional().nullable(),
+        city: nullishString,
+        state: nullishString,
+        venue: nullishString,
+        mapUrl: optionalUrl,
         // Dates
         startDate: z.string().refine((s) => !isNaN(Date.parse(s)), {
             message: "Invalid start date",
@@ -37,13 +42,13 @@ export const CreateEventSchema = z
             .optional()
             .nullable(),
         // Media & links
-        coverImage: z.string().optional().nullable(),
+        coverImage: nullishString,
         images: z.array(z.string()).optional().default([]),
-        organizerWebsiteUrl: z.string().url().optional().nullable(),
+        organizerWebsiteUrl: optionalUrl,
         // Organizer contact (auto-filled from user, but optional override for admin)
-        organizerName: z.string().optional().nullable(),
-        organizerEmail: z.string().email().optional().nullable(),
-        organizerPhone: z.string().optional().nullable(),
+        organizerName: nullishString,
+        organizerEmail: optionalEmail,
+        organizerPhone: nullishString,
         // Metadata
         tags: z.array(z.string()).optional().default([]),
         capacity: z.number().int().positive().optional().nullable(),
@@ -79,10 +84,10 @@ export const UpdateEventSchema = z
         description: z.string().min(5).max(10000).optional(),
         sport: z.enum(SPORT_VALUES).optional(),
         location: z.string().min(2).optional(),
-        city: z.string().optional().nullable(),
-        state: z.string().optional().nullable(),
-        venue: z.string().optional().nullable(),
-        mapUrl: z.string().url().optional().nullable(),
+        city: nullishString,
+        state: nullishString,
+        venue: nullishString,
+        mapUrl: optionalUrl,
         startDate: z
             .string()
             .refine((s) => !isNaN(Date.parse(s)), { message: "Invalid start date" })
@@ -97,12 +102,12 @@ export const UpdateEventSchema = z
             .refine((s) => !isNaN(Date.parse(s)))
             .optional()
             .nullable(),
-        coverImage: z.string().optional().nullable(),
+        coverImage: nullishString,
         images: z.array(z.string()).optional(),
-        organizerWebsiteUrl: z.string().url().optional().nullable(),
-        organizerName: z.string().optional().nullable(),
-        organizerEmail: z.string().email().optional().nullable(),
-        organizerPhone: z.string().optional().nullable(),
+        organizerWebsiteUrl: optionalUrl,
+        organizerName: nullishString,
+        organizerEmail: optionalEmail,
+        organizerPhone: nullishString,
         tags: z.array(z.string()).optional(),
         capacity: z.number().int().positive().optional().nullable(),
         currency: z.string().optional(),
