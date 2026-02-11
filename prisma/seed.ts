@@ -1,4 +1,4 @@
-import { PrismaClient, Sport, Role, RegistrationType, EventStatus } from '../src/generated/client';
+import { PrismaClient, Prisma, Sport, Role, RegistrationType, EventStatus } from '../src/generated/client';
 import bcrypt from 'bcrypt';
 import { seedTrainingPlans } from './seed-training';
 
@@ -39,7 +39,7 @@ async function main() {
   console.log('✅ Created users');
 
   // Sample events
-  const events = [
+  const events: Prisma.EventUncheckedCreateInput[] = [
     {
       title: 'Mumbai Marathon 2026',
       slug: 'mumbai-marathon-2026',
