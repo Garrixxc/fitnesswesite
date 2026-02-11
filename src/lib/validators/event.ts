@@ -38,7 +38,7 @@ export const CreateEventSchema = z
         endDate: optionalDate,
         registrationDeadline: optionalDate,
         // Registration Config
-        registrationMode: z.enum(["INTERNAL", "EXTERNAL"]).default("EXTERNAL"),
+        registrationMode: z.enum(["INTERNAL", "EXTERNAL"]).default("INTERNAL"),
         externalRegistrationUrl: optionalUrl,
 
         // Media & links

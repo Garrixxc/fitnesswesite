@@ -75,10 +75,11 @@ export default function EventCreateForm() {
       const payload = {
         ...formData,
         capacity: formData.capacity ? parseInt(formData.capacity, 10) : null,
+        registrationMode: 'INTERNAL',
         registrationTypes: regTypes.map(rt => ({
           name: rt.name,
-          price: rt.price || 0,
-          distanceKm: rt.distanceKm || null,
+          price: Number(rt.price) || 0,
+          distanceKm: rt.distanceKm ? Number(rt.distanceKm) : null,
           capacity: null,
         })),
       };
