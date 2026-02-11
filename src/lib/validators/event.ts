@@ -37,14 +37,13 @@ export const CreateEventSchema = z
         }),
         endDate: optionalDate,
         registrationDeadline: optionalDate,
+        // Registration Config
+        registrationMode: z.enum(["INTERNAL", "EXTERNAL"]).default("EXTERNAL"),
+        externalRegistrationUrl: optionalUrl,
+
         // Media & links
         coverImage: nullishString,
         images: z.array(z.string()).optional().default([]),
-        organizerWebsiteUrl: optionalUrl,
-        // Organizer contact (auto-filled from user, but optional override for admin)
-        organizerName: nullishString,
-        organizerEmail: optionalEmail,
-        organizerPhone: nullishString,
         // Metadata
         tags: z.array(z.string()).optional().default([]),
         capacity: z.number().int().positive().optional().nullable(),
@@ -61,6 +60,18 @@ export const CreateEventSchema = z
             )
             .optional(),
     })
+    .refine(
+        (data) => {
+            if (data.registrationMode === "EXTERNAL" && !data.externalRegistrationUrl) {
+                return false;
+            }
+            return true;
+        },
+        {
+            message: "External redirect URL is required for External registration type",
+            path: ["externalRegistrationUrl"],
+        }
+    )
     .refine(
         (data) => {
             if (data.endDate) {
@@ -90,12 +101,10 @@ export const UpdateEventSchema = z
             .optional(),
         endDate: optionalDate,
         registrationDeadline: optionalDate,
+        registrationMode: z.enum(["INTERNAL", "EXTERNAL"]).optional(),
+        externalRegistrationUrl: optionalUrl,
         coverImage: nullishString,
         images: z.array(z.string()).optional(),
-        organizerWebsiteUrl: optionalUrl,
-        organizerName: nullishString,
-        organizerEmail: optionalEmail,
-        organizerPhone: nullishString,
         tags: z.array(z.string()).optional(),
         capacity: z.number().int().positive().optional().nullable(),
         currency: z.string().optional(),
@@ -144,6 +153,20 @@ export function validatePublishable(event: Record<string, unknown>): string[] {
     }
     return missing;
 }
+
+// --- Registration Schema ---
+export const RegistrationSchema = z.object({
+    name: z.string().min(2, "Full name is required"),
+    email: z.string().email("Invalid email address"),
+    phone: z.string().min(10, "Phone number must be at least 10 digits"),
+    age: z.string().transform((v) => parseInt(v, 10)).pipe(z.number().min(1).max(120)),
+    gender: z.enum(["MALE", "FEMALE", "OTHER"]),
+    city: z.string().min(2, "City is required"),
+    emergencyContact: z.string().optional(),
+    registrationTypeId: z.string().optional().nullable(),
+});
+
+export type RegistrationInput = z.infer<typeof RegistrationSchema>;
 
 // --- Slug generator ---
 export function generateSlug(title: string): string {

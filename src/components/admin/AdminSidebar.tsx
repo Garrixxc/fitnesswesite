@@ -17,6 +17,7 @@ const navigation = [
   { name: 'Events', href: '/admin/events', icon: Calendar },
   { name: 'Experts', href: '/admin/experts', icon: Award },
   { name: 'Clubs', href: '/admin/clubs', icon: Building2 },
+  { name: 'Users', href: '/admin/users', icon: Users },
   { name: 'Settings', href: '/admin/settings', icon: Settings },
 ];
 
@@ -44,8 +45,8 @@ export function AdminSidebar() {
               key={item.name}
               href={item.href}
               className={`group flex items-center justify-between rounded-xl px-4 py-3 text-sm font-medium transition-all ${isActive
-                  ? 'bg-charcoal/10 text-charcoal'
-                  : 'text-charcoal/70 hover:bg-charcoal/5 hover:text-charcoal'
+                ? 'bg-charcoal/10 text-charcoal'
+                : 'text-charcoal/70 hover:bg-charcoal/5 hover:text-charcoal'
                 }`}
             >
               <div className="flex items-center gap-3">

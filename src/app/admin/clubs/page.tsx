@@ -4,6 +4,8 @@ import { Building2, Plus, MapPin, Globe } from 'lucide-react';
 import { AdminHeader } from '@/components/admin/AdminHeader';
 import { DeleteButton } from '@/components/admin/DeleteButton';
 
+export const dynamic = 'force-dynamic';
+
 export default async function AdminClubsPage() {
   const clubs = await prisma.club.findMany({
     orderBy: { createdAt: 'desc' },

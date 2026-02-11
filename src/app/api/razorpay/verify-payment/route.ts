@@ -67,10 +67,10 @@ export async function POST(req: NextRequest) {
             const { sendEmail, emailTemplates } = await import('@/lib/email');
 
             await sendEmail({
-                to: registration.user.email,
+                to: registration.email,
                 subject: `Registration Confirmed: ${registration.event.title}`,
                 html: emailTemplates.registrationConfirmation({
-                    userName: registration.user.name || 'Athlete',
+                    userName: registration.name || 'Athlete',
                     eventTitle: registration.event.title,
                     eventDate: registration.event.startDate.toLocaleDateString('en-IN', {
                         weekday: 'long',

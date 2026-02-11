@@ -4,7 +4,7 @@ import { Calendar, MapPin, Mail, Phone, User } from 'lucide-react';
 import { SPORT_LABELS } from '@/lib/events-constants';
 import { Sport } from '@prisma/client';
 import { EventImageCarousel } from './_components/EventImageCarousel';
-import { OrganizerRegisterButton } from './OrganizerRegisterButton';
+import { EventRegistrationSection } from './_components/EventRegistrationSection';
 import { EventActions } from './_components/EventActions';
 import { getCurrentUser, canManageEvent } from '@/lib/auth';
 
@@ -17,9 +17,9 @@ async function getEvent(slug: string) {
     where: { slug },
     include: {
       registrationTypes: { orderBy: [{ distanceKm: 'asc' }, { price: 'asc' }] },
-      organizer: { select: { name: true, email: true } },
+      organizer: { select: { id: true, name: true, email: true } },
     },
-  }) as any;
+  });
   return e;
 }
 
@@ -27,10 +27,10 @@ export default async function EventDetailPage({ params }: PageProps) {
   const event = await getEvent(params.slug);
   const user = await getCurrentUser();
 
-  if (!event || event.deletedAt) notFound();
+  if (!event || (event as any).deletedAt) notFound();
 
-  const isOwnerOrAdmin = canManageEvent(user, event.organizerId);
-  const isPublished = event.status === 'PUBLISHED';
+  const isOwnerOrAdmin = canManageEvent(user, (event as any).organizerId);
+  const isPublished = (event as any).status === 'PUBLISHED';
 
   // If not published and not owner/admin, 404
   if (!isPublished && !isOwnerOrAdmin) {
@@ -122,7 +122,10 @@ export default async function EventDetailPage({ params }: PageProps) {
 
         {/* Register CTA */}
         <div className="mt-8">
-          <OrganizerRegisterButton url={event.organizerWebsiteUrl} eventTitle={event.title} />
+          <EventRegistrationSection
+            event={event as any}
+            user={user as any}
+          />
         </div>
 
         {/* Description */}
@@ -140,18 +143,12 @@ export default async function EventDetailPage({ params }: PageProps) {
             Organizer
           </h3>
           <div className="mt-3 font-semibold text-charcoal">
-            {event.organizerName || event.organizer?.name || 'Event Organizer'}
+            {event.organizer?.name || 'Event Organizer'}
           </div>
-          {event.organizerEmail && (
+          {event.organizer?.email && (
             <div className="mt-2 flex items-center gap-2 text-sm text-charcoal/70">
               <Mail className="h-4 w-4" />
-              {event.organizerEmail}
-            </div>
-          )}
-          {event.organizerPhone && (
-            <div className="mt-1 flex items-center gap-2 text-sm text-charcoal/70">
-              <Phone className="h-4 w-4" />
-              {event.organizerPhone}
+              {event.organizer.email}
             </div>
           )}
         </section>

@@ -1,6 +1,7 @@
 // ---------- Generators & datasource ----------
 generator client {
   provider = "prisma-client-js"
+  output   = "../src/generated/client"
 }
 
 datasource db {
@@ -40,8 +41,8 @@ enum PaymentStatus {
 }
 
 enum RegistrationType {
-  INDIVIDUAL
-  TEAM
+  INTERNAL
+  EXTERNAL
 }
 
 enum FitnessLevel {
@@ -136,6 +137,8 @@ model User {
   preferences   UserPreferences?
   savedEvents   SavedEvent[]
 
+  isActive  Boolean @default(true)
+
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
@@ -177,13 +180,13 @@ model Event {
   rating      Float?   @default(0)
   reviewCount Int      @default(0)
 
-  // Organizer
+  // Registration Config
+  registrationMode    RegistrationType @default(EXTERNAL)
+  externalRegistrationUrl String? // Registration redirect URL (Townscript, etc)
+
+  // Organizer info
   organizerId         String?
   organizer           User?   @relation("OrganizerEvents", fields: [organizerId], references: [id])
-  organizerName       String?
-  organizerEmail      String?
-  organizerPhone      String?
-  organizerWebsiteUrl String? // Registration redirect URL
 
   // Soft delete & audit
   deletedAt   DateTime?
@@ -227,26 +230,31 @@ model RegistrationTypeOption {
 
 model Registration {
   id      String @id @default(cuid())
-  userId  String
+  userId  String?
   eventId String
 
-  // Registration type (distance)
-  registrationTypeId String?
-  registrationType   RegistrationType @default(INDIVIDUAL)
+  // Participant Information
+  name             String
+  email            String
+  phone            String
+  age              Int?
+  gender           String?
+  city             String?
+  emergencyContact String?
 
+  // Registration type/category
+  registrationTypeId String?
+  
   status    RegStatus @default(PENDING)
   bibNumber String?
-
-  // Team registration
-  teamName String?
-  teamSize Int?
 
   // Discount tracking
   discountCodeId String?
   discountCode   DiscountCode? @relation(fields: [discountCodeId], references: [id])
   discountAmount Float?        @default(0)
 
-  user               User                    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  // Relations
+  user               User?                   @relation(fields: [userId], references: [id], onDelete: SetNull)
   event              Event                   @relation(fields: [eventId], references: [id], onDelete: Cascade)
   registrationOption RegistrationTypeOption? @relation(fields: [registrationTypeId], references: [id])
   payment            Payment?

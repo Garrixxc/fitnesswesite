@@ -34,7 +34,8 @@ export async function GET(req: NextRequest) {
                 location: true,
                 coverImage: true,
                 images: true,
-                organizerWebsiteUrl: true,
+                externalRegistrationUrl: true,
+                registrationMode: true,
                 createdAt: true,
                 updatedAt: true,
                 registrationTypes: {

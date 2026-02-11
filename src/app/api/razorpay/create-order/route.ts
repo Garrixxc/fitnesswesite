@@ -85,6 +85,9 @@ export async function POST(req: NextRequest) {
                 userId: user.id,
                 eventId,
                 registrationTypeId,
+                name: user.name || '',
+                email: user.email,
+                phone: user.phone || '',
                 status: 'PENDING',
             },
         });

@@ -52,7 +52,7 @@ function toCardData(e: CalendarEvent): EventCardData {
     city: e.city ?? null,
     coverImage: e.coverImage ?? null,
     images: Array.isArray(e.images) ? e.images : [],
-    organizerWebsiteUrl: e.organizerWebsiteUrl ?? null,
+    externalRegistrationUrl: e.externalRegistrationUrl ?? null,
     registrationTypes: e.registrationTypes ?? [],
   };
 }
@@ -138,7 +138,7 @@ export function EventsPageClient() {
     eventsByDate[key].push({
       ...e,
       images: Array.isArray(e.images) ? e.images : [],
-      organizerWebsiteUrl: e.organizerWebsiteUrl ?? null,
+      externalRegistrationUrl: e.externalRegistrationUrl ?? null,
     });
   });
 
@@ -150,7 +150,7 @@ export function EventsPageClient() {
     toCardData({
       ...e,
       images: Array.isArray(e.images) ? e.images : [],
-      organizerWebsiteUrl: e.organizerWebsiteUrl ?? null,
+      externalRegistrationUrl: e.externalRegistrationUrl ?? null,
     })
   );
 

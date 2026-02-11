@@ -73,6 +73,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         // Stash our Prisma user id and role on the token.
         (token as any).uid = dbUser.id;
         (token as any).role = dbUser.role;
+        (token as any).isActive = dbUser.isActive;
         token.name = dbUser.name ?? token.name;
         token.picture = dbUser.image ?? token.picture;
       }

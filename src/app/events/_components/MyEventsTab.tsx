@@ -34,7 +34,7 @@ interface MyEvent {
     images: string[];
     createdAt: string;
     updatedAt: string;
-    organizerWebsiteUrl: string | null;
+    externalRegistrationUrl: string | null;
     registrationTypes: { id: string; name: string; price: number; distanceKm: number | null }[];
     _count: { registrations: number };
 }
@@ -132,8 +132,8 @@ export function MyEventsTab() {
                         key={s}
                         onClick={() => setStatusFilter(s)}
                         className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all ${statusFilter === s
-                                ? 'bg-charcoal text-white'
-                                : 'bg-charcoal/5 text-charcoal/70 hover:bg-charcoal/10'
+                            ? 'bg-charcoal text-white'
+                            : 'bg-charcoal/5 text-charcoal/70 hover:bg-charcoal/10'
                             }`}
                     >
                         {s === 'ALL' ? 'All' : STATUS_CHIP[s].label}

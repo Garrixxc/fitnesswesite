@@ -25,7 +25,7 @@ export type EventCardData = {
   city: string | null;
   coverImage: string | null;
   images: string[];
-  organizerWebsiteUrl: string | null;
+  externalRegistrationUrl: string | null;
   registrationTypes: { id: string; name: string; price: number }[];
 };
 
@@ -48,8 +48,8 @@ export function EventCard({ event, index = 0 }: EventCardProps) {
     minute: '2-digit',
     hour12: true,
   });
-  const registerUrl = event.organizerWebsiteUrl?.trim()
-    ? (event.organizerWebsiteUrl.startsWith('http') ? event.organizerWebsiteUrl : `https://${event.organizerWebsiteUrl}`)
+  const registerUrl = event.externalRegistrationUrl?.trim()
+    ? (event.externalRegistrationUrl.startsWith('http') ? event.externalRegistrationUrl : `https://${event.externalRegistrationUrl}`)
     : null;
 
   return (

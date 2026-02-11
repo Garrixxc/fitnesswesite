@@ -33,11 +33,15 @@ const EVENT_SELECT = {
   currency: true,
   featured: true,
   status: true,
-  organizerId: true,
-  organizerName: true,
-  organizerEmail: true,
-  organizerPhone: true,
-  organizerWebsiteUrl: true,
+  organizer: {
+    select: {
+      name: true,
+      email: true,
+      image: true,
+    }
+  },
+  registrationMode: true,
+  externalRegistrationUrl: true,
   createdAt: true,
   updatedAt: true,
   registrationTypes: {

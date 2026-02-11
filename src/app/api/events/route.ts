@@ -47,7 +47,7 @@ export async function GET(req: NextRequest) {
       where.city = { contains: city.trim(), mode: "insensitive" };
     }
     if (organizer?.trim()) {
-      where.organizerName = { contains: organizer.trim(), mode: "insensitive" };
+      where.organizer = { name: { contains: organizer.trim(), mode: "insensitive" } };
     }
     if (search.trim()) {
       const q = search.trim();
@@ -111,8 +111,11 @@ export async function GET(req: NextRequest) {
         coverImage: true,
         images: true,
         featured: true,
-        organizerName: true,
-        organizerWebsiteUrl: true,
+        organizer: {
+          select: { name: true, email: true }
+        },
+        externalRegistrationUrl: true,
+        registrationMode: true,
         tags: true,
         registrationTypes: {
           select: { id: true, name: true, price: true, distanceKm: true },
@@ -124,14 +127,14 @@ export async function GET(req: NextRequest) {
     });
 
     // Client-side price filter
-    let filtered = events;
+    let filtered = events as any[];
     if (priceFilter === "free") {
-      filtered = events.filter((e) =>
-        e.registrationTypes.every((rt) => rt.price === 0)
+      filtered = filtered.filter((e) =>
+        e.registrationTypes.every((rt: any) => rt.price === 0)
       );
     } else if (priceFilter === "paid") {
-      filtered = events.filter((e) =>
-        e.registrationTypes.some((rt) => rt.price > 0)
+      filtered = filtered.filter((e) =>
+        e.registrationTypes.some((rt: any) => rt.price > 0)
       );
     }
 
@@ -190,10 +193,8 @@ export async function POST(req: Request) {
         mapUrl: data.mapUrl ?? null,
         coverImage: data.coverImage ?? null,
         images: data.images ?? [],
-        organizerWebsiteUrl: data.organizerWebsiteUrl ?? null,
-        organizerName: data.organizerName ?? user.email.split("@")[0],
-        organizerEmail: data.organizerEmail ?? user.email,
-        organizerPhone: data.organizerPhone ?? null,
+        registrationMode: data.registrationMode,
+        externalRegistrationUrl: data.externalRegistrationUrl,
         tags: data.tags ?? [],
         capacity: data.capacity ?? null,
         currency: data.currency ?? "INR",

@@ -18,7 +18,7 @@ export type CalendarEvent = {
   coverImage: string | null;
   images: string[];
   featured: boolean;
-  organizerWebsiteUrl: string | null;
+  externalRegistrationUrl: string | null;
   registrationTypes: { id: string; name: string; price: number }[];
 };
 

@@ -77,10 +77,8 @@ export async function PUT(
             status,
             published,
             tags,
-            organizerName,
-            organizerEmail,
-            organizerPhone,
-            organizerWebsiteUrl,
+            registrationMode,
+            externalRegistrationUrl,
             registrationTypes: registrationTypesBody,
         } = body;
 
@@ -130,10 +128,8 @@ export async function PUT(
             featured,
             status: (status as EventStatus) || (published ? 'PUBLISHED' : 'DRAFT'),
             tags: tags || [],
-            organizerName,
-            organizerEmail,
-            organizerPhone,
-            organizerWebsiteUrl: organizerWebsiteUrl ?? undefined,
+            registrationMode: registrationMode || 'EXTERNAL',
+            externalRegistrationUrl: externalRegistrationUrl || null,
         };
 
         const result = await prisma.$transaction(async (tx) => {

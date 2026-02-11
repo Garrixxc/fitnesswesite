@@ -4,6 +4,8 @@ import { Plus, Award } from 'lucide-react';
 import { AdminHeader } from '@/components/admin/AdminHeader';
 import { DeleteButton } from '@/components/admin/DeleteButton';
 
+export const dynamic = 'force-dynamic';
+
 export default async function AdminExpertsPage() {
   const experts = await prisma.expert.findMany({
     orderBy: { createdAt: 'desc' },

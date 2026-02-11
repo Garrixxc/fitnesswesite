@@ -31,8 +31,8 @@ export function ImageUpload({
 
         try {
             // Client-side validation
-            if (file.size > 2097152) {
-                throw new Error('File size must be less than 2MB');
+            if (file.size > 1048576) {
+                throw new Error('File size must be less than 1MB');
             }
 
             const allowedTypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/webp'];
@@ -170,7 +170,7 @@ export function ImageUpload({
                                         Drop image here or click to browse
                                     </p>
                                     <p className="mt-1 text-xs text-charcoal/70">
-                                        JPG, PNG, WEBP • Max 2MB
+                                        JPG, PNG, WEBP • Max 1MB
                                     </p>
                                 </div>
                             </>

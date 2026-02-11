@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation';
 import { AdminHeader } from '@/components/admin/AdminHeader';
 import { FormSection } from '@/components/admin/FormSection';
 import { ImageUpload } from '@/components/admin/ImageUpload';
-import { Loader2, Save } from 'lucide-react';
+import { Loader2, Save, Check } from 'lucide-react';
 import { SPORT_OPTIONS, getEventTypesForSport, DIFFICULTY_OPTIONS, RACE_MOOD_OPTIONS } from '@/lib/events-constants';
 import type { Sport } from '@prisma/client';
 
@@ -50,11 +50,9 @@ export default function NewEventPage() {
     currency: 'INR',
     capacity: '',
     featured: false,
-    published: true,
-    organizerName: '',
-    organizerEmail: '',
-    organizerPhone: '',
-    organizerWebsiteUrl: '',
+    status: 'PUBLISHED' as any,
+    registrationMode: 'EXTERNAL' as 'INTERNAL' | 'EXTERNAL',
+    externalRegistrationUrl: '',
     difficulty: '',
     raceMood: '',
   });
@@ -109,11 +107,9 @@ export default function NewEventPage() {
           currency: formData.currency,
           capacity: formData.capacity ? parseInt(formData.capacity, 10) : null,
           featured: formData.featured,
-          published: formData.published,
-          organizerName: formData.organizerName || null,
-          organizerEmail: formData.organizerEmail || null,
-          organizerPhone: formData.organizerPhone || null,
-          organizerWebsiteUrl: formData.organizerWebsiteUrl?.trim() || null,
+          status: formData.status,
+          registrationMode: formData.registrationMode,
+          externalRegistrationUrl: formData.registrationMode === 'EXTERNAL' ? formData.externalRegistrationUrl : null,
           tags,
           registrationTypes,
         }),
@@ -365,48 +361,63 @@ export default function NewEventPage() {
             />
           </FormSection>
 
-          <FormSection title="Organizer" description="Contact and registration link">
-            <div className="grid gap-4 sm:grid-cols-2">
+          <FormSection title="Registration" description="Choose how participants register">
+            <div className="space-y-4">
               <div>
-                <label className="mb-2 block text-sm font-medium text-charcoal">Organizer name</label>
-                <input
-                  type="text"
-                  value={formData.organizerName}
-                  onChange={(e) => setFormData({ ...formData, organizerName: e.target.value })}
-                  className="admin-input w-full rounded-xl px-4 py-2.5"
-                />
+                <label className="mb-2 block text-sm font-medium text-charcoal">Registration Mode</label>
+                <div className="grid grid-cols-2 gap-4">
+                  <button
+                    type="button"
+                    onClick={() => setFormData({ ...formData, registrationMode: 'EXTERNAL' })}
+                    className={`rounded-xl border-2 p-4 text-left transition-all ${formData.registrationMode === 'EXTERNAL'
+                      ? 'border-charcoal bg-charcoal/5 ring-2 ring-charcoal/10'
+                      : 'border-charcoal/10 bg-white hover:border-charcoal/20'
+                      }`}
+                  >
+                    <div className="font-semibold text-charcoal">External Redirect</div>
+                    <div className="text-xs text-charcoal/60">Redirect to Townscript, etc.</div>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setFormData({ ...formData, registrationMode: 'INTERNAL' })}
+                    className={`rounded-xl border-2 p-4 text-left transition-all ${formData.registrationMode === 'INTERNAL'
+                      ? 'border-charcoal bg-charcoal/5 ring-2 ring-charcoal/10'
+                      : 'border-charcoal/10 bg-white hover:border-charcoal/20'
+                      }`}
+                  >
+                    <div className="font-semibold text-charcoal">Internal Registration</div>
+                    <div className="text-xs text-charcoal/60 text-secondary">Free events only</div>
+                  </button>
+                </div>
               </div>
-              <div className="rounded-xl border-2 border-charcoal/10 bg-amber-50/50 p-4">
-                <label className="mb-2 block text-sm font-semibold text-charcoal">
-                  Registration URL <span className="font-normal text-charcoal/60">(where users go when they click &quot;Register&quot;)</span>
-                </label>
-                <input
-                  type="url"
-                  value={formData.organizerWebsiteUrl}
-                  onChange={(e) => setFormData({ ...formData, organizerWebsiteUrl: e.target.value })}
-                  className="admin-input w-full rounded-xl px-4 py-2.5"
-                  placeholder="https://your-registration-page.com"
-                />
-                <p className="mt-1.5 text-xs text-charcoal/60">Leave empty to hide the Register button.</p>
-              </div>
-              <div>
-                <label className="mb-2 block text-sm font-medium text-charcoal">Email</label>
-                <input
-                  type="email"
-                  value={formData.organizerEmail}
-                  onChange={(e) => setFormData({ ...formData, organizerEmail: e.target.value })}
-                  className="admin-input w-full rounded-xl px-4 py-2.5"
-                />
-              </div>
-              <div>
-                <label className="mb-2 block text-sm font-medium text-charcoal">Phone</label>
-                <input
-                  type="tel"
-                  value={formData.organizerPhone}
-                  onChange={(e) => setFormData({ ...formData, organizerPhone: e.target.value })}
-                  className="admin-input w-full rounded-xl px-4 py-2.5"
-                />
-              </div>
+
+              {formData.registrationMode === 'EXTERNAL' ? (
+                <div className="rounded-xl border-2 border-charcoal/10 bg-amber-50/50 p-4 animate-in fade-in slide-in-from-top-2">
+                  <label className="mb-2 block text-sm font-semibold text-charcoal">
+                    Registration URL <span className="font-normal text-charcoal/60">(where users go when they click &quot;Register&quot;)</span>
+                  </label>
+                  <input
+                    type="url"
+                    required={formData.registrationMode === 'EXTERNAL'}
+                    value={formData.externalRegistrationUrl}
+                    onChange={(e) => setFormData({ ...formData, externalRegistrationUrl: e.target.value })}
+                    className="admin-input w-full rounded-xl px-4 py-2.5"
+                    placeholder="https://www.townscript.com/e/your-event"
+                  />
+                  <p className="mt-1.5 text-xs text-charcoal/60">Participants will be redirected to this URL to sign up.</p>
+                </div>
+              ) : (
+                <div className="rounded-xl border-2 border-primary/20 bg-primary/5 p-4 animate-in fade-in slide-in-from-top-2">
+                  <div className="flex items-center gap-2 mb-1">
+                    <Check className="h-4 w-4 text-primary" />
+                    <span className="text-sm font-semibold text-primary">Smart Internal Registration Active</span>
+                  </div>
+                  <p className="text-xs text-charcoal/70">
+                    We will collect participant details (Name, Email, Phone, Age, Gender, City) directly on AthleteCult.
+                    <strong> Note: </strong> This is currently supported for free events only. Ensure the price is set to 0.
+                  </p>
+                </div>
+              )}
             </div>
           </FormSection>
 
@@ -434,8 +445,8 @@ export default function NewEventPage() {
               <label className="flex items-center gap-2">
                 <input
                   type="checkbox"
-                  checked={formData.published}
-                  onChange={(e) => setFormData({ ...formData, published: e.target.checked })}
+                  checked={formData.status === 'PUBLISHED'}
+                  onChange={(e) => setFormData({ ...formData, status: e.target.checked ? 'PUBLISHED' : 'DRAFT' })}
                   className="h-4 w-4 rounded border-charcoal/20 text-charcoal focus:ring-2 focus:ring-charcoal/10"
                 />
                 <span className="text-sm font-medium text-charcoal">Publish</span>

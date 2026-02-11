@@ -34,7 +34,7 @@ export async function GET(req: NextRequest) {
             where.OR = [
                 { title: { contains: search, mode: "insensitive" } },
                 { location: { contains: search, mode: "insensitive" } },
-                { organizerName: { contains: search, mode: "insensitive" } },
+                { organizer: { name: { contains: search, mode: "insensitive" } } },
             ];
         }
 
@@ -54,12 +54,10 @@ export async function GET(req: NextRequest) {
                     createdAt: true,
                     deletedAt: true,
                     organizerId: true,
-                    organizerName: true,
                     organizer: { select: { name: true, email: true } },
                     _count: { select: { registrations: true } },
-                    registrationTypes: {
-                        select: { id: true, name: true, price: true },
-                    },
+                    registrationMode: true,
+                    externalRegistrationUrl: true,
                 },
                 orderBy: { createdAt: "desc" },
                 skip,
@@ -112,10 +110,8 @@ export async function POST(req: NextRequest) {
             featured,
             status,
             tags,
-            organizerName,
-            organizerEmail,
-            organizerPhone,
-            organizerWebsiteUrl,
+            registrationMode,
+            externalRegistrationUrl,
             registrationTypes,
         } = body;
 
@@ -161,12 +157,8 @@ export async function POST(req: NextRequest) {
                 featured: featured || false,
                 status: status || "PUBLISHED",
                 tags: tags || [],
-                organizerName: organizerName ?? null,
-                organizerEmail: organizerEmail ?? null,
-                organizerPhone: organizerPhone ?? null,
-                organizerWebsiteUrl: organizerWebsiteUrl
-                    ? String(organizerWebsiteUrl).trim() || null
-                    : null,
+                registrationMode: registrationMode || "EXTERNAL",
+                externalRegistrationUrl: externalRegistrationUrl || null,
                 organizerId: user.id,
                 registrationTypes: registrationTypes
                     ? {

@@ -34,7 +34,6 @@ interface AdminEvent {
     createdAt: string;
     deletedAt: string | null;
     organizerId: string | null;
-    organizerName: string | null;
     organizer: { name: string | null; email: string | null } | null;
     _count: { registrations: number };
     registrationTypes: { id: string; name: string; price: number }[];
@@ -146,8 +145,8 @@ export function AdminEventsTab() {
                                 setPage(1);
                             }}
                             className={`rounded-full px-3 py-1.5 text-xs font-semibold transition-all ${statusFilter === s
-                                    ? 'bg-charcoal text-white'
-                                    : 'bg-charcoal/5 text-charcoal/70 hover:bg-charcoal/10'
+                                ? 'bg-charcoal text-white'
+                                : 'bg-charcoal/5 text-charcoal/70 hover:bg-charcoal/10'
                                 }`}
                         >
                             {s === 'ALL' ? 'All' : STATUS_CHIP[s].label}
@@ -195,7 +194,7 @@ export function AdminEventsTab() {
                                         year: '2-digit',
                                     });
                                     const orgDisplay =
-                                        event.organizerName || event.organizer?.name || event.organizer?.email || '—';
+                                        event.organizer?.name || event.organizer?.email || '—';
 
                                     return (
                                         <motion.tr
