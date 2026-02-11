@@ -2187,15 +2187,15 @@ export namespace Prisma {
   export type UserCountOutputType = {
     organized: number
     registrations: number
-    savedTrainingPlans: number
     savedEvents: number
+    savedTrainingPlans: number
   }
 
   export type UserCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     organized?: boolean | UserCountOutputTypeCountOrganizedArgs
     registrations?: boolean | UserCountOutputTypeCountRegistrationsArgs
-    savedTrainingPlans?: boolean | UserCountOutputTypeCountSavedTrainingPlansArgs
     savedEvents?: boolean | UserCountOutputTypeCountSavedEventsArgs
+    savedTrainingPlans?: boolean | UserCountOutputTypeCountSavedTrainingPlansArgs
   }
 
   // Custom InputTypes
@@ -2226,15 +2226,15 @@ export namespace Prisma {
   /**
    * UserCountOutputType without action
    */
-  export type UserCountOutputTypeCountSavedTrainingPlansArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: UserSavedPlanWhereInput
+  export type UserCountOutputTypeCountSavedEventsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: SavedEventWhereInput
   }
 
   /**
    * UserCountOutputType without action
    */
-  export type UserCountOutputTypeCountSavedEventsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: SavedEventWhereInput
+  export type UserCountOutputTypeCountSavedTrainingPlansArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: UserSavedPlanWhereInput
   }
 
 
@@ -2245,15 +2245,15 @@ export namespace Prisma {
   export type EventCountOutputType = {
     registrations: number
     registrationTypes: number
-    discountCodes: number
     savedBy: number
+    discountCodes: number
   }
 
   export type EventCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     registrations?: boolean | EventCountOutputTypeCountRegistrationsArgs
     registrationTypes?: boolean | EventCountOutputTypeCountRegistrationTypesArgs
-    discountCodes?: boolean | EventCountOutputTypeCountDiscountCodesArgs
     savedBy?: boolean | EventCountOutputTypeCountSavedByArgs
+    discountCodes?: boolean | EventCountOutputTypeCountDiscountCodesArgs
   }
 
   // Custom InputTypes
@@ -2284,15 +2284,15 @@ export namespace Prisma {
   /**
    * EventCountOutputType without action
    */
-  export type EventCountOutputTypeCountDiscountCodesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: DiscountCodeWhereInput
+  export type EventCountOutputTypeCountSavedByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: SavedEventWhereInput
   }
 
   /**
    * EventCountOutputType without action
    */
-  export type EventCountOutputTypeCountSavedByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: SavedEventWhereInput
+  export type EventCountOutputTypeCountDiscountCodesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: DiscountCodeWhereInput
   }
 
 
@@ -2332,13 +2332,13 @@ export namespace Prisma {
    */
 
   export type DiscountCodeCountOutputType = {
-    applicableEvents: number
     registrations: number
+    applicableEvents: number
   }
 
   export type DiscountCodeCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    applicableEvents?: boolean | DiscountCodeCountOutputTypeCountApplicableEventsArgs
     registrations?: boolean | DiscountCodeCountOutputTypeCountRegistrationsArgs
+    applicableEvents?: boolean | DiscountCodeCountOutputTypeCountApplicableEventsArgs
   }
 
   // Custom InputTypes
@@ -2355,15 +2355,15 @@ export namespace Prisma {
   /**
    * DiscountCodeCountOutputType without action
    */
-  export type DiscountCodeCountOutputTypeCountApplicableEventsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: EventWhereInput
+  export type DiscountCodeCountOutputTypeCountRegistrationsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: RegistrationWhereInput
   }
 
   /**
    * DiscountCodeCountOutputType without action
    */
-  export type DiscountCodeCountOutputTypeCountRegistrationsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: RegistrationWhereInput
+  export type DiscountCodeCountOutputTypeCountApplicableEventsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: EventWhereInput
   }
 
 
@@ -2857,9 +2857,9 @@ export namespace Prisma {
     updatedAt?: boolean
     organized?: boolean | User$organizedArgs<ExtArgs>
     registrations?: boolean | User$registrationsArgs<ExtArgs>
-    savedTrainingPlans?: boolean | User$savedTrainingPlansArgs<ExtArgs>
-    preferences?: boolean | User$preferencesArgs<ExtArgs>
     savedEvents?: boolean | User$savedEventsArgs<ExtArgs>
+    preferences?: boolean | User$preferencesArgs<ExtArgs>
+    savedTrainingPlans?: boolean | User$savedTrainingPlansArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["user"]>
 
@@ -2981,9 +2981,9 @@ export namespace Prisma {
   export type UserInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     organized?: boolean | User$organizedArgs<ExtArgs>
     registrations?: boolean | User$registrationsArgs<ExtArgs>
-    savedTrainingPlans?: boolean | User$savedTrainingPlansArgs<ExtArgs>
-    preferences?: boolean | User$preferencesArgs<ExtArgs>
     savedEvents?: boolean | User$savedEventsArgs<ExtArgs>
+    preferences?: boolean | User$preferencesArgs<ExtArgs>
+    savedTrainingPlans?: boolean | User$savedTrainingPlansArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type UserIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
@@ -2994,9 +2994,9 @@ export namespace Prisma {
     objects: {
       organized: Prisma.$EventPayload<ExtArgs>[]
       registrations: Prisma.$RegistrationPayload<ExtArgs>[]
-      savedTrainingPlans: Prisma.$UserSavedPlanPayload<ExtArgs>[]
-      preferences: Prisma.$UserPreferencesPayload<ExtArgs> | null
       savedEvents: Prisma.$SavedEventPayload<ExtArgs>[]
+      preferences: Prisma.$UserPreferencesPayload<ExtArgs> | null
+      savedTrainingPlans: Prisma.$UserSavedPlanPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -3430,9 +3430,9 @@ export namespace Prisma {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     organized<T extends User$organizedArgs<ExtArgs> = {}>(args?: Subset<T, User$organizedArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     registrations<T extends User$registrationsArgs<ExtArgs> = {}>(args?: Subset<T, User$registrationsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RegistrationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-    savedTrainingPlans<T extends User$savedTrainingPlansArgs<ExtArgs> = {}>(args?: Subset<T, User$savedTrainingPlansArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UserSavedPlanPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-    preferences<T extends User$preferencesArgs<ExtArgs> = {}>(args?: Subset<T, User$preferencesArgs<ExtArgs>>): Prisma__UserPreferencesClient<$Result.GetResult<Prisma.$UserPreferencesPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     savedEvents<T extends User$savedEventsArgs<ExtArgs> = {}>(args?: Subset<T, User$savedEventsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SavedEventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    preferences<T extends User$preferencesArgs<ExtArgs> = {}>(args?: Subset<T, User$preferencesArgs<ExtArgs>>): Prisma__UserPreferencesClient<$Result.GetResult<Prisma.$UserPreferencesPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    savedTrainingPlans<T extends User$savedTrainingPlansArgs<ExtArgs> = {}>(args?: Subset<T, User$savedTrainingPlansArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UserSavedPlanPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -3933,27 +3933,27 @@ export namespace Prisma {
   }
 
   /**
-   * User.savedTrainingPlans
+   * User.savedEvents
    */
-  export type User$savedTrainingPlansArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type User$savedEventsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the UserSavedPlan
+     * Select specific fields to fetch from the SavedEvent
      */
-    select?: UserSavedPlanSelect<ExtArgs> | null
+    select?: SavedEventSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the UserSavedPlan
+     * Omit specific fields from the SavedEvent
      */
-    omit?: UserSavedPlanOmit<ExtArgs> | null
+    omit?: SavedEventOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: UserSavedPlanInclude<ExtArgs> | null
-    where?: UserSavedPlanWhereInput
-    orderBy?: UserSavedPlanOrderByWithRelationInput | UserSavedPlanOrderByWithRelationInput[]
-    cursor?: UserSavedPlanWhereUniqueInput
+    include?: SavedEventInclude<ExtArgs> | null
+    where?: SavedEventWhereInput
+    orderBy?: SavedEventOrderByWithRelationInput | SavedEventOrderByWithRelationInput[]
+    cursor?: SavedEventWhereUniqueInput
     take?: number
     skip?: number
-    distinct?: UserSavedPlanScalarFieldEnum | UserSavedPlanScalarFieldEnum[]
+    distinct?: SavedEventScalarFieldEnum | SavedEventScalarFieldEnum[]
   }
 
   /**
@@ -3976,27 +3976,27 @@ export namespace Prisma {
   }
 
   /**
-   * User.savedEvents
+   * User.savedTrainingPlans
    */
-  export type User$savedEventsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type User$savedTrainingPlansArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the SavedEvent
+     * Select specific fields to fetch from the UserSavedPlan
      */
-    select?: SavedEventSelect<ExtArgs> | null
+    select?: UserSavedPlanSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the SavedEvent
+     * Omit specific fields from the UserSavedPlan
      */
-    omit?: SavedEventOmit<ExtArgs> | null
+    omit?: UserSavedPlanOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: SavedEventInclude<ExtArgs> | null
-    where?: SavedEventWhereInput
-    orderBy?: SavedEventOrderByWithRelationInput | SavedEventOrderByWithRelationInput[]
-    cursor?: SavedEventWhereUniqueInput
+    include?: UserSavedPlanInclude<ExtArgs> | null
+    where?: UserSavedPlanWhereInput
+    orderBy?: UserSavedPlanOrderByWithRelationInput | UserSavedPlanOrderByWithRelationInput[]
+    cursor?: UserSavedPlanWhereUniqueInput
     take?: number
     skip?: number
-    distinct?: SavedEventScalarFieldEnum | SavedEventScalarFieldEnum[]
+    distinct?: UserSavedPlanScalarFieldEnum | UserSavedPlanScalarFieldEnum[]
   }
 
   /**
@@ -4063,13 +4063,13 @@ export namespace Prisma {
     status: $Enums.EventStatus | null
     rating: number | null
     reviewCount: number | null
-    registrationMode: $Enums.RegistrationType | null
-    externalRegistrationUrl: string | null
     organizerId: string | null
     deletedAt: Date | null
     updatedById: string | null
     createdAt: Date | null
     updatedAt: Date | null
+    externalRegistrationUrl: string | null
+    registrationMode: $Enums.RegistrationType | null
   }
 
   export type EventMaxAggregateOutputType = {
@@ -4093,13 +4093,13 @@ export namespace Prisma {
     status: $Enums.EventStatus | null
     rating: number | null
     reviewCount: number | null
-    registrationMode: $Enums.RegistrationType | null
-    externalRegistrationUrl: string | null
     organizerId: string | null
     deletedAt: Date | null
     updatedById: string | null
     createdAt: Date | null
     updatedAt: Date | null
+    externalRegistrationUrl: string | null
+    registrationMode: $Enums.RegistrationType | null
   }
 
   export type EventCountAggregateOutputType = {
@@ -4125,13 +4125,13 @@ export namespace Prisma {
     tags: number
     rating: number
     reviewCount: number
-    registrationMode: number
-    externalRegistrationUrl: number
     organizerId: number
     deletedAt: number
     updatedById: number
     createdAt: number
     updatedAt: number
+    externalRegistrationUrl: number
+    registrationMode: number
     _all: number
   }
 
@@ -4169,13 +4169,13 @@ export namespace Prisma {
     status?: true
     rating?: true
     reviewCount?: true
-    registrationMode?: true
-    externalRegistrationUrl?: true
     organizerId?: true
     deletedAt?: true
     updatedById?: true
     createdAt?: true
     updatedAt?: true
+    externalRegistrationUrl?: true
+    registrationMode?: true
   }
 
   export type EventMaxAggregateInputType = {
@@ -4199,13 +4199,13 @@ export namespace Prisma {
     status?: true
     rating?: true
     reviewCount?: true
-    registrationMode?: true
-    externalRegistrationUrl?: true
     organizerId?: true
     deletedAt?: true
     updatedById?: true
     createdAt?: true
     updatedAt?: true
+    externalRegistrationUrl?: true
+    registrationMode?: true
   }
 
   export type EventCountAggregateInputType = {
@@ -4231,13 +4231,13 @@ export namespace Prisma {
     tags?: true
     rating?: true
     reviewCount?: true
-    registrationMode?: true
-    externalRegistrationUrl?: true
     organizerId?: true
     deletedAt?: true
     updatedById?: true
     createdAt?: true
     updatedAt?: true
+    externalRegistrationUrl?: true
+    registrationMode?: true
     _all?: true
   }
 
@@ -4350,13 +4350,13 @@ export namespace Prisma {
     tags: string[]
     rating: number | null
     reviewCount: number
-    registrationMode: $Enums.RegistrationType
-    externalRegistrationUrl: string | null
     organizerId: string | null
     deletedAt: Date | null
     updatedById: string | null
     createdAt: Date
     updatedAt: Date
+    externalRegistrationUrl: string | null
+    registrationMode: $Enums.RegistrationType
     _count: EventCountAggregateOutputType | null
     _avg: EventAvgAggregateOutputType | null
     _sum: EventSumAggregateOutputType | null
@@ -4401,18 +4401,18 @@ export namespace Prisma {
     tags?: boolean
     rating?: boolean
     reviewCount?: boolean
-    registrationMode?: boolean
-    externalRegistrationUrl?: boolean
     organizerId?: boolean
     deletedAt?: boolean
     updatedById?: boolean
     createdAt?: boolean
     updatedAt?: boolean
+    externalRegistrationUrl?: boolean
+    registrationMode?: boolean
     organizer?: boolean | Event$organizerArgs<ExtArgs>
     registrations?: boolean | Event$registrationsArgs<ExtArgs>
     registrationTypes?: boolean | Event$registrationTypesArgs<ExtArgs>
-    discountCodes?: boolean | Event$discountCodesArgs<ExtArgs>
     savedBy?: boolean | Event$savedByArgs<ExtArgs>
+    discountCodes?: boolean | Event$discountCodesArgs<ExtArgs>
     _count?: boolean | EventCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["event"]>
 
@@ -4439,13 +4439,13 @@ export namespace Prisma {
     tags?: boolean
     rating?: boolean
     reviewCount?: boolean
-    registrationMode?: boolean
-    externalRegistrationUrl?: boolean
     organizerId?: boolean
     deletedAt?: boolean
     updatedById?: boolean
     createdAt?: boolean
     updatedAt?: boolean
+    externalRegistrationUrl?: boolean
+    registrationMode?: boolean
     organizer?: boolean | Event$organizerArgs<ExtArgs>
   }, ExtArgs["result"]["event"]>
 
@@ -4472,13 +4472,13 @@ export namespace Prisma {
     tags?: boolean
     rating?: boolean
     reviewCount?: boolean
-    registrationMode?: boolean
-    externalRegistrationUrl?: boolean
     organizerId?: boolean
     deletedAt?: boolean
     updatedById?: boolean
     createdAt?: boolean
     updatedAt?: boolean
+    externalRegistrationUrl?: boolean
+    registrationMode?: boolean
     organizer?: boolean | Event$organizerArgs<ExtArgs>
   }, ExtArgs["result"]["event"]>
 
@@ -4505,22 +4505,22 @@ export namespace Prisma {
     tags?: boolean
     rating?: boolean
     reviewCount?: boolean
-    registrationMode?: boolean
-    externalRegistrationUrl?: boolean
     organizerId?: boolean
     deletedAt?: boolean
     updatedById?: boolean
     createdAt?: boolean
     updatedAt?: boolean
+    externalRegistrationUrl?: boolean
+    registrationMode?: boolean
   }
 
-  export type EventOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "slug" | "title" | "description" | "sport" | "startDate" | "endDate" | "registrationDeadline" | "location" | "city" | "state" | "venue" | "mapUrl" | "coverImage" | "images" | "currency" | "capacity" | "featured" | "status" | "tags" | "rating" | "reviewCount" | "registrationMode" | "externalRegistrationUrl" | "organizerId" | "deletedAt" | "updatedById" | "createdAt" | "updatedAt", ExtArgs["result"]["event"]>
+  export type EventOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "slug" | "title" | "description" | "sport" | "startDate" | "endDate" | "registrationDeadline" | "location" | "city" | "state" | "venue" | "mapUrl" | "coverImage" | "images" | "currency" | "capacity" | "featured" | "status" | "tags" | "rating" | "reviewCount" | "organizerId" | "deletedAt" | "updatedById" | "createdAt" | "updatedAt" | "externalRegistrationUrl" | "registrationMode", ExtArgs["result"]["event"]>
   export type EventInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     organizer?: boolean | Event$organizerArgs<ExtArgs>
     registrations?: boolean | Event$registrationsArgs<ExtArgs>
     registrationTypes?: boolean | Event$registrationTypesArgs<ExtArgs>
-    discountCodes?: boolean | Event$discountCodesArgs<ExtArgs>
     savedBy?: boolean | Event$savedByArgs<ExtArgs>
+    discountCodes?: boolean | Event$discountCodesArgs<ExtArgs>
     _count?: boolean | EventCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type EventIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -4536,8 +4536,8 @@ export namespace Prisma {
       organizer: Prisma.$UserPayload<ExtArgs> | null
       registrations: Prisma.$RegistrationPayload<ExtArgs>[]
       registrationTypes: Prisma.$RegistrationTypeOptionPayload<ExtArgs>[]
-      discountCodes: Prisma.$DiscountCodePayload<ExtArgs>[]
       savedBy: Prisma.$SavedEventPayload<ExtArgs>[]
+      discountCodes: Prisma.$DiscountCodePayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -4562,13 +4562,13 @@ export namespace Prisma {
       tags: string[]
       rating: number | null
       reviewCount: number
-      registrationMode: $Enums.RegistrationType
-      externalRegistrationUrl: string | null
       organizerId: string | null
       deletedAt: Date | null
       updatedById: string | null
       createdAt: Date
       updatedAt: Date
+      externalRegistrationUrl: string | null
+      registrationMode: $Enums.RegistrationType
     }, ExtArgs["result"]["event"]>
     composites: {}
   }
@@ -4966,8 +4966,8 @@ export namespace Prisma {
     organizer<T extends Event$organizerArgs<ExtArgs> = {}>(args?: Subset<T, Event$organizerArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     registrations<T extends Event$registrationsArgs<ExtArgs> = {}>(args?: Subset<T, Event$registrationsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RegistrationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     registrationTypes<T extends Event$registrationTypesArgs<ExtArgs> = {}>(args?: Subset<T, Event$registrationTypesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RegistrationTypeOptionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-    discountCodes<T extends Event$discountCodesArgs<ExtArgs> = {}>(args?: Subset<T, Event$discountCodesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DiscountCodePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     savedBy<T extends Event$savedByArgs<ExtArgs> = {}>(args?: Subset<T, Event$savedByArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SavedEventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    discountCodes<T extends Event$discountCodesArgs<ExtArgs> = {}>(args?: Subset<T, Event$discountCodesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DiscountCodePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -5019,13 +5019,13 @@ export namespace Prisma {
     readonly tags: FieldRef<"Event", 'String[]'>
     readonly rating: FieldRef<"Event", 'Float'>
     readonly reviewCount: FieldRef<"Event", 'Int'>
-    readonly registrationMode: FieldRef<"Event", 'RegistrationType'>
-    readonly externalRegistrationUrl: FieldRef<"Event", 'String'>
     readonly organizerId: FieldRef<"Event", 'String'>
     readonly deletedAt: FieldRef<"Event", 'DateTime'>
     readonly updatedById: FieldRef<"Event", 'String'>
     readonly createdAt: FieldRef<"Event", 'DateTime'>
     readonly updatedAt: FieldRef<"Event", 'DateTime'>
+    readonly externalRegistrationUrl: FieldRef<"Event", 'String'>
+    readonly registrationMode: FieldRef<"Event", 'RegistrationType'>
   }
     
 
@@ -5489,30 +5489,6 @@ export namespace Prisma {
   }
 
   /**
-   * Event.discountCodes
-   */
-  export type Event$discountCodesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the DiscountCode
-     */
-    select?: DiscountCodeSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the DiscountCode
-     */
-    omit?: DiscountCodeOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: DiscountCodeInclude<ExtArgs> | null
-    where?: DiscountCodeWhereInput
-    orderBy?: DiscountCodeOrderByWithRelationInput | DiscountCodeOrderByWithRelationInput[]
-    cursor?: DiscountCodeWhereUniqueInput
-    take?: number
-    skip?: number
-    distinct?: DiscountCodeScalarFieldEnum | DiscountCodeScalarFieldEnum[]
-  }
-
-  /**
    * Event.savedBy
    */
   export type Event$savedByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -5534,6 +5510,30 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: SavedEventScalarFieldEnum | SavedEventScalarFieldEnum[]
+  }
+
+  /**
+   * Event.discountCodes
+   */
+  export type Event$discountCodesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DiscountCode
+     */
+    select?: DiscountCodeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DiscountCode
+     */
+    omit?: DiscountCodeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DiscountCodeInclude<ExtArgs> | null
+    where?: DiscountCodeWhereInput
+    orderBy?: DiscountCodeOrderByWithRelationInput | DiscountCodeOrderByWithRelationInput[]
+    cursor?: DiscountCodeWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: DiscountCodeScalarFieldEnum | DiscountCodeScalarFieldEnum[]
   }
 
   /**
@@ -5785,8 +5785,8 @@ export namespace Prisma {
     capacity?: boolean
     createdAt?: boolean
     updatedAt?: boolean
-    event?: boolean | EventDefaultArgs<ExtArgs>
     registrations?: boolean | RegistrationTypeOption$registrationsArgs<ExtArgs>
+    event?: boolean | EventDefaultArgs<ExtArgs>
     _count?: boolean | RegistrationTypeOptionCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["registrationTypeOption"]>
 
@@ -5827,8 +5827,8 @@ export namespace Prisma {
 
   export type RegistrationTypeOptionOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "eventId" | "name" | "distanceKm" | "price" | "capacity" | "createdAt" | "updatedAt", ExtArgs["result"]["registrationTypeOption"]>
   export type RegistrationTypeOptionInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    event?: boolean | EventDefaultArgs<ExtArgs>
     registrations?: boolean | RegistrationTypeOption$registrationsArgs<ExtArgs>
+    event?: boolean | EventDefaultArgs<ExtArgs>
     _count?: boolean | RegistrationTypeOptionCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type RegistrationTypeOptionIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -5841,8 +5841,8 @@ export namespace Prisma {
   export type $RegistrationTypeOptionPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "RegistrationTypeOption"
     objects: {
-      event: Prisma.$EventPayload<ExtArgs>
       registrations: Prisma.$RegistrationPayload<ExtArgs>[]
+      event: Prisma.$EventPayload<ExtArgs>
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -6247,8 +6247,8 @@ export namespace Prisma {
    */
   export interface Prisma__RegistrationTypeOptionClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
-    event<T extends EventDefaultArgs<ExtArgs> = {}>(args?: Subset<T, EventDefaultArgs<ExtArgs>>): Prisma__EventClient<$Result.GetResult<Prisma.$EventPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     registrations<T extends RegistrationTypeOption$registrationsArgs<ExtArgs> = {}>(args?: Subset<T, RegistrationTypeOption$registrationsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RegistrationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    event<T extends EventDefaultArgs<ExtArgs> = {}>(args?: Subset<T, EventDefaultArgs<ExtArgs>>): Prisma__EventClient<$Result.GetResult<Prisma.$EventPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -7022,11 +7022,11 @@ export namespace Prisma {
     discountAmount?: boolean
     createdAt?: boolean
     updatedAt?: boolean
+    payment?: boolean | Registration$paymentArgs<ExtArgs>
     discountCode?: boolean | Registration$discountCodeArgs<ExtArgs>
-    user?: boolean | Registration$userArgs<ExtArgs>
     event?: boolean | EventDefaultArgs<ExtArgs>
     registrationOption?: boolean | Registration$registrationOptionArgs<ExtArgs>
-    payment?: boolean | Registration$paymentArgs<ExtArgs>
+    user?: boolean | Registration$userArgs<ExtArgs>
   }, ExtArgs["result"]["registration"]>
 
   export type RegistrationSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -7048,9 +7048,9 @@ export namespace Prisma {
     createdAt?: boolean
     updatedAt?: boolean
     discountCode?: boolean | Registration$discountCodeArgs<ExtArgs>
-    user?: boolean | Registration$userArgs<ExtArgs>
     event?: boolean | EventDefaultArgs<ExtArgs>
     registrationOption?: boolean | Registration$registrationOptionArgs<ExtArgs>
+    user?: boolean | Registration$userArgs<ExtArgs>
   }, ExtArgs["result"]["registration"]>
 
   export type RegistrationSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -7072,9 +7072,9 @@ export namespace Prisma {
     createdAt?: boolean
     updatedAt?: boolean
     discountCode?: boolean | Registration$discountCodeArgs<ExtArgs>
-    user?: boolean | Registration$userArgs<ExtArgs>
     event?: boolean | EventDefaultArgs<ExtArgs>
     registrationOption?: boolean | Registration$registrationOptionArgs<ExtArgs>
+    user?: boolean | Registration$userArgs<ExtArgs>
   }, ExtArgs["result"]["registration"]>
 
   export type RegistrationSelectScalar = {
@@ -7099,33 +7099,33 @@ export namespace Prisma {
 
   export type RegistrationOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "eventId" | "name" | "email" | "phone" | "age" | "gender" | "city" | "emergencyContact" | "registrationTypeId" | "status" | "bibNumber" | "discountCodeId" | "discountAmount" | "createdAt" | "updatedAt", ExtArgs["result"]["registration"]>
   export type RegistrationInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    payment?: boolean | Registration$paymentArgs<ExtArgs>
     discountCode?: boolean | Registration$discountCodeArgs<ExtArgs>
-    user?: boolean | Registration$userArgs<ExtArgs>
     event?: boolean | EventDefaultArgs<ExtArgs>
     registrationOption?: boolean | Registration$registrationOptionArgs<ExtArgs>
-    payment?: boolean | Registration$paymentArgs<ExtArgs>
+    user?: boolean | Registration$userArgs<ExtArgs>
   }
   export type RegistrationIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     discountCode?: boolean | Registration$discountCodeArgs<ExtArgs>
-    user?: boolean | Registration$userArgs<ExtArgs>
     event?: boolean | EventDefaultArgs<ExtArgs>
     registrationOption?: boolean | Registration$registrationOptionArgs<ExtArgs>
+    user?: boolean | Registration$userArgs<ExtArgs>
   }
   export type RegistrationIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     discountCode?: boolean | Registration$discountCodeArgs<ExtArgs>
-    user?: boolean | Registration$userArgs<ExtArgs>
     event?: boolean | EventDefaultArgs<ExtArgs>
     registrationOption?: boolean | Registration$registrationOptionArgs<ExtArgs>
+    user?: boolean | Registration$userArgs<ExtArgs>
   }
 
   export type $RegistrationPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "Registration"
     objects: {
+      payment: Prisma.$PaymentPayload<ExtArgs> | null
       discountCode: Prisma.$DiscountCodePayload<ExtArgs> | null
-      user: Prisma.$UserPayload<ExtArgs> | null
       event: Prisma.$EventPayload<ExtArgs>
       registrationOption: Prisma.$RegistrationTypeOptionPayload<ExtArgs> | null
-      payment: Prisma.$PaymentPayload<ExtArgs> | null
+      user: Prisma.$UserPayload<ExtArgs> | null
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -7539,11 +7539,11 @@ export namespace Prisma {
    */
   export interface Prisma__RegistrationClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
+    payment<T extends Registration$paymentArgs<ExtArgs> = {}>(args?: Subset<T, Registration$paymentArgs<ExtArgs>>): Prisma__PaymentClient<$Result.GetResult<Prisma.$PaymentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     discountCode<T extends Registration$discountCodeArgs<ExtArgs> = {}>(args?: Subset<T, Registration$discountCodeArgs<ExtArgs>>): Prisma__DiscountCodeClient<$Result.GetResult<Prisma.$DiscountCodePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-    user<T extends Registration$userArgs<ExtArgs> = {}>(args?: Subset<T, Registration$userArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     event<T extends EventDefaultArgs<ExtArgs> = {}>(args?: Subset<T, EventDefaultArgs<ExtArgs>>): Prisma__EventClient<$Result.GetResult<Prisma.$EventPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     registrationOption<T extends Registration$registrationOptionArgs<ExtArgs> = {}>(args?: Subset<T, Registration$registrationOptionArgs<ExtArgs>>): Prisma__RegistrationTypeOptionClient<$Result.GetResult<Prisma.$RegistrationTypeOptionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-    payment<T extends Registration$paymentArgs<ExtArgs> = {}>(args?: Subset<T, Registration$paymentArgs<ExtArgs>>): Prisma__PaymentClient<$Result.GetResult<Prisma.$PaymentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    user<T extends Registration$userArgs<ExtArgs> = {}>(args?: Subset<T, Registration$userArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -7986,6 +7986,25 @@ export namespace Prisma {
   }
 
   /**
+   * Registration.payment
+   */
+  export type Registration$paymentArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Payment
+     */
+    select?: PaymentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Payment
+     */
+    omit?: PaymentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PaymentInclude<ExtArgs> | null
+    where?: PaymentWhereInput
+  }
+
+  /**
    * Registration.discountCode
    */
   export type Registration$discountCodeArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -8002,25 +8021,6 @@ export namespace Prisma {
      */
     include?: DiscountCodeInclude<ExtArgs> | null
     where?: DiscountCodeWhereInput
-  }
-
-  /**
-   * Registration.user
-   */
-  export type Registration$userArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the User
-     */
-    select?: UserSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the User
-     */
-    omit?: UserOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: UserInclude<ExtArgs> | null
-    where?: UserWhereInput
   }
 
   /**
@@ -8043,22 +8043,22 @@ export namespace Prisma {
   }
 
   /**
-   * Registration.payment
+   * Registration.user
    */
-  export type Registration$paymentArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type Registration$userArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the Payment
+     * Select specific fields to fetch from the User
      */
-    select?: PaymentSelect<ExtArgs> | null
+    select?: UserSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the Payment
+     * Omit specific fields from the User
      */
-    omit?: PaymentOmit<ExtArgs> | null
+    omit?: UserOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: PaymentInclude<ExtArgs> | null
-    where?: PaymentWhereInput
+    include?: UserInclude<ExtArgs> | null
+    where?: UserWhereInput
   }
 
   /**
@@ -11810,8 +11810,8 @@ export namespace Prisma {
     createdBy?: boolean
     createdAt?: boolean
     updatedAt?: boolean
-    applicableEvents?: boolean | DiscountCode$applicableEventsArgs<ExtArgs>
     registrations?: boolean | DiscountCode$registrationsArgs<ExtArgs>
+    applicableEvents?: boolean | DiscountCode$applicableEventsArgs<ExtArgs>
     _count?: boolean | DiscountCodeCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["discountCode"]>
 
@@ -11877,8 +11877,8 @@ export namespace Prisma {
 
   export type DiscountCodeOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "code" | "description" | "type" | "value" | "applicableToAllEvents" | "minAmount" | "maxDiscount" | "usageLimit" | "usageCount" | "perUserLimit" | "validFrom" | "validUntil" | "active" | "createdBy" | "createdAt" | "updatedAt", ExtArgs["result"]["discountCode"]>
   export type DiscountCodeInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    applicableEvents?: boolean | DiscountCode$applicableEventsArgs<ExtArgs>
     registrations?: boolean | DiscountCode$registrationsArgs<ExtArgs>
+    applicableEvents?: boolean | DiscountCode$applicableEventsArgs<ExtArgs>
     _count?: boolean | DiscountCodeCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type DiscountCodeIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
@@ -11887,8 +11887,8 @@ export namespace Prisma {
   export type $DiscountCodePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "DiscountCode"
     objects: {
-      applicableEvents: Prisma.$EventPayload<ExtArgs>[]
       registrations: Prisma.$RegistrationPayload<ExtArgs>[]
+      applicableEvents: Prisma.$EventPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -12302,8 +12302,8 @@ export namespace Prisma {
    */
   export interface Prisma__DiscountCodeClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
-    applicableEvents<T extends DiscountCode$applicableEventsArgs<ExtArgs> = {}>(args?: Subset<T, DiscountCode$applicableEventsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     registrations<T extends DiscountCode$registrationsArgs<ExtArgs> = {}>(args?: Subset<T, DiscountCode$registrationsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RegistrationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    applicableEvents<T extends DiscountCode$applicableEventsArgs<ExtArgs> = {}>(args?: Subset<T, DiscountCode$applicableEventsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -12738,30 +12738,6 @@ export namespace Prisma {
   }
 
   /**
-   * DiscountCode.applicableEvents
-   */
-  export type DiscountCode$applicableEventsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the Event
-     */
-    select?: EventSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the Event
-     */
-    omit?: EventOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: EventInclude<ExtArgs> | null
-    where?: EventWhereInput
-    orderBy?: EventOrderByWithRelationInput | EventOrderByWithRelationInput[]
-    cursor?: EventWhereUniqueInput
-    take?: number
-    skip?: number
-    distinct?: EventScalarFieldEnum | EventScalarFieldEnum[]
-  }
-
-  /**
    * DiscountCode.registrations
    */
   export type DiscountCode$registrationsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -12783,6 +12759,30 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: RegistrationScalarFieldEnum | RegistrationScalarFieldEnum[]
+  }
+
+  /**
+   * DiscountCode.applicableEvents
+   */
+  export type DiscountCode$applicableEventsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Event
+     */
+    select?: EventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Event
+     */
+    omit?: EventOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EventInclude<ExtArgs> | null
+    where?: EventWhereInput
+    orderBy?: EventOrderByWithRelationInput | EventOrderByWithRelationInput[]
+    cursor?: EventWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: EventScalarFieldEnum | EventScalarFieldEnum[]
   }
 
   /**
@@ -14216,8 +14216,8 @@ export namespace Prisma {
     reminded?: boolean
     createdAt?: boolean
     updatedAt?: boolean
-    user?: boolean | UserDefaultArgs<ExtArgs>
     event?: boolean | EventDefaultArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["savedEvent"]>
 
   export type SavedEventSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -14228,8 +14228,8 @@ export namespace Prisma {
     reminded?: boolean
     createdAt?: boolean
     updatedAt?: boolean
-    user?: boolean | UserDefaultArgs<ExtArgs>
     event?: boolean | EventDefaultArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["savedEvent"]>
 
   export type SavedEventSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -14240,8 +14240,8 @@ export namespace Prisma {
     reminded?: boolean
     createdAt?: boolean
     updatedAt?: boolean
-    user?: boolean | UserDefaultArgs<ExtArgs>
     event?: boolean | EventDefaultArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["savedEvent"]>
 
   export type SavedEventSelectScalar = {
@@ -14256,23 +14256,23 @@ export namespace Prisma {
 
   export type SavedEventOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "eventId" | "reminderDays" | "reminded" | "createdAt" | "updatedAt", ExtArgs["result"]["savedEvent"]>
   export type SavedEventInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    user?: boolean | UserDefaultArgs<ExtArgs>
     event?: boolean | EventDefaultArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
   }
   export type SavedEventIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    user?: boolean | UserDefaultArgs<ExtArgs>
     event?: boolean | EventDefaultArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
   }
   export type SavedEventIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    user?: boolean | UserDefaultArgs<ExtArgs>
     event?: boolean | EventDefaultArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
   }
 
   export type $SavedEventPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "SavedEvent"
     objects: {
-      user: Prisma.$UserPayload<ExtArgs>
       event: Prisma.$EventPayload<ExtArgs>
+      user: Prisma.$UserPayload<ExtArgs>
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -14676,8 +14676,8 @@ export namespace Prisma {
    */
   export interface Prisma__SavedEventClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
-    user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     event<T extends EventDefaultArgs<ExtArgs> = {}>(args?: Subset<T, EventDefaultArgs<ExtArgs>>): Prisma__EventClient<$Result.GetResult<Prisma.$EventPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -18857,8 +18857,8 @@ export namespace Prisma {
     userId?: boolean
     planId?: boolean
     createdAt?: boolean
-    user?: boolean | UserDefaultArgs<ExtArgs>
     plan?: boolean | TrainingPlanDefaultArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["userSavedPlan"]>
 
   export type UserSavedPlanSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -18866,8 +18866,8 @@ export namespace Prisma {
     userId?: boolean
     planId?: boolean
     createdAt?: boolean
-    user?: boolean | UserDefaultArgs<ExtArgs>
     plan?: boolean | TrainingPlanDefaultArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["userSavedPlan"]>
 
   export type UserSavedPlanSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -18875,8 +18875,8 @@ export namespace Prisma {
     userId?: boolean
     planId?: boolean
     createdAt?: boolean
-    user?: boolean | UserDefaultArgs<ExtArgs>
     plan?: boolean | TrainingPlanDefaultArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["userSavedPlan"]>
 
   export type UserSavedPlanSelectScalar = {
@@ -18888,23 +18888,23 @@ export namespace Prisma {
 
   export type UserSavedPlanOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "planId" | "createdAt", ExtArgs["result"]["userSavedPlan"]>
   export type UserSavedPlanInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    user?: boolean | UserDefaultArgs<ExtArgs>
     plan?: boolean | TrainingPlanDefaultArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
   }
   export type UserSavedPlanIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    user?: boolean | UserDefaultArgs<ExtArgs>
     plan?: boolean | TrainingPlanDefaultArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
   }
   export type UserSavedPlanIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    user?: boolean | UserDefaultArgs<ExtArgs>
     plan?: boolean | TrainingPlanDefaultArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
   }
 
   export type $UserSavedPlanPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "UserSavedPlan"
     objects: {
-      user: Prisma.$UserPayload<ExtArgs>
       plan: Prisma.$TrainingPlanPayload<ExtArgs>
+      user: Prisma.$UserPayload<ExtArgs>
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -19305,8 +19305,8 @@ export namespace Prisma {
    */
   export interface Prisma__UserSavedPlanClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
-    user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     plan<T extends TrainingPlanDefaultArgs<ExtArgs> = {}>(args?: Subset<T, TrainingPlanDefaultArgs<ExtArgs>>): Prisma__TrainingPlanClient<$Result.GetResult<Prisma.$TrainingPlanPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -19832,13 +19832,13 @@ export namespace Prisma {
     tags: 'tags',
     rating: 'rating',
     reviewCount: 'reviewCount',
-    registrationMode: 'registrationMode',
-    externalRegistrationUrl: 'externalRegistrationUrl',
     organizerId: 'organizerId',
     deletedAt: 'deletedAt',
     updatedById: 'updatedById',
     createdAt: 'createdAt',
-    updatedAt: 'updatedAt'
+    updatedAt: 'updatedAt',
+    externalRegistrationUrl: 'externalRegistrationUrl',
+    registrationMode: 'registrationMode'
   };
 
   export type EventScalarFieldEnum = (typeof EventScalarFieldEnum)[keyof typeof EventScalarFieldEnum]
@@ -20364,9 +20364,9 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"User"> | Date | string
     organized?: EventListRelationFilter
     registrations?: RegistrationListRelationFilter
-    savedTrainingPlans?: UserSavedPlanListRelationFilter
-    preferences?: XOR<UserPreferencesNullableScalarRelationFilter, UserPreferencesWhereInput> | null
     savedEvents?: SavedEventListRelationFilter
+    preferences?: XOR<UserPreferencesNullableScalarRelationFilter, UserPreferencesWhereInput> | null
+    savedTrainingPlans?: UserSavedPlanListRelationFilter
   }
 
   export type UserOrderByWithRelationInput = {
@@ -20407,9 +20407,9 @@ export namespace Prisma {
     updatedAt?: SortOrder
     organized?: EventOrderByRelationAggregateInput
     registrations?: RegistrationOrderByRelationAggregateInput
-    savedTrainingPlans?: UserSavedPlanOrderByRelationAggregateInput
-    preferences?: UserPreferencesOrderByWithRelationInput
     savedEvents?: SavedEventOrderByRelationAggregateInput
+    preferences?: UserPreferencesOrderByWithRelationInput
+    savedTrainingPlans?: UserSavedPlanOrderByRelationAggregateInput
   }
 
   export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -20453,9 +20453,9 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"User"> | Date | string
     organized?: EventListRelationFilter
     registrations?: RegistrationListRelationFilter
-    savedTrainingPlans?: UserSavedPlanListRelationFilter
-    preferences?: XOR<UserPreferencesNullableScalarRelationFilter, UserPreferencesWhereInput> | null
     savedEvents?: SavedEventListRelationFilter
+    preferences?: XOR<UserPreferencesNullableScalarRelationFilter, UserPreferencesWhereInput> | null
+    savedTrainingPlans?: UserSavedPlanListRelationFilter
   }, "id" | "email">
 
   export type UserOrderByWithAggregationInput = {
@@ -20566,18 +20566,18 @@ export namespace Prisma {
     tags?: StringNullableListFilter<"Event">
     rating?: FloatNullableFilter<"Event"> | number | null
     reviewCount?: IntFilter<"Event"> | number
-    registrationMode?: EnumRegistrationTypeFilter<"Event"> | $Enums.RegistrationType
-    externalRegistrationUrl?: StringNullableFilter<"Event"> | string | null
     organizerId?: StringNullableFilter<"Event"> | string | null
     deletedAt?: DateTimeNullableFilter<"Event"> | Date | string | null
     updatedById?: StringNullableFilter<"Event"> | string | null
     createdAt?: DateTimeFilter<"Event"> | Date | string
     updatedAt?: DateTimeFilter<"Event"> | Date | string
+    externalRegistrationUrl?: StringNullableFilter<"Event"> | string | null
+    registrationMode?: EnumRegistrationTypeFilter<"Event"> | $Enums.RegistrationType
     organizer?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
     registrations?: RegistrationListRelationFilter
     registrationTypes?: RegistrationTypeOptionListRelationFilter
-    discountCodes?: DiscountCodeListRelationFilter
     savedBy?: SavedEventListRelationFilter
+    discountCodes?: DiscountCodeListRelationFilter
   }
 
   export type EventOrderByWithRelationInput = {
@@ -20603,18 +20603,18 @@ export namespace Prisma {
     tags?: SortOrder
     rating?: SortOrderInput | SortOrder
     reviewCount?: SortOrder
-    registrationMode?: SortOrder
-    externalRegistrationUrl?: SortOrderInput | SortOrder
     organizerId?: SortOrderInput | SortOrder
     deletedAt?: SortOrderInput | SortOrder
     updatedById?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    externalRegistrationUrl?: SortOrderInput | SortOrder
+    registrationMode?: SortOrder
     organizer?: UserOrderByWithRelationInput
     registrations?: RegistrationOrderByRelationAggregateInput
     registrationTypes?: RegistrationTypeOptionOrderByRelationAggregateInput
-    discountCodes?: DiscountCodeOrderByRelationAggregateInput
     savedBy?: SavedEventOrderByRelationAggregateInput
+    discountCodes?: DiscountCodeOrderByRelationAggregateInput
   }
 
   export type EventWhereUniqueInput = Prisma.AtLeast<{
@@ -20643,18 +20643,18 @@ export namespace Prisma {
     tags?: StringNullableListFilter<"Event">
     rating?: FloatNullableFilter<"Event"> | number | null
     reviewCount?: IntFilter<"Event"> | number
-    registrationMode?: EnumRegistrationTypeFilter<"Event"> | $Enums.RegistrationType
-    externalRegistrationUrl?: StringNullableFilter<"Event"> | string | null
     organizerId?: StringNullableFilter<"Event"> | string | null
     deletedAt?: DateTimeNullableFilter<"Event"> | Date | string | null
     updatedById?: StringNullableFilter<"Event"> | string | null
     createdAt?: DateTimeFilter<"Event"> | Date | string
     updatedAt?: DateTimeFilter<"Event"> | Date | string
+    externalRegistrationUrl?: StringNullableFilter<"Event"> | string | null
+    registrationMode?: EnumRegistrationTypeFilter<"Event"> | $Enums.RegistrationType
     organizer?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
     registrations?: RegistrationListRelationFilter
     registrationTypes?: RegistrationTypeOptionListRelationFilter
-    discountCodes?: DiscountCodeListRelationFilter
     savedBy?: SavedEventListRelationFilter
+    discountCodes?: DiscountCodeListRelationFilter
   }, "id" | "slug">
 
   export type EventOrderByWithAggregationInput = {
@@ -20680,13 +20680,13 @@ export namespace Prisma {
     tags?: SortOrder
     rating?: SortOrderInput | SortOrder
     reviewCount?: SortOrder
-    registrationMode?: SortOrder
-    externalRegistrationUrl?: SortOrderInput | SortOrder
     organizerId?: SortOrderInput | SortOrder
     deletedAt?: SortOrderInput | SortOrder
     updatedById?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    externalRegistrationUrl?: SortOrderInput | SortOrder
+    registrationMode?: SortOrder
     _count?: EventCountOrderByAggregateInput
     _avg?: EventAvgOrderByAggregateInput
     _max?: EventMaxOrderByAggregateInput
@@ -20720,13 +20720,13 @@ export namespace Prisma {
     tags?: StringNullableListFilter<"Event">
     rating?: FloatNullableWithAggregatesFilter<"Event"> | number | null
     reviewCount?: IntWithAggregatesFilter<"Event"> | number
-    registrationMode?: EnumRegistrationTypeWithAggregatesFilter<"Event"> | $Enums.RegistrationType
-    externalRegistrationUrl?: StringNullableWithAggregatesFilter<"Event"> | string | null
     organizerId?: StringNullableWithAggregatesFilter<"Event"> | string | null
     deletedAt?: DateTimeNullableWithAggregatesFilter<"Event"> | Date | string | null
     updatedById?: StringNullableWithAggregatesFilter<"Event"> | string | null
     createdAt?: DateTimeWithAggregatesFilter<"Event"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"Event"> | Date | string
+    externalRegistrationUrl?: StringNullableWithAggregatesFilter<"Event"> | string | null
+    registrationMode?: EnumRegistrationTypeWithAggregatesFilter<"Event"> | $Enums.RegistrationType
   }
 
   export type RegistrationTypeOptionWhereInput = {
@@ -20741,8 +20741,8 @@ export namespace Prisma {
     capacity?: IntNullableFilter<"RegistrationTypeOption"> | number | null
     createdAt?: DateTimeFilter<"RegistrationTypeOption"> | Date | string
     updatedAt?: DateTimeFilter<"RegistrationTypeOption"> | Date | string
-    event?: XOR<EventScalarRelationFilter, EventWhereInput>
     registrations?: RegistrationListRelationFilter
+    event?: XOR<EventScalarRelationFilter, EventWhereInput>
   }
 
   export type RegistrationTypeOptionOrderByWithRelationInput = {
@@ -20754,8 +20754,8 @@ export namespace Prisma {
     capacity?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
-    event?: EventOrderByWithRelationInput
     registrations?: RegistrationOrderByRelationAggregateInput
+    event?: EventOrderByWithRelationInput
   }
 
   export type RegistrationTypeOptionWhereUniqueInput = Prisma.AtLeast<{
@@ -20770,8 +20770,8 @@ export namespace Prisma {
     capacity?: IntNullableFilter<"RegistrationTypeOption"> | number | null
     createdAt?: DateTimeFilter<"RegistrationTypeOption"> | Date | string
     updatedAt?: DateTimeFilter<"RegistrationTypeOption"> | Date | string
-    event?: XOR<EventScalarRelationFilter, EventWhereInput>
     registrations?: RegistrationListRelationFilter
+    event?: XOR<EventScalarRelationFilter, EventWhereInput>
   }, "id">
 
   export type RegistrationTypeOptionOrderByWithAggregationInput = {
@@ -20825,11 +20825,11 @@ export namespace Prisma {
     discountAmount?: FloatNullableFilter<"Registration"> | number | null
     createdAt?: DateTimeFilter<"Registration"> | Date | string
     updatedAt?: DateTimeFilter<"Registration"> | Date | string
+    payment?: XOR<PaymentNullableScalarRelationFilter, PaymentWhereInput> | null
     discountCode?: XOR<DiscountCodeNullableScalarRelationFilter, DiscountCodeWhereInput> | null
-    user?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
     event?: XOR<EventScalarRelationFilter, EventWhereInput>
     registrationOption?: XOR<RegistrationTypeOptionNullableScalarRelationFilter, RegistrationTypeOptionWhereInput> | null
-    payment?: XOR<PaymentNullableScalarRelationFilter, PaymentWhereInput> | null
+    user?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
   }
 
   export type RegistrationOrderByWithRelationInput = {
@@ -20850,16 +20850,16 @@ export namespace Prisma {
     discountAmount?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    payment?: PaymentOrderByWithRelationInput
     discountCode?: DiscountCodeOrderByWithRelationInput
-    user?: UserOrderByWithRelationInput
     event?: EventOrderByWithRelationInput
     registrationOption?: RegistrationTypeOptionOrderByWithRelationInput
-    payment?: PaymentOrderByWithRelationInput
+    user?: UserOrderByWithRelationInput
   }
 
   export type RegistrationWhereUniqueInput = Prisma.AtLeast<{
     id?: string
-    userId_eventId_registrationTypeId?: RegistrationUserIdEventIdRegistrationTypeIdCompoundUniqueInput
+    email_eventId?: RegistrationEmailEventIdCompoundUniqueInput
     AND?: RegistrationWhereInput | RegistrationWhereInput[]
     OR?: RegistrationWhereInput[]
     NOT?: RegistrationWhereInput | RegistrationWhereInput[]
@@ -20879,12 +20879,12 @@ export namespace Prisma {
     discountAmount?: FloatNullableFilter<"Registration"> | number | null
     createdAt?: DateTimeFilter<"Registration"> | Date | string
     updatedAt?: DateTimeFilter<"Registration"> | Date | string
+    payment?: XOR<PaymentNullableScalarRelationFilter, PaymentWhereInput> | null
     discountCode?: XOR<DiscountCodeNullableScalarRelationFilter, DiscountCodeWhereInput> | null
-    user?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
     event?: XOR<EventScalarRelationFilter, EventWhereInput>
     registrationOption?: XOR<RegistrationTypeOptionNullableScalarRelationFilter, RegistrationTypeOptionWhereInput> | null
-    payment?: XOR<PaymentNullableScalarRelationFilter, PaymentWhereInput> | null
-  }, "id" | "userId_eventId_registrationTypeId">
+    user?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
+  }, "id" | "email_eventId">
 
   export type RegistrationOrderByWithAggregationInput = {
     id?: SortOrder
@@ -21246,8 +21246,8 @@ export namespace Prisma {
     createdBy?: StringFilter<"DiscountCode"> | string
     createdAt?: DateTimeFilter<"DiscountCode"> | Date | string
     updatedAt?: DateTimeFilter<"DiscountCode"> | Date | string
-    applicableEvents?: EventListRelationFilter
     registrations?: RegistrationListRelationFilter
+    applicableEvents?: EventListRelationFilter
   }
 
   export type DiscountCodeOrderByWithRelationInput = {
@@ -21268,8 +21268,8 @@ export namespace Prisma {
     createdBy?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
-    applicableEvents?: EventOrderByRelationAggregateInput
     registrations?: RegistrationOrderByRelationAggregateInput
+    applicableEvents?: EventOrderByRelationAggregateInput
   }
 
   export type DiscountCodeWhereUniqueInput = Prisma.AtLeast<{
@@ -21293,8 +21293,8 @@ export namespace Prisma {
     createdBy?: StringFilter<"DiscountCode"> | string
     createdAt?: DateTimeFilter<"DiscountCode"> | Date | string
     updatedAt?: DateTimeFilter<"DiscountCode"> | Date | string
-    applicableEvents?: EventListRelationFilter
     registrations?: RegistrationListRelationFilter
+    applicableEvents?: EventListRelationFilter
   }, "id" | "code">
 
   export type DiscountCodeOrderByWithAggregationInput = {
@@ -21471,8 +21471,8 @@ export namespace Prisma {
     reminded?: BoolFilter<"SavedEvent"> | boolean
     createdAt?: DateTimeFilter<"SavedEvent"> | Date | string
     updatedAt?: DateTimeFilter<"SavedEvent"> | Date | string
-    user?: XOR<UserScalarRelationFilter, UserWhereInput>
     event?: XOR<EventScalarRelationFilter, EventWhereInput>
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
   }
 
   export type SavedEventOrderByWithRelationInput = {
@@ -21483,8 +21483,8 @@ export namespace Prisma {
     reminded?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
-    user?: UserOrderByWithRelationInput
     event?: EventOrderByWithRelationInput
+    user?: UserOrderByWithRelationInput
   }
 
   export type SavedEventWhereUniqueInput = Prisma.AtLeast<{
@@ -21499,8 +21499,8 @@ export namespace Prisma {
     reminded?: BoolFilter<"SavedEvent"> | boolean
     createdAt?: DateTimeFilter<"SavedEvent"> | Date | string
     updatedAt?: DateTimeFilter<"SavedEvent"> | Date | string
-    user?: XOR<UserScalarRelationFilter, UserWhereInput>
     event?: XOR<EventScalarRelationFilter, EventWhereInput>
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
   }, "id" | "userId_eventId">
 
   export type SavedEventOrderByWithAggregationInput = {
@@ -21798,8 +21798,8 @@ export namespace Prisma {
     userId?: StringFilter<"UserSavedPlan"> | string
     planId?: StringFilter<"UserSavedPlan"> | string
     createdAt?: DateTimeFilter<"UserSavedPlan"> | Date | string
-    user?: XOR<UserScalarRelationFilter, UserWhereInput>
     plan?: XOR<TrainingPlanScalarRelationFilter, TrainingPlanWhereInput>
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
   }
 
   export type UserSavedPlanOrderByWithRelationInput = {
@@ -21807,8 +21807,8 @@ export namespace Prisma {
     userId?: SortOrder
     planId?: SortOrder
     createdAt?: SortOrder
-    user?: UserOrderByWithRelationInput
     plan?: TrainingPlanOrderByWithRelationInput
+    user?: UserOrderByWithRelationInput
   }
 
   export type UserSavedPlanWhereUniqueInput = Prisma.AtLeast<{
@@ -21820,8 +21820,8 @@ export namespace Prisma {
     userId?: StringFilter<"UserSavedPlan"> | string
     planId?: StringFilter<"UserSavedPlan"> | string
     createdAt?: DateTimeFilter<"UserSavedPlan"> | Date | string
-    user?: XOR<UserScalarRelationFilter, UserWhereInput>
     plan?: XOR<TrainingPlanScalarRelationFilter, TrainingPlanWhereInput>
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
   }, "id" | "userId_planId">
 
   export type UserSavedPlanOrderByWithAggregationInput = {
@@ -21882,9 +21882,9 @@ export namespace Prisma {
     updatedAt?: Date | string
     organized?: EventCreateNestedManyWithoutOrganizerInput
     registrations?: RegistrationCreateNestedManyWithoutUserInput
-    savedTrainingPlans?: UserSavedPlanCreateNestedManyWithoutUserInput
-    preferences?: UserPreferencesCreateNestedOneWithoutUserInput
     savedEvents?: SavedEventCreateNestedManyWithoutUserInput
+    preferences?: UserPreferencesCreateNestedOneWithoutUserInput
+    savedTrainingPlans?: UserSavedPlanCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateInput = {
@@ -21925,9 +21925,9 @@ export namespace Prisma {
     updatedAt?: Date | string
     organized?: EventUncheckedCreateNestedManyWithoutOrganizerInput
     registrations?: RegistrationUncheckedCreateNestedManyWithoutUserInput
-    savedTrainingPlans?: UserSavedPlanUncheckedCreateNestedManyWithoutUserInput
-    preferences?: UserPreferencesUncheckedCreateNestedOneWithoutUserInput
     savedEvents?: SavedEventUncheckedCreateNestedManyWithoutUserInput
+    preferences?: UserPreferencesUncheckedCreateNestedOneWithoutUserInput
+    savedTrainingPlans?: UserSavedPlanUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserUpdateInput = {
@@ -21968,9 +21968,9 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     organized?: EventUpdateManyWithoutOrganizerNestedInput
     registrations?: RegistrationUpdateManyWithoutUserNestedInput
-    savedTrainingPlans?: UserSavedPlanUpdateManyWithoutUserNestedInput
-    preferences?: UserPreferencesUpdateOneWithoutUserNestedInput
     savedEvents?: SavedEventUpdateManyWithoutUserNestedInput
+    preferences?: UserPreferencesUpdateOneWithoutUserNestedInput
+    savedTrainingPlans?: UserSavedPlanUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateInput = {
@@ -22011,9 +22011,9 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     organized?: EventUncheckedUpdateManyWithoutOrganizerNestedInput
     registrations?: RegistrationUncheckedUpdateManyWithoutUserNestedInput
-    savedTrainingPlans?: UserSavedPlanUncheckedUpdateManyWithoutUserNestedInput
-    preferences?: UserPreferencesUncheckedUpdateOneWithoutUserNestedInput
     savedEvents?: SavedEventUncheckedUpdateManyWithoutUserNestedInput
+    preferences?: UserPreferencesUncheckedUpdateOneWithoutUserNestedInput
+    savedTrainingPlans?: UserSavedPlanUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateManyInput = {
@@ -22153,17 +22153,17 @@ export namespace Prisma {
     tags?: EventCreatetagsInput | string[]
     rating?: number | null
     reviewCount?: number
-    registrationMode?: $Enums.RegistrationType
-    externalRegistrationUrl?: string | null
     deletedAt?: Date | string | null
     updatedById?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    externalRegistrationUrl?: string | null
+    registrationMode?: $Enums.RegistrationType
     organizer?: UserCreateNestedOneWithoutOrganizedInput
     registrations?: RegistrationCreateNestedManyWithoutEventInput
     registrationTypes?: RegistrationTypeOptionCreateNestedManyWithoutEventInput
-    discountCodes?: DiscountCodeCreateNestedManyWithoutApplicableEventsInput
     savedBy?: SavedEventCreateNestedManyWithoutEventInput
+    discountCodes?: DiscountCodeCreateNestedManyWithoutApplicableEventsInput
   }
 
   export type EventUncheckedCreateInput = {
@@ -22189,17 +22189,17 @@ export namespace Prisma {
     tags?: EventCreatetagsInput | string[]
     rating?: number | null
     reviewCount?: number
-    registrationMode?: $Enums.RegistrationType
-    externalRegistrationUrl?: string | null
     organizerId?: string | null
     deletedAt?: Date | string | null
     updatedById?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    externalRegistrationUrl?: string | null
+    registrationMode?: $Enums.RegistrationType
     registrations?: RegistrationUncheckedCreateNestedManyWithoutEventInput
     registrationTypes?: RegistrationTypeOptionUncheckedCreateNestedManyWithoutEventInput
-    discountCodes?: DiscountCodeUncheckedCreateNestedManyWithoutApplicableEventsInput
     savedBy?: SavedEventUncheckedCreateNestedManyWithoutEventInput
+    discountCodes?: DiscountCodeUncheckedCreateNestedManyWithoutApplicableEventsInput
   }
 
   export type EventUpdateInput = {
@@ -22225,17 +22225,17 @@ export namespace Prisma {
     tags?: EventUpdatetagsInput | string[]
     rating?: NullableFloatFieldUpdateOperationsInput | number | null
     reviewCount?: IntFieldUpdateOperationsInput | number
-    registrationMode?: EnumRegistrationTypeFieldUpdateOperationsInput | $Enums.RegistrationType
-    externalRegistrationUrl?: NullableStringFieldUpdateOperationsInput | string | null
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updatedById?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    externalRegistrationUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    registrationMode?: EnumRegistrationTypeFieldUpdateOperationsInput | $Enums.RegistrationType
     organizer?: UserUpdateOneWithoutOrganizedNestedInput
     registrations?: RegistrationUpdateManyWithoutEventNestedInput
     registrationTypes?: RegistrationTypeOptionUpdateManyWithoutEventNestedInput
-    discountCodes?: DiscountCodeUpdateManyWithoutApplicableEventsNestedInput
     savedBy?: SavedEventUpdateManyWithoutEventNestedInput
+    discountCodes?: DiscountCodeUpdateManyWithoutApplicableEventsNestedInput
   }
 
   export type EventUncheckedUpdateInput = {
@@ -22261,17 +22261,17 @@ export namespace Prisma {
     tags?: EventUpdatetagsInput | string[]
     rating?: NullableFloatFieldUpdateOperationsInput | number | null
     reviewCount?: IntFieldUpdateOperationsInput | number
-    registrationMode?: EnumRegistrationTypeFieldUpdateOperationsInput | $Enums.RegistrationType
-    externalRegistrationUrl?: NullableStringFieldUpdateOperationsInput | string | null
     organizerId?: NullableStringFieldUpdateOperationsInput | string | null
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updatedById?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    externalRegistrationUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    registrationMode?: EnumRegistrationTypeFieldUpdateOperationsInput | $Enums.RegistrationType
     registrations?: RegistrationUncheckedUpdateManyWithoutEventNestedInput
     registrationTypes?: RegistrationTypeOptionUncheckedUpdateManyWithoutEventNestedInput
-    discountCodes?: DiscountCodeUncheckedUpdateManyWithoutApplicableEventsNestedInput
     savedBy?: SavedEventUncheckedUpdateManyWithoutEventNestedInput
+    discountCodes?: DiscountCodeUncheckedUpdateManyWithoutApplicableEventsNestedInput
   }
 
   export type EventCreateManyInput = {
@@ -22297,13 +22297,13 @@ export namespace Prisma {
     tags?: EventCreatetagsInput | string[]
     rating?: number | null
     reviewCount?: number
-    registrationMode?: $Enums.RegistrationType
-    externalRegistrationUrl?: string | null
     organizerId?: string | null
     deletedAt?: Date | string | null
     updatedById?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    externalRegistrationUrl?: string | null
+    registrationMode?: $Enums.RegistrationType
   }
 
   export type EventUpdateManyMutationInput = {
@@ -22329,12 +22329,12 @@ export namespace Prisma {
     tags?: EventUpdatetagsInput | string[]
     rating?: NullableFloatFieldUpdateOperationsInput | number | null
     reviewCount?: IntFieldUpdateOperationsInput | number
-    registrationMode?: EnumRegistrationTypeFieldUpdateOperationsInput | $Enums.RegistrationType
-    externalRegistrationUrl?: NullableStringFieldUpdateOperationsInput | string | null
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updatedById?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    externalRegistrationUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    registrationMode?: EnumRegistrationTypeFieldUpdateOperationsInput | $Enums.RegistrationType
   }
 
   export type EventUncheckedUpdateManyInput = {
@@ -22360,13 +22360,13 @@ export namespace Prisma {
     tags?: EventUpdatetagsInput | string[]
     rating?: NullableFloatFieldUpdateOperationsInput | number | null
     reviewCount?: IntFieldUpdateOperationsInput | number
-    registrationMode?: EnumRegistrationTypeFieldUpdateOperationsInput | $Enums.RegistrationType
-    externalRegistrationUrl?: NullableStringFieldUpdateOperationsInput | string | null
     organizerId?: NullableStringFieldUpdateOperationsInput | string | null
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updatedById?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    externalRegistrationUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    registrationMode?: EnumRegistrationTypeFieldUpdateOperationsInput | $Enums.RegistrationType
   }
 
   export type RegistrationTypeOptionCreateInput = {
@@ -22377,8 +22377,8 @@ export namespace Prisma {
     capacity?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
-    event: EventCreateNestedOneWithoutRegistrationTypesInput
     registrations?: RegistrationCreateNestedManyWithoutRegistrationOptionInput
+    event: EventCreateNestedOneWithoutRegistrationTypesInput
   }
 
   export type RegistrationTypeOptionUncheckedCreateInput = {
@@ -22401,8 +22401,8 @@ export namespace Prisma {
     capacity?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    event?: EventUpdateOneRequiredWithoutRegistrationTypesNestedInput
     registrations?: RegistrationUpdateManyWithoutRegistrationOptionNestedInput
+    event?: EventUpdateOneRequiredWithoutRegistrationTypesNestedInput
   }
 
   export type RegistrationTypeOptionUncheckedUpdateInput = {
@@ -22463,11 +22463,11 @@ export namespace Prisma {
     discountAmount?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    payment?: PaymentCreateNestedOneWithoutRegistrationInput
     discountCode?: DiscountCodeCreateNestedOneWithoutRegistrationsInput
-    user?: UserCreateNestedOneWithoutRegistrationsInput
     event: EventCreateNestedOneWithoutRegistrationsInput
     registrationOption?: RegistrationTypeOptionCreateNestedOneWithoutRegistrationsInput
-    payment?: PaymentCreateNestedOneWithoutRegistrationInput
+    user?: UserCreateNestedOneWithoutRegistrationsInput
   }
 
   export type RegistrationUncheckedCreateInput = {
@@ -22505,11 +22505,11 @@ export namespace Prisma {
     discountAmount?: NullableFloatFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    payment?: PaymentUpdateOneWithoutRegistrationNestedInput
     discountCode?: DiscountCodeUpdateOneWithoutRegistrationsNestedInput
-    user?: UserUpdateOneWithoutRegistrationsNestedInput
     event?: EventUpdateOneRequiredWithoutRegistrationsNestedInput
     registrationOption?: RegistrationTypeOptionUpdateOneWithoutRegistrationsNestedInput
-    payment?: PaymentUpdateOneWithoutRegistrationNestedInput
+    user?: UserUpdateOneWithoutRegistrationsNestedInput
   }
 
   export type RegistrationUncheckedUpdateInput = {
@@ -22956,8 +22956,8 @@ export namespace Prisma {
     createdBy: string
     createdAt?: Date | string
     updatedAt?: Date | string
-    applicableEvents?: EventCreateNestedManyWithoutDiscountCodesInput
     registrations?: RegistrationCreateNestedManyWithoutDiscountCodeInput
+    applicableEvents?: EventCreateNestedManyWithoutDiscountCodesInput
   }
 
   export type DiscountCodeUncheckedCreateInput = {
@@ -22978,8 +22978,8 @@ export namespace Prisma {
     createdBy: string
     createdAt?: Date | string
     updatedAt?: Date | string
-    applicableEvents?: EventUncheckedCreateNestedManyWithoutDiscountCodesInput
     registrations?: RegistrationUncheckedCreateNestedManyWithoutDiscountCodeInput
+    applicableEvents?: EventUncheckedCreateNestedManyWithoutDiscountCodesInput
   }
 
   export type DiscountCodeUpdateInput = {
@@ -23000,8 +23000,8 @@ export namespace Prisma {
     createdBy?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    applicableEvents?: EventUpdateManyWithoutDiscountCodesNestedInput
     registrations?: RegistrationUpdateManyWithoutDiscountCodeNestedInput
+    applicableEvents?: EventUpdateManyWithoutDiscountCodesNestedInput
   }
 
   export type DiscountCodeUncheckedUpdateInput = {
@@ -23022,8 +23022,8 @@ export namespace Prisma {
     createdBy?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    applicableEvents?: EventUncheckedUpdateManyWithoutDiscountCodesNestedInput
     registrations?: RegistrationUncheckedUpdateManyWithoutDiscountCodeNestedInput
+    applicableEvents?: EventUncheckedUpdateManyWithoutDiscountCodesNestedInput
   }
 
   export type DiscountCodeCreateManyInput = {
@@ -23231,8 +23231,8 @@ export namespace Prisma {
     reminded?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
-    user: UserCreateNestedOneWithoutSavedEventsInput
     event: EventCreateNestedOneWithoutSavedByInput
+    user: UserCreateNestedOneWithoutSavedEventsInput
   }
 
   export type SavedEventUncheckedCreateInput = {
@@ -23251,8 +23251,8 @@ export namespace Prisma {
     reminded?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    user?: UserUpdateOneRequiredWithoutSavedEventsNestedInput
     event?: EventUpdateOneRequiredWithoutSavedByNestedInput
+    user?: UserUpdateOneRequiredWithoutSavedEventsNestedInput
   }
 
   export type SavedEventUncheckedUpdateInput = {
@@ -23582,8 +23582,8 @@ export namespace Prisma {
   export type UserSavedPlanCreateInput = {
     id?: string
     createdAt?: Date | string
-    user: UserCreateNestedOneWithoutSavedTrainingPlansInput
     plan: TrainingPlanCreateNestedOneWithoutSavedByInput
+    user: UserCreateNestedOneWithoutSavedTrainingPlansInput
   }
 
   export type UserSavedPlanUncheckedCreateInput = {
@@ -23596,8 +23596,8 @@ export namespace Prisma {
   export type UserSavedPlanUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    user?: UserUpdateOneRequiredWithoutSavedTrainingPlansNestedInput
     plan?: TrainingPlanUpdateOneRequiredWithoutSavedByNestedInput
+    user?: UserUpdateOneRequiredWithoutSavedTrainingPlansNestedInput
   }
 
   export type UserSavedPlanUncheckedUpdateInput = {
@@ -23702,10 +23702,10 @@ export namespace Prisma {
     none?: RegistrationWhereInput
   }
 
-  export type UserSavedPlanListRelationFilter = {
-    every?: UserSavedPlanWhereInput
-    some?: UserSavedPlanWhereInput
-    none?: UserSavedPlanWhereInput
+  export type SavedEventListRelationFilter = {
+    every?: SavedEventWhereInput
+    some?: SavedEventWhereInput
+    none?: SavedEventWhereInput
   }
 
   export type UserPreferencesNullableScalarRelationFilter = {
@@ -23713,10 +23713,10 @@ export namespace Prisma {
     isNot?: UserPreferencesWhereInput | null
   }
 
-  export type SavedEventListRelationFilter = {
-    every?: SavedEventWhereInput
-    some?: SavedEventWhereInput
-    none?: SavedEventWhereInput
+  export type UserSavedPlanListRelationFilter = {
+    every?: UserSavedPlanWhereInput
+    some?: UserSavedPlanWhereInput
+    none?: UserSavedPlanWhereInput
   }
 
   export type SortOrderInput = {
@@ -23732,11 +23732,11 @@ export namespace Prisma {
     _count?: SortOrder
   }
 
-  export type UserSavedPlanOrderByRelationAggregateInput = {
+  export type SavedEventOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
-  export type SavedEventOrderByRelationAggregateInput = {
+  export type UserSavedPlanOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -24046,13 +24046,13 @@ export namespace Prisma {
     tags?: SortOrder
     rating?: SortOrder
     reviewCount?: SortOrder
-    registrationMode?: SortOrder
-    externalRegistrationUrl?: SortOrder
     organizerId?: SortOrder
     deletedAt?: SortOrder
     updatedById?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    externalRegistrationUrl?: SortOrder
+    registrationMode?: SortOrder
   }
 
   export type EventAvgOrderByAggregateInput = {
@@ -24082,13 +24082,13 @@ export namespace Prisma {
     status?: SortOrder
     rating?: SortOrder
     reviewCount?: SortOrder
-    registrationMode?: SortOrder
-    externalRegistrationUrl?: SortOrder
     organizerId?: SortOrder
     deletedAt?: SortOrder
     updatedById?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    externalRegistrationUrl?: SortOrder
+    registrationMode?: SortOrder
   }
 
   export type EventMinOrderByAggregateInput = {
@@ -24112,13 +24112,13 @@ export namespace Prisma {
     status?: SortOrder
     rating?: SortOrder
     reviewCount?: SortOrder
-    registrationMode?: SortOrder
-    externalRegistrationUrl?: SortOrder
     organizerId?: SortOrder
     deletedAt?: SortOrder
     updatedById?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    externalRegistrationUrl?: SortOrder
+    registrationMode?: SortOrder
   }
 
   export type EventSumOrderByAggregateInput = {
@@ -24262,6 +24262,11 @@ export namespace Prisma {
     not?: NestedEnumRegStatusFilter<$PrismaModel> | $Enums.RegStatus
   }
 
+  export type PaymentNullableScalarRelationFilter = {
+    is?: PaymentWhereInput | null
+    isNot?: PaymentWhereInput | null
+  }
+
   export type DiscountCodeNullableScalarRelationFilter = {
     is?: DiscountCodeWhereInput | null
     isNot?: DiscountCodeWhereInput | null
@@ -24272,15 +24277,9 @@ export namespace Prisma {
     isNot?: RegistrationTypeOptionWhereInput | null
   }
 
-  export type PaymentNullableScalarRelationFilter = {
-    is?: PaymentWhereInput | null
-    isNot?: PaymentWhereInput | null
-  }
-
-  export type RegistrationUserIdEventIdRegistrationTypeIdCompoundUniqueInput = {
-    userId: string
+  export type RegistrationEmailEventIdCompoundUniqueInput = {
+    email: string
     eventId: string
-    registrationTypeId: string
   }
 
   export type RegistrationCountOrderByAggregateInput = {
@@ -25077,11 +25076,11 @@ export namespace Prisma {
     connect?: RegistrationWhereUniqueInput | RegistrationWhereUniqueInput[]
   }
 
-  export type UserSavedPlanCreateNestedManyWithoutUserInput = {
-    create?: XOR<UserSavedPlanCreateWithoutUserInput, UserSavedPlanUncheckedCreateWithoutUserInput> | UserSavedPlanCreateWithoutUserInput[] | UserSavedPlanUncheckedCreateWithoutUserInput[]
-    connectOrCreate?: UserSavedPlanCreateOrConnectWithoutUserInput | UserSavedPlanCreateOrConnectWithoutUserInput[]
-    createMany?: UserSavedPlanCreateManyUserInputEnvelope
-    connect?: UserSavedPlanWhereUniqueInput | UserSavedPlanWhereUniqueInput[]
+  export type SavedEventCreateNestedManyWithoutUserInput = {
+    create?: XOR<SavedEventCreateWithoutUserInput, SavedEventUncheckedCreateWithoutUserInput> | SavedEventCreateWithoutUserInput[] | SavedEventUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: SavedEventCreateOrConnectWithoutUserInput | SavedEventCreateOrConnectWithoutUserInput[]
+    createMany?: SavedEventCreateManyUserInputEnvelope
+    connect?: SavedEventWhereUniqueInput | SavedEventWhereUniqueInput[]
   }
 
   export type UserPreferencesCreateNestedOneWithoutUserInput = {
@@ -25090,11 +25089,11 @@ export namespace Prisma {
     connect?: UserPreferencesWhereUniqueInput
   }
 
-  export type SavedEventCreateNestedManyWithoutUserInput = {
-    create?: XOR<SavedEventCreateWithoutUserInput, SavedEventUncheckedCreateWithoutUserInput> | SavedEventCreateWithoutUserInput[] | SavedEventUncheckedCreateWithoutUserInput[]
-    connectOrCreate?: SavedEventCreateOrConnectWithoutUserInput | SavedEventCreateOrConnectWithoutUserInput[]
-    createMany?: SavedEventCreateManyUserInputEnvelope
-    connect?: SavedEventWhereUniqueInput | SavedEventWhereUniqueInput[]
+  export type UserSavedPlanCreateNestedManyWithoutUserInput = {
+    create?: XOR<UserSavedPlanCreateWithoutUserInput, UserSavedPlanUncheckedCreateWithoutUserInput> | UserSavedPlanCreateWithoutUserInput[] | UserSavedPlanUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: UserSavedPlanCreateOrConnectWithoutUserInput | UserSavedPlanCreateOrConnectWithoutUserInput[]
+    createMany?: UserSavedPlanCreateManyUserInputEnvelope
+    connect?: UserSavedPlanWhereUniqueInput | UserSavedPlanWhereUniqueInput[]
   }
 
   export type EventUncheckedCreateNestedManyWithoutOrganizerInput = {
@@ -25111,11 +25110,11 @@ export namespace Prisma {
     connect?: RegistrationWhereUniqueInput | RegistrationWhereUniqueInput[]
   }
 
-  export type UserSavedPlanUncheckedCreateNestedManyWithoutUserInput = {
-    create?: XOR<UserSavedPlanCreateWithoutUserInput, UserSavedPlanUncheckedCreateWithoutUserInput> | UserSavedPlanCreateWithoutUserInput[] | UserSavedPlanUncheckedCreateWithoutUserInput[]
-    connectOrCreate?: UserSavedPlanCreateOrConnectWithoutUserInput | UserSavedPlanCreateOrConnectWithoutUserInput[]
-    createMany?: UserSavedPlanCreateManyUserInputEnvelope
-    connect?: UserSavedPlanWhereUniqueInput | UserSavedPlanWhereUniqueInput[]
+  export type SavedEventUncheckedCreateNestedManyWithoutUserInput = {
+    create?: XOR<SavedEventCreateWithoutUserInput, SavedEventUncheckedCreateWithoutUserInput> | SavedEventCreateWithoutUserInput[] | SavedEventUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: SavedEventCreateOrConnectWithoutUserInput | SavedEventCreateOrConnectWithoutUserInput[]
+    createMany?: SavedEventCreateManyUserInputEnvelope
+    connect?: SavedEventWhereUniqueInput | SavedEventWhereUniqueInput[]
   }
 
   export type UserPreferencesUncheckedCreateNestedOneWithoutUserInput = {
@@ -25124,11 +25123,11 @@ export namespace Prisma {
     connect?: UserPreferencesWhereUniqueInput
   }
 
-  export type SavedEventUncheckedCreateNestedManyWithoutUserInput = {
-    create?: XOR<SavedEventCreateWithoutUserInput, SavedEventUncheckedCreateWithoutUserInput> | SavedEventCreateWithoutUserInput[] | SavedEventUncheckedCreateWithoutUserInput[]
-    connectOrCreate?: SavedEventCreateOrConnectWithoutUserInput | SavedEventCreateOrConnectWithoutUserInput[]
-    createMany?: SavedEventCreateManyUserInputEnvelope
-    connect?: SavedEventWhereUniqueInput | SavedEventWhereUniqueInput[]
+  export type UserSavedPlanUncheckedCreateNestedManyWithoutUserInput = {
+    create?: XOR<UserSavedPlanCreateWithoutUserInput, UserSavedPlanUncheckedCreateWithoutUserInput> | UserSavedPlanCreateWithoutUserInput[] | UserSavedPlanUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: UserSavedPlanCreateOrConnectWithoutUserInput | UserSavedPlanCreateOrConnectWithoutUserInput[]
+    createMany?: UserSavedPlanCreateManyUserInputEnvelope
+    connect?: UserSavedPlanWhereUniqueInput | UserSavedPlanWhereUniqueInput[]
   }
 
   export type StringFieldUpdateOperationsInput = {
@@ -25183,30 +25182,6 @@ export namespace Prisma {
     deleteMany?: RegistrationScalarWhereInput | RegistrationScalarWhereInput[]
   }
 
-  export type UserSavedPlanUpdateManyWithoutUserNestedInput = {
-    create?: XOR<UserSavedPlanCreateWithoutUserInput, UserSavedPlanUncheckedCreateWithoutUserInput> | UserSavedPlanCreateWithoutUserInput[] | UserSavedPlanUncheckedCreateWithoutUserInput[]
-    connectOrCreate?: UserSavedPlanCreateOrConnectWithoutUserInput | UserSavedPlanCreateOrConnectWithoutUserInput[]
-    upsert?: UserSavedPlanUpsertWithWhereUniqueWithoutUserInput | UserSavedPlanUpsertWithWhereUniqueWithoutUserInput[]
-    createMany?: UserSavedPlanCreateManyUserInputEnvelope
-    set?: UserSavedPlanWhereUniqueInput | UserSavedPlanWhereUniqueInput[]
-    disconnect?: UserSavedPlanWhereUniqueInput | UserSavedPlanWhereUniqueInput[]
-    delete?: UserSavedPlanWhereUniqueInput | UserSavedPlanWhereUniqueInput[]
-    connect?: UserSavedPlanWhereUniqueInput | UserSavedPlanWhereUniqueInput[]
-    update?: UserSavedPlanUpdateWithWhereUniqueWithoutUserInput | UserSavedPlanUpdateWithWhereUniqueWithoutUserInput[]
-    updateMany?: UserSavedPlanUpdateManyWithWhereWithoutUserInput | UserSavedPlanUpdateManyWithWhereWithoutUserInput[]
-    deleteMany?: UserSavedPlanScalarWhereInput | UserSavedPlanScalarWhereInput[]
-  }
-
-  export type UserPreferencesUpdateOneWithoutUserNestedInput = {
-    create?: XOR<UserPreferencesCreateWithoutUserInput, UserPreferencesUncheckedCreateWithoutUserInput>
-    connectOrCreate?: UserPreferencesCreateOrConnectWithoutUserInput
-    upsert?: UserPreferencesUpsertWithoutUserInput
-    disconnect?: UserPreferencesWhereInput | boolean
-    delete?: UserPreferencesWhereInput | boolean
-    connect?: UserPreferencesWhereUniqueInput
-    update?: XOR<XOR<UserPreferencesUpdateToOneWithWhereWithoutUserInput, UserPreferencesUpdateWithoutUserInput>, UserPreferencesUncheckedUpdateWithoutUserInput>
-  }
-
   export type SavedEventUpdateManyWithoutUserNestedInput = {
     create?: XOR<SavedEventCreateWithoutUserInput, SavedEventUncheckedCreateWithoutUserInput> | SavedEventCreateWithoutUserInput[] | SavedEventUncheckedCreateWithoutUserInput[]
     connectOrCreate?: SavedEventCreateOrConnectWithoutUserInput | SavedEventCreateOrConnectWithoutUserInput[]
@@ -25219,6 +25194,30 @@ export namespace Prisma {
     update?: SavedEventUpdateWithWhereUniqueWithoutUserInput | SavedEventUpdateWithWhereUniqueWithoutUserInput[]
     updateMany?: SavedEventUpdateManyWithWhereWithoutUserInput | SavedEventUpdateManyWithWhereWithoutUserInput[]
     deleteMany?: SavedEventScalarWhereInput | SavedEventScalarWhereInput[]
+  }
+
+  export type UserPreferencesUpdateOneWithoutUserNestedInput = {
+    create?: XOR<UserPreferencesCreateWithoutUserInput, UserPreferencesUncheckedCreateWithoutUserInput>
+    connectOrCreate?: UserPreferencesCreateOrConnectWithoutUserInput
+    upsert?: UserPreferencesUpsertWithoutUserInput
+    disconnect?: UserPreferencesWhereInput | boolean
+    delete?: UserPreferencesWhereInput | boolean
+    connect?: UserPreferencesWhereUniqueInput
+    update?: XOR<XOR<UserPreferencesUpdateToOneWithWhereWithoutUserInput, UserPreferencesUpdateWithoutUserInput>, UserPreferencesUncheckedUpdateWithoutUserInput>
+  }
+
+  export type UserSavedPlanUpdateManyWithoutUserNestedInput = {
+    create?: XOR<UserSavedPlanCreateWithoutUserInput, UserSavedPlanUncheckedCreateWithoutUserInput> | UserSavedPlanCreateWithoutUserInput[] | UserSavedPlanUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: UserSavedPlanCreateOrConnectWithoutUserInput | UserSavedPlanCreateOrConnectWithoutUserInput[]
+    upsert?: UserSavedPlanUpsertWithWhereUniqueWithoutUserInput | UserSavedPlanUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: UserSavedPlanCreateManyUserInputEnvelope
+    set?: UserSavedPlanWhereUniqueInput | UserSavedPlanWhereUniqueInput[]
+    disconnect?: UserSavedPlanWhereUniqueInput | UserSavedPlanWhereUniqueInput[]
+    delete?: UserSavedPlanWhereUniqueInput | UserSavedPlanWhereUniqueInput[]
+    connect?: UserSavedPlanWhereUniqueInput | UserSavedPlanWhereUniqueInput[]
+    update?: UserSavedPlanUpdateWithWhereUniqueWithoutUserInput | UserSavedPlanUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: UserSavedPlanUpdateManyWithWhereWithoutUserInput | UserSavedPlanUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: UserSavedPlanScalarWhereInput | UserSavedPlanScalarWhereInput[]
   }
 
   export type EventUncheckedUpdateManyWithoutOrganizerNestedInput = {
@@ -25249,30 +25248,6 @@ export namespace Prisma {
     deleteMany?: RegistrationScalarWhereInput | RegistrationScalarWhereInput[]
   }
 
-  export type UserSavedPlanUncheckedUpdateManyWithoutUserNestedInput = {
-    create?: XOR<UserSavedPlanCreateWithoutUserInput, UserSavedPlanUncheckedCreateWithoutUserInput> | UserSavedPlanCreateWithoutUserInput[] | UserSavedPlanUncheckedCreateWithoutUserInput[]
-    connectOrCreate?: UserSavedPlanCreateOrConnectWithoutUserInput | UserSavedPlanCreateOrConnectWithoutUserInput[]
-    upsert?: UserSavedPlanUpsertWithWhereUniqueWithoutUserInput | UserSavedPlanUpsertWithWhereUniqueWithoutUserInput[]
-    createMany?: UserSavedPlanCreateManyUserInputEnvelope
-    set?: UserSavedPlanWhereUniqueInput | UserSavedPlanWhereUniqueInput[]
-    disconnect?: UserSavedPlanWhereUniqueInput | UserSavedPlanWhereUniqueInput[]
-    delete?: UserSavedPlanWhereUniqueInput | UserSavedPlanWhereUniqueInput[]
-    connect?: UserSavedPlanWhereUniqueInput | UserSavedPlanWhereUniqueInput[]
-    update?: UserSavedPlanUpdateWithWhereUniqueWithoutUserInput | UserSavedPlanUpdateWithWhereUniqueWithoutUserInput[]
-    updateMany?: UserSavedPlanUpdateManyWithWhereWithoutUserInput | UserSavedPlanUpdateManyWithWhereWithoutUserInput[]
-    deleteMany?: UserSavedPlanScalarWhereInput | UserSavedPlanScalarWhereInput[]
-  }
-
-  export type UserPreferencesUncheckedUpdateOneWithoutUserNestedInput = {
-    create?: XOR<UserPreferencesCreateWithoutUserInput, UserPreferencesUncheckedCreateWithoutUserInput>
-    connectOrCreate?: UserPreferencesCreateOrConnectWithoutUserInput
-    upsert?: UserPreferencesUpsertWithoutUserInput
-    disconnect?: UserPreferencesWhereInput | boolean
-    delete?: UserPreferencesWhereInput | boolean
-    connect?: UserPreferencesWhereUniqueInput
-    update?: XOR<XOR<UserPreferencesUpdateToOneWithWhereWithoutUserInput, UserPreferencesUpdateWithoutUserInput>, UserPreferencesUncheckedUpdateWithoutUserInput>
-  }
-
   export type SavedEventUncheckedUpdateManyWithoutUserNestedInput = {
     create?: XOR<SavedEventCreateWithoutUserInput, SavedEventUncheckedCreateWithoutUserInput> | SavedEventCreateWithoutUserInput[] | SavedEventUncheckedCreateWithoutUserInput[]
     connectOrCreate?: SavedEventCreateOrConnectWithoutUserInput | SavedEventCreateOrConnectWithoutUserInput[]
@@ -25285,6 +25260,30 @@ export namespace Prisma {
     update?: SavedEventUpdateWithWhereUniqueWithoutUserInput | SavedEventUpdateWithWhereUniqueWithoutUserInput[]
     updateMany?: SavedEventUpdateManyWithWhereWithoutUserInput | SavedEventUpdateManyWithWhereWithoutUserInput[]
     deleteMany?: SavedEventScalarWhereInput | SavedEventScalarWhereInput[]
+  }
+
+  export type UserPreferencesUncheckedUpdateOneWithoutUserNestedInput = {
+    create?: XOR<UserPreferencesCreateWithoutUserInput, UserPreferencesUncheckedCreateWithoutUserInput>
+    connectOrCreate?: UserPreferencesCreateOrConnectWithoutUserInput
+    upsert?: UserPreferencesUpsertWithoutUserInput
+    disconnect?: UserPreferencesWhereInput | boolean
+    delete?: UserPreferencesWhereInput | boolean
+    connect?: UserPreferencesWhereUniqueInput
+    update?: XOR<XOR<UserPreferencesUpdateToOneWithWhereWithoutUserInput, UserPreferencesUpdateWithoutUserInput>, UserPreferencesUncheckedUpdateWithoutUserInput>
+  }
+
+  export type UserSavedPlanUncheckedUpdateManyWithoutUserNestedInput = {
+    create?: XOR<UserSavedPlanCreateWithoutUserInput, UserSavedPlanUncheckedCreateWithoutUserInput> | UserSavedPlanCreateWithoutUserInput[] | UserSavedPlanUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: UserSavedPlanCreateOrConnectWithoutUserInput | UserSavedPlanCreateOrConnectWithoutUserInput[]
+    upsert?: UserSavedPlanUpsertWithWhereUniqueWithoutUserInput | UserSavedPlanUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: UserSavedPlanCreateManyUserInputEnvelope
+    set?: UserSavedPlanWhereUniqueInput | UserSavedPlanWhereUniqueInput[]
+    disconnect?: UserSavedPlanWhereUniqueInput | UserSavedPlanWhereUniqueInput[]
+    delete?: UserSavedPlanWhereUniqueInput | UserSavedPlanWhereUniqueInput[]
+    connect?: UserSavedPlanWhereUniqueInput | UserSavedPlanWhereUniqueInput[]
+    update?: UserSavedPlanUpdateWithWhereUniqueWithoutUserInput | UserSavedPlanUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: UserSavedPlanUpdateManyWithWhereWithoutUserInput | UserSavedPlanUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: UserSavedPlanScalarWhereInput | UserSavedPlanScalarWhereInput[]
   }
 
   export type EventCreateimagesInput = {
@@ -25315,17 +25314,17 @@ export namespace Prisma {
     connect?: RegistrationTypeOptionWhereUniqueInput | RegistrationTypeOptionWhereUniqueInput[]
   }
 
-  export type DiscountCodeCreateNestedManyWithoutApplicableEventsInput = {
-    create?: XOR<DiscountCodeCreateWithoutApplicableEventsInput, DiscountCodeUncheckedCreateWithoutApplicableEventsInput> | DiscountCodeCreateWithoutApplicableEventsInput[] | DiscountCodeUncheckedCreateWithoutApplicableEventsInput[]
-    connectOrCreate?: DiscountCodeCreateOrConnectWithoutApplicableEventsInput | DiscountCodeCreateOrConnectWithoutApplicableEventsInput[]
-    connect?: DiscountCodeWhereUniqueInput | DiscountCodeWhereUniqueInput[]
-  }
-
   export type SavedEventCreateNestedManyWithoutEventInput = {
     create?: XOR<SavedEventCreateWithoutEventInput, SavedEventUncheckedCreateWithoutEventInput> | SavedEventCreateWithoutEventInput[] | SavedEventUncheckedCreateWithoutEventInput[]
     connectOrCreate?: SavedEventCreateOrConnectWithoutEventInput | SavedEventCreateOrConnectWithoutEventInput[]
     createMany?: SavedEventCreateManyEventInputEnvelope
     connect?: SavedEventWhereUniqueInput | SavedEventWhereUniqueInput[]
+  }
+
+  export type DiscountCodeCreateNestedManyWithoutApplicableEventsInput = {
+    create?: XOR<DiscountCodeCreateWithoutApplicableEventsInput, DiscountCodeUncheckedCreateWithoutApplicableEventsInput> | DiscountCodeCreateWithoutApplicableEventsInput[] | DiscountCodeUncheckedCreateWithoutApplicableEventsInput[]
+    connectOrCreate?: DiscountCodeCreateOrConnectWithoutApplicableEventsInput | DiscountCodeCreateOrConnectWithoutApplicableEventsInput[]
+    connect?: DiscountCodeWhereUniqueInput | DiscountCodeWhereUniqueInput[]
   }
 
   export type RegistrationUncheckedCreateNestedManyWithoutEventInput = {
@@ -25342,17 +25341,17 @@ export namespace Prisma {
     connect?: RegistrationTypeOptionWhereUniqueInput | RegistrationTypeOptionWhereUniqueInput[]
   }
 
-  export type DiscountCodeUncheckedCreateNestedManyWithoutApplicableEventsInput = {
-    create?: XOR<DiscountCodeCreateWithoutApplicableEventsInput, DiscountCodeUncheckedCreateWithoutApplicableEventsInput> | DiscountCodeCreateWithoutApplicableEventsInput[] | DiscountCodeUncheckedCreateWithoutApplicableEventsInput[]
-    connectOrCreate?: DiscountCodeCreateOrConnectWithoutApplicableEventsInput | DiscountCodeCreateOrConnectWithoutApplicableEventsInput[]
-    connect?: DiscountCodeWhereUniqueInput | DiscountCodeWhereUniqueInput[]
-  }
-
   export type SavedEventUncheckedCreateNestedManyWithoutEventInput = {
     create?: XOR<SavedEventCreateWithoutEventInput, SavedEventUncheckedCreateWithoutEventInput> | SavedEventCreateWithoutEventInput[] | SavedEventUncheckedCreateWithoutEventInput[]
     connectOrCreate?: SavedEventCreateOrConnectWithoutEventInput | SavedEventCreateOrConnectWithoutEventInput[]
     createMany?: SavedEventCreateManyEventInputEnvelope
     connect?: SavedEventWhereUniqueInput | SavedEventWhereUniqueInput[]
+  }
+
+  export type DiscountCodeUncheckedCreateNestedManyWithoutApplicableEventsInput = {
+    create?: XOR<DiscountCodeCreateWithoutApplicableEventsInput, DiscountCodeUncheckedCreateWithoutApplicableEventsInput> | DiscountCodeCreateWithoutApplicableEventsInput[] | DiscountCodeUncheckedCreateWithoutApplicableEventsInput[]
+    connectOrCreate?: DiscountCodeCreateOrConnectWithoutApplicableEventsInput | DiscountCodeCreateOrConnectWithoutApplicableEventsInput[]
+    connect?: DiscountCodeWhereUniqueInput | DiscountCodeWhereUniqueInput[]
   }
 
   export type EnumSportFieldUpdateOperationsInput = {
@@ -25439,19 +25438,6 @@ export namespace Prisma {
     deleteMany?: RegistrationTypeOptionScalarWhereInput | RegistrationTypeOptionScalarWhereInput[]
   }
 
-  export type DiscountCodeUpdateManyWithoutApplicableEventsNestedInput = {
-    create?: XOR<DiscountCodeCreateWithoutApplicableEventsInput, DiscountCodeUncheckedCreateWithoutApplicableEventsInput> | DiscountCodeCreateWithoutApplicableEventsInput[] | DiscountCodeUncheckedCreateWithoutApplicableEventsInput[]
-    connectOrCreate?: DiscountCodeCreateOrConnectWithoutApplicableEventsInput | DiscountCodeCreateOrConnectWithoutApplicableEventsInput[]
-    upsert?: DiscountCodeUpsertWithWhereUniqueWithoutApplicableEventsInput | DiscountCodeUpsertWithWhereUniqueWithoutApplicableEventsInput[]
-    set?: DiscountCodeWhereUniqueInput | DiscountCodeWhereUniqueInput[]
-    disconnect?: DiscountCodeWhereUniqueInput | DiscountCodeWhereUniqueInput[]
-    delete?: DiscountCodeWhereUniqueInput | DiscountCodeWhereUniqueInput[]
-    connect?: DiscountCodeWhereUniqueInput | DiscountCodeWhereUniqueInput[]
-    update?: DiscountCodeUpdateWithWhereUniqueWithoutApplicableEventsInput | DiscountCodeUpdateWithWhereUniqueWithoutApplicableEventsInput[]
-    updateMany?: DiscountCodeUpdateManyWithWhereWithoutApplicableEventsInput | DiscountCodeUpdateManyWithWhereWithoutApplicableEventsInput[]
-    deleteMany?: DiscountCodeScalarWhereInput | DiscountCodeScalarWhereInput[]
-  }
-
   export type SavedEventUpdateManyWithoutEventNestedInput = {
     create?: XOR<SavedEventCreateWithoutEventInput, SavedEventUncheckedCreateWithoutEventInput> | SavedEventCreateWithoutEventInput[] | SavedEventUncheckedCreateWithoutEventInput[]
     connectOrCreate?: SavedEventCreateOrConnectWithoutEventInput | SavedEventCreateOrConnectWithoutEventInput[]
@@ -25464,6 +25450,19 @@ export namespace Prisma {
     update?: SavedEventUpdateWithWhereUniqueWithoutEventInput | SavedEventUpdateWithWhereUniqueWithoutEventInput[]
     updateMany?: SavedEventUpdateManyWithWhereWithoutEventInput | SavedEventUpdateManyWithWhereWithoutEventInput[]
     deleteMany?: SavedEventScalarWhereInput | SavedEventScalarWhereInput[]
+  }
+
+  export type DiscountCodeUpdateManyWithoutApplicableEventsNestedInput = {
+    create?: XOR<DiscountCodeCreateWithoutApplicableEventsInput, DiscountCodeUncheckedCreateWithoutApplicableEventsInput> | DiscountCodeCreateWithoutApplicableEventsInput[] | DiscountCodeUncheckedCreateWithoutApplicableEventsInput[]
+    connectOrCreate?: DiscountCodeCreateOrConnectWithoutApplicableEventsInput | DiscountCodeCreateOrConnectWithoutApplicableEventsInput[]
+    upsert?: DiscountCodeUpsertWithWhereUniqueWithoutApplicableEventsInput | DiscountCodeUpsertWithWhereUniqueWithoutApplicableEventsInput[]
+    set?: DiscountCodeWhereUniqueInput | DiscountCodeWhereUniqueInput[]
+    disconnect?: DiscountCodeWhereUniqueInput | DiscountCodeWhereUniqueInput[]
+    delete?: DiscountCodeWhereUniqueInput | DiscountCodeWhereUniqueInput[]
+    connect?: DiscountCodeWhereUniqueInput | DiscountCodeWhereUniqueInput[]
+    update?: DiscountCodeUpdateWithWhereUniqueWithoutApplicableEventsInput | DiscountCodeUpdateWithWhereUniqueWithoutApplicableEventsInput[]
+    updateMany?: DiscountCodeUpdateManyWithWhereWithoutApplicableEventsInput | DiscountCodeUpdateManyWithWhereWithoutApplicableEventsInput[]
+    deleteMany?: DiscountCodeScalarWhereInput | DiscountCodeScalarWhereInput[]
   }
 
   export type RegistrationUncheckedUpdateManyWithoutEventNestedInput = {
@@ -25494,19 +25493,6 @@ export namespace Prisma {
     deleteMany?: RegistrationTypeOptionScalarWhereInput | RegistrationTypeOptionScalarWhereInput[]
   }
 
-  export type DiscountCodeUncheckedUpdateManyWithoutApplicableEventsNestedInput = {
-    create?: XOR<DiscountCodeCreateWithoutApplicableEventsInput, DiscountCodeUncheckedCreateWithoutApplicableEventsInput> | DiscountCodeCreateWithoutApplicableEventsInput[] | DiscountCodeUncheckedCreateWithoutApplicableEventsInput[]
-    connectOrCreate?: DiscountCodeCreateOrConnectWithoutApplicableEventsInput | DiscountCodeCreateOrConnectWithoutApplicableEventsInput[]
-    upsert?: DiscountCodeUpsertWithWhereUniqueWithoutApplicableEventsInput | DiscountCodeUpsertWithWhereUniqueWithoutApplicableEventsInput[]
-    set?: DiscountCodeWhereUniqueInput | DiscountCodeWhereUniqueInput[]
-    disconnect?: DiscountCodeWhereUniqueInput | DiscountCodeWhereUniqueInput[]
-    delete?: DiscountCodeWhereUniqueInput | DiscountCodeWhereUniqueInput[]
-    connect?: DiscountCodeWhereUniqueInput | DiscountCodeWhereUniqueInput[]
-    update?: DiscountCodeUpdateWithWhereUniqueWithoutApplicableEventsInput | DiscountCodeUpdateWithWhereUniqueWithoutApplicableEventsInput[]
-    updateMany?: DiscountCodeUpdateManyWithWhereWithoutApplicableEventsInput | DiscountCodeUpdateManyWithWhereWithoutApplicableEventsInput[]
-    deleteMany?: DiscountCodeScalarWhereInput | DiscountCodeScalarWhereInput[]
-  }
-
   export type SavedEventUncheckedUpdateManyWithoutEventNestedInput = {
     create?: XOR<SavedEventCreateWithoutEventInput, SavedEventUncheckedCreateWithoutEventInput> | SavedEventCreateWithoutEventInput[] | SavedEventUncheckedCreateWithoutEventInput[]
     connectOrCreate?: SavedEventCreateOrConnectWithoutEventInput | SavedEventCreateOrConnectWithoutEventInput[]
@@ -25521,10 +25507,17 @@ export namespace Prisma {
     deleteMany?: SavedEventScalarWhereInput | SavedEventScalarWhereInput[]
   }
 
-  export type EventCreateNestedOneWithoutRegistrationTypesInput = {
-    create?: XOR<EventCreateWithoutRegistrationTypesInput, EventUncheckedCreateWithoutRegistrationTypesInput>
-    connectOrCreate?: EventCreateOrConnectWithoutRegistrationTypesInput
-    connect?: EventWhereUniqueInput
+  export type DiscountCodeUncheckedUpdateManyWithoutApplicableEventsNestedInput = {
+    create?: XOR<DiscountCodeCreateWithoutApplicableEventsInput, DiscountCodeUncheckedCreateWithoutApplicableEventsInput> | DiscountCodeCreateWithoutApplicableEventsInput[] | DiscountCodeUncheckedCreateWithoutApplicableEventsInput[]
+    connectOrCreate?: DiscountCodeCreateOrConnectWithoutApplicableEventsInput | DiscountCodeCreateOrConnectWithoutApplicableEventsInput[]
+    upsert?: DiscountCodeUpsertWithWhereUniqueWithoutApplicableEventsInput | DiscountCodeUpsertWithWhereUniqueWithoutApplicableEventsInput[]
+    set?: DiscountCodeWhereUniqueInput | DiscountCodeWhereUniqueInput[]
+    disconnect?: DiscountCodeWhereUniqueInput | DiscountCodeWhereUniqueInput[]
+    delete?: DiscountCodeWhereUniqueInput | DiscountCodeWhereUniqueInput[]
+    connect?: DiscountCodeWhereUniqueInput | DiscountCodeWhereUniqueInput[]
+    update?: DiscountCodeUpdateWithWhereUniqueWithoutApplicableEventsInput | DiscountCodeUpdateWithWhereUniqueWithoutApplicableEventsInput[]
+    updateMany?: DiscountCodeUpdateManyWithWhereWithoutApplicableEventsInput | DiscountCodeUpdateManyWithWhereWithoutApplicableEventsInput[]
+    deleteMany?: DiscountCodeScalarWhereInput | DiscountCodeScalarWhereInput[]
   }
 
   export type RegistrationCreateNestedManyWithoutRegistrationOptionInput = {
@@ -25534,19 +25527,17 @@ export namespace Prisma {
     connect?: RegistrationWhereUniqueInput | RegistrationWhereUniqueInput[]
   }
 
+  export type EventCreateNestedOneWithoutRegistrationTypesInput = {
+    create?: XOR<EventCreateWithoutRegistrationTypesInput, EventUncheckedCreateWithoutRegistrationTypesInput>
+    connectOrCreate?: EventCreateOrConnectWithoutRegistrationTypesInput
+    connect?: EventWhereUniqueInput
+  }
+
   export type RegistrationUncheckedCreateNestedManyWithoutRegistrationOptionInput = {
     create?: XOR<RegistrationCreateWithoutRegistrationOptionInput, RegistrationUncheckedCreateWithoutRegistrationOptionInput> | RegistrationCreateWithoutRegistrationOptionInput[] | RegistrationUncheckedCreateWithoutRegistrationOptionInput[]
     connectOrCreate?: RegistrationCreateOrConnectWithoutRegistrationOptionInput | RegistrationCreateOrConnectWithoutRegistrationOptionInput[]
     createMany?: RegistrationCreateManyRegistrationOptionInputEnvelope
     connect?: RegistrationWhereUniqueInput | RegistrationWhereUniqueInput[]
-  }
-
-  export type EventUpdateOneRequiredWithoutRegistrationTypesNestedInput = {
-    create?: XOR<EventCreateWithoutRegistrationTypesInput, EventUncheckedCreateWithoutRegistrationTypesInput>
-    connectOrCreate?: EventCreateOrConnectWithoutRegistrationTypesInput
-    upsert?: EventUpsertWithoutRegistrationTypesInput
-    connect?: EventWhereUniqueInput
-    update?: XOR<XOR<EventUpdateToOneWithWhereWithoutRegistrationTypesInput, EventUpdateWithoutRegistrationTypesInput>, EventUncheckedUpdateWithoutRegistrationTypesInput>
   }
 
   export type RegistrationUpdateManyWithoutRegistrationOptionNestedInput = {
@@ -25563,6 +25554,14 @@ export namespace Prisma {
     deleteMany?: RegistrationScalarWhereInput | RegistrationScalarWhereInput[]
   }
 
+  export type EventUpdateOneRequiredWithoutRegistrationTypesNestedInput = {
+    create?: XOR<EventCreateWithoutRegistrationTypesInput, EventUncheckedCreateWithoutRegistrationTypesInput>
+    connectOrCreate?: EventCreateOrConnectWithoutRegistrationTypesInput
+    upsert?: EventUpsertWithoutRegistrationTypesInput
+    connect?: EventWhereUniqueInput
+    update?: XOR<XOR<EventUpdateToOneWithWhereWithoutRegistrationTypesInput, EventUpdateWithoutRegistrationTypesInput>, EventUncheckedUpdateWithoutRegistrationTypesInput>
+  }
+
   export type RegistrationUncheckedUpdateManyWithoutRegistrationOptionNestedInput = {
     create?: XOR<RegistrationCreateWithoutRegistrationOptionInput, RegistrationUncheckedCreateWithoutRegistrationOptionInput> | RegistrationCreateWithoutRegistrationOptionInput[] | RegistrationUncheckedCreateWithoutRegistrationOptionInput[]
     connectOrCreate?: RegistrationCreateOrConnectWithoutRegistrationOptionInput | RegistrationCreateOrConnectWithoutRegistrationOptionInput[]
@@ -25577,16 +25576,16 @@ export namespace Prisma {
     deleteMany?: RegistrationScalarWhereInput | RegistrationScalarWhereInput[]
   }
 
+  export type PaymentCreateNestedOneWithoutRegistrationInput = {
+    create?: XOR<PaymentCreateWithoutRegistrationInput, PaymentUncheckedCreateWithoutRegistrationInput>
+    connectOrCreate?: PaymentCreateOrConnectWithoutRegistrationInput
+    connect?: PaymentWhereUniqueInput
+  }
+
   export type DiscountCodeCreateNestedOneWithoutRegistrationsInput = {
     create?: XOR<DiscountCodeCreateWithoutRegistrationsInput, DiscountCodeUncheckedCreateWithoutRegistrationsInput>
     connectOrCreate?: DiscountCodeCreateOrConnectWithoutRegistrationsInput
     connect?: DiscountCodeWhereUniqueInput
-  }
-
-  export type UserCreateNestedOneWithoutRegistrationsInput = {
-    create?: XOR<UserCreateWithoutRegistrationsInput, UserUncheckedCreateWithoutRegistrationsInput>
-    connectOrCreate?: UserCreateOrConnectWithoutRegistrationsInput
-    connect?: UserWhereUniqueInput
   }
 
   export type EventCreateNestedOneWithoutRegistrationsInput = {
@@ -25601,10 +25600,10 @@ export namespace Prisma {
     connect?: RegistrationTypeOptionWhereUniqueInput
   }
 
-  export type PaymentCreateNestedOneWithoutRegistrationInput = {
-    create?: XOR<PaymentCreateWithoutRegistrationInput, PaymentUncheckedCreateWithoutRegistrationInput>
-    connectOrCreate?: PaymentCreateOrConnectWithoutRegistrationInput
-    connect?: PaymentWhereUniqueInput
+  export type UserCreateNestedOneWithoutRegistrationsInput = {
+    create?: XOR<UserCreateWithoutRegistrationsInput, UserUncheckedCreateWithoutRegistrationsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutRegistrationsInput
+    connect?: UserWhereUniqueInput
   }
 
   export type PaymentUncheckedCreateNestedOneWithoutRegistrationInput = {
@@ -25617,6 +25616,16 @@ export namespace Prisma {
     set?: $Enums.RegStatus
   }
 
+  export type PaymentUpdateOneWithoutRegistrationNestedInput = {
+    create?: XOR<PaymentCreateWithoutRegistrationInput, PaymentUncheckedCreateWithoutRegistrationInput>
+    connectOrCreate?: PaymentCreateOrConnectWithoutRegistrationInput
+    upsert?: PaymentUpsertWithoutRegistrationInput
+    disconnect?: PaymentWhereInput | boolean
+    delete?: PaymentWhereInput | boolean
+    connect?: PaymentWhereUniqueInput
+    update?: XOR<XOR<PaymentUpdateToOneWithWhereWithoutRegistrationInput, PaymentUpdateWithoutRegistrationInput>, PaymentUncheckedUpdateWithoutRegistrationInput>
+  }
+
   export type DiscountCodeUpdateOneWithoutRegistrationsNestedInput = {
     create?: XOR<DiscountCodeCreateWithoutRegistrationsInput, DiscountCodeUncheckedCreateWithoutRegistrationsInput>
     connectOrCreate?: DiscountCodeCreateOrConnectWithoutRegistrationsInput
@@ -25625,16 +25634,6 @@ export namespace Prisma {
     delete?: DiscountCodeWhereInput | boolean
     connect?: DiscountCodeWhereUniqueInput
     update?: XOR<XOR<DiscountCodeUpdateToOneWithWhereWithoutRegistrationsInput, DiscountCodeUpdateWithoutRegistrationsInput>, DiscountCodeUncheckedUpdateWithoutRegistrationsInput>
-  }
-
-  export type UserUpdateOneWithoutRegistrationsNestedInput = {
-    create?: XOR<UserCreateWithoutRegistrationsInput, UserUncheckedCreateWithoutRegistrationsInput>
-    connectOrCreate?: UserCreateOrConnectWithoutRegistrationsInput
-    upsert?: UserUpsertWithoutRegistrationsInput
-    disconnect?: UserWhereInput | boolean
-    delete?: UserWhereInput | boolean
-    connect?: UserWhereUniqueInput
-    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutRegistrationsInput, UserUpdateWithoutRegistrationsInput>, UserUncheckedUpdateWithoutRegistrationsInput>
   }
 
   export type EventUpdateOneRequiredWithoutRegistrationsNestedInput = {
@@ -25655,14 +25654,14 @@ export namespace Prisma {
     update?: XOR<XOR<RegistrationTypeOptionUpdateToOneWithWhereWithoutRegistrationsInput, RegistrationTypeOptionUpdateWithoutRegistrationsInput>, RegistrationTypeOptionUncheckedUpdateWithoutRegistrationsInput>
   }
 
-  export type PaymentUpdateOneWithoutRegistrationNestedInput = {
-    create?: XOR<PaymentCreateWithoutRegistrationInput, PaymentUncheckedCreateWithoutRegistrationInput>
-    connectOrCreate?: PaymentCreateOrConnectWithoutRegistrationInput
-    upsert?: PaymentUpsertWithoutRegistrationInput
-    disconnect?: PaymentWhereInput | boolean
-    delete?: PaymentWhereInput | boolean
-    connect?: PaymentWhereUniqueInput
-    update?: XOR<XOR<PaymentUpdateToOneWithWhereWithoutRegistrationInput, PaymentUpdateWithoutRegistrationInput>, PaymentUncheckedUpdateWithoutRegistrationInput>
+  export type UserUpdateOneWithoutRegistrationsNestedInput = {
+    create?: XOR<UserCreateWithoutRegistrationsInput, UserUncheckedCreateWithoutRegistrationsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutRegistrationsInput
+    upsert?: UserUpsertWithoutRegistrationsInput
+    disconnect?: UserWhereInput | boolean
+    delete?: UserWhereInput | boolean
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutRegistrationsInput, UserUpdateWithoutRegistrationsInput>, UserUncheckedUpdateWithoutRegistrationsInput>
   }
 
   export type PaymentUncheckedUpdateOneWithoutRegistrationNestedInput = {
@@ -25702,12 +25701,6 @@ export namespace Prisma {
     push?: string | string[]
   }
 
-  export type EventCreateNestedManyWithoutDiscountCodesInput = {
-    create?: XOR<EventCreateWithoutDiscountCodesInput, EventUncheckedCreateWithoutDiscountCodesInput> | EventCreateWithoutDiscountCodesInput[] | EventUncheckedCreateWithoutDiscountCodesInput[]
-    connectOrCreate?: EventCreateOrConnectWithoutDiscountCodesInput | EventCreateOrConnectWithoutDiscountCodesInput[]
-    connect?: EventWhereUniqueInput | EventWhereUniqueInput[]
-  }
-
   export type RegistrationCreateNestedManyWithoutDiscountCodeInput = {
     create?: XOR<RegistrationCreateWithoutDiscountCodeInput, RegistrationUncheckedCreateWithoutDiscountCodeInput> | RegistrationCreateWithoutDiscountCodeInput[] | RegistrationUncheckedCreateWithoutDiscountCodeInput[]
     connectOrCreate?: RegistrationCreateOrConnectWithoutDiscountCodeInput | RegistrationCreateOrConnectWithoutDiscountCodeInput[]
@@ -25715,7 +25708,7 @@ export namespace Prisma {
     connect?: RegistrationWhereUniqueInput | RegistrationWhereUniqueInput[]
   }
 
-  export type EventUncheckedCreateNestedManyWithoutDiscountCodesInput = {
+  export type EventCreateNestedManyWithoutDiscountCodesInput = {
     create?: XOR<EventCreateWithoutDiscountCodesInput, EventUncheckedCreateWithoutDiscountCodesInput> | EventCreateWithoutDiscountCodesInput[] | EventUncheckedCreateWithoutDiscountCodesInput[]
     connectOrCreate?: EventCreateOrConnectWithoutDiscountCodesInput | EventCreateOrConnectWithoutDiscountCodesInput[]
     connect?: EventWhereUniqueInput | EventWhereUniqueInput[]
@@ -25728,6 +25721,12 @@ export namespace Prisma {
     connect?: RegistrationWhereUniqueInput | RegistrationWhereUniqueInput[]
   }
 
+  export type EventUncheckedCreateNestedManyWithoutDiscountCodesInput = {
+    create?: XOR<EventCreateWithoutDiscountCodesInput, EventUncheckedCreateWithoutDiscountCodesInput> | EventCreateWithoutDiscountCodesInput[] | EventUncheckedCreateWithoutDiscountCodesInput[]
+    connectOrCreate?: EventCreateOrConnectWithoutDiscountCodesInput | EventCreateOrConnectWithoutDiscountCodesInput[]
+    connect?: EventWhereUniqueInput | EventWhereUniqueInput[]
+  }
+
   export type EnumDiscountTypeFieldUpdateOperationsInput = {
     set?: $Enums.DiscountType
   }
@@ -25738,19 +25737,6 @@ export namespace Prisma {
     decrement?: number
     multiply?: number
     divide?: number
-  }
-
-  export type EventUpdateManyWithoutDiscountCodesNestedInput = {
-    create?: XOR<EventCreateWithoutDiscountCodesInput, EventUncheckedCreateWithoutDiscountCodesInput> | EventCreateWithoutDiscountCodesInput[] | EventUncheckedCreateWithoutDiscountCodesInput[]
-    connectOrCreate?: EventCreateOrConnectWithoutDiscountCodesInput | EventCreateOrConnectWithoutDiscountCodesInput[]
-    upsert?: EventUpsertWithWhereUniqueWithoutDiscountCodesInput | EventUpsertWithWhereUniqueWithoutDiscountCodesInput[]
-    set?: EventWhereUniqueInput | EventWhereUniqueInput[]
-    disconnect?: EventWhereUniqueInput | EventWhereUniqueInput[]
-    delete?: EventWhereUniqueInput | EventWhereUniqueInput[]
-    connect?: EventWhereUniqueInput | EventWhereUniqueInput[]
-    update?: EventUpdateWithWhereUniqueWithoutDiscountCodesInput | EventUpdateWithWhereUniqueWithoutDiscountCodesInput[]
-    updateMany?: EventUpdateManyWithWhereWithoutDiscountCodesInput | EventUpdateManyWithWhereWithoutDiscountCodesInput[]
-    deleteMany?: EventScalarWhereInput | EventScalarWhereInput[]
   }
 
   export type RegistrationUpdateManyWithoutDiscountCodeNestedInput = {
@@ -25767,7 +25753,7 @@ export namespace Prisma {
     deleteMany?: RegistrationScalarWhereInput | RegistrationScalarWhereInput[]
   }
 
-  export type EventUncheckedUpdateManyWithoutDiscountCodesNestedInput = {
+  export type EventUpdateManyWithoutDiscountCodesNestedInput = {
     create?: XOR<EventCreateWithoutDiscountCodesInput, EventUncheckedCreateWithoutDiscountCodesInput> | EventCreateWithoutDiscountCodesInput[] | EventUncheckedCreateWithoutDiscountCodesInput[]
     connectOrCreate?: EventCreateOrConnectWithoutDiscountCodesInput | EventCreateOrConnectWithoutDiscountCodesInput[]
     upsert?: EventUpsertWithWhereUniqueWithoutDiscountCodesInput | EventUpsertWithWhereUniqueWithoutDiscountCodesInput[]
@@ -25792,6 +25778,19 @@ export namespace Prisma {
     update?: RegistrationUpdateWithWhereUniqueWithoutDiscountCodeInput | RegistrationUpdateWithWhereUniqueWithoutDiscountCodeInput[]
     updateMany?: RegistrationUpdateManyWithWhereWithoutDiscountCodeInput | RegistrationUpdateManyWithWhereWithoutDiscountCodeInput[]
     deleteMany?: RegistrationScalarWhereInput | RegistrationScalarWhereInput[]
+  }
+
+  export type EventUncheckedUpdateManyWithoutDiscountCodesNestedInput = {
+    create?: XOR<EventCreateWithoutDiscountCodesInput, EventUncheckedCreateWithoutDiscountCodesInput> | EventCreateWithoutDiscountCodesInput[] | EventUncheckedCreateWithoutDiscountCodesInput[]
+    connectOrCreate?: EventCreateOrConnectWithoutDiscountCodesInput | EventCreateOrConnectWithoutDiscountCodesInput[]
+    upsert?: EventUpsertWithWhereUniqueWithoutDiscountCodesInput | EventUpsertWithWhereUniqueWithoutDiscountCodesInput[]
+    set?: EventWhereUniqueInput | EventWhereUniqueInput[]
+    disconnect?: EventWhereUniqueInput | EventWhereUniqueInput[]
+    delete?: EventWhereUniqueInput | EventWhereUniqueInput[]
+    connect?: EventWhereUniqueInput | EventWhereUniqueInput[]
+    update?: EventUpdateWithWhereUniqueWithoutDiscountCodesInput | EventUpdateWithWhereUniqueWithoutDiscountCodesInput[]
+    updateMany?: EventUpdateManyWithWhereWithoutDiscountCodesInput | EventUpdateManyWithWhereWithoutDiscountCodesInput[]
+    deleteMany?: EventScalarWhereInput | EventScalarWhereInput[]
   }
 
   export type UserPreferencesCreatesportsInput = {
@@ -25826,24 +25825,16 @@ export namespace Prisma {
     update?: XOR<XOR<UserUpdateToOneWithWhereWithoutPreferencesInput, UserUpdateWithoutPreferencesInput>, UserUncheckedUpdateWithoutPreferencesInput>
   }
 
-  export type UserCreateNestedOneWithoutSavedEventsInput = {
-    create?: XOR<UserCreateWithoutSavedEventsInput, UserUncheckedCreateWithoutSavedEventsInput>
-    connectOrCreate?: UserCreateOrConnectWithoutSavedEventsInput
-    connect?: UserWhereUniqueInput
-  }
-
   export type EventCreateNestedOneWithoutSavedByInput = {
     create?: XOR<EventCreateWithoutSavedByInput, EventUncheckedCreateWithoutSavedByInput>
     connectOrCreate?: EventCreateOrConnectWithoutSavedByInput
     connect?: EventWhereUniqueInput
   }
 
-  export type UserUpdateOneRequiredWithoutSavedEventsNestedInput = {
+  export type UserCreateNestedOneWithoutSavedEventsInput = {
     create?: XOR<UserCreateWithoutSavedEventsInput, UserUncheckedCreateWithoutSavedEventsInput>
     connectOrCreate?: UserCreateOrConnectWithoutSavedEventsInput
-    upsert?: UserUpsertWithoutSavedEventsInput
     connect?: UserWhereUniqueInput
-    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutSavedEventsInput, UserUpdateWithoutSavedEventsInput>, UserUncheckedUpdateWithoutSavedEventsInput>
   }
 
   export type EventUpdateOneRequiredWithoutSavedByNestedInput = {
@@ -25852,6 +25843,14 @@ export namespace Prisma {
     upsert?: EventUpsertWithoutSavedByInput
     connect?: EventWhereUniqueInput
     update?: XOR<XOR<EventUpdateToOneWithWhereWithoutSavedByInput, EventUpdateWithoutSavedByInput>, EventUncheckedUpdateWithoutSavedByInput>
+  }
+
+  export type UserUpdateOneRequiredWithoutSavedEventsNestedInput = {
+    create?: XOR<UserCreateWithoutSavedEventsInput, UserUncheckedCreateWithoutSavedEventsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutSavedEventsInput
+    upsert?: UserUpsertWithoutSavedEventsInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutSavedEventsInput, UserUpdateWithoutSavedEventsInput>, UserUncheckedUpdateWithoutSavedEventsInput>
   }
 
   export type TrainingPlanCreatetagsInput = {
@@ -26103,24 +26102,16 @@ export namespace Prisma {
     update?: XOR<XOR<TrainingWeekUpdateToOneWithWhereWithoutWorkoutsInput, TrainingWeekUpdateWithoutWorkoutsInput>, TrainingWeekUncheckedUpdateWithoutWorkoutsInput>
   }
 
-  export type UserCreateNestedOneWithoutSavedTrainingPlansInput = {
-    create?: XOR<UserCreateWithoutSavedTrainingPlansInput, UserUncheckedCreateWithoutSavedTrainingPlansInput>
-    connectOrCreate?: UserCreateOrConnectWithoutSavedTrainingPlansInput
-    connect?: UserWhereUniqueInput
-  }
-
   export type TrainingPlanCreateNestedOneWithoutSavedByInput = {
     create?: XOR<TrainingPlanCreateWithoutSavedByInput, TrainingPlanUncheckedCreateWithoutSavedByInput>
     connectOrCreate?: TrainingPlanCreateOrConnectWithoutSavedByInput
     connect?: TrainingPlanWhereUniqueInput
   }
 
-  export type UserUpdateOneRequiredWithoutSavedTrainingPlansNestedInput = {
+  export type UserCreateNestedOneWithoutSavedTrainingPlansInput = {
     create?: XOR<UserCreateWithoutSavedTrainingPlansInput, UserUncheckedCreateWithoutSavedTrainingPlansInput>
     connectOrCreate?: UserCreateOrConnectWithoutSavedTrainingPlansInput
-    upsert?: UserUpsertWithoutSavedTrainingPlansInput
     connect?: UserWhereUniqueInput
-    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutSavedTrainingPlansInput, UserUpdateWithoutSavedTrainingPlansInput>, UserUncheckedUpdateWithoutSavedTrainingPlansInput>
   }
 
   export type TrainingPlanUpdateOneRequiredWithoutSavedByNestedInput = {
@@ -26129,6 +26120,14 @@ export namespace Prisma {
     upsert?: TrainingPlanUpsertWithoutSavedByInput
     connect?: TrainingPlanWhereUniqueInput
     update?: XOR<XOR<TrainingPlanUpdateToOneWithWhereWithoutSavedByInput, TrainingPlanUpdateWithoutSavedByInput>, TrainingPlanUncheckedUpdateWithoutSavedByInput>
+  }
+
+  export type UserUpdateOneRequiredWithoutSavedTrainingPlansNestedInput = {
+    create?: XOR<UserCreateWithoutSavedTrainingPlansInput, UserUncheckedCreateWithoutSavedTrainingPlansInput>
+    connectOrCreate?: UserCreateOrConnectWithoutSavedTrainingPlansInput
+    upsert?: UserUpsertWithoutSavedTrainingPlansInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutSavedTrainingPlansInput, UserUpdateWithoutSavedTrainingPlansInput>, UserUncheckedUpdateWithoutSavedTrainingPlansInput>
   }
 
   export type NestedStringFilter<$PrismaModel = never> = {
@@ -26580,16 +26579,16 @@ export namespace Prisma {
     tags?: EventCreatetagsInput | string[]
     rating?: number | null
     reviewCount?: number
-    registrationMode?: $Enums.RegistrationType
-    externalRegistrationUrl?: string | null
     deletedAt?: Date | string | null
     updatedById?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    externalRegistrationUrl?: string | null
+    registrationMode?: $Enums.RegistrationType
     registrations?: RegistrationCreateNestedManyWithoutEventInput
     registrationTypes?: RegistrationTypeOptionCreateNestedManyWithoutEventInput
-    discountCodes?: DiscountCodeCreateNestedManyWithoutApplicableEventsInput
     savedBy?: SavedEventCreateNestedManyWithoutEventInput
+    discountCodes?: DiscountCodeCreateNestedManyWithoutApplicableEventsInput
   }
 
   export type EventUncheckedCreateWithoutOrganizerInput = {
@@ -26615,16 +26614,16 @@ export namespace Prisma {
     tags?: EventCreatetagsInput | string[]
     rating?: number | null
     reviewCount?: number
-    registrationMode?: $Enums.RegistrationType
-    externalRegistrationUrl?: string | null
     deletedAt?: Date | string | null
     updatedById?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    externalRegistrationUrl?: string | null
+    registrationMode?: $Enums.RegistrationType
     registrations?: RegistrationUncheckedCreateNestedManyWithoutEventInput
     registrationTypes?: RegistrationTypeOptionUncheckedCreateNestedManyWithoutEventInput
-    discountCodes?: DiscountCodeUncheckedCreateNestedManyWithoutApplicableEventsInput
     savedBy?: SavedEventUncheckedCreateNestedManyWithoutEventInput
+    discountCodes?: DiscountCodeUncheckedCreateNestedManyWithoutApplicableEventsInput
   }
 
   export type EventCreateOrConnectWithoutOrganizerInput = {
@@ -26651,10 +26650,10 @@ export namespace Prisma {
     discountAmount?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    payment?: PaymentCreateNestedOneWithoutRegistrationInput
     discountCode?: DiscountCodeCreateNestedOneWithoutRegistrationsInput
     event: EventCreateNestedOneWithoutRegistrationsInput
     registrationOption?: RegistrationTypeOptionCreateNestedOneWithoutRegistrationsInput
-    payment?: PaymentCreateNestedOneWithoutRegistrationInput
   }
 
   export type RegistrationUncheckedCreateWithoutUserInput = {
@@ -26687,25 +26686,31 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
-  export type UserSavedPlanCreateWithoutUserInput = {
+  export type SavedEventCreateWithoutUserInput = {
     id?: string
+    reminderDays?: number | null
+    reminded?: boolean
     createdAt?: Date | string
-    plan: TrainingPlanCreateNestedOneWithoutSavedByInput
+    updatedAt?: Date | string
+    event: EventCreateNestedOneWithoutSavedByInput
   }
 
-  export type UserSavedPlanUncheckedCreateWithoutUserInput = {
+  export type SavedEventUncheckedCreateWithoutUserInput = {
     id?: string
-    planId: string
+    eventId: string
+    reminderDays?: number | null
+    reminded?: boolean
     createdAt?: Date | string
+    updatedAt?: Date | string
   }
 
-  export type UserSavedPlanCreateOrConnectWithoutUserInput = {
-    where: UserSavedPlanWhereUniqueInput
-    create: XOR<UserSavedPlanCreateWithoutUserInput, UserSavedPlanUncheckedCreateWithoutUserInput>
+  export type SavedEventCreateOrConnectWithoutUserInput = {
+    where: SavedEventWhereUniqueInput
+    create: XOR<SavedEventCreateWithoutUserInput, SavedEventUncheckedCreateWithoutUserInput>
   }
 
-  export type UserSavedPlanCreateManyUserInputEnvelope = {
-    data: UserSavedPlanCreateManyUserInput | UserSavedPlanCreateManyUserInput[]
+  export type SavedEventCreateManyUserInputEnvelope = {
+    data: SavedEventCreateManyUserInput | SavedEventCreateManyUserInput[]
     skipDuplicates?: boolean
   }
 
@@ -26752,31 +26757,25 @@ export namespace Prisma {
     create: XOR<UserPreferencesCreateWithoutUserInput, UserPreferencesUncheckedCreateWithoutUserInput>
   }
 
-  export type SavedEventCreateWithoutUserInput = {
+  export type UserSavedPlanCreateWithoutUserInput = {
     id?: string
-    reminderDays?: number | null
-    reminded?: boolean
     createdAt?: Date | string
-    updatedAt?: Date | string
-    event: EventCreateNestedOneWithoutSavedByInput
+    plan: TrainingPlanCreateNestedOneWithoutSavedByInput
   }
 
-  export type SavedEventUncheckedCreateWithoutUserInput = {
+  export type UserSavedPlanUncheckedCreateWithoutUserInput = {
     id?: string
-    eventId: string
-    reminderDays?: number | null
-    reminded?: boolean
+    planId: string
     createdAt?: Date | string
-    updatedAt?: Date | string
   }
 
-  export type SavedEventCreateOrConnectWithoutUserInput = {
-    where: SavedEventWhereUniqueInput
-    create: XOR<SavedEventCreateWithoutUserInput, SavedEventUncheckedCreateWithoutUserInput>
+  export type UserSavedPlanCreateOrConnectWithoutUserInput = {
+    where: UserSavedPlanWhereUniqueInput
+    create: XOR<UserSavedPlanCreateWithoutUserInput, UserSavedPlanUncheckedCreateWithoutUserInput>
   }
 
-  export type SavedEventCreateManyUserInputEnvelope = {
-    data: SavedEventCreateManyUserInput | SavedEventCreateManyUserInput[]
+  export type UserSavedPlanCreateManyUserInputEnvelope = {
+    data: UserSavedPlanCreateManyUserInput | UserSavedPlanCreateManyUserInput[]
     skipDuplicates?: boolean
   }
 
@@ -26822,13 +26821,13 @@ export namespace Prisma {
     tags?: StringNullableListFilter<"Event">
     rating?: FloatNullableFilter<"Event"> | number | null
     reviewCount?: IntFilter<"Event"> | number
-    registrationMode?: EnumRegistrationTypeFilter<"Event"> | $Enums.RegistrationType
-    externalRegistrationUrl?: StringNullableFilter<"Event"> | string | null
     organizerId?: StringNullableFilter<"Event"> | string | null
     deletedAt?: DateTimeNullableFilter<"Event"> | Date | string | null
     updatedById?: StringNullableFilter<"Event"> | string | null
     createdAt?: DateTimeFilter<"Event"> | Date | string
     updatedAt?: DateTimeFilter<"Event"> | Date | string
+    externalRegistrationUrl?: StringNullableFilter<"Event"> | string | null
+    registrationMode?: EnumRegistrationTypeFilter<"Event"> | $Enums.RegistrationType
   }
 
   export type RegistrationUpsertWithWhereUniqueWithoutUserInput = {
@@ -26870,30 +26869,33 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"Registration"> | Date | string
   }
 
-  export type UserSavedPlanUpsertWithWhereUniqueWithoutUserInput = {
-    where: UserSavedPlanWhereUniqueInput
-    update: XOR<UserSavedPlanUpdateWithoutUserInput, UserSavedPlanUncheckedUpdateWithoutUserInput>
-    create: XOR<UserSavedPlanCreateWithoutUserInput, UserSavedPlanUncheckedCreateWithoutUserInput>
+  export type SavedEventUpsertWithWhereUniqueWithoutUserInput = {
+    where: SavedEventWhereUniqueInput
+    update: XOR<SavedEventUpdateWithoutUserInput, SavedEventUncheckedUpdateWithoutUserInput>
+    create: XOR<SavedEventCreateWithoutUserInput, SavedEventUncheckedCreateWithoutUserInput>
   }
 
-  export type UserSavedPlanUpdateWithWhereUniqueWithoutUserInput = {
-    where: UserSavedPlanWhereUniqueInput
-    data: XOR<UserSavedPlanUpdateWithoutUserInput, UserSavedPlanUncheckedUpdateWithoutUserInput>
+  export type SavedEventUpdateWithWhereUniqueWithoutUserInput = {
+    where: SavedEventWhereUniqueInput
+    data: XOR<SavedEventUpdateWithoutUserInput, SavedEventUncheckedUpdateWithoutUserInput>
   }
 
-  export type UserSavedPlanUpdateManyWithWhereWithoutUserInput = {
-    where: UserSavedPlanScalarWhereInput
-    data: XOR<UserSavedPlanUpdateManyMutationInput, UserSavedPlanUncheckedUpdateManyWithoutUserInput>
+  export type SavedEventUpdateManyWithWhereWithoutUserInput = {
+    where: SavedEventScalarWhereInput
+    data: XOR<SavedEventUpdateManyMutationInput, SavedEventUncheckedUpdateManyWithoutUserInput>
   }
 
-  export type UserSavedPlanScalarWhereInput = {
-    AND?: UserSavedPlanScalarWhereInput | UserSavedPlanScalarWhereInput[]
-    OR?: UserSavedPlanScalarWhereInput[]
-    NOT?: UserSavedPlanScalarWhereInput | UserSavedPlanScalarWhereInput[]
-    id?: StringFilter<"UserSavedPlan"> | string
-    userId?: StringFilter<"UserSavedPlan"> | string
-    planId?: StringFilter<"UserSavedPlan"> | string
-    createdAt?: DateTimeFilter<"UserSavedPlan"> | Date | string
+  export type SavedEventScalarWhereInput = {
+    AND?: SavedEventScalarWhereInput | SavedEventScalarWhereInput[]
+    OR?: SavedEventScalarWhereInput[]
+    NOT?: SavedEventScalarWhereInput | SavedEventScalarWhereInput[]
+    id?: StringFilter<"SavedEvent"> | string
+    userId?: StringFilter<"SavedEvent"> | string
+    eventId?: StringFilter<"SavedEvent"> | string
+    reminderDays?: IntNullableFilter<"SavedEvent"> | number | null
+    reminded?: BoolFilter<"SavedEvent"> | boolean
+    createdAt?: DateTimeFilter<"SavedEvent"> | Date | string
+    updatedAt?: DateTimeFilter<"SavedEvent"> | Date | string
   }
 
   export type UserPreferencesUpsertWithoutUserInput = {
@@ -26945,33 +26947,30 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
-  export type SavedEventUpsertWithWhereUniqueWithoutUserInput = {
-    where: SavedEventWhereUniqueInput
-    update: XOR<SavedEventUpdateWithoutUserInput, SavedEventUncheckedUpdateWithoutUserInput>
-    create: XOR<SavedEventCreateWithoutUserInput, SavedEventUncheckedCreateWithoutUserInput>
+  export type UserSavedPlanUpsertWithWhereUniqueWithoutUserInput = {
+    where: UserSavedPlanWhereUniqueInput
+    update: XOR<UserSavedPlanUpdateWithoutUserInput, UserSavedPlanUncheckedUpdateWithoutUserInput>
+    create: XOR<UserSavedPlanCreateWithoutUserInput, UserSavedPlanUncheckedCreateWithoutUserInput>
   }
 
-  export type SavedEventUpdateWithWhereUniqueWithoutUserInput = {
-    where: SavedEventWhereUniqueInput
-    data: XOR<SavedEventUpdateWithoutUserInput, SavedEventUncheckedUpdateWithoutUserInput>
+  export type UserSavedPlanUpdateWithWhereUniqueWithoutUserInput = {
+    where: UserSavedPlanWhereUniqueInput
+    data: XOR<UserSavedPlanUpdateWithoutUserInput, UserSavedPlanUncheckedUpdateWithoutUserInput>
   }
 
-  export type SavedEventUpdateManyWithWhereWithoutUserInput = {
-    where: SavedEventScalarWhereInput
-    data: XOR<SavedEventUpdateManyMutationInput, SavedEventUncheckedUpdateManyWithoutUserInput>
+  export type UserSavedPlanUpdateManyWithWhereWithoutUserInput = {
+    where: UserSavedPlanScalarWhereInput
+    data: XOR<UserSavedPlanUpdateManyMutationInput, UserSavedPlanUncheckedUpdateManyWithoutUserInput>
   }
 
-  export type SavedEventScalarWhereInput = {
-    AND?: SavedEventScalarWhereInput | SavedEventScalarWhereInput[]
-    OR?: SavedEventScalarWhereInput[]
-    NOT?: SavedEventScalarWhereInput | SavedEventScalarWhereInput[]
-    id?: StringFilter<"SavedEvent"> | string
-    userId?: StringFilter<"SavedEvent"> | string
-    eventId?: StringFilter<"SavedEvent"> | string
-    reminderDays?: IntNullableFilter<"SavedEvent"> | number | null
-    reminded?: BoolFilter<"SavedEvent"> | boolean
-    createdAt?: DateTimeFilter<"SavedEvent"> | Date | string
-    updatedAt?: DateTimeFilter<"SavedEvent"> | Date | string
+  export type UserSavedPlanScalarWhereInput = {
+    AND?: UserSavedPlanScalarWhereInput | UserSavedPlanScalarWhereInput[]
+    OR?: UserSavedPlanScalarWhereInput[]
+    NOT?: UserSavedPlanScalarWhereInput | UserSavedPlanScalarWhereInput[]
+    id?: StringFilter<"UserSavedPlan"> | string
+    userId?: StringFilter<"UserSavedPlan"> | string
+    planId?: StringFilter<"UserSavedPlan"> | string
+    createdAt?: DateTimeFilter<"UserSavedPlan"> | Date | string
   }
 
   export type UserCreateWithoutOrganizedInput = {
@@ -27011,9 +27010,9 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     registrations?: RegistrationCreateNestedManyWithoutUserInput
-    savedTrainingPlans?: UserSavedPlanCreateNestedManyWithoutUserInput
-    preferences?: UserPreferencesCreateNestedOneWithoutUserInput
     savedEvents?: SavedEventCreateNestedManyWithoutUserInput
+    preferences?: UserPreferencesCreateNestedOneWithoutUserInput
+    savedTrainingPlans?: UserSavedPlanCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutOrganizedInput = {
@@ -27053,9 +27052,9 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     registrations?: RegistrationUncheckedCreateNestedManyWithoutUserInput
-    savedTrainingPlans?: UserSavedPlanUncheckedCreateNestedManyWithoutUserInput
-    preferences?: UserPreferencesUncheckedCreateNestedOneWithoutUserInput
     savedEvents?: SavedEventUncheckedCreateNestedManyWithoutUserInput
+    preferences?: UserPreferencesUncheckedCreateNestedOneWithoutUserInput
+    savedTrainingPlans?: UserSavedPlanUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutOrganizedInput = {
@@ -27077,10 +27076,10 @@ export namespace Prisma {
     discountAmount?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
-    discountCode?: DiscountCodeCreateNestedOneWithoutRegistrationsInput
-    user?: UserCreateNestedOneWithoutRegistrationsInput
-    registrationOption?: RegistrationTypeOptionCreateNestedOneWithoutRegistrationsInput
     payment?: PaymentCreateNestedOneWithoutRegistrationInput
+    discountCode?: DiscountCodeCreateNestedOneWithoutRegistrationsInput
+    registrationOption?: RegistrationTypeOptionCreateNestedOneWithoutRegistrationsInput
+    user?: UserCreateNestedOneWithoutRegistrationsInput
   }
 
   export type RegistrationUncheckedCreateWithoutEventInput = {
@@ -27145,6 +27144,34 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type SavedEventCreateWithoutEventInput = {
+    id?: string
+    reminderDays?: number | null
+    reminded?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    user: UserCreateNestedOneWithoutSavedEventsInput
+  }
+
+  export type SavedEventUncheckedCreateWithoutEventInput = {
+    id?: string
+    userId: string
+    reminderDays?: number | null
+    reminded?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type SavedEventCreateOrConnectWithoutEventInput = {
+    where: SavedEventWhereUniqueInput
+    create: XOR<SavedEventCreateWithoutEventInput, SavedEventUncheckedCreateWithoutEventInput>
+  }
+
+  export type SavedEventCreateManyEventInputEnvelope = {
+    data: SavedEventCreateManyEventInput | SavedEventCreateManyEventInput[]
+    skipDuplicates?: boolean
+  }
+
   export type DiscountCodeCreateWithoutApplicableEventsInput = {
     id?: string
     code: string
@@ -27190,34 +27217,6 @@ export namespace Prisma {
   export type DiscountCodeCreateOrConnectWithoutApplicableEventsInput = {
     where: DiscountCodeWhereUniqueInput
     create: XOR<DiscountCodeCreateWithoutApplicableEventsInput, DiscountCodeUncheckedCreateWithoutApplicableEventsInput>
-  }
-
-  export type SavedEventCreateWithoutEventInput = {
-    id?: string
-    reminderDays?: number | null
-    reminded?: boolean
-    createdAt?: Date | string
-    updatedAt?: Date | string
-    user: UserCreateNestedOneWithoutSavedEventsInput
-  }
-
-  export type SavedEventUncheckedCreateWithoutEventInput = {
-    id?: string
-    userId: string
-    reminderDays?: number | null
-    reminded?: boolean
-    createdAt?: Date | string
-    updatedAt?: Date | string
-  }
-
-  export type SavedEventCreateOrConnectWithoutEventInput = {
-    where: SavedEventWhereUniqueInput
-    create: XOR<SavedEventCreateWithoutEventInput, SavedEventUncheckedCreateWithoutEventInput>
-  }
-
-  export type SavedEventCreateManyEventInputEnvelope = {
-    data: SavedEventCreateManyEventInput | SavedEventCreateManyEventInput[]
-    skipDuplicates?: boolean
   }
 
   export type UserUpsertWithoutOrganizedInput = {
@@ -27268,9 +27267,9 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     registrations?: RegistrationUpdateManyWithoutUserNestedInput
-    savedTrainingPlans?: UserSavedPlanUpdateManyWithoutUserNestedInput
-    preferences?: UserPreferencesUpdateOneWithoutUserNestedInput
     savedEvents?: SavedEventUpdateManyWithoutUserNestedInput
+    preferences?: UserPreferencesUpdateOneWithoutUserNestedInput
+    savedTrainingPlans?: UserSavedPlanUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutOrganizedInput = {
@@ -27310,9 +27309,9 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     registrations?: RegistrationUncheckedUpdateManyWithoutUserNestedInput
-    savedTrainingPlans?: UserSavedPlanUncheckedUpdateManyWithoutUserNestedInput
-    preferences?: UserPreferencesUncheckedUpdateOneWithoutUserNestedInput
     savedEvents?: SavedEventUncheckedUpdateManyWithoutUserNestedInput
+    preferences?: UserPreferencesUncheckedUpdateOneWithoutUserNestedInput
+    savedTrainingPlans?: UserSavedPlanUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type RegistrationUpsertWithWhereUniqueWithoutEventInput = {
@@ -27361,6 +27360,22 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"RegistrationTypeOption"> | Date | string
   }
 
+  export type SavedEventUpsertWithWhereUniqueWithoutEventInput = {
+    where: SavedEventWhereUniqueInput
+    update: XOR<SavedEventUpdateWithoutEventInput, SavedEventUncheckedUpdateWithoutEventInput>
+    create: XOR<SavedEventCreateWithoutEventInput, SavedEventUncheckedCreateWithoutEventInput>
+  }
+
+  export type SavedEventUpdateWithWhereUniqueWithoutEventInput = {
+    where: SavedEventWhereUniqueInput
+    data: XOR<SavedEventUpdateWithoutEventInput, SavedEventUncheckedUpdateWithoutEventInput>
+  }
+
+  export type SavedEventUpdateManyWithWhereWithoutEventInput = {
+    where: SavedEventScalarWhereInput
+    data: XOR<SavedEventUpdateManyMutationInput, SavedEventUncheckedUpdateManyWithoutEventInput>
+  }
+
   export type DiscountCodeUpsertWithWhereUniqueWithoutApplicableEventsInput = {
     where: DiscountCodeWhereUniqueInput
     update: XOR<DiscountCodeUpdateWithoutApplicableEventsInput, DiscountCodeUncheckedUpdateWithoutApplicableEventsInput>
@@ -27400,97 +27415,6 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"DiscountCode"> | Date | string
   }
 
-  export type SavedEventUpsertWithWhereUniqueWithoutEventInput = {
-    where: SavedEventWhereUniqueInput
-    update: XOR<SavedEventUpdateWithoutEventInput, SavedEventUncheckedUpdateWithoutEventInput>
-    create: XOR<SavedEventCreateWithoutEventInput, SavedEventUncheckedCreateWithoutEventInput>
-  }
-
-  export type SavedEventUpdateWithWhereUniqueWithoutEventInput = {
-    where: SavedEventWhereUniqueInput
-    data: XOR<SavedEventUpdateWithoutEventInput, SavedEventUncheckedUpdateWithoutEventInput>
-  }
-
-  export type SavedEventUpdateManyWithWhereWithoutEventInput = {
-    where: SavedEventScalarWhereInput
-    data: XOR<SavedEventUpdateManyMutationInput, SavedEventUncheckedUpdateManyWithoutEventInput>
-  }
-
-  export type EventCreateWithoutRegistrationTypesInput = {
-    id?: string
-    slug: string
-    title: string
-    description: string
-    sport: $Enums.Sport
-    startDate: Date | string
-    endDate?: Date | string | null
-    registrationDeadline?: Date | string | null
-    location: string
-    city?: string | null
-    state?: string | null
-    venue?: string | null
-    mapUrl?: string | null
-    coverImage?: string | null
-    images?: EventCreateimagesInput | string[]
-    currency?: string
-    capacity?: number | null
-    featured?: boolean
-    status?: $Enums.EventStatus
-    tags?: EventCreatetagsInput | string[]
-    rating?: number | null
-    reviewCount?: number
-    registrationMode?: $Enums.RegistrationType
-    externalRegistrationUrl?: string | null
-    deletedAt?: Date | string | null
-    updatedById?: string | null
-    createdAt?: Date | string
-    updatedAt?: Date | string
-    organizer?: UserCreateNestedOneWithoutOrganizedInput
-    registrations?: RegistrationCreateNestedManyWithoutEventInput
-    discountCodes?: DiscountCodeCreateNestedManyWithoutApplicableEventsInput
-    savedBy?: SavedEventCreateNestedManyWithoutEventInput
-  }
-
-  export type EventUncheckedCreateWithoutRegistrationTypesInput = {
-    id?: string
-    slug: string
-    title: string
-    description: string
-    sport: $Enums.Sport
-    startDate: Date | string
-    endDate?: Date | string | null
-    registrationDeadline?: Date | string | null
-    location: string
-    city?: string | null
-    state?: string | null
-    venue?: string | null
-    mapUrl?: string | null
-    coverImage?: string | null
-    images?: EventCreateimagesInput | string[]
-    currency?: string
-    capacity?: number | null
-    featured?: boolean
-    status?: $Enums.EventStatus
-    tags?: EventCreatetagsInput | string[]
-    rating?: number | null
-    reviewCount?: number
-    registrationMode?: $Enums.RegistrationType
-    externalRegistrationUrl?: string | null
-    organizerId?: string | null
-    deletedAt?: Date | string | null
-    updatedById?: string | null
-    createdAt?: Date | string
-    updatedAt?: Date | string
-    registrations?: RegistrationUncheckedCreateNestedManyWithoutEventInput
-    discountCodes?: DiscountCodeUncheckedCreateNestedManyWithoutApplicableEventsInput
-    savedBy?: SavedEventUncheckedCreateNestedManyWithoutEventInput
-  }
-
-  export type EventCreateOrConnectWithoutRegistrationTypesInput = {
-    where: EventWhereUniqueInput
-    create: XOR<EventCreateWithoutRegistrationTypesInput, EventUncheckedCreateWithoutRegistrationTypesInput>
-  }
-
   export type RegistrationCreateWithoutRegistrationOptionInput = {
     id?: string
     name: string
@@ -27505,10 +27429,10 @@ export namespace Prisma {
     discountAmount?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
-    discountCode?: DiscountCodeCreateNestedOneWithoutRegistrationsInput
-    user?: UserCreateNestedOneWithoutRegistrationsInput
-    event: EventCreateNestedOneWithoutRegistrationsInput
     payment?: PaymentCreateNestedOneWithoutRegistrationInput
+    discountCode?: DiscountCodeCreateNestedOneWithoutRegistrationsInput
+    event: EventCreateNestedOneWithoutRegistrationsInput
+    user?: UserCreateNestedOneWithoutRegistrationsInput
   }
 
   export type RegistrationUncheckedCreateWithoutRegistrationOptionInput = {
@@ -27539,6 +27463,97 @@ export namespace Prisma {
   export type RegistrationCreateManyRegistrationOptionInputEnvelope = {
     data: RegistrationCreateManyRegistrationOptionInput | RegistrationCreateManyRegistrationOptionInput[]
     skipDuplicates?: boolean
+  }
+
+  export type EventCreateWithoutRegistrationTypesInput = {
+    id?: string
+    slug: string
+    title: string
+    description: string
+    sport: $Enums.Sport
+    startDate: Date | string
+    endDate?: Date | string | null
+    registrationDeadline?: Date | string | null
+    location: string
+    city?: string | null
+    state?: string | null
+    venue?: string | null
+    mapUrl?: string | null
+    coverImage?: string | null
+    images?: EventCreateimagesInput | string[]
+    currency?: string
+    capacity?: number | null
+    featured?: boolean
+    status?: $Enums.EventStatus
+    tags?: EventCreatetagsInput | string[]
+    rating?: number | null
+    reviewCount?: number
+    deletedAt?: Date | string | null
+    updatedById?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    externalRegistrationUrl?: string | null
+    registrationMode?: $Enums.RegistrationType
+    organizer?: UserCreateNestedOneWithoutOrganizedInput
+    registrations?: RegistrationCreateNestedManyWithoutEventInput
+    savedBy?: SavedEventCreateNestedManyWithoutEventInput
+    discountCodes?: DiscountCodeCreateNestedManyWithoutApplicableEventsInput
+  }
+
+  export type EventUncheckedCreateWithoutRegistrationTypesInput = {
+    id?: string
+    slug: string
+    title: string
+    description: string
+    sport: $Enums.Sport
+    startDate: Date | string
+    endDate?: Date | string | null
+    registrationDeadline?: Date | string | null
+    location: string
+    city?: string | null
+    state?: string | null
+    venue?: string | null
+    mapUrl?: string | null
+    coverImage?: string | null
+    images?: EventCreateimagesInput | string[]
+    currency?: string
+    capacity?: number | null
+    featured?: boolean
+    status?: $Enums.EventStatus
+    tags?: EventCreatetagsInput | string[]
+    rating?: number | null
+    reviewCount?: number
+    organizerId?: string | null
+    deletedAt?: Date | string | null
+    updatedById?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    externalRegistrationUrl?: string | null
+    registrationMode?: $Enums.RegistrationType
+    registrations?: RegistrationUncheckedCreateNestedManyWithoutEventInput
+    savedBy?: SavedEventUncheckedCreateNestedManyWithoutEventInput
+    discountCodes?: DiscountCodeUncheckedCreateNestedManyWithoutApplicableEventsInput
+  }
+
+  export type EventCreateOrConnectWithoutRegistrationTypesInput = {
+    where: EventWhereUniqueInput
+    create: XOR<EventCreateWithoutRegistrationTypesInput, EventUncheckedCreateWithoutRegistrationTypesInput>
+  }
+
+  export type RegistrationUpsertWithWhereUniqueWithoutRegistrationOptionInput = {
+    where: RegistrationWhereUniqueInput
+    update: XOR<RegistrationUpdateWithoutRegistrationOptionInput, RegistrationUncheckedUpdateWithoutRegistrationOptionInput>
+    create: XOR<RegistrationCreateWithoutRegistrationOptionInput, RegistrationUncheckedCreateWithoutRegistrationOptionInput>
+  }
+
+  export type RegistrationUpdateWithWhereUniqueWithoutRegistrationOptionInput = {
+    where: RegistrationWhereUniqueInput
+    data: XOR<RegistrationUpdateWithoutRegistrationOptionInput, RegistrationUncheckedUpdateWithoutRegistrationOptionInput>
+  }
+
+  export type RegistrationUpdateManyWithWhereWithoutRegistrationOptionInput = {
+    where: RegistrationScalarWhereInput
+    data: XOR<RegistrationUpdateManyMutationInput, RegistrationUncheckedUpdateManyWithoutRegistrationOptionInput>
   }
 
   export type EventUpsertWithoutRegistrationTypesInput = {
@@ -27575,16 +27590,16 @@ export namespace Prisma {
     tags?: EventUpdatetagsInput | string[]
     rating?: NullableFloatFieldUpdateOperationsInput | number | null
     reviewCount?: IntFieldUpdateOperationsInput | number
-    registrationMode?: EnumRegistrationTypeFieldUpdateOperationsInput | $Enums.RegistrationType
-    externalRegistrationUrl?: NullableStringFieldUpdateOperationsInput | string | null
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updatedById?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    externalRegistrationUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    registrationMode?: EnumRegistrationTypeFieldUpdateOperationsInput | $Enums.RegistrationType
     organizer?: UserUpdateOneWithoutOrganizedNestedInput
     registrations?: RegistrationUpdateManyWithoutEventNestedInput
-    discountCodes?: DiscountCodeUpdateManyWithoutApplicableEventsNestedInput
     savedBy?: SavedEventUpdateManyWithoutEventNestedInput
+    discountCodes?: DiscountCodeUpdateManyWithoutApplicableEventsNestedInput
   }
 
   export type EventUncheckedUpdateWithoutRegistrationTypesInput = {
@@ -27610,32 +27625,49 @@ export namespace Prisma {
     tags?: EventUpdatetagsInput | string[]
     rating?: NullableFloatFieldUpdateOperationsInput | number | null
     reviewCount?: IntFieldUpdateOperationsInput | number
-    registrationMode?: EnumRegistrationTypeFieldUpdateOperationsInput | $Enums.RegistrationType
-    externalRegistrationUrl?: NullableStringFieldUpdateOperationsInput | string | null
     organizerId?: NullableStringFieldUpdateOperationsInput | string | null
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updatedById?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    externalRegistrationUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    registrationMode?: EnumRegistrationTypeFieldUpdateOperationsInput | $Enums.RegistrationType
     registrations?: RegistrationUncheckedUpdateManyWithoutEventNestedInput
-    discountCodes?: DiscountCodeUncheckedUpdateManyWithoutApplicableEventsNestedInput
     savedBy?: SavedEventUncheckedUpdateManyWithoutEventNestedInput
+    discountCodes?: DiscountCodeUncheckedUpdateManyWithoutApplicableEventsNestedInput
   }
 
-  export type RegistrationUpsertWithWhereUniqueWithoutRegistrationOptionInput = {
-    where: RegistrationWhereUniqueInput
-    update: XOR<RegistrationUpdateWithoutRegistrationOptionInput, RegistrationUncheckedUpdateWithoutRegistrationOptionInput>
-    create: XOR<RegistrationCreateWithoutRegistrationOptionInput, RegistrationUncheckedCreateWithoutRegistrationOptionInput>
+  export type PaymentCreateWithoutRegistrationInput = {
+    id?: string
+    amount: number
+    currency?: string
+    status?: $Enums.PaymentStatus
+    razorpayOrderId?: string | null
+    razorpayPaymentId?: string | null
+    razorpaySignature?: string | null
+    paymentMethod?: string | null
+    failureReason?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
   }
 
-  export type RegistrationUpdateWithWhereUniqueWithoutRegistrationOptionInput = {
-    where: RegistrationWhereUniqueInput
-    data: XOR<RegistrationUpdateWithoutRegistrationOptionInput, RegistrationUncheckedUpdateWithoutRegistrationOptionInput>
+  export type PaymentUncheckedCreateWithoutRegistrationInput = {
+    id?: string
+    amount: number
+    currency?: string
+    status?: $Enums.PaymentStatus
+    razorpayOrderId?: string | null
+    razorpayPaymentId?: string | null
+    razorpaySignature?: string | null
+    paymentMethod?: string | null
+    failureReason?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
   }
 
-  export type RegistrationUpdateManyWithWhereWithoutRegistrationOptionInput = {
-    where: RegistrationScalarWhereInput
-    data: XOR<RegistrationUpdateManyMutationInput, RegistrationUncheckedUpdateManyWithoutRegistrationOptionInput>
+  export type PaymentCreateOrConnectWithoutRegistrationInput = {
+    where: PaymentWhereUniqueInput
+    create: XOR<PaymentCreateWithoutRegistrationInput, PaymentUncheckedCreateWithoutRegistrationInput>
   }
 
   export type DiscountCodeCreateWithoutRegistrationsInput = {
@@ -27685,6 +27717,108 @@ export namespace Prisma {
     create: XOR<DiscountCodeCreateWithoutRegistrationsInput, DiscountCodeUncheckedCreateWithoutRegistrationsInput>
   }
 
+  export type EventCreateWithoutRegistrationsInput = {
+    id?: string
+    slug: string
+    title: string
+    description: string
+    sport: $Enums.Sport
+    startDate: Date | string
+    endDate?: Date | string | null
+    registrationDeadline?: Date | string | null
+    location: string
+    city?: string | null
+    state?: string | null
+    venue?: string | null
+    mapUrl?: string | null
+    coverImage?: string | null
+    images?: EventCreateimagesInput | string[]
+    currency?: string
+    capacity?: number | null
+    featured?: boolean
+    status?: $Enums.EventStatus
+    tags?: EventCreatetagsInput | string[]
+    rating?: number | null
+    reviewCount?: number
+    deletedAt?: Date | string | null
+    updatedById?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    externalRegistrationUrl?: string | null
+    registrationMode?: $Enums.RegistrationType
+    organizer?: UserCreateNestedOneWithoutOrganizedInput
+    registrationTypes?: RegistrationTypeOptionCreateNestedManyWithoutEventInput
+    savedBy?: SavedEventCreateNestedManyWithoutEventInput
+    discountCodes?: DiscountCodeCreateNestedManyWithoutApplicableEventsInput
+  }
+
+  export type EventUncheckedCreateWithoutRegistrationsInput = {
+    id?: string
+    slug: string
+    title: string
+    description: string
+    sport: $Enums.Sport
+    startDate: Date | string
+    endDate?: Date | string | null
+    registrationDeadline?: Date | string | null
+    location: string
+    city?: string | null
+    state?: string | null
+    venue?: string | null
+    mapUrl?: string | null
+    coverImage?: string | null
+    images?: EventCreateimagesInput | string[]
+    currency?: string
+    capacity?: number | null
+    featured?: boolean
+    status?: $Enums.EventStatus
+    tags?: EventCreatetagsInput | string[]
+    rating?: number | null
+    reviewCount?: number
+    organizerId?: string | null
+    deletedAt?: Date | string | null
+    updatedById?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    externalRegistrationUrl?: string | null
+    registrationMode?: $Enums.RegistrationType
+    registrationTypes?: RegistrationTypeOptionUncheckedCreateNestedManyWithoutEventInput
+    savedBy?: SavedEventUncheckedCreateNestedManyWithoutEventInput
+    discountCodes?: DiscountCodeUncheckedCreateNestedManyWithoutApplicableEventsInput
+  }
+
+  export type EventCreateOrConnectWithoutRegistrationsInput = {
+    where: EventWhereUniqueInput
+    create: XOR<EventCreateWithoutRegistrationsInput, EventUncheckedCreateWithoutRegistrationsInput>
+  }
+
+  export type RegistrationTypeOptionCreateWithoutRegistrationsInput = {
+    id?: string
+    name: string
+    distanceKm?: number | null
+    price: number
+    capacity?: number | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    event: EventCreateNestedOneWithoutRegistrationTypesInput
+  }
+
+  export type RegistrationTypeOptionUncheckedCreateWithoutRegistrationsInput = {
+    id?: string
+    eventId: string
+    name: string
+    distanceKm?: number | null
+    price: number
+    capacity?: number | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type RegistrationTypeOptionCreateOrConnectWithoutRegistrationsInput = {
+    where: RegistrationTypeOptionWhereUniqueInput
+    create: XOR<RegistrationTypeOptionCreateWithoutRegistrationsInput, RegistrationTypeOptionUncheckedCreateWithoutRegistrationsInput>
+  }
+
   export type UserCreateWithoutRegistrationsInput = {
     id?: string
     email: string
@@ -27722,9 +27856,9 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     organized?: EventCreateNestedManyWithoutOrganizerInput
-    savedTrainingPlans?: UserSavedPlanCreateNestedManyWithoutUserInput
-    preferences?: UserPreferencesCreateNestedOneWithoutUserInput
     savedEvents?: SavedEventCreateNestedManyWithoutUserInput
+    preferences?: UserPreferencesCreateNestedOneWithoutUserInput
+    savedTrainingPlans?: UserSavedPlanCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutRegistrationsInput = {
@@ -27764,9 +27898,9 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     organized?: EventUncheckedCreateNestedManyWithoutOrganizerInput
-    savedTrainingPlans?: UserSavedPlanUncheckedCreateNestedManyWithoutUserInput
-    preferences?: UserPreferencesUncheckedCreateNestedOneWithoutUserInput
     savedEvents?: SavedEventUncheckedCreateNestedManyWithoutUserInput
+    preferences?: UserPreferencesUncheckedCreateNestedOneWithoutUserInput
+    savedTrainingPlans?: UserSavedPlanUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutRegistrationsInput = {
@@ -27774,139 +27908,43 @@ export namespace Prisma {
     create: XOR<UserCreateWithoutRegistrationsInput, UserUncheckedCreateWithoutRegistrationsInput>
   }
 
-  export type EventCreateWithoutRegistrationsInput = {
-    id?: string
-    slug: string
-    title: string
-    description: string
-    sport: $Enums.Sport
-    startDate: Date | string
-    endDate?: Date | string | null
-    registrationDeadline?: Date | string | null
-    location: string
-    city?: string | null
-    state?: string | null
-    venue?: string | null
-    mapUrl?: string | null
-    coverImage?: string | null
-    images?: EventCreateimagesInput | string[]
-    currency?: string
-    capacity?: number | null
-    featured?: boolean
-    status?: $Enums.EventStatus
-    tags?: EventCreatetagsInput | string[]
-    rating?: number | null
-    reviewCount?: number
-    registrationMode?: $Enums.RegistrationType
-    externalRegistrationUrl?: string | null
-    deletedAt?: Date | string | null
-    updatedById?: string | null
-    createdAt?: Date | string
-    updatedAt?: Date | string
-    organizer?: UserCreateNestedOneWithoutOrganizedInput
-    registrationTypes?: RegistrationTypeOptionCreateNestedManyWithoutEventInput
-    discountCodes?: DiscountCodeCreateNestedManyWithoutApplicableEventsInput
-    savedBy?: SavedEventCreateNestedManyWithoutEventInput
-  }
-
-  export type EventUncheckedCreateWithoutRegistrationsInput = {
-    id?: string
-    slug: string
-    title: string
-    description: string
-    sport: $Enums.Sport
-    startDate: Date | string
-    endDate?: Date | string | null
-    registrationDeadline?: Date | string | null
-    location: string
-    city?: string | null
-    state?: string | null
-    venue?: string | null
-    mapUrl?: string | null
-    coverImage?: string | null
-    images?: EventCreateimagesInput | string[]
-    currency?: string
-    capacity?: number | null
-    featured?: boolean
-    status?: $Enums.EventStatus
-    tags?: EventCreatetagsInput | string[]
-    rating?: number | null
-    reviewCount?: number
-    registrationMode?: $Enums.RegistrationType
-    externalRegistrationUrl?: string | null
-    organizerId?: string | null
-    deletedAt?: Date | string | null
-    updatedById?: string | null
-    createdAt?: Date | string
-    updatedAt?: Date | string
-    registrationTypes?: RegistrationTypeOptionUncheckedCreateNestedManyWithoutEventInput
-    discountCodes?: DiscountCodeUncheckedCreateNestedManyWithoutApplicableEventsInput
-    savedBy?: SavedEventUncheckedCreateNestedManyWithoutEventInput
-  }
-
-  export type EventCreateOrConnectWithoutRegistrationsInput = {
-    where: EventWhereUniqueInput
-    create: XOR<EventCreateWithoutRegistrationsInput, EventUncheckedCreateWithoutRegistrationsInput>
-  }
-
-  export type RegistrationTypeOptionCreateWithoutRegistrationsInput = {
-    id?: string
-    name: string
-    distanceKm?: number | null
-    price: number
-    capacity?: number | null
-    createdAt?: Date | string
-    updatedAt?: Date | string
-    event: EventCreateNestedOneWithoutRegistrationTypesInput
-  }
-
-  export type RegistrationTypeOptionUncheckedCreateWithoutRegistrationsInput = {
-    id?: string
-    eventId: string
-    name: string
-    distanceKm?: number | null
-    price: number
-    capacity?: number | null
-    createdAt?: Date | string
-    updatedAt?: Date | string
-  }
-
-  export type RegistrationTypeOptionCreateOrConnectWithoutRegistrationsInput = {
-    where: RegistrationTypeOptionWhereUniqueInput
-    create: XOR<RegistrationTypeOptionCreateWithoutRegistrationsInput, RegistrationTypeOptionUncheckedCreateWithoutRegistrationsInput>
-  }
-
-  export type PaymentCreateWithoutRegistrationInput = {
-    id?: string
-    amount: number
-    currency?: string
-    status?: $Enums.PaymentStatus
-    razorpayOrderId?: string | null
-    razorpayPaymentId?: string | null
-    razorpaySignature?: string | null
-    paymentMethod?: string | null
-    failureReason?: string | null
-    createdAt?: Date | string
-    updatedAt?: Date | string
-  }
-
-  export type PaymentUncheckedCreateWithoutRegistrationInput = {
-    id?: string
-    amount: number
-    currency?: string
-    status?: $Enums.PaymentStatus
-    razorpayOrderId?: string | null
-    razorpayPaymentId?: string | null
-    razorpaySignature?: string | null
-    paymentMethod?: string | null
-    failureReason?: string | null
-    createdAt?: Date | string
-    updatedAt?: Date | string
-  }
-
-  export type PaymentCreateOrConnectWithoutRegistrationInput = {
-    where: PaymentWhereUniqueInput
+  export type PaymentUpsertWithoutRegistrationInput = {
+    update: XOR<PaymentUpdateWithoutRegistrationInput, PaymentUncheckedUpdateWithoutRegistrationInput>
     create: XOR<PaymentCreateWithoutRegistrationInput, PaymentUncheckedCreateWithoutRegistrationInput>
+    where?: PaymentWhereInput
+  }
+
+  export type PaymentUpdateToOneWithWhereWithoutRegistrationInput = {
+    where?: PaymentWhereInput
+    data: XOR<PaymentUpdateWithoutRegistrationInput, PaymentUncheckedUpdateWithoutRegistrationInput>
+  }
+
+  export type PaymentUpdateWithoutRegistrationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    amount?: IntFieldUpdateOperationsInput | number
+    currency?: StringFieldUpdateOperationsInput | string
+    status?: EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
+    razorpayOrderId?: NullableStringFieldUpdateOperationsInput | string | null
+    razorpayPaymentId?: NullableStringFieldUpdateOperationsInput | string | null
+    razorpaySignature?: NullableStringFieldUpdateOperationsInput | string | null
+    paymentMethod?: NullableStringFieldUpdateOperationsInput | string | null
+    failureReason?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PaymentUncheckedUpdateWithoutRegistrationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    amount?: IntFieldUpdateOperationsInput | number
+    currency?: StringFieldUpdateOperationsInput | string
+    status?: EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
+    razorpayOrderId?: NullableStringFieldUpdateOperationsInput | string | null
+    razorpayPaymentId?: NullableStringFieldUpdateOperationsInput | string | null
+    razorpaySignature?: NullableStringFieldUpdateOperationsInput | string | null
+    paymentMethod?: NullableStringFieldUpdateOperationsInput | string | null
+    failureReason?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type DiscountCodeUpsertWithoutRegistrationsInput = {
@@ -27962,6 +28000,120 @@ export namespace Prisma {
     applicableEvents?: EventUncheckedUpdateManyWithoutDiscountCodesNestedInput
   }
 
+  export type EventUpsertWithoutRegistrationsInput = {
+    update: XOR<EventUpdateWithoutRegistrationsInput, EventUncheckedUpdateWithoutRegistrationsInput>
+    create: XOR<EventCreateWithoutRegistrationsInput, EventUncheckedCreateWithoutRegistrationsInput>
+    where?: EventWhereInput
+  }
+
+  export type EventUpdateToOneWithWhereWithoutRegistrationsInput = {
+    where?: EventWhereInput
+    data: XOR<EventUpdateWithoutRegistrationsInput, EventUncheckedUpdateWithoutRegistrationsInput>
+  }
+
+  export type EventUpdateWithoutRegistrationsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    sport?: EnumSportFieldUpdateOperationsInput | $Enums.Sport
+    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    registrationDeadline?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    location?: StringFieldUpdateOperationsInput | string
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    state?: NullableStringFieldUpdateOperationsInput | string | null
+    venue?: NullableStringFieldUpdateOperationsInput | string | null
+    mapUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    coverImage?: NullableStringFieldUpdateOperationsInput | string | null
+    images?: EventUpdateimagesInput | string[]
+    currency?: StringFieldUpdateOperationsInput | string
+    capacity?: NullableIntFieldUpdateOperationsInput | number | null
+    featured?: BoolFieldUpdateOperationsInput | boolean
+    status?: EnumEventStatusFieldUpdateOperationsInput | $Enums.EventStatus
+    tags?: EventUpdatetagsInput | string[]
+    rating?: NullableFloatFieldUpdateOperationsInput | number | null
+    reviewCount?: IntFieldUpdateOperationsInput | number
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updatedById?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    externalRegistrationUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    registrationMode?: EnumRegistrationTypeFieldUpdateOperationsInput | $Enums.RegistrationType
+    organizer?: UserUpdateOneWithoutOrganizedNestedInput
+    registrationTypes?: RegistrationTypeOptionUpdateManyWithoutEventNestedInput
+    savedBy?: SavedEventUpdateManyWithoutEventNestedInput
+    discountCodes?: DiscountCodeUpdateManyWithoutApplicableEventsNestedInput
+  }
+
+  export type EventUncheckedUpdateWithoutRegistrationsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    sport?: EnumSportFieldUpdateOperationsInput | $Enums.Sport
+    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    registrationDeadline?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    location?: StringFieldUpdateOperationsInput | string
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    state?: NullableStringFieldUpdateOperationsInput | string | null
+    venue?: NullableStringFieldUpdateOperationsInput | string | null
+    mapUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    coverImage?: NullableStringFieldUpdateOperationsInput | string | null
+    images?: EventUpdateimagesInput | string[]
+    currency?: StringFieldUpdateOperationsInput | string
+    capacity?: NullableIntFieldUpdateOperationsInput | number | null
+    featured?: BoolFieldUpdateOperationsInput | boolean
+    status?: EnumEventStatusFieldUpdateOperationsInput | $Enums.EventStatus
+    tags?: EventUpdatetagsInput | string[]
+    rating?: NullableFloatFieldUpdateOperationsInput | number | null
+    reviewCount?: IntFieldUpdateOperationsInput | number
+    organizerId?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updatedById?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    externalRegistrationUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    registrationMode?: EnumRegistrationTypeFieldUpdateOperationsInput | $Enums.RegistrationType
+    registrationTypes?: RegistrationTypeOptionUncheckedUpdateManyWithoutEventNestedInput
+    savedBy?: SavedEventUncheckedUpdateManyWithoutEventNestedInput
+    discountCodes?: DiscountCodeUncheckedUpdateManyWithoutApplicableEventsNestedInput
+  }
+
+  export type RegistrationTypeOptionUpsertWithoutRegistrationsInput = {
+    update: XOR<RegistrationTypeOptionUpdateWithoutRegistrationsInput, RegistrationTypeOptionUncheckedUpdateWithoutRegistrationsInput>
+    create: XOR<RegistrationTypeOptionCreateWithoutRegistrationsInput, RegistrationTypeOptionUncheckedCreateWithoutRegistrationsInput>
+    where?: RegistrationTypeOptionWhereInput
+  }
+
+  export type RegistrationTypeOptionUpdateToOneWithWhereWithoutRegistrationsInput = {
+    where?: RegistrationTypeOptionWhereInput
+    data: XOR<RegistrationTypeOptionUpdateWithoutRegistrationsInput, RegistrationTypeOptionUncheckedUpdateWithoutRegistrationsInput>
+  }
+
+  export type RegistrationTypeOptionUpdateWithoutRegistrationsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    distanceKm?: NullableFloatFieldUpdateOperationsInput | number | null
+    price?: IntFieldUpdateOperationsInput | number
+    capacity?: NullableIntFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    event?: EventUpdateOneRequiredWithoutRegistrationTypesNestedInput
+  }
+
+  export type RegistrationTypeOptionUncheckedUpdateWithoutRegistrationsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    eventId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    distanceKm?: NullableFloatFieldUpdateOperationsInput | number | null
+    price?: IntFieldUpdateOperationsInput | number
+    capacity?: NullableIntFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type UserUpsertWithoutRegistrationsInput = {
     update: XOR<UserUpdateWithoutRegistrationsInput, UserUncheckedUpdateWithoutRegistrationsInput>
     create: XOR<UserCreateWithoutRegistrationsInput, UserUncheckedCreateWithoutRegistrationsInput>
@@ -28010,9 +28162,9 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     organized?: EventUpdateManyWithoutOrganizerNestedInput
-    savedTrainingPlans?: UserSavedPlanUpdateManyWithoutUserNestedInput
-    preferences?: UserPreferencesUpdateOneWithoutUserNestedInput
     savedEvents?: SavedEventUpdateManyWithoutUserNestedInput
+    preferences?: UserPreferencesUpdateOneWithoutUserNestedInput
+    savedTrainingPlans?: UserSavedPlanUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutRegistrationsInput = {
@@ -28052,162 +28204,9 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     organized?: EventUncheckedUpdateManyWithoutOrganizerNestedInput
-    savedTrainingPlans?: UserSavedPlanUncheckedUpdateManyWithoutUserNestedInput
-    preferences?: UserPreferencesUncheckedUpdateOneWithoutUserNestedInput
     savedEvents?: SavedEventUncheckedUpdateManyWithoutUserNestedInput
-  }
-
-  export type EventUpsertWithoutRegistrationsInput = {
-    update: XOR<EventUpdateWithoutRegistrationsInput, EventUncheckedUpdateWithoutRegistrationsInput>
-    create: XOR<EventCreateWithoutRegistrationsInput, EventUncheckedCreateWithoutRegistrationsInput>
-    where?: EventWhereInput
-  }
-
-  export type EventUpdateToOneWithWhereWithoutRegistrationsInput = {
-    where?: EventWhereInput
-    data: XOR<EventUpdateWithoutRegistrationsInput, EventUncheckedUpdateWithoutRegistrationsInput>
-  }
-
-  export type EventUpdateWithoutRegistrationsInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    slug?: StringFieldUpdateOperationsInput | string
-    title?: StringFieldUpdateOperationsInput | string
-    description?: StringFieldUpdateOperationsInput | string
-    sport?: EnumSportFieldUpdateOperationsInput | $Enums.Sport
-    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
-    endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    registrationDeadline?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    location?: StringFieldUpdateOperationsInput | string
-    city?: NullableStringFieldUpdateOperationsInput | string | null
-    state?: NullableStringFieldUpdateOperationsInput | string | null
-    venue?: NullableStringFieldUpdateOperationsInput | string | null
-    mapUrl?: NullableStringFieldUpdateOperationsInput | string | null
-    coverImage?: NullableStringFieldUpdateOperationsInput | string | null
-    images?: EventUpdateimagesInput | string[]
-    currency?: StringFieldUpdateOperationsInput | string
-    capacity?: NullableIntFieldUpdateOperationsInput | number | null
-    featured?: BoolFieldUpdateOperationsInput | boolean
-    status?: EnumEventStatusFieldUpdateOperationsInput | $Enums.EventStatus
-    tags?: EventUpdatetagsInput | string[]
-    rating?: NullableFloatFieldUpdateOperationsInput | number | null
-    reviewCount?: IntFieldUpdateOperationsInput | number
-    registrationMode?: EnumRegistrationTypeFieldUpdateOperationsInput | $Enums.RegistrationType
-    externalRegistrationUrl?: NullableStringFieldUpdateOperationsInput | string | null
-    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    updatedById?: NullableStringFieldUpdateOperationsInput | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    organizer?: UserUpdateOneWithoutOrganizedNestedInput
-    registrationTypes?: RegistrationTypeOptionUpdateManyWithoutEventNestedInput
-    discountCodes?: DiscountCodeUpdateManyWithoutApplicableEventsNestedInput
-    savedBy?: SavedEventUpdateManyWithoutEventNestedInput
-  }
-
-  export type EventUncheckedUpdateWithoutRegistrationsInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    slug?: StringFieldUpdateOperationsInput | string
-    title?: StringFieldUpdateOperationsInput | string
-    description?: StringFieldUpdateOperationsInput | string
-    sport?: EnumSportFieldUpdateOperationsInput | $Enums.Sport
-    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
-    endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    registrationDeadline?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    location?: StringFieldUpdateOperationsInput | string
-    city?: NullableStringFieldUpdateOperationsInput | string | null
-    state?: NullableStringFieldUpdateOperationsInput | string | null
-    venue?: NullableStringFieldUpdateOperationsInput | string | null
-    mapUrl?: NullableStringFieldUpdateOperationsInput | string | null
-    coverImage?: NullableStringFieldUpdateOperationsInput | string | null
-    images?: EventUpdateimagesInput | string[]
-    currency?: StringFieldUpdateOperationsInput | string
-    capacity?: NullableIntFieldUpdateOperationsInput | number | null
-    featured?: BoolFieldUpdateOperationsInput | boolean
-    status?: EnumEventStatusFieldUpdateOperationsInput | $Enums.EventStatus
-    tags?: EventUpdatetagsInput | string[]
-    rating?: NullableFloatFieldUpdateOperationsInput | number | null
-    reviewCount?: IntFieldUpdateOperationsInput | number
-    registrationMode?: EnumRegistrationTypeFieldUpdateOperationsInput | $Enums.RegistrationType
-    externalRegistrationUrl?: NullableStringFieldUpdateOperationsInput | string | null
-    organizerId?: NullableStringFieldUpdateOperationsInput | string | null
-    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    updatedById?: NullableStringFieldUpdateOperationsInput | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    registrationTypes?: RegistrationTypeOptionUncheckedUpdateManyWithoutEventNestedInput
-    discountCodes?: DiscountCodeUncheckedUpdateManyWithoutApplicableEventsNestedInput
-    savedBy?: SavedEventUncheckedUpdateManyWithoutEventNestedInput
-  }
-
-  export type RegistrationTypeOptionUpsertWithoutRegistrationsInput = {
-    update: XOR<RegistrationTypeOptionUpdateWithoutRegistrationsInput, RegistrationTypeOptionUncheckedUpdateWithoutRegistrationsInput>
-    create: XOR<RegistrationTypeOptionCreateWithoutRegistrationsInput, RegistrationTypeOptionUncheckedCreateWithoutRegistrationsInput>
-    where?: RegistrationTypeOptionWhereInput
-  }
-
-  export type RegistrationTypeOptionUpdateToOneWithWhereWithoutRegistrationsInput = {
-    where?: RegistrationTypeOptionWhereInput
-    data: XOR<RegistrationTypeOptionUpdateWithoutRegistrationsInput, RegistrationTypeOptionUncheckedUpdateWithoutRegistrationsInput>
-  }
-
-  export type RegistrationTypeOptionUpdateWithoutRegistrationsInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    name?: StringFieldUpdateOperationsInput | string
-    distanceKm?: NullableFloatFieldUpdateOperationsInput | number | null
-    price?: IntFieldUpdateOperationsInput | number
-    capacity?: NullableIntFieldUpdateOperationsInput | number | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    event?: EventUpdateOneRequiredWithoutRegistrationTypesNestedInput
-  }
-
-  export type RegistrationTypeOptionUncheckedUpdateWithoutRegistrationsInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    eventId?: StringFieldUpdateOperationsInput | string
-    name?: StringFieldUpdateOperationsInput | string
-    distanceKm?: NullableFloatFieldUpdateOperationsInput | number | null
-    price?: IntFieldUpdateOperationsInput | number
-    capacity?: NullableIntFieldUpdateOperationsInput | number | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-  }
-
-  export type PaymentUpsertWithoutRegistrationInput = {
-    update: XOR<PaymentUpdateWithoutRegistrationInput, PaymentUncheckedUpdateWithoutRegistrationInput>
-    create: XOR<PaymentCreateWithoutRegistrationInput, PaymentUncheckedCreateWithoutRegistrationInput>
-    where?: PaymentWhereInput
-  }
-
-  export type PaymentUpdateToOneWithWhereWithoutRegistrationInput = {
-    where?: PaymentWhereInput
-    data: XOR<PaymentUpdateWithoutRegistrationInput, PaymentUncheckedUpdateWithoutRegistrationInput>
-  }
-
-  export type PaymentUpdateWithoutRegistrationInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    amount?: IntFieldUpdateOperationsInput | number
-    currency?: StringFieldUpdateOperationsInput | string
-    status?: EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
-    razorpayOrderId?: NullableStringFieldUpdateOperationsInput | string | null
-    razorpayPaymentId?: NullableStringFieldUpdateOperationsInput | string | null
-    razorpaySignature?: NullableStringFieldUpdateOperationsInput | string | null
-    paymentMethod?: NullableStringFieldUpdateOperationsInput | string | null
-    failureReason?: NullableStringFieldUpdateOperationsInput | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-  }
-
-  export type PaymentUncheckedUpdateWithoutRegistrationInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    amount?: IntFieldUpdateOperationsInput | number
-    currency?: StringFieldUpdateOperationsInput | string
-    status?: EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
-    razorpayOrderId?: NullableStringFieldUpdateOperationsInput | string | null
-    razorpayPaymentId?: NullableStringFieldUpdateOperationsInput | string | null
-    razorpaySignature?: NullableStringFieldUpdateOperationsInput | string | null
-    paymentMethod?: NullableStringFieldUpdateOperationsInput | string | null
-    failureReason?: NullableStringFieldUpdateOperationsInput | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    preferences?: UserPreferencesUncheckedUpdateOneWithoutUserNestedInput
+    savedTrainingPlans?: UserSavedPlanUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type RegistrationCreateWithoutPaymentInput = {
@@ -28225,9 +28224,9 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     discountCode?: DiscountCodeCreateNestedOneWithoutRegistrationsInput
-    user?: UserCreateNestedOneWithoutRegistrationsInput
     event: EventCreateNestedOneWithoutRegistrationsInput
     registrationOption?: RegistrationTypeOptionCreateNestedOneWithoutRegistrationsInput
+    user?: UserCreateNestedOneWithoutRegistrationsInput
   }
 
   export type RegistrationUncheckedCreateWithoutPaymentInput = {
@@ -28281,9 +28280,9 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     discountCode?: DiscountCodeUpdateOneWithoutRegistrationsNestedInput
-    user?: UserUpdateOneWithoutRegistrationsNestedInput
     event?: EventUpdateOneRequiredWithoutRegistrationsNestedInput
     registrationOption?: RegistrationTypeOptionUpdateOneWithoutRegistrationsNestedInput
+    user?: UserUpdateOneWithoutRegistrationsNestedInput
   }
 
   export type RegistrationUncheckedUpdateWithoutPaymentInput = {
@@ -28306,81 +28305,6 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
-  export type EventCreateWithoutDiscountCodesInput = {
-    id?: string
-    slug: string
-    title: string
-    description: string
-    sport: $Enums.Sport
-    startDate: Date | string
-    endDate?: Date | string | null
-    registrationDeadline?: Date | string | null
-    location: string
-    city?: string | null
-    state?: string | null
-    venue?: string | null
-    mapUrl?: string | null
-    coverImage?: string | null
-    images?: EventCreateimagesInput | string[]
-    currency?: string
-    capacity?: number | null
-    featured?: boolean
-    status?: $Enums.EventStatus
-    tags?: EventCreatetagsInput | string[]
-    rating?: number | null
-    reviewCount?: number
-    registrationMode?: $Enums.RegistrationType
-    externalRegistrationUrl?: string | null
-    deletedAt?: Date | string | null
-    updatedById?: string | null
-    createdAt?: Date | string
-    updatedAt?: Date | string
-    organizer?: UserCreateNestedOneWithoutOrganizedInput
-    registrations?: RegistrationCreateNestedManyWithoutEventInput
-    registrationTypes?: RegistrationTypeOptionCreateNestedManyWithoutEventInput
-    savedBy?: SavedEventCreateNestedManyWithoutEventInput
-  }
-
-  export type EventUncheckedCreateWithoutDiscountCodesInput = {
-    id?: string
-    slug: string
-    title: string
-    description: string
-    sport: $Enums.Sport
-    startDate: Date | string
-    endDate?: Date | string | null
-    registrationDeadline?: Date | string | null
-    location: string
-    city?: string | null
-    state?: string | null
-    venue?: string | null
-    mapUrl?: string | null
-    coverImage?: string | null
-    images?: EventCreateimagesInput | string[]
-    currency?: string
-    capacity?: number | null
-    featured?: boolean
-    status?: $Enums.EventStatus
-    tags?: EventCreatetagsInput | string[]
-    rating?: number | null
-    reviewCount?: number
-    registrationMode?: $Enums.RegistrationType
-    externalRegistrationUrl?: string | null
-    organizerId?: string | null
-    deletedAt?: Date | string | null
-    updatedById?: string | null
-    createdAt?: Date | string
-    updatedAt?: Date | string
-    registrations?: RegistrationUncheckedCreateNestedManyWithoutEventInput
-    registrationTypes?: RegistrationTypeOptionUncheckedCreateNestedManyWithoutEventInput
-    savedBy?: SavedEventUncheckedCreateNestedManyWithoutEventInput
-  }
-
-  export type EventCreateOrConnectWithoutDiscountCodesInput = {
-    where: EventWhereUniqueInput
-    create: XOR<EventCreateWithoutDiscountCodesInput, EventUncheckedCreateWithoutDiscountCodesInput>
-  }
-
   export type RegistrationCreateWithoutDiscountCodeInput = {
     id?: string
     name: string
@@ -28395,10 +28319,10 @@ export namespace Prisma {
     discountAmount?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
-    user?: UserCreateNestedOneWithoutRegistrationsInput
+    payment?: PaymentCreateNestedOneWithoutRegistrationInput
     event: EventCreateNestedOneWithoutRegistrationsInput
     registrationOption?: RegistrationTypeOptionCreateNestedOneWithoutRegistrationsInput
-    payment?: PaymentCreateNestedOneWithoutRegistrationInput
+    user?: UserCreateNestedOneWithoutRegistrationsInput
   }
 
   export type RegistrationUncheckedCreateWithoutDiscountCodeInput = {
@@ -28431,20 +28355,79 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
-  export type EventUpsertWithWhereUniqueWithoutDiscountCodesInput = {
+  export type EventCreateWithoutDiscountCodesInput = {
+    id?: string
+    slug: string
+    title: string
+    description: string
+    sport: $Enums.Sport
+    startDate: Date | string
+    endDate?: Date | string | null
+    registrationDeadline?: Date | string | null
+    location: string
+    city?: string | null
+    state?: string | null
+    venue?: string | null
+    mapUrl?: string | null
+    coverImage?: string | null
+    images?: EventCreateimagesInput | string[]
+    currency?: string
+    capacity?: number | null
+    featured?: boolean
+    status?: $Enums.EventStatus
+    tags?: EventCreatetagsInput | string[]
+    rating?: number | null
+    reviewCount?: number
+    deletedAt?: Date | string | null
+    updatedById?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    externalRegistrationUrl?: string | null
+    registrationMode?: $Enums.RegistrationType
+    organizer?: UserCreateNestedOneWithoutOrganizedInput
+    registrations?: RegistrationCreateNestedManyWithoutEventInput
+    registrationTypes?: RegistrationTypeOptionCreateNestedManyWithoutEventInput
+    savedBy?: SavedEventCreateNestedManyWithoutEventInput
+  }
+
+  export type EventUncheckedCreateWithoutDiscountCodesInput = {
+    id?: string
+    slug: string
+    title: string
+    description: string
+    sport: $Enums.Sport
+    startDate: Date | string
+    endDate?: Date | string | null
+    registrationDeadline?: Date | string | null
+    location: string
+    city?: string | null
+    state?: string | null
+    venue?: string | null
+    mapUrl?: string | null
+    coverImage?: string | null
+    images?: EventCreateimagesInput | string[]
+    currency?: string
+    capacity?: number | null
+    featured?: boolean
+    status?: $Enums.EventStatus
+    tags?: EventCreatetagsInput | string[]
+    rating?: number | null
+    reviewCount?: number
+    organizerId?: string | null
+    deletedAt?: Date | string | null
+    updatedById?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    externalRegistrationUrl?: string | null
+    registrationMode?: $Enums.RegistrationType
+    registrations?: RegistrationUncheckedCreateNestedManyWithoutEventInput
+    registrationTypes?: RegistrationTypeOptionUncheckedCreateNestedManyWithoutEventInput
+    savedBy?: SavedEventUncheckedCreateNestedManyWithoutEventInput
+  }
+
+  export type EventCreateOrConnectWithoutDiscountCodesInput = {
     where: EventWhereUniqueInput
-    update: XOR<EventUpdateWithoutDiscountCodesInput, EventUncheckedUpdateWithoutDiscountCodesInput>
     create: XOR<EventCreateWithoutDiscountCodesInput, EventUncheckedCreateWithoutDiscountCodesInput>
-  }
-
-  export type EventUpdateWithWhereUniqueWithoutDiscountCodesInput = {
-    where: EventWhereUniqueInput
-    data: XOR<EventUpdateWithoutDiscountCodesInput, EventUncheckedUpdateWithoutDiscountCodesInput>
-  }
-
-  export type EventUpdateManyWithWhereWithoutDiscountCodesInput = {
-    where: EventScalarWhereInput
-    data: XOR<EventUpdateManyMutationInput, EventUncheckedUpdateManyWithoutDiscountCodesInput>
   }
 
   export type RegistrationUpsertWithWhereUniqueWithoutDiscountCodeInput = {
@@ -28461,6 +28444,22 @@ export namespace Prisma {
   export type RegistrationUpdateManyWithWhereWithoutDiscountCodeInput = {
     where: RegistrationScalarWhereInput
     data: XOR<RegistrationUpdateManyMutationInput, RegistrationUncheckedUpdateManyWithoutDiscountCodeInput>
+  }
+
+  export type EventUpsertWithWhereUniqueWithoutDiscountCodesInput = {
+    where: EventWhereUniqueInput
+    update: XOR<EventUpdateWithoutDiscountCodesInput, EventUncheckedUpdateWithoutDiscountCodesInput>
+    create: XOR<EventCreateWithoutDiscountCodesInput, EventUncheckedCreateWithoutDiscountCodesInput>
+  }
+
+  export type EventUpdateWithWhereUniqueWithoutDiscountCodesInput = {
+    where: EventWhereUniqueInput
+    data: XOR<EventUpdateWithoutDiscountCodesInput, EventUncheckedUpdateWithoutDiscountCodesInput>
+  }
+
+  export type EventUpdateManyWithWhereWithoutDiscountCodesInput = {
+    where: EventScalarWhereInput
+    data: XOR<EventUpdateManyMutationInput, EventUncheckedUpdateManyWithoutDiscountCodesInput>
   }
 
   export type UserCreateWithoutPreferencesInput = {
@@ -28501,8 +28500,8 @@ export namespace Prisma {
     updatedAt?: Date | string
     organized?: EventCreateNestedManyWithoutOrganizerInput
     registrations?: RegistrationCreateNestedManyWithoutUserInput
-    savedTrainingPlans?: UserSavedPlanCreateNestedManyWithoutUserInput
     savedEvents?: SavedEventCreateNestedManyWithoutUserInput
+    savedTrainingPlans?: UserSavedPlanCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutPreferencesInput = {
@@ -28543,8 +28542,8 @@ export namespace Prisma {
     updatedAt?: Date | string
     organized?: EventUncheckedCreateNestedManyWithoutOrganizerInput
     registrations?: RegistrationUncheckedCreateNestedManyWithoutUserInput
-    savedTrainingPlans?: UserSavedPlanUncheckedCreateNestedManyWithoutUserInput
     savedEvents?: SavedEventUncheckedCreateNestedManyWithoutUserInput
+    savedTrainingPlans?: UserSavedPlanUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutPreferencesInput = {
@@ -28601,8 +28600,8 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     organized?: EventUpdateManyWithoutOrganizerNestedInput
     registrations?: RegistrationUpdateManyWithoutUserNestedInput
-    savedTrainingPlans?: UserSavedPlanUpdateManyWithoutUserNestedInput
     savedEvents?: SavedEventUpdateManyWithoutUserNestedInput
+    savedTrainingPlans?: UserSavedPlanUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutPreferencesInput = {
@@ -28643,8 +28642,83 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     organized?: EventUncheckedUpdateManyWithoutOrganizerNestedInput
     registrations?: RegistrationUncheckedUpdateManyWithoutUserNestedInput
-    savedTrainingPlans?: UserSavedPlanUncheckedUpdateManyWithoutUserNestedInput
     savedEvents?: SavedEventUncheckedUpdateManyWithoutUserNestedInput
+    savedTrainingPlans?: UserSavedPlanUncheckedUpdateManyWithoutUserNestedInput
+  }
+
+  export type EventCreateWithoutSavedByInput = {
+    id?: string
+    slug: string
+    title: string
+    description: string
+    sport: $Enums.Sport
+    startDate: Date | string
+    endDate?: Date | string | null
+    registrationDeadline?: Date | string | null
+    location: string
+    city?: string | null
+    state?: string | null
+    venue?: string | null
+    mapUrl?: string | null
+    coverImage?: string | null
+    images?: EventCreateimagesInput | string[]
+    currency?: string
+    capacity?: number | null
+    featured?: boolean
+    status?: $Enums.EventStatus
+    tags?: EventCreatetagsInput | string[]
+    rating?: number | null
+    reviewCount?: number
+    deletedAt?: Date | string | null
+    updatedById?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    externalRegistrationUrl?: string | null
+    registrationMode?: $Enums.RegistrationType
+    organizer?: UserCreateNestedOneWithoutOrganizedInput
+    registrations?: RegistrationCreateNestedManyWithoutEventInput
+    registrationTypes?: RegistrationTypeOptionCreateNestedManyWithoutEventInput
+    discountCodes?: DiscountCodeCreateNestedManyWithoutApplicableEventsInput
+  }
+
+  export type EventUncheckedCreateWithoutSavedByInput = {
+    id?: string
+    slug: string
+    title: string
+    description: string
+    sport: $Enums.Sport
+    startDate: Date | string
+    endDate?: Date | string | null
+    registrationDeadline?: Date | string | null
+    location: string
+    city?: string | null
+    state?: string | null
+    venue?: string | null
+    mapUrl?: string | null
+    coverImage?: string | null
+    images?: EventCreateimagesInput | string[]
+    currency?: string
+    capacity?: number | null
+    featured?: boolean
+    status?: $Enums.EventStatus
+    tags?: EventCreatetagsInput | string[]
+    rating?: number | null
+    reviewCount?: number
+    organizerId?: string | null
+    deletedAt?: Date | string | null
+    updatedById?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    externalRegistrationUrl?: string | null
+    registrationMode?: $Enums.RegistrationType
+    registrations?: RegistrationUncheckedCreateNestedManyWithoutEventInput
+    registrationTypes?: RegistrationTypeOptionUncheckedCreateNestedManyWithoutEventInput
+    discountCodes?: DiscountCodeUncheckedCreateNestedManyWithoutApplicableEventsInput
+  }
+
+  export type EventCreateOrConnectWithoutSavedByInput = {
+    where: EventWhereUniqueInput
+    create: XOR<EventCreateWithoutSavedByInput, EventUncheckedCreateWithoutSavedByInput>
   }
 
   export type UserCreateWithoutSavedEventsInput = {
@@ -28685,8 +28759,8 @@ export namespace Prisma {
     updatedAt?: Date | string
     organized?: EventCreateNestedManyWithoutOrganizerInput
     registrations?: RegistrationCreateNestedManyWithoutUserInput
-    savedTrainingPlans?: UserSavedPlanCreateNestedManyWithoutUserInput
     preferences?: UserPreferencesCreateNestedOneWithoutUserInput
+    savedTrainingPlans?: UserSavedPlanCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutSavedEventsInput = {
@@ -28727,8 +28801,8 @@ export namespace Prisma {
     updatedAt?: Date | string
     organized?: EventUncheckedCreateNestedManyWithoutOrganizerInput
     registrations?: RegistrationUncheckedCreateNestedManyWithoutUserInput
-    savedTrainingPlans?: UserSavedPlanUncheckedCreateNestedManyWithoutUserInput
     preferences?: UserPreferencesUncheckedCreateNestedOneWithoutUserInput
+    savedTrainingPlans?: UserSavedPlanUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutSavedEventsInput = {
@@ -28736,79 +28810,85 @@ export namespace Prisma {
     create: XOR<UserCreateWithoutSavedEventsInput, UserUncheckedCreateWithoutSavedEventsInput>
   }
 
-  export type EventCreateWithoutSavedByInput = {
-    id?: string
-    slug: string
-    title: string
-    description: string
-    sport: $Enums.Sport
-    startDate: Date | string
-    endDate?: Date | string | null
-    registrationDeadline?: Date | string | null
-    location: string
-    city?: string | null
-    state?: string | null
-    venue?: string | null
-    mapUrl?: string | null
-    coverImage?: string | null
-    images?: EventCreateimagesInput | string[]
-    currency?: string
-    capacity?: number | null
-    featured?: boolean
-    status?: $Enums.EventStatus
-    tags?: EventCreatetagsInput | string[]
-    rating?: number | null
-    reviewCount?: number
-    registrationMode?: $Enums.RegistrationType
-    externalRegistrationUrl?: string | null
-    deletedAt?: Date | string | null
-    updatedById?: string | null
-    createdAt?: Date | string
-    updatedAt?: Date | string
-    organizer?: UserCreateNestedOneWithoutOrganizedInput
-    registrations?: RegistrationCreateNestedManyWithoutEventInput
-    registrationTypes?: RegistrationTypeOptionCreateNestedManyWithoutEventInput
-    discountCodes?: DiscountCodeCreateNestedManyWithoutApplicableEventsInput
-  }
-
-  export type EventUncheckedCreateWithoutSavedByInput = {
-    id?: string
-    slug: string
-    title: string
-    description: string
-    sport: $Enums.Sport
-    startDate: Date | string
-    endDate?: Date | string | null
-    registrationDeadline?: Date | string | null
-    location: string
-    city?: string | null
-    state?: string | null
-    venue?: string | null
-    mapUrl?: string | null
-    coverImage?: string | null
-    images?: EventCreateimagesInput | string[]
-    currency?: string
-    capacity?: number | null
-    featured?: boolean
-    status?: $Enums.EventStatus
-    tags?: EventCreatetagsInput | string[]
-    rating?: number | null
-    reviewCount?: number
-    registrationMode?: $Enums.RegistrationType
-    externalRegistrationUrl?: string | null
-    organizerId?: string | null
-    deletedAt?: Date | string | null
-    updatedById?: string | null
-    createdAt?: Date | string
-    updatedAt?: Date | string
-    registrations?: RegistrationUncheckedCreateNestedManyWithoutEventInput
-    registrationTypes?: RegistrationTypeOptionUncheckedCreateNestedManyWithoutEventInput
-    discountCodes?: DiscountCodeUncheckedCreateNestedManyWithoutApplicableEventsInput
-  }
-
-  export type EventCreateOrConnectWithoutSavedByInput = {
-    where: EventWhereUniqueInput
+  export type EventUpsertWithoutSavedByInput = {
+    update: XOR<EventUpdateWithoutSavedByInput, EventUncheckedUpdateWithoutSavedByInput>
     create: XOR<EventCreateWithoutSavedByInput, EventUncheckedCreateWithoutSavedByInput>
+    where?: EventWhereInput
+  }
+
+  export type EventUpdateToOneWithWhereWithoutSavedByInput = {
+    where?: EventWhereInput
+    data: XOR<EventUpdateWithoutSavedByInput, EventUncheckedUpdateWithoutSavedByInput>
+  }
+
+  export type EventUpdateWithoutSavedByInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    sport?: EnumSportFieldUpdateOperationsInput | $Enums.Sport
+    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    registrationDeadline?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    location?: StringFieldUpdateOperationsInput | string
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    state?: NullableStringFieldUpdateOperationsInput | string | null
+    venue?: NullableStringFieldUpdateOperationsInput | string | null
+    mapUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    coverImage?: NullableStringFieldUpdateOperationsInput | string | null
+    images?: EventUpdateimagesInput | string[]
+    currency?: StringFieldUpdateOperationsInput | string
+    capacity?: NullableIntFieldUpdateOperationsInput | number | null
+    featured?: BoolFieldUpdateOperationsInput | boolean
+    status?: EnumEventStatusFieldUpdateOperationsInput | $Enums.EventStatus
+    tags?: EventUpdatetagsInput | string[]
+    rating?: NullableFloatFieldUpdateOperationsInput | number | null
+    reviewCount?: IntFieldUpdateOperationsInput | number
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updatedById?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    externalRegistrationUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    registrationMode?: EnumRegistrationTypeFieldUpdateOperationsInput | $Enums.RegistrationType
+    organizer?: UserUpdateOneWithoutOrganizedNestedInput
+    registrations?: RegistrationUpdateManyWithoutEventNestedInput
+    registrationTypes?: RegistrationTypeOptionUpdateManyWithoutEventNestedInput
+    discountCodes?: DiscountCodeUpdateManyWithoutApplicableEventsNestedInput
+  }
+
+  export type EventUncheckedUpdateWithoutSavedByInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    sport?: EnumSportFieldUpdateOperationsInput | $Enums.Sport
+    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    registrationDeadline?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    location?: StringFieldUpdateOperationsInput | string
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    state?: NullableStringFieldUpdateOperationsInput | string | null
+    venue?: NullableStringFieldUpdateOperationsInput | string | null
+    mapUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    coverImage?: NullableStringFieldUpdateOperationsInput | string | null
+    images?: EventUpdateimagesInput | string[]
+    currency?: StringFieldUpdateOperationsInput | string
+    capacity?: NullableIntFieldUpdateOperationsInput | number | null
+    featured?: BoolFieldUpdateOperationsInput | boolean
+    status?: EnumEventStatusFieldUpdateOperationsInput | $Enums.EventStatus
+    tags?: EventUpdatetagsInput | string[]
+    rating?: NullableFloatFieldUpdateOperationsInput | number | null
+    reviewCount?: IntFieldUpdateOperationsInput | number
+    organizerId?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updatedById?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    externalRegistrationUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    registrationMode?: EnumRegistrationTypeFieldUpdateOperationsInput | $Enums.RegistrationType
+    registrations?: RegistrationUncheckedUpdateManyWithoutEventNestedInput
+    registrationTypes?: RegistrationTypeOptionUncheckedUpdateManyWithoutEventNestedInput
+    discountCodes?: DiscountCodeUncheckedUpdateManyWithoutApplicableEventsNestedInput
   }
 
   export type UserUpsertWithoutSavedEventsInput = {
@@ -28860,8 +28940,8 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     organized?: EventUpdateManyWithoutOrganizerNestedInput
     registrations?: RegistrationUpdateManyWithoutUserNestedInput
-    savedTrainingPlans?: UserSavedPlanUpdateManyWithoutUserNestedInput
     preferences?: UserPreferencesUpdateOneWithoutUserNestedInput
+    savedTrainingPlans?: UserSavedPlanUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutSavedEventsInput = {
@@ -28902,89 +28982,8 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     organized?: EventUncheckedUpdateManyWithoutOrganizerNestedInput
     registrations?: RegistrationUncheckedUpdateManyWithoutUserNestedInput
-    savedTrainingPlans?: UserSavedPlanUncheckedUpdateManyWithoutUserNestedInput
     preferences?: UserPreferencesUncheckedUpdateOneWithoutUserNestedInput
-  }
-
-  export type EventUpsertWithoutSavedByInput = {
-    update: XOR<EventUpdateWithoutSavedByInput, EventUncheckedUpdateWithoutSavedByInput>
-    create: XOR<EventCreateWithoutSavedByInput, EventUncheckedCreateWithoutSavedByInput>
-    where?: EventWhereInput
-  }
-
-  export type EventUpdateToOneWithWhereWithoutSavedByInput = {
-    where?: EventWhereInput
-    data: XOR<EventUpdateWithoutSavedByInput, EventUncheckedUpdateWithoutSavedByInput>
-  }
-
-  export type EventUpdateWithoutSavedByInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    slug?: StringFieldUpdateOperationsInput | string
-    title?: StringFieldUpdateOperationsInput | string
-    description?: StringFieldUpdateOperationsInput | string
-    sport?: EnumSportFieldUpdateOperationsInput | $Enums.Sport
-    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
-    endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    registrationDeadline?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    location?: StringFieldUpdateOperationsInput | string
-    city?: NullableStringFieldUpdateOperationsInput | string | null
-    state?: NullableStringFieldUpdateOperationsInput | string | null
-    venue?: NullableStringFieldUpdateOperationsInput | string | null
-    mapUrl?: NullableStringFieldUpdateOperationsInput | string | null
-    coverImage?: NullableStringFieldUpdateOperationsInput | string | null
-    images?: EventUpdateimagesInput | string[]
-    currency?: StringFieldUpdateOperationsInput | string
-    capacity?: NullableIntFieldUpdateOperationsInput | number | null
-    featured?: BoolFieldUpdateOperationsInput | boolean
-    status?: EnumEventStatusFieldUpdateOperationsInput | $Enums.EventStatus
-    tags?: EventUpdatetagsInput | string[]
-    rating?: NullableFloatFieldUpdateOperationsInput | number | null
-    reviewCount?: IntFieldUpdateOperationsInput | number
-    registrationMode?: EnumRegistrationTypeFieldUpdateOperationsInput | $Enums.RegistrationType
-    externalRegistrationUrl?: NullableStringFieldUpdateOperationsInput | string | null
-    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    updatedById?: NullableStringFieldUpdateOperationsInput | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    organizer?: UserUpdateOneWithoutOrganizedNestedInput
-    registrations?: RegistrationUpdateManyWithoutEventNestedInput
-    registrationTypes?: RegistrationTypeOptionUpdateManyWithoutEventNestedInput
-    discountCodes?: DiscountCodeUpdateManyWithoutApplicableEventsNestedInput
-  }
-
-  export type EventUncheckedUpdateWithoutSavedByInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    slug?: StringFieldUpdateOperationsInput | string
-    title?: StringFieldUpdateOperationsInput | string
-    description?: StringFieldUpdateOperationsInput | string
-    sport?: EnumSportFieldUpdateOperationsInput | $Enums.Sport
-    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
-    endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    registrationDeadline?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    location?: StringFieldUpdateOperationsInput | string
-    city?: NullableStringFieldUpdateOperationsInput | string | null
-    state?: NullableStringFieldUpdateOperationsInput | string | null
-    venue?: NullableStringFieldUpdateOperationsInput | string | null
-    mapUrl?: NullableStringFieldUpdateOperationsInput | string | null
-    coverImage?: NullableStringFieldUpdateOperationsInput | string | null
-    images?: EventUpdateimagesInput | string[]
-    currency?: StringFieldUpdateOperationsInput | string
-    capacity?: NullableIntFieldUpdateOperationsInput | number | null
-    featured?: BoolFieldUpdateOperationsInput | boolean
-    status?: EnumEventStatusFieldUpdateOperationsInput | $Enums.EventStatus
-    tags?: EventUpdatetagsInput | string[]
-    rating?: NullableFloatFieldUpdateOperationsInput | number | null
-    reviewCount?: IntFieldUpdateOperationsInput | number
-    registrationMode?: EnumRegistrationTypeFieldUpdateOperationsInput | $Enums.RegistrationType
-    externalRegistrationUrl?: NullableStringFieldUpdateOperationsInput | string | null
-    organizerId?: NullableStringFieldUpdateOperationsInput | string | null
-    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    updatedById?: NullableStringFieldUpdateOperationsInput | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    registrations?: RegistrationUncheckedUpdateManyWithoutEventNestedInput
-    registrationTypes?: RegistrationTypeOptionUncheckedUpdateManyWithoutEventNestedInput
-    discountCodes?: DiscountCodeUncheckedUpdateManyWithoutApplicableEventsNestedInput
+    savedTrainingPlans?: UserSavedPlanUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type TrainingWeekCreateWithoutPlanInput = {
@@ -29439,95 +29438,6 @@ export namespace Prisma {
     notes?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
-  export type UserCreateWithoutSavedTrainingPlansInput = {
-    id?: string
-    email: string
-    name?: string | null
-    image?: string | null
-    role?: $Enums.Role
-    passwordHash?: string | null
-    emailVerified?: Date | string | null
-    verificationToken?: string | null
-    phone?: string | null
-    dateOfBirth?: Date | string | null
-    gender?: string | null
-    nationality?: string | null
-    addressLine1?: string | null
-    addressLine2?: string | null
-    city?: string | null
-    state?: string | null
-    country?: string | null
-    pincode?: string | null
-    emergencyContactName?: string | null
-    emergencyContactPhone?: string | null
-    emergencyContactRelation?: string | null
-    bloodGroup?: string | null
-    medicalConditions?: string | null
-    allergies?: string | null
-    medications?: string | null
-    idProofType?: string | null
-    idProofNumber?: string | null
-    idProofDocument?: string | null
-    tshirtSize?: string | null
-    runningCategory?: string | null
-    occupation?: string | null
-    organization?: string | null
-    isActive?: boolean
-    createdAt?: Date | string
-    updatedAt?: Date | string
-    organized?: EventCreateNestedManyWithoutOrganizerInput
-    registrations?: RegistrationCreateNestedManyWithoutUserInput
-    preferences?: UserPreferencesCreateNestedOneWithoutUserInput
-    savedEvents?: SavedEventCreateNestedManyWithoutUserInput
-  }
-
-  export type UserUncheckedCreateWithoutSavedTrainingPlansInput = {
-    id?: string
-    email: string
-    name?: string | null
-    image?: string | null
-    role?: $Enums.Role
-    passwordHash?: string | null
-    emailVerified?: Date | string | null
-    verificationToken?: string | null
-    phone?: string | null
-    dateOfBirth?: Date | string | null
-    gender?: string | null
-    nationality?: string | null
-    addressLine1?: string | null
-    addressLine2?: string | null
-    city?: string | null
-    state?: string | null
-    country?: string | null
-    pincode?: string | null
-    emergencyContactName?: string | null
-    emergencyContactPhone?: string | null
-    emergencyContactRelation?: string | null
-    bloodGroup?: string | null
-    medicalConditions?: string | null
-    allergies?: string | null
-    medications?: string | null
-    idProofType?: string | null
-    idProofNumber?: string | null
-    idProofDocument?: string | null
-    tshirtSize?: string | null
-    runningCategory?: string | null
-    occupation?: string | null
-    organization?: string | null
-    isActive?: boolean
-    createdAt?: Date | string
-    updatedAt?: Date | string
-    organized?: EventUncheckedCreateNestedManyWithoutOrganizerInput
-    registrations?: RegistrationUncheckedCreateNestedManyWithoutUserInput
-    preferences?: UserPreferencesUncheckedCreateNestedOneWithoutUserInput
-    savedEvents?: SavedEventUncheckedCreateNestedManyWithoutUserInput
-  }
-
-  export type UserCreateOrConnectWithoutSavedTrainingPlansInput = {
-    where: UserWhereUniqueInput
-    create: XOR<UserCreateWithoutSavedTrainingPlansInput, UserUncheckedCreateWithoutSavedTrainingPlansInput>
-  }
-
   export type TrainingPlanCreateWithoutSavedByInput = {
     id?: string
     title: string
@@ -29575,99 +29485,93 @@ export namespace Prisma {
     create: XOR<TrainingPlanCreateWithoutSavedByInput, TrainingPlanUncheckedCreateWithoutSavedByInput>
   }
 
-  export type UserUpsertWithoutSavedTrainingPlansInput = {
-    update: XOR<UserUpdateWithoutSavedTrainingPlansInput, UserUncheckedUpdateWithoutSavedTrainingPlansInput>
+  export type UserCreateWithoutSavedTrainingPlansInput = {
+    id?: string
+    email: string
+    name?: string | null
+    image?: string | null
+    role?: $Enums.Role
+    passwordHash?: string | null
+    emailVerified?: Date | string | null
+    verificationToken?: string | null
+    phone?: string | null
+    dateOfBirth?: Date | string | null
+    gender?: string | null
+    nationality?: string | null
+    addressLine1?: string | null
+    addressLine2?: string | null
+    city?: string | null
+    state?: string | null
+    country?: string | null
+    pincode?: string | null
+    emergencyContactName?: string | null
+    emergencyContactPhone?: string | null
+    emergencyContactRelation?: string | null
+    bloodGroup?: string | null
+    medicalConditions?: string | null
+    allergies?: string | null
+    medications?: string | null
+    idProofType?: string | null
+    idProofNumber?: string | null
+    idProofDocument?: string | null
+    tshirtSize?: string | null
+    runningCategory?: string | null
+    occupation?: string | null
+    organization?: string | null
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    organized?: EventCreateNestedManyWithoutOrganizerInput
+    registrations?: RegistrationCreateNestedManyWithoutUserInput
+    savedEvents?: SavedEventCreateNestedManyWithoutUserInput
+    preferences?: UserPreferencesCreateNestedOneWithoutUserInput
+  }
+
+  export type UserUncheckedCreateWithoutSavedTrainingPlansInput = {
+    id?: string
+    email: string
+    name?: string | null
+    image?: string | null
+    role?: $Enums.Role
+    passwordHash?: string | null
+    emailVerified?: Date | string | null
+    verificationToken?: string | null
+    phone?: string | null
+    dateOfBirth?: Date | string | null
+    gender?: string | null
+    nationality?: string | null
+    addressLine1?: string | null
+    addressLine2?: string | null
+    city?: string | null
+    state?: string | null
+    country?: string | null
+    pincode?: string | null
+    emergencyContactName?: string | null
+    emergencyContactPhone?: string | null
+    emergencyContactRelation?: string | null
+    bloodGroup?: string | null
+    medicalConditions?: string | null
+    allergies?: string | null
+    medications?: string | null
+    idProofType?: string | null
+    idProofNumber?: string | null
+    idProofDocument?: string | null
+    tshirtSize?: string | null
+    runningCategory?: string | null
+    occupation?: string | null
+    organization?: string | null
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    organized?: EventUncheckedCreateNestedManyWithoutOrganizerInput
+    registrations?: RegistrationUncheckedCreateNestedManyWithoutUserInput
+    savedEvents?: SavedEventUncheckedCreateNestedManyWithoutUserInput
+    preferences?: UserPreferencesUncheckedCreateNestedOneWithoutUserInput
+  }
+
+  export type UserCreateOrConnectWithoutSavedTrainingPlansInput = {
+    where: UserWhereUniqueInput
     create: XOR<UserCreateWithoutSavedTrainingPlansInput, UserUncheckedCreateWithoutSavedTrainingPlansInput>
-    where?: UserWhereInput
-  }
-
-  export type UserUpdateToOneWithWhereWithoutSavedTrainingPlansInput = {
-    where?: UserWhereInput
-    data: XOR<UserUpdateWithoutSavedTrainingPlansInput, UserUncheckedUpdateWithoutSavedTrainingPlansInput>
-  }
-
-  export type UserUpdateWithoutSavedTrainingPlansInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    email?: StringFieldUpdateOperationsInput | string
-    name?: NullableStringFieldUpdateOperationsInput | string | null
-    image?: NullableStringFieldUpdateOperationsInput | string | null
-    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
-    passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
-    emailVerified?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    verificationToken?: NullableStringFieldUpdateOperationsInput | string | null
-    phone?: NullableStringFieldUpdateOperationsInput | string | null
-    dateOfBirth?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    gender?: NullableStringFieldUpdateOperationsInput | string | null
-    nationality?: NullableStringFieldUpdateOperationsInput | string | null
-    addressLine1?: NullableStringFieldUpdateOperationsInput | string | null
-    addressLine2?: NullableStringFieldUpdateOperationsInput | string | null
-    city?: NullableStringFieldUpdateOperationsInput | string | null
-    state?: NullableStringFieldUpdateOperationsInput | string | null
-    country?: NullableStringFieldUpdateOperationsInput | string | null
-    pincode?: NullableStringFieldUpdateOperationsInput | string | null
-    emergencyContactName?: NullableStringFieldUpdateOperationsInput | string | null
-    emergencyContactPhone?: NullableStringFieldUpdateOperationsInput | string | null
-    emergencyContactRelation?: NullableStringFieldUpdateOperationsInput | string | null
-    bloodGroup?: NullableStringFieldUpdateOperationsInput | string | null
-    medicalConditions?: NullableStringFieldUpdateOperationsInput | string | null
-    allergies?: NullableStringFieldUpdateOperationsInput | string | null
-    medications?: NullableStringFieldUpdateOperationsInput | string | null
-    idProofType?: NullableStringFieldUpdateOperationsInput | string | null
-    idProofNumber?: NullableStringFieldUpdateOperationsInput | string | null
-    idProofDocument?: NullableStringFieldUpdateOperationsInput | string | null
-    tshirtSize?: NullableStringFieldUpdateOperationsInput | string | null
-    runningCategory?: NullableStringFieldUpdateOperationsInput | string | null
-    occupation?: NullableStringFieldUpdateOperationsInput | string | null
-    organization?: NullableStringFieldUpdateOperationsInput | string | null
-    isActive?: BoolFieldUpdateOperationsInput | boolean
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    organized?: EventUpdateManyWithoutOrganizerNestedInput
-    registrations?: RegistrationUpdateManyWithoutUserNestedInput
-    preferences?: UserPreferencesUpdateOneWithoutUserNestedInput
-    savedEvents?: SavedEventUpdateManyWithoutUserNestedInput
-  }
-
-  export type UserUncheckedUpdateWithoutSavedTrainingPlansInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    email?: StringFieldUpdateOperationsInput | string
-    name?: NullableStringFieldUpdateOperationsInput | string | null
-    image?: NullableStringFieldUpdateOperationsInput | string | null
-    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
-    passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
-    emailVerified?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    verificationToken?: NullableStringFieldUpdateOperationsInput | string | null
-    phone?: NullableStringFieldUpdateOperationsInput | string | null
-    dateOfBirth?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    gender?: NullableStringFieldUpdateOperationsInput | string | null
-    nationality?: NullableStringFieldUpdateOperationsInput | string | null
-    addressLine1?: NullableStringFieldUpdateOperationsInput | string | null
-    addressLine2?: NullableStringFieldUpdateOperationsInput | string | null
-    city?: NullableStringFieldUpdateOperationsInput | string | null
-    state?: NullableStringFieldUpdateOperationsInput | string | null
-    country?: NullableStringFieldUpdateOperationsInput | string | null
-    pincode?: NullableStringFieldUpdateOperationsInput | string | null
-    emergencyContactName?: NullableStringFieldUpdateOperationsInput | string | null
-    emergencyContactPhone?: NullableStringFieldUpdateOperationsInput | string | null
-    emergencyContactRelation?: NullableStringFieldUpdateOperationsInput | string | null
-    bloodGroup?: NullableStringFieldUpdateOperationsInput | string | null
-    medicalConditions?: NullableStringFieldUpdateOperationsInput | string | null
-    allergies?: NullableStringFieldUpdateOperationsInput | string | null
-    medications?: NullableStringFieldUpdateOperationsInput | string | null
-    idProofType?: NullableStringFieldUpdateOperationsInput | string | null
-    idProofNumber?: NullableStringFieldUpdateOperationsInput | string | null
-    idProofDocument?: NullableStringFieldUpdateOperationsInput | string | null
-    tshirtSize?: NullableStringFieldUpdateOperationsInput | string | null
-    runningCategory?: NullableStringFieldUpdateOperationsInput | string | null
-    occupation?: NullableStringFieldUpdateOperationsInput | string | null
-    organization?: NullableStringFieldUpdateOperationsInput | string | null
-    isActive?: BoolFieldUpdateOperationsInput | boolean
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    organized?: EventUncheckedUpdateManyWithoutOrganizerNestedInput
-    registrations?: RegistrationUncheckedUpdateManyWithoutUserNestedInput
-    preferences?: UserPreferencesUncheckedUpdateOneWithoutUserNestedInput
-    savedEvents?: SavedEventUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type TrainingPlanUpsertWithoutSavedByInput = {
@@ -29723,6 +29627,101 @@ export namespace Prisma {
     workouts?: TrainingWorkoutUncheckedUpdateManyWithoutPlanNestedInput
   }
 
+  export type UserUpsertWithoutSavedTrainingPlansInput = {
+    update: XOR<UserUpdateWithoutSavedTrainingPlansInput, UserUncheckedUpdateWithoutSavedTrainingPlansInput>
+    create: XOR<UserCreateWithoutSavedTrainingPlansInput, UserUncheckedCreateWithoutSavedTrainingPlansInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutSavedTrainingPlansInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutSavedTrainingPlansInput, UserUncheckedUpdateWithoutSavedTrainingPlansInput>
+  }
+
+  export type UserUpdateWithoutSavedTrainingPlansInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
+    emailVerified?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    verificationToken?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    dateOfBirth?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    gender?: NullableStringFieldUpdateOperationsInput | string | null
+    nationality?: NullableStringFieldUpdateOperationsInput | string | null
+    addressLine1?: NullableStringFieldUpdateOperationsInput | string | null
+    addressLine2?: NullableStringFieldUpdateOperationsInput | string | null
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    state?: NullableStringFieldUpdateOperationsInput | string | null
+    country?: NullableStringFieldUpdateOperationsInput | string | null
+    pincode?: NullableStringFieldUpdateOperationsInput | string | null
+    emergencyContactName?: NullableStringFieldUpdateOperationsInput | string | null
+    emergencyContactPhone?: NullableStringFieldUpdateOperationsInput | string | null
+    emergencyContactRelation?: NullableStringFieldUpdateOperationsInput | string | null
+    bloodGroup?: NullableStringFieldUpdateOperationsInput | string | null
+    medicalConditions?: NullableStringFieldUpdateOperationsInput | string | null
+    allergies?: NullableStringFieldUpdateOperationsInput | string | null
+    medications?: NullableStringFieldUpdateOperationsInput | string | null
+    idProofType?: NullableStringFieldUpdateOperationsInput | string | null
+    idProofNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    idProofDocument?: NullableStringFieldUpdateOperationsInput | string | null
+    tshirtSize?: NullableStringFieldUpdateOperationsInput | string | null
+    runningCategory?: NullableStringFieldUpdateOperationsInput | string | null
+    occupation?: NullableStringFieldUpdateOperationsInput | string | null
+    organization?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    organized?: EventUpdateManyWithoutOrganizerNestedInput
+    registrations?: RegistrationUpdateManyWithoutUserNestedInput
+    savedEvents?: SavedEventUpdateManyWithoutUserNestedInput
+    preferences?: UserPreferencesUpdateOneWithoutUserNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutSavedTrainingPlansInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
+    emailVerified?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    verificationToken?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    dateOfBirth?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    gender?: NullableStringFieldUpdateOperationsInput | string | null
+    nationality?: NullableStringFieldUpdateOperationsInput | string | null
+    addressLine1?: NullableStringFieldUpdateOperationsInput | string | null
+    addressLine2?: NullableStringFieldUpdateOperationsInput | string | null
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    state?: NullableStringFieldUpdateOperationsInput | string | null
+    country?: NullableStringFieldUpdateOperationsInput | string | null
+    pincode?: NullableStringFieldUpdateOperationsInput | string | null
+    emergencyContactName?: NullableStringFieldUpdateOperationsInput | string | null
+    emergencyContactPhone?: NullableStringFieldUpdateOperationsInput | string | null
+    emergencyContactRelation?: NullableStringFieldUpdateOperationsInput | string | null
+    bloodGroup?: NullableStringFieldUpdateOperationsInput | string | null
+    medicalConditions?: NullableStringFieldUpdateOperationsInput | string | null
+    allergies?: NullableStringFieldUpdateOperationsInput | string | null
+    medications?: NullableStringFieldUpdateOperationsInput | string | null
+    idProofType?: NullableStringFieldUpdateOperationsInput | string | null
+    idProofNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    idProofDocument?: NullableStringFieldUpdateOperationsInput | string | null
+    tshirtSize?: NullableStringFieldUpdateOperationsInput | string | null
+    runningCategory?: NullableStringFieldUpdateOperationsInput | string | null
+    occupation?: NullableStringFieldUpdateOperationsInput | string | null
+    organization?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    organized?: EventUncheckedUpdateManyWithoutOrganizerNestedInput
+    registrations?: RegistrationUncheckedUpdateManyWithoutUserNestedInput
+    savedEvents?: SavedEventUncheckedUpdateManyWithoutUserNestedInput
+    preferences?: UserPreferencesUncheckedUpdateOneWithoutUserNestedInput
+  }
+
   export type EventCreateManyOrganizerInput = {
     id?: string
     slug: string
@@ -29746,12 +29745,12 @@ export namespace Prisma {
     tags?: EventCreatetagsInput | string[]
     rating?: number | null
     reviewCount?: number
-    registrationMode?: $Enums.RegistrationType
-    externalRegistrationUrl?: string | null
     deletedAt?: Date | string | null
     updatedById?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    externalRegistrationUrl?: string | null
+    registrationMode?: $Enums.RegistrationType
   }
 
   export type RegistrationCreateManyUserInput = {
@@ -29773,12 +29772,6 @@ export namespace Prisma {
     updatedAt?: Date | string
   }
 
-  export type UserSavedPlanCreateManyUserInput = {
-    id?: string
-    planId: string
-    createdAt?: Date | string
-  }
-
   export type SavedEventCreateManyUserInput = {
     id?: string
     eventId: string
@@ -29786,6 +29779,12 @@ export namespace Prisma {
     reminded?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
+  }
+
+  export type UserSavedPlanCreateManyUserInput = {
+    id?: string
+    planId: string
+    createdAt?: Date | string
   }
 
   export type EventUpdateWithoutOrganizerInput = {
@@ -29811,16 +29810,16 @@ export namespace Prisma {
     tags?: EventUpdatetagsInput | string[]
     rating?: NullableFloatFieldUpdateOperationsInput | number | null
     reviewCount?: IntFieldUpdateOperationsInput | number
-    registrationMode?: EnumRegistrationTypeFieldUpdateOperationsInput | $Enums.RegistrationType
-    externalRegistrationUrl?: NullableStringFieldUpdateOperationsInput | string | null
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updatedById?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    externalRegistrationUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    registrationMode?: EnumRegistrationTypeFieldUpdateOperationsInput | $Enums.RegistrationType
     registrations?: RegistrationUpdateManyWithoutEventNestedInput
     registrationTypes?: RegistrationTypeOptionUpdateManyWithoutEventNestedInput
-    discountCodes?: DiscountCodeUpdateManyWithoutApplicableEventsNestedInput
     savedBy?: SavedEventUpdateManyWithoutEventNestedInput
+    discountCodes?: DiscountCodeUpdateManyWithoutApplicableEventsNestedInput
   }
 
   export type EventUncheckedUpdateWithoutOrganizerInput = {
@@ -29846,16 +29845,16 @@ export namespace Prisma {
     tags?: EventUpdatetagsInput | string[]
     rating?: NullableFloatFieldUpdateOperationsInput | number | null
     reviewCount?: IntFieldUpdateOperationsInput | number
-    registrationMode?: EnumRegistrationTypeFieldUpdateOperationsInput | $Enums.RegistrationType
-    externalRegistrationUrl?: NullableStringFieldUpdateOperationsInput | string | null
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updatedById?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    externalRegistrationUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    registrationMode?: EnumRegistrationTypeFieldUpdateOperationsInput | $Enums.RegistrationType
     registrations?: RegistrationUncheckedUpdateManyWithoutEventNestedInput
     registrationTypes?: RegistrationTypeOptionUncheckedUpdateManyWithoutEventNestedInput
-    discountCodes?: DiscountCodeUncheckedUpdateManyWithoutApplicableEventsNestedInput
     savedBy?: SavedEventUncheckedUpdateManyWithoutEventNestedInput
+    discountCodes?: DiscountCodeUncheckedUpdateManyWithoutApplicableEventsNestedInput
   }
 
   export type EventUncheckedUpdateManyWithoutOrganizerInput = {
@@ -29881,12 +29880,12 @@ export namespace Prisma {
     tags?: EventUpdatetagsInput | string[]
     rating?: NullableFloatFieldUpdateOperationsInput | number | null
     reviewCount?: IntFieldUpdateOperationsInput | number
-    registrationMode?: EnumRegistrationTypeFieldUpdateOperationsInput | $Enums.RegistrationType
-    externalRegistrationUrl?: NullableStringFieldUpdateOperationsInput | string | null
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updatedById?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    externalRegistrationUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    registrationMode?: EnumRegistrationTypeFieldUpdateOperationsInput | $Enums.RegistrationType
   }
 
   export type RegistrationUpdateWithoutUserInput = {
@@ -29903,10 +29902,10 @@ export namespace Prisma {
     discountAmount?: NullableFloatFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    payment?: PaymentUpdateOneWithoutRegistrationNestedInput
     discountCode?: DiscountCodeUpdateOneWithoutRegistrationsNestedInput
     event?: EventUpdateOneRequiredWithoutRegistrationsNestedInput
     registrationOption?: RegistrationTypeOptionUpdateOneWithoutRegistrationsNestedInput
-    payment?: PaymentUpdateOneWithoutRegistrationNestedInput
   }
 
   export type RegistrationUncheckedUpdateWithoutUserInput = {
@@ -29948,24 +29947,6 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
-  export type UserSavedPlanUpdateWithoutUserInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    plan?: TrainingPlanUpdateOneRequiredWithoutSavedByNestedInput
-  }
-
-  export type UserSavedPlanUncheckedUpdateWithoutUserInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    planId?: StringFieldUpdateOperationsInput | string
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-  }
-
-  export type UserSavedPlanUncheckedUpdateManyWithoutUserInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    planId?: StringFieldUpdateOperationsInput | string
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-  }
-
   export type SavedEventUpdateWithoutUserInput = {
     id?: StringFieldUpdateOperationsInput | string
     reminderDays?: NullableIntFieldUpdateOperationsInput | number | null
@@ -29991,6 +29972,24 @@ export namespace Prisma {
     reminded?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type UserSavedPlanUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    plan?: TrainingPlanUpdateOneRequiredWithoutSavedByNestedInput
+  }
+
+  export type UserSavedPlanUncheckedUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    planId?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type UserSavedPlanUncheckedUpdateManyWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    planId?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type RegistrationCreateManyEventInput = {
@@ -30045,10 +30044,10 @@ export namespace Prisma {
     discountAmount?: NullableFloatFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    discountCode?: DiscountCodeUpdateOneWithoutRegistrationsNestedInput
-    user?: UserUpdateOneWithoutRegistrationsNestedInput
-    registrationOption?: RegistrationTypeOptionUpdateOneWithoutRegistrationsNestedInput
     payment?: PaymentUpdateOneWithoutRegistrationNestedInput
+    discountCode?: DiscountCodeUpdateOneWithoutRegistrationsNestedInput
+    registrationOption?: RegistrationTypeOptionUpdateOneWithoutRegistrationsNestedInput
+    user?: UserUpdateOneWithoutRegistrationsNestedInput
   }
 
   export type RegistrationUncheckedUpdateWithoutEventInput = {
@@ -30122,6 +30121,33 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type SavedEventUpdateWithoutEventInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    reminderDays?: NullableIntFieldUpdateOperationsInput | number | null
+    reminded?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutSavedEventsNestedInput
+  }
+
+  export type SavedEventUncheckedUpdateWithoutEventInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    reminderDays?: NullableIntFieldUpdateOperationsInput | number | null
+    reminded?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SavedEventUncheckedUpdateManyWithoutEventInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    reminderDays?: NullableIntFieldUpdateOperationsInput | number | null
+    reminded?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type DiscountCodeUpdateWithoutApplicableEventsInput = {
     id?: StringFieldUpdateOperationsInput | string
     code?: StringFieldUpdateOperationsInput | string
@@ -30184,33 +30210,6 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
-  export type SavedEventUpdateWithoutEventInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    reminderDays?: NullableIntFieldUpdateOperationsInput | number | null
-    reminded?: BoolFieldUpdateOperationsInput | boolean
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    user?: UserUpdateOneRequiredWithoutSavedEventsNestedInput
-  }
-
-  export type SavedEventUncheckedUpdateWithoutEventInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    userId?: StringFieldUpdateOperationsInput | string
-    reminderDays?: NullableIntFieldUpdateOperationsInput | number | null
-    reminded?: BoolFieldUpdateOperationsInput | boolean
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-  }
-
-  export type SavedEventUncheckedUpdateManyWithoutEventInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    userId?: StringFieldUpdateOperationsInput | string
-    reminderDays?: NullableIntFieldUpdateOperationsInput | number | null
-    reminded?: BoolFieldUpdateOperationsInput | boolean
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-  }
-
   export type RegistrationCreateManyRegistrationOptionInput = {
     id?: string
     userId?: string | null
@@ -30244,10 +30243,10 @@ export namespace Prisma {
     discountAmount?: NullableFloatFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    discountCode?: DiscountCodeUpdateOneWithoutRegistrationsNestedInput
-    user?: UserUpdateOneWithoutRegistrationsNestedInput
-    event?: EventUpdateOneRequiredWithoutRegistrationsNestedInput
     payment?: PaymentUpdateOneWithoutRegistrationNestedInput
+    discountCode?: DiscountCodeUpdateOneWithoutRegistrationsNestedInput
+    event?: EventUpdateOneRequiredWithoutRegistrationsNestedInput
+    user?: UserUpdateOneWithoutRegistrationsNestedInput
   }
 
   export type RegistrationUncheckedUpdateWithoutRegistrationOptionInput = {
@@ -30308,108 +30307,6 @@ export namespace Prisma {
     updatedAt?: Date | string
   }
 
-  export type EventUpdateWithoutDiscountCodesInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    slug?: StringFieldUpdateOperationsInput | string
-    title?: StringFieldUpdateOperationsInput | string
-    description?: StringFieldUpdateOperationsInput | string
-    sport?: EnumSportFieldUpdateOperationsInput | $Enums.Sport
-    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
-    endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    registrationDeadline?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    location?: StringFieldUpdateOperationsInput | string
-    city?: NullableStringFieldUpdateOperationsInput | string | null
-    state?: NullableStringFieldUpdateOperationsInput | string | null
-    venue?: NullableStringFieldUpdateOperationsInput | string | null
-    mapUrl?: NullableStringFieldUpdateOperationsInput | string | null
-    coverImage?: NullableStringFieldUpdateOperationsInput | string | null
-    images?: EventUpdateimagesInput | string[]
-    currency?: StringFieldUpdateOperationsInput | string
-    capacity?: NullableIntFieldUpdateOperationsInput | number | null
-    featured?: BoolFieldUpdateOperationsInput | boolean
-    status?: EnumEventStatusFieldUpdateOperationsInput | $Enums.EventStatus
-    tags?: EventUpdatetagsInput | string[]
-    rating?: NullableFloatFieldUpdateOperationsInput | number | null
-    reviewCount?: IntFieldUpdateOperationsInput | number
-    registrationMode?: EnumRegistrationTypeFieldUpdateOperationsInput | $Enums.RegistrationType
-    externalRegistrationUrl?: NullableStringFieldUpdateOperationsInput | string | null
-    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    updatedById?: NullableStringFieldUpdateOperationsInput | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    organizer?: UserUpdateOneWithoutOrganizedNestedInput
-    registrations?: RegistrationUpdateManyWithoutEventNestedInput
-    registrationTypes?: RegistrationTypeOptionUpdateManyWithoutEventNestedInput
-    savedBy?: SavedEventUpdateManyWithoutEventNestedInput
-  }
-
-  export type EventUncheckedUpdateWithoutDiscountCodesInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    slug?: StringFieldUpdateOperationsInput | string
-    title?: StringFieldUpdateOperationsInput | string
-    description?: StringFieldUpdateOperationsInput | string
-    sport?: EnumSportFieldUpdateOperationsInput | $Enums.Sport
-    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
-    endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    registrationDeadline?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    location?: StringFieldUpdateOperationsInput | string
-    city?: NullableStringFieldUpdateOperationsInput | string | null
-    state?: NullableStringFieldUpdateOperationsInput | string | null
-    venue?: NullableStringFieldUpdateOperationsInput | string | null
-    mapUrl?: NullableStringFieldUpdateOperationsInput | string | null
-    coverImage?: NullableStringFieldUpdateOperationsInput | string | null
-    images?: EventUpdateimagesInput | string[]
-    currency?: StringFieldUpdateOperationsInput | string
-    capacity?: NullableIntFieldUpdateOperationsInput | number | null
-    featured?: BoolFieldUpdateOperationsInput | boolean
-    status?: EnumEventStatusFieldUpdateOperationsInput | $Enums.EventStatus
-    tags?: EventUpdatetagsInput | string[]
-    rating?: NullableFloatFieldUpdateOperationsInput | number | null
-    reviewCount?: IntFieldUpdateOperationsInput | number
-    registrationMode?: EnumRegistrationTypeFieldUpdateOperationsInput | $Enums.RegistrationType
-    externalRegistrationUrl?: NullableStringFieldUpdateOperationsInput | string | null
-    organizerId?: NullableStringFieldUpdateOperationsInput | string | null
-    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    updatedById?: NullableStringFieldUpdateOperationsInput | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    registrations?: RegistrationUncheckedUpdateManyWithoutEventNestedInput
-    registrationTypes?: RegistrationTypeOptionUncheckedUpdateManyWithoutEventNestedInput
-    savedBy?: SavedEventUncheckedUpdateManyWithoutEventNestedInput
-  }
-
-  export type EventUncheckedUpdateManyWithoutDiscountCodesInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    slug?: StringFieldUpdateOperationsInput | string
-    title?: StringFieldUpdateOperationsInput | string
-    description?: StringFieldUpdateOperationsInput | string
-    sport?: EnumSportFieldUpdateOperationsInput | $Enums.Sport
-    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
-    endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    registrationDeadline?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    location?: StringFieldUpdateOperationsInput | string
-    city?: NullableStringFieldUpdateOperationsInput | string | null
-    state?: NullableStringFieldUpdateOperationsInput | string | null
-    venue?: NullableStringFieldUpdateOperationsInput | string | null
-    mapUrl?: NullableStringFieldUpdateOperationsInput | string | null
-    coverImage?: NullableStringFieldUpdateOperationsInput | string | null
-    images?: EventUpdateimagesInput | string[]
-    currency?: StringFieldUpdateOperationsInput | string
-    capacity?: NullableIntFieldUpdateOperationsInput | number | null
-    featured?: BoolFieldUpdateOperationsInput | boolean
-    status?: EnumEventStatusFieldUpdateOperationsInput | $Enums.EventStatus
-    tags?: EventUpdatetagsInput | string[]
-    rating?: NullableFloatFieldUpdateOperationsInput | number | null
-    reviewCount?: IntFieldUpdateOperationsInput | number
-    registrationMode?: EnumRegistrationTypeFieldUpdateOperationsInput | $Enums.RegistrationType
-    externalRegistrationUrl?: NullableStringFieldUpdateOperationsInput | string | null
-    organizerId?: NullableStringFieldUpdateOperationsInput | string | null
-    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    updatedById?: NullableStringFieldUpdateOperationsInput | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-  }
-
   export type RegistrationUpdateWithoutDiscountCodeInput = {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
@@ -30424,10 +30321,10 @@ export namespace Prisma {
     discountAmount?: NullableFloatFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    user?: UserUpdateOneWithoutRegistrationsNestedInput
+    payment?: PaymentUpdateOneWithoutRegistrationNestedInput
     event?: EventUpdateOneRequiredWithoutRegistrationsNestedInput
     registrationOption?: RegistrationTypeOptionUpdateOneWithoutRegistrationsNestedInput
-    payment?: PaymentUpdateOneWithoutRegistrationNestedInput
+    user?: UserUpdateOneWithoutRegistrationsNestedInput
   }
 
   export type RegistrationUncheckedUpdateWithoutDiscountCodeInput = {
@@ -30467,6 +30364,108 @@ export namespace Prisma {
     discountAmount?: NullableFloatFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type EventUpdateWithoutDiscountCodesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    sport?: EnumSportFieldUpdateOperationsInput | $Enums.Sport
+    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    registrationDeadline?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    location?: StringFieldUpdateOperationsInput | string
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    state?: NullableStringFieldUpdateOperationsInput | string | null
+    venue?: NullableStringFieldUpdateOperationsInput | string | null
+    mapUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    coverImage?: NullableStringFieldUpdateOperationsInput | string | null
+    images?: EventUpdateimagesInput | string[]
+    currency?: StringFieldUpdateOperationsInput | string
+    capacity?: NullableIntFieldUpdateOperationsInput | number | null
+    featured?: BoolFieldUpdateOperationsInput | boolean
+    status?: EnumEventStatusFieldUpdateOperationsInput | $Enums.EventStatus
+    tags?: EventUpdatetagsInput | string[]
+    rating?: NullableFloatFieldUpdateOperationsInput | number | null
+    reviewCount?: IntFieldUpdateOperationsInput | number
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updatedById?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    externalRegistrationUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    registrationMode?: EnumRegistrationTypeFieldUpdateOperationsInput | $Enums.RegistrationType
+    organizer?: UserUpdateOneWithoutOrganizedNestedInput
+    registrations?: RegistrationUpdateManyWithoutEventNestedInput
+    registrationTypes?: RegistrationTypeOptionUpdateManyWithoutEventNestedInput
+    savedBy?: SavedEventUpdateManyWithoutEventNestedInput
+  }
+
+  export type EventUncheckedUpdateWithoutDiscountCodesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    sport?: EnumSportFieldUpdateOperationsInput | $Enums.Sport
+    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    registrationDeadline?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    location?: StringFieldUpdateOperationsInput | string
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    state?: NullableStringFieldUpdateOperationsInput | string | null
+    venue?: NullableStringFieldUpdateOperationsInput | string | null
+    mapUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    coverImage?: NullableStringFieldUpdateOperationsInput | string | null
+    images?: EventUpdateimagesInput | string[]
+    currency?: StringFieldUpdateOperationsInput | string
+    capacity?: NullableIntFieldUpdateOperationsInput | number | null
+    featured?: BoolFieldUpdateOperationsInput | boolean
+    status?: EnumEventStatusFieldUpdateOperationsInput | $Enums.EventStatus
+    tags?: EventUpdatetagsInput | string[]
+    rating?: NullableFloatFieldUpdateOperationsInput | number | null
+    reviewCount?: IntFieldUpdateOperationsInput | number
+    organizerId?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updatedById?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    externalRegistrationUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    registrationMode?: EnumRegistrationTypeFieldUpdateOperationsInput | $Enums.RegistrationType
+    registrations?: RegistrationUncheckedUpdateManyWithoutEventNestedInput
+    registrationTypes?: RegistrationTypeOptionUncheckedUpdateManyWithoutEventNestedInput
+    savedBy?: SavedEventUncheckedUpdateManyWithoutEventNestedInput
+  }
+
+  export type EventUncheckedUpdateManyWithoutDiscountCodesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    sport?: EnumSportFieldUpdateOperationsInput | $Enums.Sport
+    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    registrationDeadline?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    location?: StringFieldUpdateOperationsInput | string
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    state?: NullableStringFieldUpdateOperationsInput | string | null
+    venue?: NullableStringFieldUpdateOperationsInput | string | null
+    mapUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    coverImage?: NullableStringFieldUpdateOperationsInput | string | null
+    images?: EventUpdateimagesInput | string[]
+    currency?: StringFieldUpdateOperationsInput | string
+    capacity?: NullableIntFieldUpdateOperationsInput | number | null
+    featured?: BoolFieldUpdateOperationsInput | boolean
+    status?: EnumEventStatusFieldUpdateOperationsInput | $Enums.EventStatus
+    tags?: EventUpdatetagsInput | string[]
+    rating?: NullableFloatFieldUpdateOperationsInput | number | null
+    reviewCount?: IntFieldUpdateOperationsInput | number
+    organizerId?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updatedById?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    externalRegistrationUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    registrationMode?: EnumRegistrationTypeFieldUpdateOperationsInput | $Enums.RegistrationType
   }
 
   export type TrainingWeekCreateManyPlanInput = {

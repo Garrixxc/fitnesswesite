@@ -181,13 +181,13 @@ exports.Prisma.EventScalarFieldEnum = {
   tags: 'tags',
   rating: 'rating',
   reviewCount: 'reviewCount',
-  registrationMode: 'registrationMode',
-  externalRegistrationUrl: 'externalRegistrationUrl',
   organizerId: 'organizerId',
   deletedAt: 'deletedAt',
   updatedById: 'updatedById',
   createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
+  updatedAt: 'updatedAt',
+  externalRegistrationUrl: 'externalRegistrationUrl',
+  registrationMode: 'registrationMode'
 };
 
 exports.Prisma.RegistrationTypeOptionScalarFieldEnum = {

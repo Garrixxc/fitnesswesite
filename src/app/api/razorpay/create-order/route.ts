@@ -46,12 +46,11 @@ export async function POST(req: NextRequest) {
             );
         }
 
-        // Check if user already registered for this specific type
+        // Check if user already registered for this event
         const existingRegistration = await prisma.registration.findFirst({
             where: {
-                userId: user.id,
+                email: session.user.email,
                 eventId,
-                registrationTypeId,
                 status: { in: ['PENDING', 'CONFIRMED'] }, // Only check active registrations
             },
         });
@@ -59,7 +58,7 @@ export async function POST(req: NextRequest) {
         if (existingRegistration) {
             return NextResponse.json(
                 {
-                    message: 'You already have a registration for this event category. Check "My Registrations" to view it.',
+                    message: 'You already have a registration for this event. Check "My Registrations" to view it.',
                     registrationId: existingRegistration.id
                 },
                 { status: 400 }
