@@ -36,9 +36,10 @@ export function InternalRegistrationForm({ eventId, eventTitle, initialData }: I
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
-                    eventId,
                     ...formData,
-                    age: formData.age ? parseInt(formData.age, 10) : null,
+                    eventId,
+                    gender: formData.gender.toUpperCase(),
+                    age: formData.age.toString(),
                 }),
             });
 
@@ -116,9 +117,10 @@ export function InternalRegistrationForm({ eventId, eventTitle, initialData }: I
                         />
                     </div>
                     <div>
-                        <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-charcoal/50">Age</label>
+                        <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-charcoal/50">Age *</label>
                         <input
                             type="number"
+                            required
                             value={formData.age}
                             onChange={(e) => setFormData({ ...formData, age: e.target.value })}
                             className="w-full rounded-xl border border-charcoal/10 px-4 py-2.5 text-sm focus:border-primary focus:outline-none focus:ring-4 focus:ring-primary/5 transition-all"
@@ -126,23 +128,24 @@ export function InternalRegistrationForm({ eventId, eventTitle, initialData }: I
                         />
                     </div>
                     <div>
-                        <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-charcoal/50">Gender</label>
+                        <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-charcoal/50">Gender *</label>
                         <select
                             value={formData.gender}
                             onChange={(e) => setFormData({ ...formData, gender: e.target.value })}
+                            required
                             className="w-full rounded-xl border border-charcoal/10 px-4 py-2.5 text-sm focus:border-primary focus:outline-none focus:ring-4 focus:ring-primary/5 transition-all appearance-none"
                         >
                             <option value="">Select Gender</option>
-                            <option value="male">Male</option>
-                            <option value="female">Female</option>
-                            <option value="other">Other</option>
-                            <option value="prefer_not_to_say">Prefer not to say</option>
+                            <option value="MALE">Male</option>
+                            <option value="FEMALE">Female</option>
+                            <option value="OTHER">Other</option>
                         </select>
                     </div>
                     <div>
-                        <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-charcoal/50">City</label>
+                        <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-charcoal/50">City *</label>
                         <input
                             type="text"
+                            required
                             value={formData.city}
                             onChange={(e) => setFormData({ ...formData, city: e.target.value })}
                             className="w-full rounded-xl border border-charcoal/10 px-4 py-2.5 text-sm focus:border-primary focus:outline-none focus:ring-4 focus:ring-primary/5 transition-all"
