@@ -136,7 +136,7 @@ export function WeekAccordion({ weeks }: Props) {
                                 {/* Notes */}
                                 {week.notes && (
                                     <div className="rounded-xl bg-blue-50 p-4">
-                                        <h4 className="mb-2 text-sm font-bold text-charcoal">Coach's Note</h4>
+                                        <h4 className="mb-2 text-sm font-bold text-charcoal">Coach&apos;s Note</h4>
                                         <p className="text-sm leading-relaxed text-charcoal/70">{week.notes}</p>
                                     </div>
                                 )}

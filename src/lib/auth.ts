@@ -16,10 +16,10 @@ export async function getCurrentUser(): Promise<SessionUser> {
   const session = await auth();
   if (!session?.user) return null;
 
-  const user = session.user as any;
+  const user = session.user;
   const id = user.id ?? null;
   const email = user.email ?? null;
-  const role = user.role ?? "USER";
+  const role = (user.role as "USER" | "ORGANIZER" | "ADMIN") ?? "USER";
 
   if (!id || !email) return null;
 

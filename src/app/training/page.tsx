@@ -6,7 +6,6 @@ import { TrainingPlanCard } from './_components/TrainingPlanCard';
 import { FilterBar } from './_components/FilterBar';
 
 export default function TrainingPage() {
-    const [plans, setPlans] = useState<TrainingPlanSummary[]>([]);
     const [filteredPlans, setFilteredPlans] = useState<TrainingPlanSummary[]>([]);
     const [loading, setLoading] = useState(true);
 
@@ -25,11 +24,9 @@ export default function TrainingPage() {
             const res = await fetch(url);
             const data = await res.json();
 
-            setPlans(data.plans || []);
             setFilteredPlans(data.plans || []);
         } catch (error) {
             console.error('Failed to fetch plans:', error);
-            setPlans([]);
             setFilteredPlans([]);
         } finally {
             setLoading(false);
@@ -88,7 +85,7 @@ export default function TrainingPage() {
                 <div className="mx-auto max-w-7xl">
                     <div className="text-center">
                         <h2 className="text-3xl font-bold tracking-tight text-charcoal sm:text-4xl lg:text-5xl">
-                            What's Included in Every Plan
+                            What&apos;s Included in Every Plan
                         </h2>
                     </div>
 

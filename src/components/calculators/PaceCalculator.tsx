@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { Timer, Ruler, FastForward, RotateCcw } from 'lucide-react';
 
 export function PaceCalculator() {

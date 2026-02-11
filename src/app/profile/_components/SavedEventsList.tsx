@@ -42,7 +42,7 @@ export function SavedEventsList({ savedEvents, onRefresh }: SavedEventsListProps
 
             toast.success('Event removed from saved list');
             onRefresh();
-        } catch (error) {
+        } catch {
             toast.error('Failed to unsave event');
         } finally {
             setLoading(null);
@@ -61,7 +61,7 @@ export function SavedEventsList({ savedEvents, onRefresh }: SavedEventsListProps
 
             toast.success('Reminder preference updated');
             onRefresh();
-        } catch (error) {
+        } catch {
             toast.error('Failed to update reminder');
         }
     };

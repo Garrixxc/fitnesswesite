@@ -16,7 +16,7 @@ export function Footer() {
                             </span>
                         </Link>
                         <p className="mt-4 max-w-md text-sm text-[#9CA3AF]">
-                            India's premier platform for discovering and registering for running, cycling, swimming, and triathlon events. Join thousands of athletes in their fitness journey.
+                            India&apos;s premier platform for discovering and registering for running, cycling, swimming, and triathlon events. Join thousands of athletes in their fitness journey.
                         </p>
                         {/* Social Links */}
                         <div className="mt-6 flex gap-4">

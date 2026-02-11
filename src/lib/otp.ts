@@ -18,7 +18,7 @@ export function generateVerificationToken(): string {
 }
 
 // Store OTP in database (you can also use Redis for better performance)
-export async function createOTP({ userId, email, purpose }: OTPData): Promise<string> {
+export async function createOTP({ userId, purpose }: Omit<OTPData, 'email'>): Promise<string> {
     const otp = generateOTP();
     const expiresAt = new Date(Date.now() + 10 * 60 * 1000); // 10 minutes
 

@@ -1,9 +1,8 @@
 import { prisma } from '@/lib/prisma';
-import { Metadata, ResolvingMetadata } from 'next';
+import { Metadata } from 'next';
 
 export async function generateMetadata(
-    { params }: { params: { slug: string } },
-    parent: ResolvingMetadata
+    { params }: { params: { slug: string } }
 ): Promise<Metadata> {
     const plan = await prisma.trainingPlan.findUnique({
         where: { slug: params.slug },

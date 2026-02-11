@@ -54,7 +54,7 @@ export default async function ProfilePage() {
     if (!preferences) return 0;
 
     let filled = 0;
-    let total = 7;
+    const total = 7;
 
     if (preferences.displayName) filled++;
     if (preferences.homeCity) filled++;

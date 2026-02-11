@@ -7,7 +7,6 @@ const SPORT_VALUES = ["RUN", "CYCLING", "SWIM", "TRIATHLON", "TREK", "OTHER"] as
 // Helper to handle empty strings as null for optional fields
 const nullishString = z.preprocess((val) => (val === "" ? null : val), z.string().optional().nullable());
 const optionalUrl = z.preprocess((val) => (val === "" ? null : val), z.string().url().optional().nullable());
-const optionalEmail = z.preprocess((val) => (val === "" ? null : val), z.string().email().optional().nullable());
 const optionalDate = z.preprocess(
     (val) => (val === "" || val === undefined ? null : val),
     z.string().refine((s) => !s || !isNaN(Date.parse(s)), { message: "Invalid date" }).optional().nullable()

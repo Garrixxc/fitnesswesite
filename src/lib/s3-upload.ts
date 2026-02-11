@@ -67,7 +67,7 @@ export async function validateImage(file: File): Promise<ImageValidationResult> 
             size: file.size,
             format: file.type,
         };
-    } catch (error) {
+    } catch {
         return {
             valid: false,
             error: 'Invalid image file',
@@ -128,11 +128,11 @@ export async function uploadImageToS3(file: File, folder: string = 'uploads'): P
             success: true,
             url,
         };
-    } catch (error: any) {
+    } catch (error: unknown) {
         console.error('S3 upload error:', error);
         return {
             success: false,
-            error: error.message || 'Failed to upload image',
+            error: error instanceof Error ? error.message : 'Failed to upload image',
         };
     }
 }

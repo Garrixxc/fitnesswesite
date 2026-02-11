@@ -3,7 +3,7 @@
 import { Download } from 'lucide-react';
 
 interface ExportCSVButtonProps {
-    data: any[];
+    data: Record<string, any>[];
     filename: string;
 }
 

@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { Utensils, Flame, RotateCcw, Target } from 'lucide-react';
+import { Flame, RotateCcw } from 'lucide-react';
 
 export function MacroCalculator() {
     const [tdee, setTdee] = useState('');
@@ -60,7 +60,7 @@ export function MacroCalculator() {
                         onChange={(e) => setTdee(e.target.value)}
                         className="w-full rounded-xl border border-charcoal/10 bg-warm-beige/20 px-4 py-3 font-bold focus:border-primary outline-none transition-all"
                     />
-                    <p className="text-xs text-charcoal/40 italic">Use the Metabolic Rate calculator if you don't know your TDEE.</p>
+                    <p className="text-xs text-charcoal/40 italic">Use the Metabolic Rate calculator if you don&apos;t know your TDEE.</p>
                 </div>
 
                 <div className="space-y-3">
@@ -88,7 +88,7 @@ export function MacroCalculator() {
                         ].map((r) => (
                             <button
                                 key={r.id}
-                                onClick={() => setRatio(r.id as any)}
+                                onClick={() => setRatio(r.id as 'balanced' | 'low-carb' | 'high-protein')}
                                 className={`rounded-xl py-3 px-4 font-bold text-left transition-all ${ratio === r.id ? 'bg-charcoal text-white shadow-lg' : 'bg-warm-beige/50 text-charcoal hover:bg-warm-beige'}`}
                             >
                                 {r.label}

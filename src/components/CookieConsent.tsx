@@ -33,7 +33,7 @@ export function CookieConsent() {
 
             // Define gtag function globally
             (window as any).gtag = function (...args: any[]) {
-                window.dataLayer.push(arguments);
+                window.dataLayer.push(args);
             };
 
             // Initialize with current time
@@ -83,7 +83,7 @@ export function CookieConsent() {
                         </h3>
                         <p className="mb-4 text-sm leading-relaxed text-charcoal/70">
                             We use cookies to improve your experience and analyze how our platform is used.
-                            By clicking "Accept", you consent to our use of cookies for analytics. You can
+                            By clicking &quot;Accept&quot;, you consent to our use of cookies for analytics. You can
                             learn more in our{' '}
                             <Link href="/privacy" className="font-medium text-primary hover:underline">
                                 Privacy Policy

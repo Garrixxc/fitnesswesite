@@ -195,11 +195,7 @@ function Chip({ children }: { children: React.ReactNode }) {
 }
 
 /* utils */
-function formatMoney(n: number) {
-  try {
-    return new Intl.NumberFormat("en-IN", { maximumFractionDigits: 0 }).format(n);
-  } catch { return String(n); }
-}
+
 function formatDate(d: Date) {
   return new Date(d).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" });
 }

@@ -64,8 +64,8 @@ export function ImageUpload({
             }
 
             onChange(data.url);
-        } catch (err: any) {
-            setError(err.message);
+        } catch (err: unknown) {
+            setError(err instanceof Error ? err.message : 'Upload failed');
             setPreview(null);
         } finally {
             setUploading(false);

@@ -18,7 +18,27 @@ export default function TrainingPlanDetailPage() {
     const [saved, setSaved] = useState(false);
 
     useEffect(() => {
-        fetchPlan();
+        const fetchPlanLocal = async () => {
+            try {
+                setLoading(true);
+                const res = await fetch(`/api/training/plans/${slug}`);
+
+                if (res.status === 404) {
+                    setError(true);
+                    return;
+                }
+
+                const data = await res.json();
+                setPlan(data.plan);
+            } catch (error) {
+                console.error('Failed to fetch plan:', error);
+                setError(true);
+            } finally {
+                setLoading(false);
+            }
+        };
+
+        fetchPlanLocal();
 
         // Check if plan is saved in localStorage
         const savedPlans = JSON.parse(localStorage.getItem('savedTrainingPlans') || '[]');
@@ -31,26 +51,6 @@ export default function TrainingPlanDetailPage() {
 
         return () => clearInterval(quoteInterval);
     }, [slug]);
-
-    const fetchPlan = async () => {
-        try {
-            setLoading(true);
-            const res = await fetch(`/api/training/plans/${slug}`);
-
-            if (res.status === 404) {
-                setError(true);
-                return;
-            }
-
-            const data = await res.json();
-            setPlan(data.plan);
-        } catch (err) {
-            console.error('Failed to fetch plan:', err);
-            setError(true);
-        } finally {
-            setLoading(false);
-        }
-    };
 
     const handleSavePlan = () => {
         const savedPlans = JSON.parse(localStorage.getItem('savedTrainingPlans') || '[]');
@@ -76,7 +76,7 @@ export default function TrainingPlanDetailPage() {
                     text: plan?.goal,
                     url,
                 });
-            } catch (err) {
+            } catch {
                 // User cancelled or error
                 console.log('Share cancelled');
             }
@@ -99,7 +99,7 @@ export default function TrainingPlanDetailPage() {
         return (
             <div className="flex min-h-screen flex-col items-center justify-center bg-warm-beige/30 px-6">
                 <h1 className="text-4xl font-bold text-charcoal">Plan Not Found</h1>
-                <p className="mt-4 text-charcoal/60">The training plan you're looking for doesn't exist.</p>
+                <p className="mt-4 text-charcoal/60">The training plan you&apos;re looking for doesn&apos;t exist.</p>
                 <button
                     onClick={() => router.push('/training')}
                     className="mt-8 rounded-full bg-charcoal px-6 py-3 font-semibold text-white transition-all hover:bg-primary active:scale-95"
@@ -145,7 +145,7 @@ export default function TrainingPlanDetailPage() {
                     {/* Motivational Quote */}
                     <div className="mt-8 rounded-2xl bg-primary/5 p-6">
                         <p className="font-handwriting text-xl text-charcoal">
-                            "{MOTIVATIONAL_QUOTES[currentQuote]}"
+                            &quot;{MOTIVATIONAL_QUOTES[currentQuote]}&quot;
                         </p>
                     </div>
                 </div>
@@ -204,8 +204,8 @@ export default function TrainingPlanDetailPage() {
                     <button
                         onClick={handleSavePlan}
                         className={`flex-1 rounded-full py-3 font-semibold transition-all active:scale-95 ${saved
-                                ? 'bg-primary/10 text-primary'
-                                : 'bg-charcoal text-white'
+                            ? 'bg-primary/10 text-primary'
+                            : 'bg-charcoal text-white'
                             }`}
                     >
                         <div className="flex items-center justify-center gap-2">
