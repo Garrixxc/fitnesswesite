@@ -65,9 +65,10 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
           },
         });
 
-        // Stash our Prisma user id on the token.
+        // Stash our Prisma user id and role on the token.
         // (Do NOT rely on token.sub when you don't use a NextAuth adapter.)
         (token as any).uid = dbUser.id;
+        (token as any).role = dbUser.role;
         token.name = dbUser.name ?? token.name;
         token.picture = dbUser.image ?? token.picture;
       }
@@ -90,6 +91,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
       session.user = session.user || ({} as any);
 
       (session.user as any).id = (token as any).uid ?? token.sub ?? null;
+      (session.user as any).role = (token as any).role ?? 'USER';
       session.user.name = token.name ?? session.user.name ?? null;
       // next-auth v5 puts the picture on token.picture
       (session.user as any).image = (token as any).picture ?? (session.user as any).image ?? null;

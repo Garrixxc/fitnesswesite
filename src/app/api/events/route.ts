@@ -1,114 +1,44 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import slugify from "slugify";
-import { revalidatePath } from "next/cache";
 import { Sport, type Prisma } from "@prisma/client";
-
-const MAX_BYTES = 2 * 1024 * 1024;
-const ALLOWED = new Set(["image/jpeg", "image/png", "image/webp", "application/pdf"]);
-
-const SPORT_VALUES = new Set<string>(Object.values(Sport));
-
-function toInt(v: string | null | undefined) {
-  if (!v) return null;
-  const n = Math.floor(Number(v));
-  return Number.isFinite(n) ? n : null;
-}
-
-function parseISOOrFail(s?: string | null, name = "date") {
-  if (!s) throw new Error(`${name} required`);
-  const d = new Date(s);
-  if (Number.isNaN(d.getTime())) throw new Error(`Invalid ${name}`);
-  return d;
-}
+import { revalidatePath } from "next/cache";
+import { getCurrentUser } from "@/lib/auth";
+import { requireAuth, AuthError, errorResponse } from "@/lib/rbac";
+import { CreateEventSchema, generateSlug } from "@/lib/validators/event";
+import { rateLimit } from "@/lib/rate-limit";
 
 export const dynamic = "force-dynamic";
 
-/** Today at 00:00:00 local */
+const SPORT_VALUES = new Set<string>(Object.values(Sport));
+
+/** Today at 00:00:00 */
 function todayStart() {
   const d = new Date();
   d.setHours(0, 0, 0, 0);
   return d;
 }
 
-/** Seed 5 sample events (running, cycling, swimming, triathlon, trek) when DB has 0 events. Do not override existing. */
-async function seedSampleEventsIfEmpty() {
-  const count = await prisma.event.count();
-  if (count > 0) return;
-  const base = new Date();
-  base.setDate(base.getDate() + 14);
-  const samples: { title: string; sport: Sport; city: string; types: { name: string; price: number; distanceKm: number | null }[] }[] = [
-    { title: "City Run 5K", sport: Sport.RUN, city: "Mumbai", types: [{ name: "5K", price: 0, distanceKm: 5 }, { name: "10K", price: 499, distanceKm: 10 }] },
-    { title: "Coastal Cycling Challenge", sport: Sport.CYCLING, city: "Goa", types: [{ name: "20km", price: 299, distanceKm: 20 }, { name: "50km", price: 599, distanceKm: 50 }] },
-    { title: "Open Water Swim", sport: Sport.SWIM, city: "Chennai", types: [{ name: "1km", price: 0, distanceKm: 1 }, { name: "2km", price: 399, distanceKm: 2 }] },
-    { title: "Sprint Triathlon", sport: Sport.TRIATHLON, city: "Pune", types: [{ name: "Sprint", price: 1999, distanceKm: 25 }, { name: "Olympic", price: 2999, distanceKm: 51.5 }] },
-    { title: "Himalayan Trek", sport: Sport.TREK, city: "Manali", types: [{ name: "Day Trek", price: 1499, distanceKm: 12 }, { name: "Multi-day", price: 4999, distanceKm: null }] },
-  ];
-  const img1 = "/uploads/placeholder.jpg";
-  const img2 = "/placeholder.jpg";
-  for (let i = 0; i < samples.length; i++) {
-    const s = samples[i];
-    const start = new Date(base);
-    start.setDate(start.getDate() + i * 7);
-    start.setHours(8, 0, 0, 0);
-    const slug = `sample-${s.sport.toLowerCase()}-${Date.now()}-${i}`;
-    try {
-      await prisma.event.create({
-        data: {
-          title: s.title,
-          slug,
-          description: `Sample ${s.sport} event. Join us for an unforgettable experience.`,
-          sport: s.sport,
-          startDate: start,
-          location: s.city,
-          city: s.city,
-          coverImage: img1,
-          images: [img2],
-          published: true,
-          organizerName: "Sample Organizer",
-          organizerWebsiteUrl: "https://example.com/register",
-          registrationTypes: { create: s.types },
-        },
-      });
-    } catch {
-      await prisma.event.create({
-        data: {
-          title: s.title,
-          slug,
-          description: `Sample ${s.sport} event. Join us for an unforgettable experience.`,
-          sport: s.sport,
-          startDate: start,
-          location: s.city,
-          city: s.city,
-          coverImage: img1,
-          images: [img2],
-          published: true,
-          organizerName: "Sample Organizer",
-          registrationTypes: { create: s.types },
-        },
-      });
-    }
-  }
-}
-
-/** GET - Public event listing. Default: startDate >= today. Order: startDate asc.
- *  If organizerWebsiteUrl column is missing, run: npx prisma migrate dev --name add-organizer-website-url && npx prisma generate */
+// ─── GET: Public event listing ───────────────────────────────────
+// Only PUBLISHED events with no soft-delete
 export async function GET(req: NextRequest) {
   try {
     const { searchParams } = new URL(req.url);
     const sport = searchParams.get("sport");
     const city = searchParams.get("city");
-    const date = searchParams.get("date"); // YYYY-MM-DD single day
+    const date = searchParams.get("date");
     const dateFrom = searchParams.get("dateFrom");
     const dateTo = searchParams.get("dateTo");
-    const priceFilter = searchParams.get("price"); // free | paid
+    const priceFilter = searchParams.get("price");
     const organizer = searchParams.get("organizer");
-    const eventType = searchParams.get("eventType"); // e.g. "5K", "10K"
-    const difficulty = searchParams.get("difficulty"); // Beginner | Intermediate | Elite
-    const raceMood = searchParams.get("raceMood"); // Chill | Competitive | Scenic | Fast Course
+    const eventType = searchParams.get("eventType");
+    const difficulty = searchParams.get("difficulty");
+    const raceMood = searchParams.get("raceMood");
     const search = searchParams.get("search") || "";
 
-    const where: Prisma.EventWhereInput = { published: true };
+    const where: Prisma.EventWhereInput = {
+      status: "PUBLISHED",
+      deletedAt: null,
+    };
 
     if (sport && SPORT_VALUES.has(sport)) {
       where.sport = sport as Sport;
@@ -128,22 +58,21 @@ export async function GET(req: NextRequest) {
       ];
     }
     if (eventType?.trim()) {
-      where.registrationTypes = { some: { name: { equals: eventType.trim(), mode: "insensitive" } } };
+      where.registrationTypes = {
+        some: { name: { equals: eventType.trim(), mode: "insensitive" } },
+      };
     }
     const diffTrim = difficulty?.trim();
     const moodTrim = raceMood?.trim();
     if (diffTrim && moodTrim) {
-      where.AND = [
-        { tags: { has: diffTrim } },
-        { tags: { has: moodTrim } },
-      ];
+      where.AND = [{ tags: { has: diffTrim } }, { tags: { has: moodTrim } }];
     } else if (diffTrim) {
       where.tags = { has: diffTrim };
     } else if (moodTrim) {
       where.tags = { has: moodTrim };
     }
 
-    // Date: default startDate >= today 00:00
+    // Date filtering
     if (date) {
       const d = new Date(date);
       if (!Number.isNaN(d.getTime())) {
@@ -168,160 +97,144 @@ export async function GET(req: NextRequest) {
       where.startDate = { gte: todayStart() };
     }
 
-    const eventSelectBase = {
-      id: true,
-      slug: true,
-      title: true,
-      description: true,
-      sport: true,
-      startDate: true,
-      location: true,
-      city: true,
-      coverImage: true,
-      images: true,
-      featured: true,
-      organizerName: true,
-      tags: true,
-      registrationTypes: {
-        select: { id: true, name: true, price: true, distanceKm: true },
-        orderBy: { price: "asc" as const },
+    const events = await prisma.event.findMany({
+      where,
+      select: {
+        id: true,
+        slug: true,
+        title: true,
+        description: true,
+        sport: true,
+        startDate: true,
+        location: true,
+        city: true,
+        coverImage: true,
+        images: true,
+        featured: true,
+        organizerName: true,
+        organizerWebsiteUrl: true,
+        tags: true,
+        registrationTypes: {
+          select: { id: true, name: true, price: true, distanceKm: true },
+          orderBy: { price: "asc" as const },
+        },
       },
-    };
+      orderBy: { startDate: "asc" },
+      take: 100,
+    });
 
-    let events: any[];
-    try {
-      events = await prisma.event.findMany({
-        where,
-        select: { ...eventSelectBase, organizerWebsiteUrl: true },
-        orderBy: { startDate: "asc" },
-        take: 100,
-      });
-    } catch (colErr: any) {
-      const msg = String(colErr?.message ?? "");
-      if (/Unknown column|organizerWebsiteUrl|does not exist|column.*not/i.test(msg)) {
-        events = await prisma.event.findMany({
-          where,
-          select: eventSelectBase,
-          orderBy: { startDate: "asc" },
-          take: 100,
-        });
-        events = events.map((e) => ({ ...e, organizerWebsiteUrl: null }));
-      } else throw colErr;
-    }
-
-    if (events.length === 0) {
-      const totalCount = await prisma.event.count();
-      if (totalCount === 0) await seedSampleEventsIfEmpty();
-      try {
-        events = await prisma.event.findMany({
-          where,
-          select: { ...eventSelectBase, organizerWebsiteUrl: true },
-          orderBy: { startDate: "asc" },
-          take: 100,
-        });
-      } catch {
-        events = await prisma.event.findMany({
-          where,
-          select: eventSelectBase,
-          orderBy: { startDate: "asc" },
-          take: 100,
-        });
-        events = events.map((e) => ({ ...e, organizerWebsiteUrl: null }));
-      }
-    }
-
-    const eventsWithUrl = events.map((e) => ({ ...e, organizerWebsiteUrl: e.organizerWebsiteUrl ?? null }));
-    let filtered = eventsWithUrl;
+    // Client-side price filter
+    let filtered = events;
     if (priceFilter === "free") {
-      filtered = eventsWithUrl.filter((e) => e.registrationTypes.every((rt: { price: number }) => rt.price === 0));
+      filtered = events.filter((e) =>
+        e.registrationTypes.every((rt) => rt.price === 0)
+      );
     } else if (priceFilter === "paid") {
-      filtered = eventsWithUrl.filter((e) => e.registrationTypes.some((rt: { price: number }) => rt.price > 0));
+      filtered = events.filter((e) =>
+        e.registrationTypes.some((rt) => rt.price > 0)
+      );
     }
 
     return NextResponse.json({ events: filtered });
   } catch (e: any) {
-    const msg = e?.message ?? "Failed to fetch events";
-    const isColumnError = typeof msg === "string" && (msg.includes("column") || msg.includes("organizerWebsiteUrl"));
+    console.error("GET /api/events error:", e);
     return NextResponse.json(
-      {
-        error: isColumnError
-          ? "Database schema may be out of date. Run: npx prisma migrate deploy"
-          : msg,
-      },
+      { error: e?.message ?? "Failed to fetch events" },
       { status: 500 }
     );
   }
 }
 
+// ─── POST: Create event (auth required) ──────────────────────────
 export async function POST(req: Request) {
   try {
-    const form = await req.formData();
+    const user = await requireAuth();
 
-    const title = String(form.get("title") ?? "").trim();
-    const sport = (String(form.get("sport") ?? "RUN").toUpperCase()) as
-      | "RUN" | "CYCLING" | "SWIM" | "TRIATHLON" | "TREK" | "OTHER";
-    const location = String(form.get("location") ?? "").trim();
-    const description = String(form.get("description") ?? "").trim();
-    const currency = (String(form.get("currency") ?? "INR").trim() || "INR").toUpperCase();
-
-    if (title.length < 3) return NextResponse.json({ error: "Title too short" }, { status: 400 });
-    if (description.length < 5) return NextResponse.json({ error: "Description too short" }, { status: 400 });
-
-    const startDate = parseISOOrFail(String(form.get("startDate")), "start date");
-    const endDateStr = String(form.get("endDate") ?? "").trim();
-    const endDate = endDateStr ? parseISOOrFail(endDateStr, "end date") : null;
-
-    const distanceKm = form.get("distanceKm") ? Number(String(form.get("distanceKm"))) : null;
-    const price = toInt(String(form.get("price"))) ?? 0;   // rupees
-    const capacity = toInt(String(form.get("capacity")));
-
-    // single file (optional)
-    let coverImage: string | null = null;
-    const file = form.get("coverFile");
-    if (file instanceof File) {
-      if (!ALLOWED.has(file.type)) {
-        return NextResponse.json({ error: "File must be JPG/PNG/WEBP/PDF" }, { status: 400 });
-      }
-      if (file.size > MAX_BYTES) {
-        return NextResponse.json({ error: "File too large (max 2MB)" }, { status: 400 });
-      }
-      const buf = Buffer.from(await file.arrayBuffer());
-      const safe = file.name.replace(/\s+/g, "_").replace(/[^\w.\-]/g, "");
-      const fname = `${Date.now()}-${safe}`;
-      const fs = await import("fs/promises");
-      await fs.mkdir("public/uploads", { recursive: true });
-      await fs.writeFile(`public/uploads/${fname}`, buf);
-      coverImage = `/uploads/${fname}`;
+    // Rate limit: 10 creates per minute
+    const rl = rateLimit(user.id, "create-event", 10);
+    if (!rl.ok) {
+      return errorResponse(429, "RATE_LIMITED", "Too many requests. Please wait a moment.");
     }
 
-    const slug =
-      `${slugify(title, { lower: true, strict: true })}-${Math.random().toString(36).slice(2, 6)}`;
+    const body = await req.json();
+    const parsed = CreateEventSchema.safeParse(body);
 
-    const created = await prisma.event.create({
+    if (!parsed.success) {
+      return errorResponse(400, "VALIDATION_ERROR", "Invalid event data", parsed.error.flatten());
+    }
+
+    const data = parsed.data;
+    const slug = generateSlug(data.title);
+
+    // Check slug uniqueness
+    const existing = await prisma.event.findUnique({ where: { slug } });
+    const finalSlug = existing
+      ? `${slug}-${Math.random().toString(36).slice(2, 5)}`
+      : slug;
+
+    const event = await prisma.event.create({
       data: {
-        title,
-        slug,
-        sport,
-        startDate,
-        endDate,
-        location,
-        description,
-        currency, // stays "INR"
-        capacity,
-        coverImage,
-        organizerId: undefined, // optional
+        slug: finalSlug,
+        title: data.title,
+        description: data.description,
+        sport: data.sport as Sport,
+        startDate: new Date(data.startDate),
+        endDate: data.endDate ? new Date(data.endDate) : null,
+        registrationDeadline: data.registrationDeadline
+          ? new Date(data.registrationDeadline)
+          : null,
+        location: data.location,
+        city: data.city ?? null,
+        state: data.state ?? null,
+        venue: data.venue ?? null,
+        mapUrl: data.mapUrl ?? null,
+        coverImage: data.coverImage ?? null,
+        images: data.images ?? [],
+        organizerWebsiteUrl: data.organizerWebsiteUrl ?? null,
+        organizerName: data.organizerName ?? user.email.split("@")[0],
+        organizerEmail: data.organizerEmail ?? user.email,
+        organizerPhone: data.organizerPhone ?? null,
+        tags: data.tags ?? [],
+        capacity: data.capacity ?? null,
+        currency: data.currency ?? "INR",
+        status: "DRAFT", // Always start as draft
+        organizerId: user.id,
+        registrationTypes: data.registrationTypes
+          ? {
+            create: data.registrationTypes.map((rt) => ({
+              name: rt.name,
+              distanceKm: rt.distanceKm ?? null,
+              price: rt.price ?? 0,
+              capacity: rt.capacity ?? null,
+            })),
+          }
+          : undefined,
       },
-      select: { slug: true },
+      select: { id: true, slug: true, title: true, status: true },
     });
 
+    // Auto-promote user to ORGANIZER role on first event creation
+    if (user.role === "USER") {
+      await prisma.user.update({
+        where: { id: user.id },
+        data: { role: "ORGANIZER" },
+      });
+    }
 
     revalidatePath("/events");
-    const loc = `/events/${created.slug}`;
-    return new NextResponse(JSON.stringify({ ok: true, slug: created.slug }), {
-      status: 201,
-      headers: { "Content-Type": "application/json", Location: loc },
-    });
+
+    return NextResponse.json(
+      { ok: true, event },
+      {
+        status: 201,
+        headers: { Location: `/events/${event.slug}` },
+      }
+    );
   } catch (e: any) {
-    return NextResponse.json({ error: e?.message ?? "Failed to create event" }, { status: 400 });
+    if (e instanceof AuthError) {
+      return errorResponse(e.status, e.code, e.message);
+    }
+    console.error("POST /api/events error:", e);
+    return errorResponse(500, "INTERNAL_ERROR", e?.message ?? "Failed to create event");
   }
 }

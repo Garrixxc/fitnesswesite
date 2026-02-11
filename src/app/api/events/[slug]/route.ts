@@ -1,115 +1,177 @@
 // app/api/events/[slug]/route.ts
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { z } from "zod";
-import { getSessionUser, canManageEvent } from "@/lib/auth";
+import {
+  requireAuth,
+  requireEventAccess,
+  AuthError,
+  errorResponse,
+} from "@/lib/rbac";
+import { UpdateEventSchema } from "@/lib/validators/event";
+import { rateLimit } from "@/lib/rate-limit";
 
 export const dynamic = "force-dynamic";
 
-// Shared select to keep payload small
-const EVENT_PUBLIC_SELECT = {
+const EVENT_SELECT = {
   id: true,
   slug: true,
   title: true,
+  description: true,
   sport: true,
   distanceKm: true,
   startDate: true,
   endDate: true,
+  registrationDeadline: true,
   location: true,
-  addressJson: true,
-  description: true,
+  city: true,
+  state: true,
+  venue: true,
+  mapUrl: true,
   coverImage: true,
-  brochureUrl: true,
-  price: true,
-  currency: true,
+  images: true,
+  tags: true,
   capacity: true,
-  organizerId: true, // needed for auth check
+  currency: true,
+  featured: true,
+  status: true,
+  organizerId: true,
+  organizerName: true,
+  organizerEmail: true,
+  organizerPhone: true,
+  organizerWebsiteUrl: true,
+  createdAt: true,
+  updatedAt: true,
+  registrationTypes: {
+    select: {
+      id: true,
+      name: true,
+      price: true,
+      distanceKm: true,
+      capacity: true,
+    },
+    orderBy: [{ distanceKm: "asc" as const }, { price: "asc" as const }],
+  },
 } as const;
 
-// PATCH body validation (all optional fields)
-const PatchSchema = z.object({
-  title: z.string().min(3).optional(),
-  sport: z.enum(["RUN", "CYCLING", "SWIM", "TRIATHLON", "TREK", "OTHER"]).optional(),
-  distanceKm: z.number().nullable().optional(),
-  startDate: z.string().optional(), // ISO string
-  endDate: z.string().nullable().optional(),
-  location: z.string().min(2).optional(),
-  addressJson: z.string().optional(),
-  description: z.string().min(5).optional(),
-  coverImage: z.string().url().nullable().optional(),
-  brochureUrl: z.string().url().nullable().optional(),
-  price: z.number().int().nonnegative().optional(),
-  currency: z.string().optional(),
-  capacity: z.number().int().nullable().optional(),
-  rating: z.number().optional(), // Add this if needed by UI
-});
-
-// GET /api/events/[slug]  (public)
-export async function GET(_: Request, { params }: { params: { slug: string } }) {
+// GET /api/events/[slug] — public single event
+export async function GET(
+  _: Request,
+  { params }: { params: { slug: string } }
+) {
   const event = await prisma.event.findUnique({
     where: { slug: params.slug },
-    select: EVENT_PUBLIC_SELECT,
+    select: EVENT_SELECT,
   });
 
-  if (!event) {
-    return NextResponse.json({ error: "Not found" }, { status: 404 });
+  if (!event || event.deletedAt !== undefined) {
+    return errorResponse(404, "NOT_FOUND", "Event not found");
   }
 
   return NextResponse.json(event);
 }
 
-// PATCH /api/events/[slug]  (organizer or admin)
-export async function PATCH(req: Request, { params }: { params: { slug: string } }) {
-  const user = await getSessionUser(req);
-  const existing = await prisma.event.findUnique({
-    where: { slug: params.slug },
-    select: { organizerId: true },
-  });
-
-  if (!existing) {
-    return NextResponse.json({ error: "Not found" }, { status: 404 });
-  }
-  if (!canManageEvent(user, existing.organizerId)) {
-    return NextResponse.json({ error: "Not authorized" }, { status: 403 });
-  }
-
-  let body: z.infer<typeof PatchSchema>;
+// PATCH /api/events/[slug] — update (owner or admin)
+export async function PATCH(
+  req: Request,
+  { params }: { params: { slug: string } }
+) {
   try {
-    body = PatchSchema.parse(await req.json());
+    const user = await requireAuth();
+
+    const rl = rateLimit(user.id, "update-event", 30);
+    if (!rl.ok) {
+      return errorResponse(429, "RATE_LIMITED", "Too many requests");
+    }
+
+    const existing = await prisma.event.findUnique({
+      where: { slug: params.slug },
+      select: { id: true, organizerId: true, deletedAt: true },
+    });
+
+    if (!existing || existing.deletedAt) {
+      return errorResponse(404, "NOT_FOUND", "Event not found");
+    }
+
+    requireEventAccess(user, existing);
+
+    const body = await req.json();
+    const parsed = UpdateEventSchema.safeParse(body);
+
+    if (!parsed.success) {
+      return errorResponse(
+        400,
+        "VALIDATION_ERROR",
+        "Invalid input",
+        parsed.error.flatten()
+      );
+    }
+
+    const data: any = { ...parsed.data, updatedById: user.id };
+    if (data.startDate) data.startDate = new Date(data.startDate);
+    if (data.endDate !== undefined)
+      data.endDate = data.endDate ? new Date(data.endDate) : null;
+    if (data.registrationDeadline !== undefined)
+      data.registrationDeadline = data.registrationDeadline
+        ? new Date(data.registrationDeadline)
+        : null;
+
+    const updated = await prisma.event.update({
+      where: { slug: params.slug },
+      data,
+      select: EVENT_SELECT,
+    });
+
+    return NextResponse.json(updated);
   } catch (e: any) {
-    return NextResponse.json({ error: e?.message ?? "Invalid input" }, { status: 400 });
+    if (e instanceof AuthError) {
+      return errorResponse(e.status, e.code, e.message);
+    }
+    console.error("PATCH /api/events/[slug] error:", e);
+    return errorResponse(500, "INTERNAL_ERROR", "Failed to update event");
   }
-
-  // Map date strings to Date
-  const data: any = { ...body };
-  if (body.startDate) data.startDate = new Date(body.startDate);
-  if (body.endDate !== undefined) data.endDate = body.endDate ? new Date(body.endDate) : null;
-
-  const updated = await prisma.event.update({
-    where: { slug: params.slug },
-    data,
-    select: EVENT_PUBLIC_SELECT,
-  });
-
-  return NextResponse.json(updated);
 }
 
-// DELETE /api/events/[slug]  (organizer or admin)
-export async function DELETE(req: Request, { params }: { params: { slug: string } }) {
-  const user = await getSessionUser(req);
-  const existing = await prisma.event.findUnique({
-    where: { slug: params.slug },
-    select: { id: true, organizerId: true },
-  });
+// DELETE /api/events/[slug] — soft delete (owner or admin)
+export async function DELETE(
+  req: Request,
+  { params }: { params: { slug: string } }
+) {
+  try {
+    const user = await requireAuth();
 
-  if (!existing) {
-    return NextResponse.json({ error: "Not found" }, { status: 404 });
+    const existing = await prisma.event.findUnique({
+      where: { slug: params.slug },
+      select: { id: true, organizerId: true, deletedAt: true, title: true },
+    });
+
+    if (!existing || existing.deletedAt) {
+      return errorResponse(404, "NOT_FOUND", "Event not found");
+    }
+
+    requireEventAccess(user, existing);
+
+    await prisma.event.update({
+      where: { id: existing.id },
+      data: {
+        deletedAt: new Date(),
+        status: "ARCHIVED",
+        updatedById: user.id,
+      },
+    });
+
+    // Log admin overrides
+    if (user.role === "ADMIN" && existing.organizerId !== user.id) {
+      console.log(
+        `[ADMIN_OVERRIDE] User ${user.id} (${user.email}) soft-deleted event "${existing.title}" (${existing.id}) owned by ${existing.organizerId}`
+      );
+    }
+
+    return NextResponse.json({ ok: true });
+  } catch (e: any) {
+    if (e instanceof AuthError) {
+      return errorResponse(e.status, e.code, e.message);
+    }
+    console.error("DELETE /api/events/[slug] error:", e);
+    return errorResponse(500, "INTERNAL_ERROR", "Failed to delete event");
   }
-  if (!canManageEvent(user, existing.organizerId)) {
-    return NextResponse.json({ error: "Not authorized" }, { status: 403 });
-  }
-
-  await prisma.event.delete({ where: { id: existing.id } });
-
-  return NextResponse.json({ ok: true });
 }

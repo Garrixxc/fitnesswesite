@@ -1,36 +1,40 @@
-import { NextRequest, NextResponse } from 'next/server';
-import { auth } from '@/auth';
-import { prisma } from '@/lib/prisma';
-import { Sport } from '@prisma/client';
+import { NextRequest, NextResponse } from "next/server";
+import { prisma } from "@/lib/prisma";
+import { Sport, type Prisma } from "@prisma/client";
+import { requireAuth, requireAdmin, AuthError, errorResponse } from "@/lib/rbac";
 
-// Helper function to generate slug from title
-function generateSlug(title: string): string {
-    return title
-        .toLowerCase()
-        .replace(/[^a-z0-9]+/g, '-')
-        .replace(/(^-|-$)/g, '');
-}
+export const dynamic = "force-dynamic";
 
-// GET - List all events (with pagination)
+// GET /api/admin/events — all events with pagination (ADMIN only)
 export async function GET(req: NextRequest) {
     try {
-        const session = await auth();
-        if (!session?.user?.email || session.user.email !== process.env.ADMIN_EMAIL) {
-            return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-        }
+        const user = await requireAuth();
+        requireAdmin(user);
 
         const { searchParams } = new URL(req.url);
-        const page = parseInt(searchParams.get('page') || '1');
-        const limit = parseInt(searchParams.get('limit') || '20');
-        const search = searchParams.get('search') || '';
+        const page = Math.max(1, parseInt(searchParams.get("page") || "1"));
+        const limit = Math.min(100, Math.max(1, parseInt(searchParams.get("limit") || "20")));
+        const search = searchParams.get("search") || "";
+        const status = searchParams.get("status"); // DRAFT | PUBLISHED | ARCHIVED
+        const showDeleted = searchParams.get("showDeleted") === "true";
 
         const skip = (page - 1) * limit;
 
-        const where: any = {};
+        const where: Prisma.EventWhereInput = {};
+
+        if (!showDeleted) {
+            where.deletedAt = null;
+        }
+
+        if (status && ["DRAFT", "PUBLISHED", "ARCHIVED"].includes(status)) {
+            where.status = status as any;
+        }
+
         if (search) {
             where.OR = [
-                { title: { contains: search, mode: 'insensitive' } },
-                { location: { contains: search, mode: 'insensitive' } },
+                { title: { contains: search, mode: "insensitive" } },
+                { location: { contains: search, mode: "insensitive" } },
+                { organizerName: { contains: search, mode: "insensitive" } },
             ];
         }
 
@@ -42,16 +46,22 @@ export async function GET(req: NextRequest) {
                     slug: true,
                     title: true,
                     sport: true,
+                    status: true,
                     startDate: true,
                     location: true,
                     city: true,
-                    published: true,
                     featured: true,
                     createdAt: true,
+                    deletedAt: true,
+                    organizerId: true,
+                    organizerName: true,
+                    organizer: { select: { name: true, email: true } },
                     _count: { select: { registrations: true } },
-                    registrationTypes: true,
+                    registrationTypes: {
+                        select: { id: true, name: true, price: true },
+                    },
                 },
-                orderBy: { createdAt: 'desc' },
+                orderBy: { createdAt: "desc" },
                 skip,
                 take: limit,
             }),
@@ -67,22 +77,20 @@ export async function GET(req: NextRequest) {
                 totalPages: Math.ceil(total / limit),
             },
         });
-    } catch (error: any) {
-        console.error('GET events error:', error);
-        return NextResponse.json(
-            { error: error.message || 'Failed to fetch events' },
-            { status: 500 }
-        );
+    } catch (e: any) {
+        if (e instanceof AuthError) {
+            return errorResponse(e.status, e.code, e.message);
+        }
+        console.error("GET /api/admin/events error:", e);
+        return errorResponse(500, "INTERNAL_ERROR", "Failed to fetch events");
     }
 }
 
-// POST - Create new event
+// POST /api/admin/events — admin create event (same as public but admin-only with extra fields)
 export async function POST(req: NextRequest) {
     try {
-        const session = await auth();
-        if (!session?.user?.email || session.user.email !== process.env.ADMIN_EMAIL) {
-            return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-        }
+        const user = await requireAuth();
+        requireAdmin(user);
 
         const body = await req.json();
         const {
@@ -102,7 +110,7 @@ export async function POST(req: NextRequest) {
             currency,
             capacity,
             featured,
-            published,
+            status,
             tags,
             organizerName,
             organizerEmail,
@@ -111,135 +119,80 @@ export async function POST(req: NextRequest) {
             registrationTypes,
         } = body;
 
-        // Validate required fields
         if (!title || !description || !sport || !startDate || !location) {
-            return NextResponse.json(
-                { error: 'Missing required fields' },
-                { status: 400 }
-            );
+            return errorResponse(400, "MISSING_FIELDS", "Missing required fields");
         }
 
         // Generate unique slug
+        function generateSlug(t: string): string {
+            return t
+                .toLowerCase()
+                .replace(/[^a-z0-9]+/g, "-")
+                .replace(/(^-|-$)/g, "");
+        }
+
         let slug = generateSlug(title);
-        let slugExists = await prisma.event.findUnique({ where: { slug } });
+        let existing = await prisma.event.findUnique({ where: { slug } });
         let counter = 1;
-        while (slugExists) {
+        while (existing) {
             slug = `${generateSlug(title)}-${counter}`;
-            slugExists = await prisma.event.findUnique({ where: { slug } });
+            existing = await prisma.event.findUnique({ where: { slug } });
             counter++;
         }
 
-        const createDataWithUrl = {
-            slug,
-            title,
-            description,
-            sport: sport as Sport,
-            startDate: new Date(startDate),
-            endDate: endDate ? new Date(endDate) : null,
-            registrationDeadline: registrationDeadline ? new Date(registrationDeadline) : null,
-            location,
-            city,
-            state,
-            venue,
-            mapUrl,
-            coverImage,
-            images: images || [],
-            currency: currency || 'INR',
-            capacity,
-            featured: featured || false,
-            published: published !== undefined ? published : true,
-            tags: tags || [],
-            organizerName,
-            organizerEmail,
-            organizerPhone,
-            organizerWebsiteUrl: organizerWebsiteUrl !== undefined && organizerWebsiteUrl !== null ? String(organizerWebsiteUrl).trim() || null : null,
-            registrationTypes: registrationTypes
-                ? {
-                    create: registrationTypes.map((rt: any) => ({
-                        name: rt.name,
-                        distanceKm: rt.distanceKm,
-                        price: rt.price,
-                        capacity: rt.capacity,
-                    })),
-                }
-                : undefined,
-        };
-
-        let event: any;
-        try {
-            event = await prisma.event.create({
-                data: createDataWithUrl,
-                select: {
-                    id: true,
-                    slug: true,
-                    title: true,
-                    description: true,
-                    sport: true,
-                    startDate: true,
-                    endDate: true,
-                    registrationDeadline: true,
-                    location: true,
-                    city: true,
-                    state: true,
-                    venue: true,
-                    mapUrl: true,
-                    coverImage: true,
-                    images: true,
-                    currency: true,
-                    capacity: true,
-                    featured: true,
-                    published: true,
-                    tags: true,
-                    organizerName: true,
-                    organizerEmail: true,
-                    organizerPhone: true,
-                    organizerWebsiteUrl: true,
-                    registrationTypes: true,
-                },
-            });
-        } catch (createErr: any) {
-            const msg = String(createErr?.message ?? '');
-            if (/Unknown column|organizerWebsiteUrl|does not exist|column.*not/i.test(msg)) {
-                const { organizerWebsiteUrl: _u, ...createDataWithoutUrl } = createDataWithUrl;
-                event = await prisma.event.create({
-                    data: createDataWithoutUrl,
-                    select: {
-                        id: true,
-                        slug: true,
-                        title: true,
-                        description: true,
-                        sport: true,
-                        startDate: true,
-                        endDate: true,
-                        registrationDeadline: true,
-                        location: true,
-                        city: true,
-                        state: true,
-                        venue: true,
-                        mapUrl: true,
-                        coverImage: true,
-                        images: true,
-                        currency: true,
-                        capacity: true,
-                        featured: true,
-                        published: true,
-                        tags: true,
-                        organizerName: true,
-                        organizerEmail: true,
-                        organizerPhone: true,
-                        registrationTypes: true,
-                    },
-                });
-                event = { ...event, organizerWebsiteUrl: null };
-            } else throw createErr;
-        }
+        const event = await prisma.event.create({
+            data: {
+                slug,
+                title,
+                description,
+                sport: sport as Sport,
+                startDate: new Date(startDate),
+                endDate: endDate ? new Date(endDate) : null,
+                registrationDeadline: registrationDeadline ? new Date(registrationDeadline) : null,
+                location,
+                city: city ?? null,
+                state: state ?? null,
+                venue: venue ?? null,
+                mapUrl: mapUrl ?? null,
+                coverImage: coverImage ?? null,
+                images: images || [],
+                currency: currency || "INR",
+                capacity: capacity ?? null,
+                featured: featured || false,
+                status: status || "PUBLISHED",
+                tags: tags || [],
+                organizerName: organizerName ?? null,
+                organizerEmail: organizerEmail ?? null,
+                organizerPhone: organizerPhone ?? null,
+                organizerWebsiteUrl: organizerWebsiteUrl
+                    ? String(organizerWebsiteUrl).trim() || null
+                    : null,
+                organizerId: user.id,
+                registrationTypes: registrationTypes
+                    ? {
+                        create: registrationTypes.map((rt: any) => ({
+                            name: rt.name,
+                            distanceKm: rt.distanceKm ?? null,
+                            price: rt.price ?? 0,
+                            capacity: rt.capacity ?? null,
+                        })),
+                    }
+                    : undefined,
+            },
+            select: {
+                id: true,
+                slug: true,
+                title: true,
+                status: true,
+            },
+        });
 
         return NextResponse.json(event, { status: 201 });
-    } catch (error: any) {
-        console.error('POST event error:', error);
-        return NextResponse.json(
-            { error: error.message || 'Failed to create event' },
-            { status: 500 }
-        );
+    } catch (e: any) {
+        if (e instanceof AuthError) {
+            return errorResponse(e.status, e.code, e.message);
+        }
+        console.error("POST /api/admin/events error:", e);
+        return errorResponse(500, "INTERNAL_ERROR", e?.message ?? "Failed to create event");
     }
 }

@@ -70,6 +70,12 @@ enum WorkoutIntensity {
   HARD
 }
 
+enum EventStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+
 
 // ---------- Core models ----------
 model User {
@@ -165,9 +171,9 @@ model Event {
   capacity Int?
 
   // Event metadata
-  featured    Boolean  @default(false)
-  published   Boolean  @default(true)
-  tags        String[] @default([])
+  featured    Boolean     @default(false)
+  status      EventStatus @default(DRAFT)
+  tags        String[]    @default([])
   rating      Float?   @default(0)
   reviewCount Int      @default(0)
 
@@ -179,6 +185,10 @@ model Event {
   organizerPhone      String?
   organizerWebsiteUrl String? // Registration redirect URL
 
+  // Soft delete & audit
+  deletedAt   DateTime?
+  updatedById String?
+
   // Relations
   registrations     Registration[]
   registrationTypes RegistrationTypeOption[]
@@ -188,9 +198,11 @@ model Event {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
+  @@index([organizerId])
+  @@index([status, deletedAt])
   @@index([sport, startDate])
   @@index([city, sport])
-  @@index([featured, published])
+  @@index([featured, status])
   @@index([slug])
 }
 

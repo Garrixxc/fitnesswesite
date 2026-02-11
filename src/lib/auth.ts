@@ -1,36 +1,36 @@
 // src/lib/auth.ts
-export type SessionUser = { id: string; role: "USER" | "ORGANIZER" | "ADMIN" } | null;
+// Centralised auth helpers — uses real NextAuth session
+import { auth } from "@/auth";
+
+export type SessionUser = {
+  id: string;
+  email: string;
+  role: "USER" | "ORGANIZER" | "ADMIN";
+} | null;
 
 /**
- * DEV helper:
- * - Reads user id/role from headers (X-User-Id / X-User-Role) OR cookies.
- * - Replace with real NextAuth (getServerSession) when you’re ready.
+ * Get the current authenticated user from the NextAuth session.
+ * Works in Server Components, Route Handlers, and Server Actions.
  */
-export async function getSessionUser(req: Request): Promise<SessionUser> {
-  // 1) From headers (handy in dev / Postman)
-  const h = new Headers(req.headers);
-  const id = h.get("x-user-id") ?? undefined;
-  const role = h.get("x-user-role");
-  if (id && role && ["USER", "ORGANIZER", "ADMIN"].includes(role)) {
-    return { id, role: role as "USER" | "ORGANIZER" | "ADMIN" };
-  }
+export async function getCurrentUser(): Promise<SessionUser> {
+  const session = await auth();
+  if (!session?.user) return null;
 
-  // 2) From cookies (if you’re setting them somewhere else)
-  try {
-    const cookie = h.get("cookie") || "";
-    const idMatch = cookie.match(/userId=([^;]+)/)?.[1];
-    const roleMatch = cookie.match(/userRole=([^;]+)/)?.[1];
-    if (idMatch && roleMatch && ["USER", "ORGANIZER", "ADMIN"].includes(roleMatch)) {
-      return { id: idMatch, role: roleMatch as "USER" | "ORGANIZER" | "ADMIN" };
-    }
-  } catch { }
+  const user = session.user as any;
+  const id = user.id ?? null;
+  const email = user.email ?? null;
+  const role = user.role ?? "USER";
 
-  // 3) No auth
-  return null;
+  if (!id || !email) return null;
+
+  return { id, email, role };
 }
 
 /** Common guard: only ADMIN or the event organizer can manage */
-export function canManageEvent(user: SessionUser, organizerId: string | null) {
+export function canManageEvent(
+  user: SessionUser,
+  organizerId: string | null | undefined
+): boolean {
   if (!user) return false;
   if (user.role === "ADMIN") return true;
   if (!organizerId) return false;
