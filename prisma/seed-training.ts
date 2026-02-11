@@ -1,4 +1,4 @@
-import { PrismaClient, Sport, FitnessLevel, WorkoutType, WorkoutIntensity } from '@prisma/client';
+import { PrismaClient, Sport, FitnessLevel, WorkoutType, WorkoutIntensity } from '../src/generated/client';
 
 const prisma = new PrismaClient();
 

@@ -1,4 +1,4 @@
-import { PrismaClient, Sport, Role } from '@prisma/client';
+import { PrismaClient, Sport, Role, RegistrationType, EventStatus } from '../src/generated/client';
 import bcrypt from 'bcrypt';
 import { seedTrainingPlans } from './seed-training';
 
@@ -70,14 +70,12 @@ async function main() {
       currency: 'INR',
       capacity: 10000,
       featured: true,
-      published: true,
+      status: EventStatus.PUBLISHED,
       tags: ['marathon', 'timed', 'certified', 'beginner-friendly'],
       rating: 4.8,
       reviewCount: 245,
       organizerId: organizer.id,
-      organizerName: 'Mumbai Runners Club',
-      organizerEmail: 'info@mumbairunners.com',
-      organizerPhone: '+91 98765 43210',
+      registrationMode: RegistrationType.INTERNAL,
     },
     {
       title: 'Bangalore Cycling Challenge',
@@ -107,14 +105,12 @@ async function main() {
       currency: 'INR',
       capacity: 500,
       featured: true,
-      published: true,
+      status: EventStatus.PUBLISHED,
       tags: ['cycling', 'scenic', 'intermediate'],
       rating: 4.6,
       reviewCount: 89,
       organizerId: organizer.id,
-      organizerName: 'Bangalore Cycling Club',
-      organizerEmail: 'info@bangalorecycling.com',
-      organizerPhone: '+91 98765 43211',
+      registrationMode: RegistrationType.INTERNAL,
     },
     {
       title: 'Goa Triathlon Championship',
@@ -147,14 +143,12 @@ async function main() {
       currency: 'INR',
       capacity: 300,
       featured: true,
-      published: true,
+      status: EventStatus.PUBLISHED,
       tags: ['triathlon', 'olympic-distance', 'advanced', 'coastal'],
       rating: 4.9,
       reviewCount: 156,
       organizerId: organizer.id,
-      organizerName: 'Goa Triathlon Association',
-      organizerEmail: 'info@goatriathlon.com',
-      organizerPhone: '+91 98765 43212',
+      registrationMode: RegistrationType.INTERNAL,
     },
     {
       title: 'Delhi Half Marathon',
@@ -184,14 +178,12 @@ async function main() {
       currency: 'INR',
       capacity: 5000,
       featured: false,
-      published: true,
+      status: EventStatus.PUBLISHED,
       tags: ['half-marathon', 'heritage', 'timed'],
       rating: 4.7,
       reviewCount: 198,
       organizerId: organizer.id,
-      organizerName: 'Delhi Runners',
-      organizerEmail: 'info@delhirunners.com',
-      organizerPhone: '+91 98765 43213',
+      registrationMode: 'INTERNAL',
     },
   ];
 
