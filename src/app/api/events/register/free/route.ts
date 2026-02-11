@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { auth } from '@/auth';
 import { RegistrationSchema } from '@/lib/validators/event';
+import { sendEmail, getRegistrationConfirmationHtml } from '@/lib/email';
 
 export async function POST(req: NextRequest) {
     try {
@@ -61,6 +62,31 @@ export async function POST(req: NextRequest) {
                 status: 'CONFIRMED', // It's a free event, so confirm immediately
             }
         });
+
+        // Send confirmation email (async, don't block response)
+        try {
+            const html = getRegistrationConfirmationHtml(
+                event.title,
+                name,
+                new Date(event.startDate).toLocaleDateString('en-IN', {
+                    weekday: 'long',
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                }),
+                event.location
+            );
+
+            sendEmail({
+                to: email,
+                subject: `Registration Confirmed: ${event.title}`,
+                html,
+            }).catch(err => console.error('Failed to send confirmation email async:', err));
+        } catch (emailError) {
+            console.error('Error preparing confirmation email:', emailError);
+        }
 
         return NextResponse.json(registration, { status: 201 });
 
