@@ -18,7 +18,6 @@ const EVENT_SELECT = {
   title: true,
   description: true,
   sport: true,
-  distanceKm: true,
   startDate: true,
   endDate: true,
   registrationDeadline: true,
@@ -106,7 +105,9 @@ export async function PATCH(
       );
     }
 
-    const data: any = { ...parsed.data, updatedById: user.id };
+    const { registrationTypes, ...otherData } = parsed.data;
+    const data: any = { ...otherData, updatedById: user.id };
+
     if (data.startDate) data.startDate = new Date(data.startDate);
     if (data.endDate !== undefined)
       data.endDate = data.endDate ? new Date(data.endDate) : null;
@@ -114,6 +115,34 @@ export async function PATCH(
       data.registrationDeadline = data.registrationDeadline
         ? new Date(data.registrationDeadline)
         : null;
+
+    // Handle registration types update surgically
+    if (registrationTypes) {
+      data.registrationTypes = {
+        deleteMany: {
+          id: {
+            notIn: registrationTypes
+              .map((rt) => rt.id)
+              .filter((id): id is string => !!id),
+          },
+        },
+        upsert: registrationTypes.map((rt) => ({
+          where: { id: rt.id || "new-id" },
+          create: {
+            name: rt.name || "",
+            distanceKm: rt.distanceKm,
+            price: rt.price || 0,
+            capacity: rt.capacity,
+          },
+          update: {
+            name: rt.name,
+            distanceKm: rt.distanceKm,
+            price: rt.price,
+            capacity: rt.capacity,
+          },
+        })),
+      };
+    }
 
     const updated = await prisma.event.update({
       where: { slug: params.slug },

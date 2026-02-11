@@ -8,6 +8,10 @@ const SPORT_VALUES = ["RUN", "CYCLING", "SWIM", "TRIATHLON", "TREK", "OTHER"] as
 const nullishString = z.preprocess((val) => (val === "" ? null : val), z.string().optional().nullable());
 const optionalUrl = z.preprocess((val) => (val === "" ? null : val), z.string().url().optional().nullable());
 const optionalEmail = z.preprocess((val) => (val === "" ? null : val), z.string().email().optional().nullable());
+const optionalDate = z.preprocess(
+    (val) => (val === "" || val === undefined ? null : val),
+    z.string().refine((s) => !s || !isNaN(Date.parse(s)), { message: "Invalid date" }).optional().nullable()
+);
 
 // --- Create event schema ---
 export const CreateEventSchema = z
@@ -31,16 +35,8 @@ export const CreateEventSchema = z
         startDate: z.string().refine((s) => !isNaN(Date.parse(s)), {
             message: "Invalid start date",
         }),
-        endDate: z
-            .string()
-            .refine((s) => !isNaN(Date.parse(s)), { message: "Invalid end date" })
-            .optional()
-            .nullable(),
-        registrationDeadline: z
-            .string()
-            .refine((s) => !isNaN(Date.parse(s)), { message: "Invalid deadline" })
-            .optional()
-            .nullable(),
+        endDate: optionalDate,
+        registrationDeadline: optionalDate,
         // Media & links
         coverImage: nullishString,
         images: z.array(z.string()).optional().default([]),
@@ -92,16 +88,8 @@ export const UpdateEventSchema = z
             .string()
             .refine((s) => !isNaN(Date.parse(s)), { message: "Invalid start date" })
             .optional(),
-        endDate: z
-            .string()
-            .refine((s) => !isNaN(Date.parse(s)), { message: "Invalid end date" })
-            .optional()
-            .nullable(),
-        registrationDeadline: z
-            .string()
-            .refine((s) => !isNaN(Date.parse(s)))
-            .optional()
-            .nullable(),
+        endDate: optionalDate,
+        registrationDeadline: optionalDate,
         coverImage: nullishString,
         images: z.array(z.string()).optional(),
         organizerWebsiteUrl: optionalUrl,
@@ -112,6 +100,18 @@ export const UpdateEventSchema = z
         capacity: z.number().int().positive().optional().nullable(),
         currency: z.string().optional(),
         featured: z.boolean().optional(),
+        // Registration types (inline update)
+        registrationTypes: z
+            .array(
+                z.object({
+                    id: z.string().optional(), // For existing ones
+                    name: z.string().min(1).optional(),
+                    distanceKm: z.number().optional().nullable(),
+                    price: z.number().int().nonnegative().optional(),
+                    capacity: z.number().int().positive().optional().nullable(),
+                })
+            )
+            .optional(),
     })
     .refine(
         (data) => {
