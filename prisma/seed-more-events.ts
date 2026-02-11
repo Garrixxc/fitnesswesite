@@ -1,4 +1,4 @@
-import { PrismaClient, Sport } from '@prisma/client';
+import { PrismaClient, Sport } from '../src/generated/client';
 
 const prisma = new PrismaClient();
 
