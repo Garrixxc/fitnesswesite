@@ -100,13 +100,18 @@ export default function EditEventForm({ event }: EditEventFormProps) {
                 }),
             });
 
-            const data = await res.json();
+            let data: any = {};
+            const contentType = res.headers.get('content-type');
+            if (contentType && contentType.includes('application/json')) {
+                data = await res.json();
+            }
+
             if (!res.ok) {
                 if (data.error?.details?.fieldErrors) {
                     setFieldErrors(data.error.details.fieldErrors);
                     throw new Error('Please fix the errors below');
                 }
-                throw new Error(data.error?.message ?? 'Failed to update event');
+                throw new Error(data.error?.message ?? `Server Error (${res.status})`);
             }
 
             router.push(`/events/${event.slug}`);

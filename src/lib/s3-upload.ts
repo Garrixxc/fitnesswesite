@@ -121,7 +121,8 @@ export async function uploadImageToS3(file: File, folder: string = 'uploads'): P
         await s3Client.send(command);
 
         // Construct public URL
-        const url = `https://${BUCKET_NAME}.s3.${process.env.AWS_REGION}.amazonaws.com/${filename}`;
+        const region = process.env.AWS_REGION || 'ap-south-1';
+        const url = `https://${BUCKET_NAME}.s3.${region}.amazonaws.com/${filename}`;
 
         return {
             success: true,
