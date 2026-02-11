@@ -105,9 +105,9 @@ function EventTimelineCard({ event }: { event: CalendarEvent }) {
           >
             View details
           </Link>
-          {event.organizerWebsiteUrl && (
+          {event.externalRegistrationUrl && (
             <a
-              href={event.organizerWebsiteUrl.startsWith('http') ? event.organizerWebsiteUrl : `https://${event.organizerWebsiteUrl}`}
+              href={event.externalRegistrationUrl.startsWith('http') ? event.externalRegistrationUrl : `https://${event.externalRegistrationUrl}`}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 rounded-xl bg-charcoal px-4 py-2.5 text-sm font-semibold text-white hover:bg-charcoal/90"

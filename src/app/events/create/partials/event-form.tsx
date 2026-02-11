@@ -39,7 +39,7 @@ export default function EventCreateForm() {
     startDate: '',
     endDate: '',
     registrationDeadline: '',
-    organizerWebsiteUrl: '',
+    externalRegistrationUrl: '',
     coverImage: '',
     images: [] as string[],
     tags: [] as string[],
@@ -175,8 +175,8 @@ export default function EventCreateForm() {
             <input
               type="url"
               placeholder="https://..."
-              value={formData.organizerWebsiteUrl}
-              onChange={(e) => setFormData({ ...formData, organizerWebsiteUrl: e.target.value })}
+              value={formData.externalRegistrationUrl}
+              onChange={(e) => setFormData({ ...formData, externalRegistrationUrl: e.target.value })}
               className="mt-1.5 w-full rounded-2xl border border-charcoal/10 bg-white px-4 py-3 text-charcoal outline-none transition-all focus:border-charcoal/30 focus:ring-4 focus:ring-charcoal/5"
             />
           </div>

@@ -156,6 +156,7 @@ export function validatePublishable(event: Record<string, unknown>): string[] {
 
 // --- Registration Schema ---
 export const RegistrationSchema = z.object({
+    eventId: z.string().min(1, "Event ID is required"),
     name: z.string().min(2, "Full name is required"),
     email: z.string().email("Invalid email address"),
     phone: z.string().min(10, "Phone number must be at least 10 digits"),

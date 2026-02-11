@@ -149,9 +149,9 @@ export function EventsSwipeView({ events, onClose }: EventsSwipeViewProps) {
               >
                 View details
               </Link>
-              {event.organizerWebsiteUrl && (
+              {event.externalRegistrationUrl && (
                 <a
-                  href={event.organizerWebsiteUrl.startsWith('http') ? event.organizerWebsiteUrl : `https://${event.organizerWebsiteUrl}`}
+                  href={event.externalRegistrationUrl.startsWith('http') ? event.externalRegistrationUrl : `https://${event.externalRegistrationUrl}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 rounded-xl bg-charcoal px-5 py-3 font-semibold text-white hover:bg-charcoal/90"

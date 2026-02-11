@@ -24,7 +24,7 @@ export async function POST(req: NextRequest) {
             return NextResponse.json({ error: 'Event not found' }, { status: 404 });
         }
 
-        if (event.registrationType !== 'INTERNAL') {
+        if (event.registrationMode !== 'INTERNAL') {
             return NextResponse.json({ error: 'This event does not support internal registration' }, { status: 400 });
         }
 

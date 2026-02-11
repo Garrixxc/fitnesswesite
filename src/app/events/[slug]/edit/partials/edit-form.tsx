@@ -51,7 +51,7 @@ export default function EditEventForm({ event }: EditEventFormProps) {
         startDate: formatDate(event.startDate),
         endDate: formatDate(event.endDate),
         registrationDeadline: formatDate(event.registrationDeadline),
-        organizerWebsiteUrl: event.organizerWebsiteUrl || '',
+        externalRegistrationUrl: event.externalRegistrationUrl || '',
         coverImage: event.coverImage || '',
         images: event.images || [],
         tags: event.tags || [],
@@ -191,8 +191,8 @@ export default function EditEventForm({ event }: EditEventFormProps) {
                         </label>
                         <input
                             type="url"
-                            value={formData.organizerWebsiteUrl}
-                            onChange={(e) => setFormData({ ...formData, organizerWebsiteUrl: e.target.value })}
+                            value={formData.externalRegistrationUrl}
+                            onChange={(e) => setFormData({ ...formData, externalRegistrationUrl: e.target.value })}
                             className="mt-1.5 w-full rounded-2xl border border-charcoal/10 bg-white px-4 py-3 text-charcoal outline-none transition-all focus:border-charcoal/30"
                         />
                     </div>
