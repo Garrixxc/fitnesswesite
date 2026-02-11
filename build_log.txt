@@ -1,0 +1,127 @@
+
+> athletecult@ build /Users/gauravsalvi/Documents/fitnesswesite
+> next build
+
+  ▲ Next.js 14.2.31
+  - Environments: .env.local, .env
+
+   Creating an optimized production build ...
+ ✓ Compiled successfully
+   Linting and checking validity of types ...
+   Collecting page data ...
+   Generating static pages (0/42) ...
+Error fetching training plans: B [Error]: Dynamic server usage: Route /api/training/plans couldn't be rendered statically because it used `request.url`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error
+    at V (/Users/gauravsalvi/Documents/fitnesswesite/node_modules/.pnpm/next@14.2.31_react-dom@18.3.1_react@18.3.1__react@18.3.1/node_modules/next/dist/compiled/next-server/app-route.runtime.prod.js:6:21778)
+    at Object.get (/Users/gauravsalvi/Documents/fitnesswesite/node_modules/.pnpm/next@14.2.31_react-dom@18.3.1_react@18.3.1__react@18.3.1/node_modules/next/dist/compiled/next-server/app-route.runtime.prod.js:6:29465)
+    at u (/Users/gauravsalvi/Documents/fitnesswesite/.next/server/app/api/training/plans/route.js:1:1098)
+    at /Users/gauravsalvi/Documents/fitnesswesite/node_modules/.pnpm/next@14.2.31_react-dom@18.3.1_react@18.3.1__react@18.3.1/node_modules/next/dist/compiled/next-server/app-route.runtime.prod.js:6:38417
+    at /Users/gauravsalvi/Documents/fitnesswesite/node_modules/.pnpm/next@14.2.31_react-dom@18.3.1_react@18.3.1__react@18.3.1/node_modules/next/dist/server/lib/trace/tracer.js:140:36
+    at NoopContextManager.with (/Users/gauravsalvi/Documents/fitnesswesite/node_modules/.pnpm/next@14.2.31_react-dom@18.3.1_react@18.3.1__react@18.3.1/node_modules/next/dist/compiled/@opentelemetry/api/index.js:1:7062)
+    at ContextAPI.with (/Users/gauravsalvi/Documents/fitnesswesite/node_modules/.pnpm/next@14.2.31_react-dom@18.3.1_react@18.3.1__react@18.3.1/node_modules/next/dist/compiled/@opentelemetry/api/index.js:1:518)
+    at NoopTracer.startActiveSpan (/Users/gauravsalvi/Documents/fitnesswesite/node_modules/.pnpm/next@14.2.31_react-dom@18.3.1_react@18.3.1__react@18.3.1/node_modules/next/dist/compiled/@opentelemetry/api/index.js:1:18093)
+    at ProxyTracer.startActiveSpan (/Users/gauravsalvi/Documents/fitnesswesite/node_modules/.pnpm/next@14.2.31_react-dom@18.3.1_react@18.3.1__react@18.3.1/node_modules/next/dist/compiled/@opentelemetry/api/index.js:1:18854)
+    at /Users/gauravsalvi/Documents/fitnesswesite/node_modules/.pnpm/next@14.2.31_react-dom@18.3.1_react@18.3.1__react@18.3.1/node_modules/next/dist/server/lib/trace/tracer.js:122:103 {
+  description: "Route /api/training/plans couldn't be rendered statically because it used `request.url`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error",
+  digest: 'DYNAMIC_SERVER_USAGE'
+}
+Event cleanup error: B [Error]: Dynamic server usage: Route /api/cron/cleanup-events couldn't be rendered statically because it used `request.headers`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error
+    at V (/Users/gauravsalvi/Documents/fitnesswesite/node_modules/.pnpm/next@14.2.31_react-dom@18.3.1_react@18.3.1__react@18.3.1/node_modules/next/dist/compiled/next-server/app-route.runtime.prod.js:6:21778)
+    at Object.get (/Users/gauravsalvi/Documents/fitnesswesite/node_modules/.pnpm/next@14.2.31_react-dom@18.3.1_react@18.3.1__react@18.3.1/node_modules/next/dist/compiled/next-server/app-route.runtime.prod.js:6:29465)
+    at l (/Users/gauravsalvi/Documents/fitnesswesite/.next/server/app/api/cron/cleanup-events/route.js:1:582)
+    at /Users/gauravsalvi/Documents/fitnesswesite/node_modules/.pnpm/next@14.2.31_react-dom@18.3.1_react@18.3.1__react@18.3.1/node_modules/next/dist/compiled/next-server/app-route.runtime.prod.js:6:38417
+    at /Users/gauravsalvi/Documents/fitnesswesite/node_modules/.pnpm/next@14.2.31_react-dom@18.3.1_react@18.3.1__react@18.3.1/node_modules/next/dist/server/lib/trace/tracer.js:140:36
+    at NoopContextManager.with (/Users/gauravsalvi/Documents/fitnesswesite/node_modules/.pnpm/next@14.2.31_react-dom@18.3.1_react@18.3.1__react@18.3.1/node_modules/next/dist/compiled/@opentelemetry/api/index.js:1:7062)
+    at ContextAPI.with (/Users/gauravsalvi/Documents/fitnesswesite/node_modules/.pnpm/next@14.2.31_react-dom@18.3.1_react@18.3.1__react@18.3.1/node_modules/next/dist/compiled/@opentelemetry/api/index.js:1:518)
+    at NoopTracer.startActiveSpan (/Users/gauravsalvi/Documents/fitnesswesite/node_modules/.pnpm/next@14.2.31_react-dom@18.3.1_react@18.3.1__react@18.3.1/node_modules/next/dist/compiled/@opentelemetry/api/index.js:1:18093)
+    at ProxyTracer.startActiveSpan (/Users/gauravsalvi/Documents/fitnesswesite/node_modules/.pnpm/next@14.2.31_react-dom@18.3.1_react@18.3.1__react@18.3.1/node_modules/next/dist/compiled/@opentelemetry/api/index.js:1:18854)
+    at /Users/gauravsalvi/Documents/fitnesswesite/node_modules/.pnpm/next@14.2.31_react-dom@18.3.1_react@18.3.1__react@18.3.1/node_modules/next/dist/server/lib/trace/tracer.js:122:103 {
+  description: "Route /api/cron/cleanup-events couldn't be rendered statically because it used `request.headers`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error",
+  digest: 'DYNAMIC_SERVER_USAGE'
+}
+   Generating static pages (10/42) 
+   Generating static pages (20/42) 
+   Generating static pages (31/42) 
+ ✓ Generating static pages (42/42)
+   Finalizing page optimization ...
+   Collecting build traces ...
+
+Route (app)                              Size     First Load JS
+┌ ƒ /                                    10.3 kB         143 kB
+├ ƒ /_not-found                          151 B          87.3 kB
+├ ƒ /about                               21.5 kB         146 kB
+├ ƒ /admin                               1.13 kB         102 kB
+├ ƒ /admin/clubs                         2.07 kB         103 kB
+├ ƒ /admin/clubs/[id]/edit               1.8 kB          102 kB
+├ ƒ /admin/clubs/new                     1.62 kB         102 kB
+├ ƒ /admin/discount-codes                3.41 kB         109 kB
+├ ƒ /admin/discount-codes/new            2.78 kB         108 kB
+├ ƒ /admin/events                        4.15 kB         105 kB
+├ ƒ /admin/events/[id]/edit              4.14 kB         104 kB
+├ ƒ /admin/events/new                    3.66 kB         104 kB
+├ ƒ /admin/experts                       2.07 kB         103 kB
+├ ƒ /admin/experts/[id]/edit             2.33 kB         102 kB
+├ ƒ /admin/experts/new                   2.09 kB         102 kB
+├ ƒ /admin/settings                      1.11 kB        92.9 kB
+├ ƒ /api/account/otp/request             0 B                0 B
+├ ƒ /api/account/otp/verify              0 B                0 B
+├ ƒ /api/account/profile                 0 B                0 B
+├ ƒ /api/admin/clubs                     0 B                0 B
+├ ƒ /api/admin/clubs/[id]                0 B                0 B
+├ ƒ /api/admin/discount-codes            0 B                0 B
+├ ƒ /api/admin/discount-codes/[id]       0 B                0 B
+├ ƒ /api/admin/events                    0 B                0 B
+├ ƒ /api/admin/events/[id]               0 B                0 B
+├ ƒ /api/admin/experts                   0 B                0 B
+├ ƒ /api/admin/experts/[id]              0 B                0 B
+├ ƒ /api/auth/[...nextauth]              0 B                0 B
+├ ƒ /api/auth/send-otp                   0 B                0 B
+├ ƒ /api/auth/verify-otp                 0 B                0 B
+├ ƒ /api/contact                         0 B                0 B
+├ ƒ /api/cron/cleanup-events             0 B                0 B
+├ ƒ /api/debug/admin-check               0 B                0 B
+├ ƒ /api/events                          0 B                0 B
+├ ƒ /api/events/[slug]                   0 B                0 B
+├ ƒ /api/events/[slug]/archive           0 B                0 B
+├ ƒ /api/events/[slug]/publish           0 B                0 B
+├ ƒ /api/events/my                       0 B                0 B
+├ ƒ /api/profile/[slug]                  0 B                0 B
+├ ƒ /api/razorpay/create-order           0 B                0 B
+├ ƒ /api/razorpay/verify-payment         0 B                0 B
+├ ƒ /api/razorpay/webhook                0 B                0 B
+├ ƒ /api/register                        0 B                0 B
+├ ƒ /api/save-event                      0 B                0 B
+├ ƒ /api/stripe/webhook                  0 B                0 B
+├ ƒ /api/training/plans                  0 B                0 B
+├ ƒ /api/training/plans/[slug]           0 B                0 B
+├ ƒ /api/upload                          0 B                0 B
+├ ƒ /api/validate-discount               0 B                0 B
+├ ƒ /calculators                         6.42 kB         102 kB
+├ ƒ /clubs                               195 B           101 kB
+├ ƒ /clubs/[slug]                        182 B          96.1 kB
+├ ƒ /contact                             3.37 kB        90.6 kB
+├ ƒ /events                              39.8 kB         183 kB
+├ ƒ /events/[slug]                       5.06 kB         143 kB
+├ ƒ /events/[slug]/edit                  2.76 kB        98.8 kB
+├ ƒ /events/create                       2.69 kB        98.8 kB
+├ ƒ /experts                             195 B           101 kB
+├ ○ /icon.svg                            0 B                0 B
+├ ƒ /privacy                             151 B          87.3 kB
+├ ƒ /profile                             12.2 kB         114 kB
+├ ○ /robots.txt                          0 B                0 B
+├ ƒ /signin                              1.75 kB         102 kB
+├ ○ /sitemap.xml                         0 B                0 B
+├ ƒ /sport/[sport]                       195 B           101 kB
+├ ƒ /terms                               151 B          87.3 kB
+├ ƒ /training                            3.42 kB        99.3 kB
+└ ƒ /training/[slug]                     4.09 kB        91.3 kB
++ First Load JS shared by all            87.2 kB
+  ├ chunks/8554-7e81dc97965fef19.js      31.6 kB
+  ├ chunks/c32ffa36-b1d924acc246590b.js  53.6 kB
+  └ other shared chunks (total)          1.99 kB
+
+
+ƒ Middleware                             26.6 kB
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+

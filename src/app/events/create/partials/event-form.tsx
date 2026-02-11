@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 import { SPORT_OPTIONS, DIFFICULTY_OPTIONS, RACE_MOOD_OPTIONS } from '@/lib/events-constants';
 import type { Sport } from '@prisma/client';
+import { ImageUpload } from '@/components/admin/ImageUpload';
 
 export default function EventCreateForm() {
   const router = useRouter();
@@ -111,7 +112,7 @@ export default function EventCreateForm() {
         <div className="grid gap-6 md:grid-cols-2">
           <div className="col-span-2">
             <label className="text-xs font-semibold uppercase tracking-wider text-charcoal/50">
-              Event Title
+              Event Title <span className="text-red-500">*</span>
             </label>
             <input
               type="text"
@@ -125,7 +126,7 @@ export default function EventCreateForm() {
 
           <div>
             <label className="text-xs font-semibold uppercase tracking-wider text-charcoal/50">
-              Sport
+              Sport <span className="text-red-500">*</span>
             </label>
             <select
               value={formData.sport}
@@ -155,7 +156,7 @@ export default function EventCreateForm() {
 
           <div className="col-span-2">
             <label className="text-xs font-semibold uppercase tracking-wider text-charcoal/50">
-              Description
+              Description <span className="text-red-500">*</span>
             </label>
             <textarea
               required
@@ -178,7 +179,7 @@ export default function EventCreateForm() {
         <div className="grid gap-6 md:grid-cols-3">
           <div>
             <label className="text-xs font-semibold uppercase tracking-wider text-charcoal/50">
-              Start Date & Time
+              Start Date & Time <span className="text-red-500">*</span>
             </label>
             <input
               type="datetime-local"
@@ -213,7 +214,7 @@ export default function EventCreateForm() {
 
           <div className="col-span-full">
             <label className="text-xs font-semibold uppercase tracking-wider text-charcoal/50">
-              Full Address / Location
+              Full Address / Location <span className="text-red-500">*</span>
             </label>
             <input
               type="text"
@@ -336,15 +337,12 @@ export default function EventCreateForm() {
           <h2 className="text-xl font-bold text-charcoal">Media & Links</h2>
         </div>
         <div>
-          <label className="text-xs font-semibold uppercase tracking-wider text-charcoal/50">
-            Cover Image URL
-          </label>
-          <input
-            type="url"
-            placeholder="https://..."
+          <ImageUpload
             value={formData.coverImage}
-            onChange={(e) => setFormData({ ...formData, coverImage: e.target.value })}
-            className="mt-1.5 w-full rounded-2xl border border-charcoal/10 bg-white px-4 py-3 text-charcoal outline-none transition-all focus:border-charcoal/30"
+            onChange={(url) => setFormData({ ...formData, coverImage: url })}
+            folder="events"
+            label="Cover Image"
+            required
           />
         </div>
       </section>
