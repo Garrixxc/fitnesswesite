@@ -2,61 +2,40 @@ import { prisma } from '@/lib/prisma';
 import { notFound } from 'next/navigation';
 import { Calendar, MapPin, Mail, Phone, User } from 'lucide-react';
 import { SPORT_LABELS } from '@/lib/events-constants';
+import { Sport } from '@prisma/client';
 import { EventImageCarousel } from './_components/EventImageCarousel';
 import { OrganizerRegisterButton } from './OrganizerRegisterButton';
+import { EventActions } from './_components/EventActions';
+import { getCurrentUser, canManageEvent } from '@/lib/auth';
 
 interface PageProps {
   params: { slug: string };
 }
 
 async function getEvent(slug: string) {
-  try {
-    const e = await prisma.event.findUnique({
-      where: { slug },
-      include: {
-        registrationTypes: { orderBy: [{ distanceKm: 'asc' }, { price: 'asc' }] },
-        organizer: { select: { name: true, email: true } },
-      },
-    });
-    if (!e) return null;
-    return e;
-  } catch (err: unknown) {
-    const msg = String(err && typeof (err as any).message === 'string' ? (err as any).message : '');
-    if (/Unknown column|organizerWebsiteUrl|does not exist|column.*not/i.test(msg)) {
-      const e = await prisma.event.findUnique({
-        where: { slug },
-        select: {
-          id: true,
-          slug: true,
-          title: true,
-          sport: true,
-          startDate: true,
-          endDate: true,
-          city: true,
-          state: true,
-          venue: true,
-          location: true,
-          coverImage: true,
-          images: true,
-          description: true,
-          organizerName: true,
-          organizerEmail: true,
-          organizerPhone: true,
-          registrationTypes: { orderBy: [{ distanceKm: 'asc' }, { price: 'asc' }] },
-          organizer: { select: { name: true, email: true } },
-        },
-      });
-      if (!e) return null;
-      return { ...e, organizerWebsiteUrl: null as string | null };
-    }
-    throw err;
-  }
+  const e = await prisma.event.findUnique({
+    where: { slug },
+    include: {
+      registrationTypes: { orderBy: [{ distanceKm: 'asc' }, { price: 'asc' }] },
+      organizer: { select: { name: true, email: true } },
+    },
+  }) as any;
+  return e;
 }
 
 export default async function EventDetailPage({ params }: PageProps) {
   const event = await getEvent(params.slug);
+  const user = await getCurrentUser();
 
-  if (!event) notFound();
+  if (!event || event.deletedAt) notFound();
+
+  const isOwnerOrAdmin = canManageEvent(user, event.organizerId);
+  const isPublished = event.status === 'PUBLISHED';
+
+  // If not published and not owner/admin, 404
+  if (!isPublished && !isOwnerOrAdmin) {
+    notFound();
+  }
 
   const eventDate = new Date(event.startDate);
   const locationLine = [event.city, event.state].filter(Boolean).join(', ');
@@ -66,6 +45,12 @@ export default async function EventDetailPage({ params }: PageProps) {
   return (
     <main className="min-h-screen bg-white text-charcoal">
       <div className="mx-auto max-w-4xl px-4 py-8 md:px-6">
+
+        {/* Owner/Admin Actions */}
+        {isOwnerOrAdmin && (
+          <EventActions slug={event.slug} status={event.status as any} />
+        )}
+
         {/* Image carousel */}
         {displayImages.length > 0 ? (
           <EventImageCarousel images={displayImages} alt={event.title} />
@@ -83,16 +68,21 @@ export default async function EventDetailPage({ params }: PageProps) {
         {/* Summary */}
         <div className="mt-8">
           <div className="flex flex-wrap gap-2">
+            {!isPublished && (
+              <span className="rounded-full bg-amber-100 px-3 py-1 text-sm font-bold text-amber-800">
+                DRAFT
+              </span>
+            )}
             <span
               className="rounded-full px-3 py-1 text-sm font-semibold text-white"
               style={{
                 backgroundColor:
-                  event.sport === 'RUN' ? '#0d9488' : event.sport === 'CYCLING' ? '#ea580c' : event.sport === 'SWIM' ? '#2563eb' : event.sport === 'TRIATHLON' ? '#7c3aed' : event.sport === 'TREK' ? '#16a34a' : '#64748b',
+                  (event.sport as any) === 'RUN' ? '#0d9488' : (event.sport as any) === 'CYCLING' ? '#ea580c' : (event.sport as any) === 'SWIM' ? '#2563eb' : (event.sport as any) === 'TRIATHLON' ? '#7c3aed' : (event.sport as any) === 'TREK' ? '#16a34a' : '#64748b',
               }}
             >
-              {SPORT_LABELS[event.sport]}
+              {SPORT_LABELS[event.sport as any as Sport]}
             </span>
-            {event.registrationTypes.slice(0, 5).map((rt) => (
+            {event.registrationTypes.slice(0, 5).map((rt: any) => (
               <span
                 key={rt.id}
                 className="rounded-full bg-warm-beige px-3 py-1 text-sm font-medium text-charcoal"
@@ -142,8 +132,6 @@ export default async function EventDetailPage({ params }: PageProps) {
             {event.description}
           </div>
         </section>
-
-        {/* Route / Eligibility - if we had dedicated fields we'd show them; for now description covers it */}
 
         {/* Organizer */}
         <section className="mt-12 rounded-3xl border border-charcoal/10 bg-light-grey/50 p-6">

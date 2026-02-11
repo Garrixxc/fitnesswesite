@@ -49,9 +49,9 @@ const EVENT_SELECT = {
       distanceKm: true,
       capacity: true,
     },
-    orderBy: [{ distanceKm: "asc" as const }, { price: "asc" as const }],
+    orderBy: [{ distanceKm: 'asc' }, { price: 'asc' }] as any,
   },
-} as const;
+} as any;
 
 // GET /api/events/[slug] — public single event
 export async function GET(
@@ -61,7 +61,7 @@ export async function GET(
   const event = await prisma.event.findUnique({
     where: { slug: params.slug },
     select: EVENT_SELECT,
-  });
+  }) as any;
 
   if (!event || event.deletedAt !== undefined) {
     return errorResponse(404, "NOT_FOUND", "Event not found");

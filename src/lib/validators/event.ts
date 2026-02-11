@@ -15,9 +15,7 @@ export const CreateEventSchema = z
             .string()
             .min(5, "Description must be at least 5 characters")
             .max(10000),
-        sport: z.enum(SPORT_VALUES, {
-            errorMap: () => ({ message: "Invalid sport type" }),
-        }),
+        sport: z.enum(SPORT_VALUES),
         // Location
         location: z.string().min(2, "Location is required"),
         city: z.string().optional().nullable(),

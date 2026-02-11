@@ -23,10 +23,10 @@ export default async function AdminDashboard() {
       title: true,
       startDate: true,
       location: true,
-      published: true,
+      status: true,
       _count: { select: { registrations: true } },
-    },
-  });
+    } as any,
+  }) as any;
 
   return (
     <>
@@ -83,7 +83,7 @@ export default async function AdminDashboard() {
             {recentEvents.length === 0 ? (
               <p className="py-8 text-center text-charcoal/70">No events yet</p>
             ) : (
-              recentEvents.map((event) => (
+              recentEvents.map((event: any) => (
                 <Link
                   key={event.id}
                   href={`/admin/events/${event.id}/edit`}
@@ -107,13 +107,14 @@ export default async function AdminDashboard() {
                       <p className="font-semibold text-charcoal">{event._count.registrations}</p>
                     </div>
                     <span
-                      className={`rounded-full px-3 py-1 text-xs font-semibold ${
-                        event.published
-                          ? 'bg-emerald-100 text-emerald-700'
+                      className={`rounded-full px-3 py-1 text-xs font-semibold ${event.status === 'PUBLISHED'
+                        ? 'bg-emerald-100 text-emerald-700'
+                        : event.status === 'DRAFT'
+                          ? 'bg-amber-100 text-amber-700'
                           : 'bg-charcoal/10 text-charcoal/70'
-                      }`}
+                        }`}
                     >
-                      {event.published ? 'Published' : 'Draft'}
+                      {event.status}
                     </span>
                   </div>
                 </Link>

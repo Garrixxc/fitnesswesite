@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { auth } from '@/auth';
 import { prisma } from '@/lib/prisma';
-import { Sport } from '@prisma/client';
+import { Sport, EventStatus } from '@prisma/client';
 
 // Helper function to generate slug from title
 function generateSlug(title: string): string {
@@ -18,81 +18,18 @@ export async function GET(
 ) {
     try {
         const session = await auth();
-        if (!session?.user?.email || session.user.email !== process.env.ADMIN_EMAIL) {
+        if (!session?.user?.email || (session.user as any).role !== 'ADMIN') {
             return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
         }
 
-        let event: any;
-        try {
-            event = await prisma.event.findUnique({
-                where: { id: params.id },
-                select: {
-                    id: true,
-                    slug: true,
-                    title: true,
-                    description: true,
-                    sport: true,
-                    startDate: true,
-                    endDate: true,
-                    registrationDeadline: true,
-                    location: true,
-                    city: true,
-                    state: true,
-                    venue: true,
-                    mapUrl: true,
-                    coverImage: true,
-                    images: true,
-                    currency: true,
-                    capacity: true,
-                    featured: true,
-                    published: true,
-                    tags: true,
-                    organizerName: true,
-                    organizerEmail: true,
-                    organizerPhone: true,
-                    organizerWebsiteUrl: true,
-                    registrationTypes: true,
-                    discountCodes: true,
-                    _count: { select: { registrations: true } },
-                },
-            });
-        } catch (colErr: any) {
-            const msg = String(colErr?.message ?? '');
-            if (/Unknown column|organizerWebsiteUrl|does not exist|column.*not/i.test(msg)) {
-                event = await prisma.event.findUnique({
-                    where: { id: params.id },
-                    select: {
-                        id: true,
-                        slug: true,
-                        title: true,
-                        description: true,
-                        sport: true,
-                        startDate: true,
-                        endDate: true,
-                        registrationDeadline: true,
-                        location: true,
-                        city: true,
-                        state: true,
-                        venue: true,
-                        mapUrl: true,
-                        coverImage: true,
-                        images: true,
-                        currency: true,
-                        capacity: true,
-                        featured: true,
-                        published: true,
-                        tags: true,
-                        organizerName: true,
-                        organizerEmail: true,
-                        organizerPhone: true,
-                        registrationTypes: true,
-                        discountCodes: true,
-                        _count: { select: { registrations: true } },
-                    },
-                });
-                if (event) event = { ...event, organizerWebsiteUrl: null };
-            } else throw colErr;
-        }
+        const event = await prisma.event.findUnique({
+            where: { id: params.id },
+            include: {
+                registrationTypes: true,
+                discountCodes: true,
+                _count: { select: { registrations: true } },
+            },
+        });
 
         if (!event) {
             return NextResponse.json({ error: 'Event not found' }, { status: 404 });
@@ -115,7 +52,7 @@ export async function PUT(
 ) {
     try {
         const session = await auth();
-        if (!session?.user?.email || session.user.email !== process.env.ADMIN_EMAIL) {
+        if (!session?.user?.email || (session.user as any).role !== 'ADMIN') {
             return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
         }
 
@@ -137,6 +74,7 @@ export async function PUT(
             currency,
             capacity,
             featured,
+            status,
             published,
             tags,
             organizerName,
@@ -172,7 +110,7 @@ export async function PUT(
             }
         }
 
-        const updateDataWithUrl: Record<string, unknown> = {
+        const updateData: any = {
             slug,
             title,
             description,
@@ -190,117 +128,37 @@ export async function PUT(
             currency,
             capacity,
             featured,
-            published,
+            status: (status as EventStatus) || (published ? 'PUBLISHED' : 'DRAFT'),
             tags: tags || [],
             organizerName,
             organizerEmail,
             organizerPhone,
-            organizerWebsiteUrl: organizerWebsiteUrl !== undefined && organizerWebsiteUrl !== null ? String(organizerWebsiteUrl).trim() || null : undefined,
+            organizerWebsiteUrl: organizerWebsiteUrl ?? undefined,
         };
 
-        const updateDataWithoutUrl = { ...updateDataWithUrl };
-        delete updateDataWithoutUrl.organizerWebsiteUrl;
-
-        const doUpdate = (data: Record<string, unknown>) => {
+        const result = await prisma.$transaction(async (tx) => {
             if (Array.isArray(registrationTypesBody)) {
-                return prisma.$transaction([
-                    prisma.registrationTypeOption.deleteMany({ where: { eventId: params.id } }),
-                    prisma.event.update({
-                        where: { id: params.id },
-                        data: {
-                            ...data,
-                            registrationTypes: {
-                                create: registrationTypesBody.map((rt: { name: string; price?: number; distanceKm?: number | null; capacity?: number | null }) => ({
-                                    name: rt.name,
-                                    price: typeof rt.price === 'number' ? rt.price : 0,
-                                    distanceKm: rt.distanceKm ?? null,
-                                    capacity: rt.capacity ?? null,
-                                })),
-                            },
-                        },
-                    }),
-                ]);
+                await tx.registrationTypeOption.deleteMany({ where: { eventId: params.id } });
+                updateData.registrationTypes = {
+                    create: registrationTypesBody.map((rt: any) => ({
+                        name: rt.name,
+                        price: typeof rt.price === 'number' ? rt.price : 0,
+                        distanceKm: rt.distanceKm ?? null,
+                        capacity: rt.capacity ?? null,
+                    })),
+                };
             }
-            return prisma.event.update({
+            return tx.event.update({
                 where: { id: params.id },
-                data,
-            });
-        };
-
-        try {
-            await doUpdate(updateDataWithUrl);
-        } catch (err: any) {
-            const msg = String(err?.message ?? '');
-            if (/Unknown column|organizerWebsiteUrl|does not exist|column.*not/i.test(msg)) {
-                await doUpdate(updateDataWithoutUrl);
-            } else throw err;
-        }
-
-        let event: any;
-        try {
-            event = await prisma.event.findUnique({
-                where: { id: params.id },
-                select: {
-                    id: true,
-                    slug: true,
-                    title: true,
-                    description: true,
-                    sport: true,
-                    startDate: true,
-                    endDate: true,
-                    registrationDeadline: true,
-                    location: true,
-                    city: true,
-                    state: true,
-                    venue: true,
-                    mapUrl: true,
-                    coverImage: true,
-                    images: true,
-                    currency: true,
-                    capacity: true,
-                    featured: true,
-                    published: true,
-                    tags: true,
-                    organizerName: true,
-                    organizerEmail: true,
-                    organizerPhone: true,
-                    organizerWebsiteUrl: true,
+                data: updateData,
+                include: {
                     registrationTypes: true,
-                },
+                    discountCodes: true,
+                }
             });
-        } catch {
-            event = await prisma.event.findUnique({
-                where: { id: params.id },
-                select: {
-                    id: true,
-                    slug: true,
-                    title: true,
-                    description: true,
-                    sport: true,
-                    startDate: true,
-                    endDate: true,
-                    registrationDeadline: true,
-                    location: true,
-                    city: true,
-                    state: true,
-                    venue: true,
-                    mapUrl: true,
-                    coverImage: true,
-                    images: true,
-                    currency: true,
-                    capacity: true,
-                    featured: true,
-                    published: true,
-                    tags: true,
-                    organizerName: true,
-                    organizerEmail: true,
-                    organizerPhone: true,
-                    registrationTypes: true,
-                },
-            });
-            if (event) event = { ...event, organizerWebsiteUrl: null };
-        }
-        return NextResponse.json(event);
+        });
+
+        return NextResponse.json(result);
     } catch (error: any) {
         console.error('PUT event error:', error);
         return NextResponse.json(
@@ -317,16 +175,20 @@ export async function DELETE(
 ) {
     try {
         const session = await auth();
-        if (!session?.user?.email || session.user.email !== process.env.ADMIN_EMAIL) {
+        if (!session?.user?.email || (session.user as any).role !== 'ADMIN') {
             return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
         }
 
-        // Delete event (cascade will handle related records)
-        await prisma.event.delete({
+        // Perform soft delete
+        await prisma.event.update({
             where: { id: params.id },
+            data: {
+                deletedAt: new Date(),
+                status: 'ARCHIVED',
+            },
         });
 
-        return NextResponse.json({ message: 'Event deleted successfully' });
+        return NextResponse.json({ message: 'Event soft-deleted successfully' });
     } catch (error: any) {
         console.error('DELETE event error:', error);
         return NextResponse.json(

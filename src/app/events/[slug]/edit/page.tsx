@@ -1,23 +1,48 @@
 import { prisma } from "@/lib/prisma";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
+import { getCurrentUser } from "@/lib/auth";
+import { canManageEvent } from "@/lib/auth";
+import EditEventForm from "./partials/edit-form";
 
-// Stub implementation - EventForm component interface mismatch
 export const dynamic = "force-dynamic";
 
-export default async function EditEvent({ params }: { params: { slug: string } }) {
-  const e = await prisma.event.findUnique({ where: { slug: params.slug } });
-  if (!e) return notFound();
+interface EditEventPageProps {
+  params: { slug: string };
+}
+
+export default async function EditEventPage({ params }: EditEventPageProps) {
+  const user = await getCurrentUser();
+  if (!user) {
+    redirect(`/signin?callbackUrl=/events/${params.slug}/edit`);
+  }
+
+  const event = await prisma.event.findUnique({
+    where: { slug: params.slug },
+    include: {
+      registrationTypes: { orderBy: { price: 'asc' } },
+    }
+  }) as any;
+
+  if (!event || event.deletedAt) {
+    return notFound();
+  }
+
+  if (!canManageEvent(user, event.organizerId)) {
+    redirect(`/events/${params.slug}`);
+  }
 
   return (
-    <main className="min-h-screen bg-gradient-to-b from-slate-950 to-black">
-      <div className="mx-auto max-w-4xl px-4 py-8 md:py-12">
-        <h1 className="text-2xl md:text-3xl font-semibold text-white">Edit Event</h1>
-        <div className="mt-6 rounded-3xl border border-white/10 bg-white/5 px-6 py-12 text-center text-white/70">
-          <p className="text-lg">Event editing functionality pending component interface updates.</p>
-          <p className="mt-2 text-sm">Event: <span className="font-semibold text-white">{e.title}</span></p>
-          <a href="/events" className="mt-6 inline-block rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-white hover:opacity-90">
-            Back to Events
-          </a>
+    <main className="min-h-screen bg-white text-charcoal">
+      <div className="mx-auto max-w-4xl px-4 py-16 md:px-6">
+        <header className="mb-10 text-center">
+          <h1 className="text-4xl font-bold tracking-tight text-charcoal md:text-5xl">
+            Edit <span className="font-handwriting text-primary text-5xl md:text-6xl">Event</span>
+          </h1>
+          <p className="mt-2 text-lg text-charcoal/60">Update your event details</p>
+        </header>
+
+        <div className="rounded-[2.5rem] border border-charcoal/10 bg-white p-8 shadow-2xl md:p-12">
+          <EditEventForm event={event} />
         </div>
       </div>
     </main>

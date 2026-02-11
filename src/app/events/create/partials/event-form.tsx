@@ -1,131 +1,385 @@
-"use client";
+'use client';
 
-import { useState } from "react";
+import { useState } from 'react';
+import { useRouter } from 'next/navigation';
+import {
+  Calendar,
+  MapPin,
+  Type,
+  FileText,
+  Link as LinkIcon,
+  Image as ImageIcon,
+  CheckCircle2,
+  AlertCircle,
+  Loader2,
+  ChevronRight,
+  Plus,
+  Trash2,
+} from 'lucide-react';
+import { SPORT_OPTIONS, DIFFICULTY_OPTIONS, RACE_MOOD_OPTIONS } from '@/lib/events-constants';
+import type { Sport } from '@prisma/client';
 
 export default function EventCreateForm() {
+  const router = useRouter();
   const [loading, setLoading] = useState(false);
-  const [fileErr, setFileErr] = useState<string | null>(null);
-  const [file, setFile] = useState<File | null>(null);
+  const [error, setError] = useState<string | null>(null);
 
-  const MAX = 2 * 1024 * 1024;
-  const ACCEPT = [".jpg", ".jpeg", ".png", ".webp", ".pdf"];
+  // Form state
+  const [formData, setFormData] = useState({
+    title: '',
+    sport: 'RUN' as Sport,
+    description: '',
+    location: '',
+    city: '',
+    state: '',
+    venue: '',
+    mapUrl: '',
+    startDate: '',
+    endDate: '',
+    registrationDeadline: '',
+    organizerWebsiteUrl: '',
+    coverImage: '',
+    images: [] as string[],
+    tags: [] as string[],
+  });
 
-  function onFileChange(e: React.ChangeEvent<HTMLInputElement>) {
-    setFileErr(null);
-    const f = e.target.files?.[0] ?? null;
-    if (!f) return setFile(null);
-    const ext = "." + (f.name.split(".").pop() || "").toLowerCase();
-    if (!ACCEPT.includes(ext)) return setFileErr("Allowed: JPG, PNG, WEBP, PDF");
-    if (f.size > MAX) return setFileErr("Max 2MB");
-    setFile(f);
+  // Inline registration types
+  const [regTypes, setRegTypes] = useState([
+    { name: 'General Registration', price: 0, distanceKm: 0 },
+  ]);
+
+  function addRegType() {
+    setRegTypes([...regTypes, { name: '', price: 0, distanceKm: 0 }]);
   }
 
-  async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
+  function removeRegType(idx: number) {
+    if (regTypes.length <= 1) return;
+    setRegTypes(regTypes.filter((_, i) => i !== idx));
+  }
+
+  function updateRegType(idx: number, field: string, value: any) {
+    const next = [...regTypes];
+    next[idx] = { ...next[idx], [field]: value };
+    setRegTypes(next);
+  }
+
+  async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
     setLoading(true);
-    try {
-      const fd = new FormData(e.currentTarget);
-      if (file) fd.set("coverFile", file); // ensure key matches API
+    setError(null);
 
-      const res = await fetch("/api/events", { method: "POST", body: fd });
-      const j = await res.json();
-      if (!res.ok) throw new Error(j.error ?? "Failed");
-      window.location.href = res.headers.get("Location") ?? `/events/${j.slug}`;
+    try {
+      const payload = {
+        ...formData,
+        registrationTypes: regTypes,
+      };
+
+      const res = await fetch('/api/events', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error?.message ?? 'Failed to create event');
+
+      router.push(`/events/${data.event.slug}`);
+      router.refresh();
     } catch (err: any) {
-      alert(err.message);
+      setError(err.message);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     } finally {
       setLoading(false);
     }
   }
 
   return (
-    <form onSubmit={onSubmit} className="grid gap-5 rounded-2xl border border-white/10 bg-white/5 p-5 md:p-6">
-      {/* Row 1 */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div>
-          <label className="text-xs text-white/70">Event Name</label>
-          <input name="title" required minLength={3}
-            placeholder="Mumbai Night 10K"
-            className="mt-1 w-full rounded-md border border-white/10 bg-black/40 px-3 py-2 text-sm text-white outline-none focus:ring-2 focus:ring-primary/40"/>
+    <form onSubmit={onSubmit} className="space-y-10">
+      {error && (
+        <div className="flex items-center gap-2 rounded-2xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">
+          <AlertCircle className="h-4 w-4 shrink-0" />
+          {error}
         </div>
-        <div>
-          <label className="text-xs text-white/70">Sport</label>
-          <select name="sport" defaultValue="RUN"
-            className="mt-1 w-full rounded-md border border-white/10 bg-black/40 px-3 py-2 text-sm text-white outline-none focus:ring-2 focus:ring-primary/40">
-            <option value="RUN">Run</option>
-            <option value="CYCLING">Cycling</option>
-            <option value="SWIM">Swim</option>
-            <option value="TRIATHLON">Triathlon</option>
-            <option value="TREK">Trek</option>
-            <option value="OTHER">Other</option>
-          </select>
-        </div>
-      </div>
+      )}
 
-      {/* Row 2 */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div>
-          <label className="text-xs text-white/70">Start</label>
-          <input type="datetime-local" name="startDate" required
-            className="mt-1 w-full rounded-md border border-white/10 bg-black/40 px-3 py-2 text-sm text-white outline-none focus:ring-2 focus:ring-primary/40"/>
+      {/* Section: Basic Info */}
+      <section>
+        <div className="mb-6 flex items-center gap-2 border-b border-charcoal/5 pb-2">
+          <Type className="h-5 w-5 text-charcoal/40" />
+          <h2 className="text-xl font-bold text-charcoal">Basic Information</h2>
         </div>
-        <div>
-          <label className="text-xs text-white/70">End (optional)</label>
-          <input type="datetime-local" name="endDate"
-            className="mt-1 w-full rounded-md border border-white/10 bg-black/40 px-3 py-2 text-sm text-white outline-none focus:ring-2 focus:ring-primary/40"/>
-        </div>
-      </div>
+        <div className="grid gap-6 md:grid-cols-2">
+          <div className="col-span-2">
+            <label className="text-xs font-semibold uppercase tracking-wider text-charcoal/50">
+              Event Title
+            </label>
+            <input
+              type="text"
+              required
+              placeholder="e.g. Mumbai Midnight Half Marathon"
+              value={formData.title}
+              onChange={(e) => setFormData({ ...formData, title: e.target.value })}
+              className="mt-1.5 w-full rounded-2xl border border-charcoal/10 bg-white px-4 py-3 text-charcoal outline-none transition-all focus:border-charcoal/30 focus:ring-4 focus:ring-charcoal/5"
+            />
+          </div>
 
-      {/* Row 3 */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div>
-          <label className="text-xs text-white/70">Distance (km)</label>
-          <input name="distanceKm" type="number" step="0.1" placeholder="21.1"
-            className="mt-1 w-full rounded-md border border-white/10 bg-black/40 px-3 py-2 text-sm text-white outline-none focus:ring-2 focus:ring-primary/40"/>
+          <div>
+            <label className="text-xs font-semibold uppercase tracking-wider text-charcoal/50">
+              Sport
+            </label>
+            <select
+              value={formData.sport}
+              onChange={(e) => setFormData({ ...formData, sport: e.target.value as Sport })}
+              className="mt-1.5 w-full rounded-2xl border border-charcoal/10 bg-white px-4 py-3 text-charcoal outline-none transition-all focus:border-charcoal/30 focus:ring-4 focus:ring-charcoal/5 appearance-none"
+            >
+              {SPORT_OPTIONS.map((o) => (
+                <option key={o.value} value={o.value}>
+                  {o.label}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div>
+            <label className="text-xs font-semibold uppercase tracking-wider text-charcoal/50">
+              Registration URL (External)
+            </label>
+            <input
+              type="url"
+              placeholder="https://..."
+              value={formData.organizerWebsiteUrl}
+              onChange={(e) => setFormData({ ...formData, organizerWebsiteUrl: e.target.value })}
+              className="mt-1.5 w-full rounded-2xl border border-charcoal/10 bg-white px-4 py-3 text-charcoal outline-none transition-all focus:border-charcoal/30 focus:ring-4 focus:ring-charcoal/5"
+            />
+          </div>
+
+          <div className="col-span-2">
+            <label className="text-xs font-semibold uppercase tracking-wider text-charcoal/50">
+              Description
+            </label>
+            <textarea
+              required
+              rows={6}
+              placeholder="Tell people about the route, kit collection, prizes, and more..."
+              value={formData.description}
+              onChange={(e) => setFormData({ ...formData, description: e.target.value })}
+              className="mt-1.5 w-full rounded-2xl border border-charcoal/10 bg-white px-4 py-3 text-charcoal outline-none transition-all focus:border-charcoal/30 focus:ring-4 focus:ring-charcoal/5"
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* Section: Date & Time */}
+      <section>
+        <div className="mb-6 flex items-center gap-2 border-b border-charcoal/5 pb-2">
+          <Calendar className="h-5 w-5 text-charcoal/40" />
+          <h2 className="text-xl font-bold text-charcoal">When & Where</h2>
+        </div>
+        <div className="grid gap-6 md:grid-cols-3">
+          <div>
+            <label className="text-xs font-semibold uppercase tracking-wider text-charcoal/50">
+              Start Date & Time
+            </label>
+            <input
+              type="datetime-local"
+              required
+              value={formData.startDate}
+              onChange={(e) => setFormData({ ...formData, startDate: e.target.value })}
+              className="mt-1.5 w-full rounded-2xl border border-charcoal/10 bg-white px-4 py-3 text-charcoal outline-none transition-all focus:border-charcoal/30"
+            />
+          </div>
+          <div>
+            <label className="text-xs font-semibold uppercase tracking-wider text-charcoal/50">
+              End Date (Optional)
+            </label>
+            <input
+              type="datetime-local"
+              value={formData.endDate}
+              onChange={(e) => setFormData({ ...formData, endDate: e.target.value })}
+              className="mt-1.5 w-full rounded-2xl border border-charcoal/10 bg-white px-4 py-3 text-charcoal outline-none transition-all focus:border-charcoal/30"
+            />
+          </div>
+          <div>
+            <label className="text-xs font-semibold uppercase tracking-wider text-charcoal/50">
+              Reg. Deadline (Optional)
+            </label>
+            <input
+              type="datetime-local"
+              value={formData.registrationDeadline}
+              onChange={(e) => setFormData({ ...formData, registrationDeadline: e.target.value })}
+              className="mt-1.5 w-full rounded-2xl border border-charcoal/10 bg-white px-4 py-3 text-charcoal outline-none transition-all focus:border-charcoal/30"
+            />
+          </div>
+
+          <div className="col-span-full">
+            <label className="text-xs font-semibold uppercase tracking-wider text-charcoal/50">
+              Full Address / Location
+            </label>
+            <input
+              type="text"
+              required
+              placeholder="e.g. Gateway of India, Apollo Bandar, Colaba"
+              value={formData.location}
+              onChange={(e) => setFormData({ ...formData, location: e.target.value })}
+              className="mt-1.5 w-full rounded-2xl border border-charcoal/10 bg-white px-4 py-3 text-charcoal outline-none transition-all focus:border-charcoal/30"
+            />
+          </div>
+
+          <div>
+            <label className="text-xs font-semibold uppercase tracking-wider text-charcoal/50">
+              City
+            </label>
+            <input
+              type="text"
+              placeholder="e.g. Mumbai"
+              value={formData.city}
+              onChange={(e) => setFormData({ ...formData, city: e.target.value })}
+              className="mt-1.5 w-full rounded-2xl border border-charcoal/10 bg-white px-4 py-3 text-charcoal outline-none transition-all focus:border-charcoal/30"
+            />
+          </div>
+          <div>
+            <label className="text-xs font-semibold uppercase tracking-wider text-charcoal/50">
+              State
+            </label>
+            <input
+              type="text"
+              placeholder="e.g. Maharashtra"
+              value={formData.state}
+              onChange={(e) => setFormData({ ...formData, state: e.target.value })}
+              className="mt-1.5 w-full rounded-2xl border border-charcoal/10 bg-white px-4 py-3 text-charcoal outline-none transition-all focus:border-charcoal/30"
+            />
+          </div>
+          <div>
+            <label className="text-xs font-semibold uppercase tracking-wider text-charcoal/50">
+              Venue Name (Optional)
+            </label>
+            <input
+              type="text"
+              placeholder="e.g. MMRDA Grounds"
+              value={formData.venue}
+              onChange={(e) => setFormData({ ...formData, venue: e.target.value })}
+              className="mt-1.5 w-full rounded-2xl border border-charcoal/10 bg-white px-4 py-3 text-charcoal outline-none transition-all focus:border-charcoal/30"
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* Section: Registration Types */}
+      <section>
+        <div className="mb-6 flex items-center justify-between border-b border-charcoal/5 pb-2">
+          <div className="flex items-center gap-2">
+            <CheckCircle2 className="h-5 w-5 text-charcoal/40" />
+            <h2 className="text-xl font-bold text-charcoal">Registration Types</h2>
+          </div>
+          <button
+            type="button"
+            onClick={addRegType}
+            className="text-sm font-semibold text-primary hover:underline"
+          >
+            + Add Type
+          </button>
+        </div>
+        <div className="space-y-4">
+          {regTypes.map((rt, idx) => (
+            <div
+              key={idx}
+              className="group relative grid gap-4 rounded-2xl border border-charcoal/5 bg-light-grey/30 p-4 md:grid-cols-4"
+            >
+              <div className="md:col-span-2">
+                <label className="text-[10px] font-bold uppercase text-charcoal/40">Name</label>
+                <input
+                  type="text"
+                  required
+                  placeholder="e.g. Early Bird 21K"
+                  value={rt.name}
+                  onChange={(e) => updateRegType(idx, 'name', e.target.value)}
+                  className="mt-1 w-full bg-transparent text-sm font-medium outline-none"
+                />
+              </div>
+              <div>
+                <label className="text-[10px] font-bold uppercase text-charcoal/40">Distance (km)</label>
+                <input
+                  type="number"
+                  step="0.1"
+                  value={rt.distanceKm}
+                  onChange={(e) => updateRegType(idx, 'distanceKm', parseFloat(e.target.value))}
+                  className="mt-1 w-full bg-transparent text-sm font-medium outline-none"
+                />
+              </div>
+              <div>
+                <label className="text-[10px] font-bold uppercase text-charcoal/40">Price (₹)</label>
+                <input
+                  type="number"
+                  value={rt.price}
+                  onChange={(e) => updateRegType(idx, 'price', parseInt(e.target.value))}
+                  className="mt-1 w-full bg-transparent text-sm font-medium outline-none"
+                />
+              </div>
+              {regTypes.length > 1 && (
+                <button
+                  type="button"
+                  onClick={() => removeRegType(idx)}
+                  className="absolute -right-2 -top-2 hidden h-6 w-6 items-center justify-center rounded-full bg-red-100 text-red-600 shadow-sm group-hover:flex"
+                >
+                  <Trash2 className="h-3 w-3" />
+                </button>
+              )}
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Section: Media */}
+      <section>
+        <div className="mb-6 flex items-center gap-2 border-b border-charcoal/5 pb-2">
+          <ImageIcon className="h-5 w-5 text-charcoal/40" />
+          <h2 className="text-xl font-bold text-charcoal">Media & Links</h2>
         </div>
         <div>
-          <label className="text-xs text-white/70">Location</label>
-          <input name="location" required placeholder="Mumbai, India"
-            className="mt-1 w-full rounded-md border border-white/10 bg-black/40 px-3 py-2 text-sm text-white outline-none focus:ring-2 focus:ring-primary/40"/>
+          <label className="text-xs font-semibold uppercase tracking-wider text-charcoal/50">
+            Cover Image URL
+          </label>
+          <input
+            type="url"
+            placeholder="https://..."
+            value={formData.coverImage}
+            onChange={(e) => setFormData({ ...formData, coverImage: e.target.value })}
+            className="mt-1.5 w-full rounded-2xl border border-charcoal/10 bg-white px-4 py-3 text-charcoal outline-none transition-all focus:border-charcoal/30"
+          />
         </div>
-      </div>
+      </section>
 
-      {/* Description */}
-      <div>
-        <label className="text-xs text-white/70">Description</label>
-        <textarea name="description" required minLength={5} rows={5}
-          placeholder="Route, kit, contacts…"
-          className="mt-1 w-full rounded-md border border-white/10 bg-black/40 px-3 py-2 text-sm text-white outline-none focus:ring-2 focus:ring-primary/40"/>
-      </div>
-
-      {/* Price/Capacity */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+      {/* Footer / Submit */}
+      <div className="flex flex-col items-center justify-between gap-4 border-t border-charcoal/10 pt-10 sm:flex-row">
         <div>
-          <label className="text-xs text-white/70">Price (₹)</label>
-          <input name="price" type="number" min={0} defaultValue={0}
-            className="mt-1 w-full rounded-md border border-white/10 bg-black/40 px-3 py-2 text-sm text-white outline-none focus:ring-2 focus:ring-primary/40"/>
+          <p className="text-sm font-medium text-charcoal">Ready to go?</p>
+          <p className="text-xs text-charcoal/60">
+            Your event will be saved as a <span className="font-bold text-amber-600">Draft</span>.
+          </p>
         </div>
-        <div>
-          <label className="text-xs text-white/70">Capacity (optional)</label>
-          <input name="capacity" type="number" min={1} placeholder="100"
-            className="mt-1 w-full rounded-md border border-white/10 bg-black/40 px-3 py-2 text-sm text-white outline-none focus:ring-2 focus:ring-primary/40"/>
+        <div className="flex w-full items-center gap-3 sm:w-auto">
+          <button
+            type="button"
+            onClick={() => router.back()}
+            className="flex-1 rounded-2xl border border-charcoal/10 px-8 py-4 text-sm font-bold text-charcoal hover:bg-light-grey sm:flex-none"
+          >
+            Cancel
+          </button>
+          <button
+            type="submit"
+            disabled={loading}
+            className="flex flex-1 items-center justify-center gap-2 rounded-2xl bg-charcoal px-10 py-4 text-sm font-bold text-white shadow-xl transition-all hover:bg-charcoal/90 hover:-translate-y-1 active:scale-95 disabled:opacity-50 sm:flex-none"
+          >
+            {loading ? (
+              <Loader2 className="h-4 w-4 animate-spin" />
+            ) : (
+              <>
+                Create Event
+                <ChevronRight className="h-4 w-4" />
+              </>
+            )}
+          </button>
         </div>
-      </div>
-
-      {/* File */}
-      <div>
-        <label className="text-xs text-white/70">Cover file (JPG/PNG/WEBP/PDF, &lt; 2MB)</label>
-        <input type="file" accept=".jpg,.jpeg,.png,.webp,.pdf" onChange={onFileChange}
-          className="mt-1 block w-full rounded-md border border-white/10 bg-black/40 text-sm text-white file:mr-3 file:rounded-md file:border-0 file:bg-white/10 file:px-3 file:py-2 file:text-white hover:file:bg-white/20"/>
-        {fileErr && <p className="mt-1 text-xs text-red-400">{fileErr}</p>}
-      </div>
-
-      <div className="flex items-center gap-3">
-        <button disabled={loading || !!fileErr}
-          className="rounded-xl bg-primary px-4 py-2 text-sm font-semibold text-white hover:opacity-90 disabled:opacity-50">
-          {loading ? "Publishing…" : "Create Event"}
-        </button>
-        <p className="text-xs text-white/60">Shows up on <span className="text-white">/events</span> after publish.</p>
       </div>
     </form>
   );

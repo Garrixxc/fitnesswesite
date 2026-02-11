@@ -3,6 +3,7 @@
 import { useState, useCallback, useEffect } from 'react';
 import Link from 'next/link';
 import { useSession } from 'next-auth/react';
+import { useSearchParams, useRouter } from 'next/navigation';
 import { EventCalendar } from './EventCalendar';
 import { EventFilters, defaultFilters, type EventFiltersState } from './EventFilters';
 import { EventsGrid } from './EventsGrid';
@@ -154,8 +155,8 @@ export function EventsPageClient() {
                 key={t.key}
                 onClick={() => setActiveTab(t.key)}
                 className={`rounded-lg px-5 py-2.5 text-sm font-semibold transition-all ${activeTab === t.key
-                    ? 'bg-white text-charcoal shadow-sm'
-                    : 'text-charcoal/50 hover:text-charcoal/80'
+                  ? 'bg-white text-charcoal shadow-sm'
+                  : 'text-charcoal/50 hover:text-charcoal/80'
                   }`}
               >
                 {t.label}

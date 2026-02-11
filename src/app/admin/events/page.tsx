@@ -11,13 +11,14 @@ export default async function AdminEventsPage() {
       startDate: true,
       location: true,
       city: true,
-      published: true,
+      status: true,
+      deletedAt: true,
       featured: true,
       description: true,
       _count: { select: { registrations: true } },
-    },
+    } as any,
     orderBy: { createdAt: 'desc' },
-  });
+  }) as any;
 
   return <AdminEventsList events={events} />;
 }

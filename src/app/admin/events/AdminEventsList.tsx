@@ -2,11 +2,13 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { Calendar, MapPin, Users, Plus, Pencil, Search } from 'lucide-react';
+import { Calendar, MapPin, Users, Plus, Pencil, Search, AlertCircle, Archive } from 'lucide-react';
 import { AdminHeader } from '@/components/admin/AdminHeader';
 import { DeleteButton } from '@/components/admin/DeleteButton';
 import { SPORT_LABELS } from '@/lib/events-constants';
 import type { Sport } from '@prisma/client';
+
+type EventStatus = 'DRAFT' | 'PUBLISHED' | 'ARCHIVED';
 
 type EventRow = {
   id: string;
@@ -16,7 +18,8 @@ type EventRow = {
   startDate: string | Date;
   location: string;
   city: string | null;
-  published: boolean;
+  status: EventStatus;
+  deletedAt: string | Date | null;
   featured: boolean;
   description: string | null;
   _count: { registrations: number };
@@ -27,16 +30,16 @@ export default function AdminEventsList({ events }: { events: EventRow[] }) {
 
   const filtered = search.trim()
     ? events.filter(
-        (e) =>
-          e.title.toLowerCase().includes(search.toLowerCase()) ||
-          (e.location && e.location.toLowerCase().includes(search.toLowerCase())) ||
-          (e.city && e.city.toLowerCase().includes(search.toLowerCase()))
-      )
+      (e) =>
+        e.title.toLowerCase().includes(search.toLowerCase()) ||
+        (e.location && e.location.toLowerCase().includes(search.toLowerCase())) ||
+        (e.city && e.city.toLowerCase().includes(search.toLowerCase()))
+    )
     : events;
 
   return (
     <>
-      <AdminHeader title="Events" description="Create and manage events" />
+      <AdminHeader title="Events" description="Create and manage events across the platform" />
 
       <div className="space-y-6 bg-light-grey-alt p-6 md:p-8">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
@@ -51,7 +54,7 @@ export default function AdminEventsList({ events }: { events: EventRow[] }) {
             />
           </div>
           <Link
-            href="/admin/events/new"
+            href="/events/create"
             className="btn-primary-ac inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm"
           >
             <Plus className="h-5 w-5" />
@@ -71,17 +74,8 @@ export default function AdminEventsList({ events }: { events: EventRow[] }) {
               {events.length === 0 ? 'No events yet' : 'No matches'}
             </h3>
             <p className="mt-2 text-sm text-charcoal/70">
-              {events.length === 0 ? 'Create your first event' : 'Try a different search'}
+              {events.length === 0 ? 'Create an event to see it here' : 'Try a different search'}
             </p>
-            {events.length === 0 && (
-              <Link
-                href="/admin/events/new"
-                className="btn-primary-ac mt-6 inline-flex items-center gap-2 rounded-xl px-5 py-2.5"
-              >
-                <Plus className="h-5 w-5" />
-                Create Event
-              </Link>
-            )}
           </div>
         ) : (
           <div className="overflow-hidden rounded-3xl border border-charcoal/10 bg-white shadow-sm">
@@ -92,8 +86,7 @@ export default function AdminEventsList({ events }: { events: EventRow[] }) {
                     <th className="px-6 py-4 font-semibold text-charcoal">Event</th>
                     <th className="px-6 py-4 font-semibold text-charcoal">Sport</th>
                     <th className="px-6 py-4 font-semibold text-charcoal">Date</th>
-                    <th className="px-6 py-4 font-semibold text-charcoal">Location</th>
-                    <th className="px-6 py-4 font-semibold text-charcoal">Registrations</th>
+                    <th className="px-6 py-4 font-semibold text-charcoal">Regs</th>
                     <th className="px-6 py-4 font-semibold text-charcoal">Status</th>
                     <th className="w-0 px-6 py-4" />
                   </tr>
@@ -102,50 +95,50 @@ export default function AdminEventsList({ events }: { events: EventRow[] }) {
                   {filtered.map((event) => (
                     <tr
                       key={event.id}
-                      className="border-b border-charcoal/5 transition-colors hover:bg-light-grey/30"
+                      className={`border-b border-charcoal/5 transition-colors hover:bg-light-grey/30 ${event.deletedAt ? 'opacity-50 grayscale' : ''}`}
                     >
                       <td className="px-6 py-4">
                         <Link
-                          href={`/admin/events/${event.id}/edit`}
-                          className="font-semibold text-charcoal hover:underline"
+                          href={`/events/${event.slug}`}
+                          className="font-semibold text-charcoal hover:underline line-clamp-1"
                         >
                           {event.title}
                         </Link>
+                        {event.deletedAt && (
+                          <span className="text-[10px] font-black text-red-600 uppercase">Deleted</span>
+                        )}
                       </td>
-                      <td className="px-6 py-4 text-charcoal/80">
+                      <td className="px-6 py-4 text-charcoal/80 whitespace-nowrap">
                         {SPORT_LABELS[event.sport]}
                       </td>
-                      <td className="px-6 py-4 text-charcoal/80">
+                      <td className="px-6 py-4 text-charcoal/80 whitespace-nowrap">
                         {new Date(event.startDate).toLocaleDateString('en-IN', {
                           day: 'numeric',
                           month: 'short',
-                          year: 'numeric',
+                          year: '2-digit',
                         })}
                       </td>
-                      <td className="px-6 py-4 text-charcoal/80">
-                        {event.city || event.location}
-                      </td>
-                      <td className="px-6 py-4 text-charcoal/80">
+                      <td className="px-6 py-4 text-charcoal/80 text-center">
                         {event._count.registrations}
                       </td>
                       <td className="px-6 py-4">
                         <span
-                          className={`inline-flex rounded-full px-2.5 py-0.5 text-xs font-medium ${
-                            event.published ? 'bg-emerald-100 text-emerald-800' : 'bg-charcoal/10 text-charcoal/70'
-                          }`}
+                          className={`inline-flex rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase transition-colors ${event.status === 'PUBLISHED' ? 'bg-emerald-100 text-emerald-800' :
+                              event.status === 'DRAFT' ? 'bg-amber-100 text-amber-800' : 'bg-charcoal/10 text-charcoal/60'
+                            }`}
                         >
-                          {event.published ? 'Published' : 'Draft'}
+                          {event.status}
                         </span>
                         {event.featured && (
-                          <span className="ml-1.5 inline-flex rounded-full bg-warm-beige px-2.5 py-0.5 text-xs font-medium text-charcoal">
-                            Featured
+                          <span className="ml-1.5 inline-flex rounded-full bg-primary/10 px-2.5 py-0.5 text-[10px] font-bold uppercase text-primary">
+                            ★
                           </span>
                         )}
                       </td>
                       <td className="px-6 py-4">
                         <div className="flex gap-2">
                           <Link
-                            href={`/admin/events/${event.id}/edit`}
+                            href={`/events/${event.slug}/edit`}
                             className="rounded-lg border border-charcoal/15 p-2 text-charcoal transition-colors hover:bg-light-grey"
                             title="Edit"
                           >
