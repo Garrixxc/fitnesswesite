@@ -29,6 +29,7 @@ export default function EditEventForm({ event }: EditEventFormProps) {
     const router = useRouter();
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState<string | null>(null);
+    const [fieldErrors, setFieldErrors] = useState<Record<string, string[]>>({});
 
     // Helper to format date for datetime-local input
     const formatDate = (date: string | Date | null) => {
@@ -100,12 +101,19 @@ export default function EditEventForm({ event }: EditEventFormProps) {
             });
 
             const data = await res.json();
-            if (!res.ok) throw new Error(data.error?.message ?? 'Failed to update event');
+            if (!res.ok) {
+                if (data.error?.details?.fieldErrors) {
+                    setFieldErrors(data.error.details.fieldErrors);
+                    throw new Error('Please fix the errors below');
+                }
+                throw new Error(data.error?.message ?? 'Failed to update event');
+            }
 
             router.push(`/events/${event.slug}`);
             router.refresh();
         } catch (err: any) {
             setError(err.message);
+            setFieldErrors(prev => ({ ...prev }));
             window.scrollTo({ top: 0, behavior: 'smooth' });
         } finally {
             setLoading(false);
@@ -136,9 +144,16 @@ export default function EditEventForm({ event }: EditEventFormProps) {
                             type="text"
                             required
                             value={formData.title}
-                            onChange={(e) => setFormData({ ...formData, title: e.target.value })}
-                            className="mt-1.5 w-full rounded-2xl border border-charcoal/10 bg-white px-4 py-3 text-charcoal outline-none transition-all focus:border-charcoal/30"
+                            onChange={(e) => {
+                                setFormData({ ...formData, title: e.target.value });
+                                if (fieldErrors.title) setFieldErrors({ ...fieldErrors, title: [] });
+                            }}
+                            className={`mt-1.5 w-full rounded-2xl border bg-white px-4 py-3 text-charcoal outline-none transition-all ${fieldErrors.title ? 'border-red-500' : 'border-charcoal/10 focus:border-charcoal/30'
+                                }`}
                         />
+                        {fieldErrors.title?.map((err, i) => (
+                            <p key={i} className="mt-1 text-xs font-medium text-red-500">{err}</p>
+                        ))}
                     </div>
 
                     <div>
@@ -147,8 +162,12 @@ export default function EditEventForm({ event }: EditEventFormProps) {
                         </label>
                         <select
                             value={formData.sport}
-                            onChange={(e) => setFormData({ ...formData, sport: e.target.value as Sport })}
-                            className="mt-1.5 w-full rounded-2xl border border-charcoal/10 bg-white px-4 py-3 text-charcoal outline-none transition-all focus:border-charcoal/30 appearance-none"
+                            onChange={(e) => {
+                                setFormData({ ...formData, sport: e.target.value as Sport });
+                                if (fieldErrors.sport) setFieldErrors({ ...fieldErrors, sport: [] });
+                            }}
+                            className={`mt-1.5 w-full rounded-2xl border bg-white px-4 py-3 text-charcoal outline-none transition-all appearance-none ${fieldErrors.sport ? 'border-red-500' : 'border-charcoal/10 focus:border-charcoal/30'
+                                }`}
                         >
                             {SPORT_OPTIONS.map((o) => (
                                 <option key={o.value} value={o.value}>
@@ -156,6 +175,9 @@ export default function EditEventForm({ event }: EditEventFormProps) {
                                 </option>
                             ))}
                         </select>
+                        {fieldErrors.sport?.map((err, i) => (
+                            <p key={i} className="mt-1 text-xs font-medium text-red-500">{err}</p>
+                        ))}
                     </div>
 
                     <div>
@@ -178,9 +200,16 @@ export default function EditEventForm({ event }: EditEventFormProps) {
                             required
                             rows={6}
                             value={formData.description}
-                            onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-                            className="mt-1.5 w-full rounded-2xl border border-charcoal/10 bg-white px-4 py-3 text-charcoal outline-none transition-all focus:border-charcoal/30"
+                            onChange={(e) => {
+                                setFormData({ ...formData, description: e.target.value });
+                                if (fieldErrors.description) setFieldErrors({ ...fieldErrors, description: [] });
+                            }}
+                            className={`mt-1.5 w-full rounded-2xl border bg-white px-4 py-3 text-charcoal outline-none transition-all ${fieldErrors.description ? 'border-red-500' : 'border-charcoal/10 focus:border-charcoal/30'
+                                }`}
                         />
+                        {fieldErrors.description?.map((err, i) => (
+                            <p key={i} className="mt-1 text-xs font-medium text-red-500">{err}</p>
+                        ))}
                     </div>
                 </div>
             </section>
@@ -200,9 +229,16 @@ export default function EditEventForm({ event }: EditEventFormProps) {
                             type="datetime-local"
                             required
                             value={formData.startDate}
-                            onChange={(e) => setFormData({ ...formData, startDate: e.target.value })}
-                            className="mt-1.5 w-full rounded-2xl border border-charcoal/10 bg-white px-4 py-3 text-charcoal outline-none transition-all focus:border-charcoal/30"
+                            onChange={(e) => {
+                                setFormData({ ...formData, startDate: e.target.value });
+                                if (fieldErrors.startDate) setFieldErrors({ ...fieldErrors, startDate: [] });
+                            }}
+                            className={`mt-1.5 w-full rounded-2xl border bg-white px-4 py-3 text-charcoal outline-none transition-all ${fieldErrors.startDate ? 'border-red-500' : 'border-charcoal/10 focus:border-charcoal/30'
+                                }`}
                         />
+                        {fieldErrors.startDate?.map((err, i) => (
+                            <p key={i} className="mt-1 text-xs font-medium text-red-500">{err}</p>
+                        ))}
                     </div>
                     <div>
                         <label className="text-xs font-semibold uppercase tracking-wider text-charcoal/50">
@@ -211,9 +247,16 @@ export default function EditEventForm({ event }: EditEventFormProps) {
                         <input
                             type="datetime-local"
                             value={formData.endDate}
-                            onChange={(e) => setFormData({ ...formData, endDate: e.target.value })}
-                            className="mt-1.5 w-full rounded-2xl border border-charcoal/10 bg-white px-4 py-3 text-charcoal outline-none transition-all focus:border-charcoal/30"
+                            onChange={(e) => {
+                                setFormData({ ...formData, endDate: e.target.value });
+                                if (fieldErrors.endDate) setFieldErrors({ ...fieldErrors, endDate: [] });
+                            }}
+                            className={`mt-1.5 w-full rounded-2xl border bg-white px-4 py-3 text-charcoal outline-none transition-all ${fieldErrors.endDate ? 'border-red-500' : 'border-charcoal/10 focus:border-charcoal/30'
+                                }`}
                         />
+                        {fieldErrors.endDate?.map((err, i) => (
+                            <p key={i} className="mt-1 text-xs font-medium text-red-500">{err}</p>
+                        ))}
                     </div>
                     <div>
                         <label className="text-xs font-semibold uppercase tracking-wider text-charcoal/50">
@@ -235,9 +278,16 @@ export default function EditEventForm({ event }: EditEventFormProps) {
                             type="text"
                             required
                             value={formData.location}
-                            onChange={(e) => setFormData({ ...formData, location: e.target.value })}
-                            className="mt-1.5 w-full rounded-2xl border border-charcoal/10 bg-white px-4 py-3 text-charcoal outline-none transition-all focus:border-charcoal/30"
+                            onChange={(e) => {
+                                setFormData({ ...formData, location: e.target.value });
+                                if (fieldErrors.location) setFieldErrors({ ...fieldErrors, location: [] });
+                            }}
+                            className={`mt-1.5 w-full rounded-2xl border bg-white px-4 py-3 text-charcoal outline-none transition-all ${fieldErrors.location ? 'border-red-500' : 'border-charcoal/10 focus:border-charcoal/30'
+                                }`}
                         />
+                        {fieldErrors.location?.map((err, i) => (
+                            <p key={i} className="mt-1 text-xs font-medium text-red-500">{err}</p>
+                        ))}
                     </div>
 
                     <div>

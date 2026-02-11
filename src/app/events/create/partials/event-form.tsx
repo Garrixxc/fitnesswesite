@@ -24,6 +24,7 @@ export default function EventCreateForm() {
   const router = useRouter();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [fieldErrors, setFieldErrors] = useState<Record<string, string[]>>({});
 
   // Form state
   const [formData, setFormData] = useState({
@@ -82,12 +83,19 @@ export default function EventCreateForm() {
       });
 
       const data = await res.json();
-      if (!res.ok) throw new Error(data.error?.message ?? 'Failed to create event');
+      if (!res.ok) {
+        if (data.error?.details?.fieldErrors) {
+          setFieldErrors(data.error.details.fieldErrors);
+          throw new Error('Please fix the errors below');
+        }
+        throw new Error(data.error?.message ?? 'Failed to create event');
+      }
 
       router.push(`/events/${data.event.slug}`);
       router.refresh();
     } catch (err: any) {
       setError(err.message);
+      setFieldErrors(prev => ({ ...prev })); // Trigger re-render if needed
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } finally {
       setLoading(false);
@@ -119,9 +127,16 @@ export default function EventCreateForm() {
               required
               placeholder="e.g. Mumbai Midnight Half Marathon"
               value={formData.title}
-              onChange={(e) => setFormData({ ...formData, title: e.target.value })}
-              className="mt-1.5 w-full rounded-2xl border border-charcoal/10 bg-white px-4 py-3 text-charcoal outline-none transition-all focus:border-charcoal/30 focus:ring-4 focus:ring-charcoal/5"
+              onChange={(e) => {
+                setFormData({ ...formData, title: e.target.value });
+                if (fieldErrors.title) setFieldErrors({ ...fieldErrors, title: [] });
+              }}
+              className={`mt-1.5 w-full rounded-2xl border bg-white px-4 py-3 text-charcoal outline-none transition-all focus:ring-4 focus:ring-charcoal/5 ${fieldErrors.title ? 'border-red-500' : 'border-charcoal/10 focus:border-charcoal/30'
+                }`}
             />
+            {fieldErrors.title?.map((err, i) => (
+              <p key={i} className="mt-1 text-xs font-medium text-red-500">{err}</p>
+            ))}
           </div>
 
           <div>
@@ -130,8 +145,12 @@ export default function EventCreateForm() {
             </label>
             <select
               value={formData.sport}
-              onChange={(e) => setFormData({ ...formData, sport: e.target.value as Sport })}
-              className="mt-1.5 w-full rounded-2xl border border-charcoal/10 bg-white px-4 py-3 text-charcoal outline-none transition-all focus:border-charcoal/30 focus:ring-4 focus:ring-charcoal/5 appearance-none"
+              onChange={(e) => {
+                setFormData({ ...formData, sport: e.target.value as Sport });
+                if (fieldErrors.sport) setFieldErrors({ ...fieldErrors, sport: [] });
+              }}
+              className={`mt-1.5 w-full rounded-2xl border bg-white px-4 py-3 text-charcoal outline-none transition-all focus:ring-4 focus:ring-charcoal/5 appearance-none ${fieldErrors.sport ? 'border-red-500' : 'border-charcoal/10 focus:border-charcoal/30'
+                }`}
             >
               {SPORT_OPTIONS.map((o) => (
                 <option key={o.value} value={o.value}>
@@ -139,6 +158,9 @@ export default function EventCreateForm() {
                 </option>
               ))}
             </select>
+            {fieldErrors.sport?.map((err, i) => (
+              <p key={i} className="mt-1 text-xs font-medium text-red-500">{err}</p>
+            ))}
           </div>
 
           <div>
@@ -163,9 +185,16 @@ export default function EventCreateForm() {
               rows={6}
               placeholder="Tell people about the route, kit collection, prizes, and more..."
               value={formData.description}
-              onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-              className="mt-1.5 w-full rounded-2xl border border-charcoal/10 bg-white px-4 py-3 text-charcoal outline-none transition-all focus:border-charcoal/30 focus:ring-4 focus:ring-charcoal/5"
+              onChange={(e) => {
+                setFormData({ ...formData, description: e.target.value });
+                if (fieldErrors.description) setFieldErrors({ ...fieldErrors, description: [] });
+              }}
+              className={`mt-1.5 w-full rounded-2xl border bg-white px-4 py-3 text-charcoal outline-none transition-all focus:ring-4 focus:ring-charcoal/5 ${fieldErrors.description ? 'border-red-500' : 'border-charcoal/10 focus:border-charcoal/30'
+                }`}
             />
+            {fieldErrors.description?.map((err, i) => (
+              <p key={i} className="mt-1 text-xs font-medium text-red-500">{err}</p>
+            ))}
           </div>
         </div>
       </section>
@@ -185,9 +214,16 @@ export default function EventCreateForm() {
               type="datetime-local"
               required
               value={formData.startDate}
-              onChange={(e) => setFormData({ ...formData, startDate: e.target.value })}
-              className="mt-1.5 w-full rounded-2xl border border-charcoal/10 bg-white px-4 py-3 text-charcoal outline-none transition-all focus:border-charcoal/30"
+              onChange={(e) => {
+                setFormData({ ...formData, startDate: e.target.value });
+                if (fieldErrors.startDate) setFieldErrors({ ...fieldErrors, startDate: [] });
+              }}
+              className={`mt-1.5 w-full rounded-2xl border bg-white px-4 py-3 text-charcoal outline-none transition-all ${fieldErrors.startDate ? 'border-red-500' : 'border-charcoal/10 focus:border-charcoal/30'
+                }`}
             />
+            {fieldErrors.startDate?.map((err, i) => (
+              <p key={i} className="mt-1 text-xs font-medium text-red-500">{err}</p>
+            ))}
           </div>
           <div>
             <label className="text-xs font-semibold uppercase tracking-wider text-charcoal/50">
@@ -196,9 +232,16 @@ export default function EventCreateForm() {
             <input
               type="datetime-local"
               value={formData.endDate}
-              onChange={(e) => setFormData({ ...formData, endDate: e.target.value })}
-              className="mt-1.5 w-full rounded-2xl border border-charcoal/10 bg-white px-4 py-3 text-charcoal outline-none transition-all focus:border-charcoal/30"
+              onChange={(e) => {
+                setFormData({ ...formData, endDate: e.target.value });
+                if (fieldErrors.endDate) setFieldErrors({ ...fieldErrors, endDate: [] });
+              }}
+              className={`mt-1.5 w-full rounded-2xl border bg-white px-4 py-3 text-charcoal outline-none transition-all ${fieldErrors.endDate ? 'border-red-500' : 'border-charcoal/10 focus:border-charcoal/30'
+                }`}
             />
+            {fieldErrors.endDate?.map((err, i) => (
+              <p key={i} className="mt-1 text-xs font-medium text-red-500">{err}</p>
+            ))}
           </div>
           <div>
             <label className="text-xs font-semibold uppercase tracking-wider text-charcoal/50">
@@ -221,9 +264,16 @@ export default function EventCreateForm() {
               required
               placeholder="e.g. Gateway of India, Apollo Bandar, Colaba"
               value={formData.location}
-              onChange={(e) => setFormData({ ...formData, location: e.target.value })}
-              className="mt-1.5 w-full rounded-2xl border border-charcoal/10 bg-white px-4 py-3 text-charcoal outline-none transition-all focus:border-charcoal/30"
+              onChange={(e) => {
+                setFormData({ ...formData, location: e.target.value });
+                if (fieldErrors.location) setFieldErrors({ ...fieldErrors, location: [] });
+              }}
+              className={`mt-1.5 w-full rounded-2xl border bg-white px-4 py-3 text-charcoal outline-none transition-all ${fieldErrors.location ? 'border-red-500' : 'border-charcoal/10 focus:border-charcoal/30'
+                }`}
             />
+            {fieldErrors.location?.map((err, i) => (
+              <p key={i} className="mt-1 text-xs font-medium text-red-500">{err}</p>
+            ))}
           </div>
 
           <div>
