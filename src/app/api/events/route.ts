@@ -193,14 +193,14 @@ export async function POST(req: Request) {
         mapUrl: data.mapUrl ?? null,
         coverImage: data.coverImage ?? null,
         images: data.images ?? [],
-        registrationMode: data.registrationMode ?? 'INTERNAL', // Default to internal
+        registrationMode: data.registrationMode ?? 'INTERNAL',
         externalRegistrationUrl: data.externalRegistrationUrl,
         tags: data.tags ?? [],
         capacity: data.capacity ?? null,
         currency: data.currency ?? "INR",
         status: "PUBLISHED", // Auto-publish user-created events
         organizerId: user.id,
-        registrationTypes: data.registrationTypes
+        registrationTypes: data.registrationTypes?.length
           ? {
             create: data.registrationTypes.map((rt) => ({
               name: rt.name,
@@ -213,6 +213,11 @@ export async function POST(req: Request) {
       },
       select: { id: true, slug: true, title: true, status: true },
     });
+
+    // Check permissions for external URL
+    if (data.registrationMode === 'EXTERNAL' && user.role !== 'ADMIN') {
+      return errorResponse(403, "FORBIDDEN", "Only admins can create events with external registration URLs");
+    }
 
     // Auto-promote user to ORGANIZER role on first event creation
     if (user.role === "USER") {

@@ -1,8 +1,11 @@
 import EventCreateForm from "./partials/event-form";
+import { getCurrentUser } from "@/lib/auth";
 
 export const metadata = { title: "Create Event | AthleteCult" };
 
-export default function CreateEventPage() {
+export default async function CreateEventPage() {
+  const user = await getCurrentUser();
+
   return (
     <main className="min-h-screen bg-white text-charcoal">
       <div className="mx-auto max-w-4xl px-4 py-16 md:px-6">
@@ -14,7 +17,7 @@ export default function CreateEventPage() {
         </header>
 
         <div className="rounded-[2.5rem] border border-charcoal/10 bg-white p-8 shadow-2xl md:p-12">
-          <EventCreateForm />
+          <EventCreateForm userRole={user?.role} />
         </div>
       </div>
     </main>

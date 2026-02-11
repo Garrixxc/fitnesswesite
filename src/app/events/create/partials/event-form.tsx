@@ -20,7 +20,11 @@ import { SPORT_OPTIONS, DIFFICULTY_OPTIONS, RACE_MOOD_OPTIONS } from '@/lib/even
 import type { Sport } from '@prisma/client';
 import { ImageUpload } from '@/components/admin/ImageUpload';
 
-export default function EventCreateForm() {
+interface EventCreateFormProps {
+  userRole?: 'USER' | 'ORGANIZER' | 'ADMIN';
+}
+
+export default function EventCreateForm({ userRole }: EventCreateFormProps) {
   const router = useRouter();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -40,6 +44,7 @@ export default function EventCreateForm() {
     endDate: '',
     registrationDeadline: '',
     externalRegistrationUrl: '',
+    registrationMode: 'INTERNAL' as 'INTERNAL' | 'EXTERNAL',
     coverImage: '',
     images: [] as string[],
     tags: [] as string[],
@@ -75,13 +80,12 @@ export default function EventCreateForm() {
       const payload = {
         ...formData,
         capacity: formData.capacity ? parseInt(formData.capacity, 10) : null,
-        registrationMode: 'INTERNAL',
-        registrationTypes: regTypes.map(rt => ({
+        registrationTypes: formData.registrationMode === 'INTERNAL' ? regTypes.map(rt => ({
           name: rt.name,
           price: Number(rt.price) || 0,
           distanceKm: rt.distanceKm ? Number(rt.distanceKm) : null,
           capacity: null,
-        })),
+        })) : [],
       };
 
       const res = await fetch('/api/events', {
@@ -199,6 +203,69 @@ export default function EventCreateForm() {
           </div>
         </div>
       </section>
+
+      {/* Registration Mode - Admin Only */}
+      {userRole === 'ADMIN' && (
+        <section className="rounded-3xl border border-primary/20 bg-primary/5 p-6 md:p-8">
+          <div className="mb-6 flex items-center gap-2 border-b border-primary/10 pb-2">
+            <LinkIcon className="h-5 w-5 text-primary" />
+            <h2 className="text-xl font-bold text-charcoal">Registration Mode</h2>
+          </div>
+          <div className="grid gap-6">
+            <div className="flex flex-wrap gap-4">
+              <button
+                type="button"
+                onClick={() => setFormData({ ...formData, registrationMode: 'INTERNAL' })}
+                className={`flex-1 rounded-2xl border-2 px-6 py-4 text-sm font-bold transition-all ${formData.registrationMode === 'INTERNAL'
+                    ? 'border-primary bg-primary text-white'
+                    : 'border-charcoal/10 bg-white text-charcoal hover:border-charcoal/30'
+                  }`}
+              >
+                Internal Registration
+              </button>
+              <button
+                type="button"
+                onClick={() => setFormData({ ...formData, registrationMode: 'EXTERNAL' })}
+                className={`flex-1 rounded-2xl border-2 px-6 py-4 text-sm font-bold transition-all ${formData.registrationMode === 'EXTERNAL'
+                    ? 'border-primary bg-primary text-white'
+                    : 'border-charcoal/10 bg-white text-charcoal hover:border-charcoal/30'
+                  }`}
+              >
+                External Redirect
+              </button>
+            </div>
+
+            {formData.registrationMode === 'EXTERNAL' && (
+              <div className="animate-in fade-in slide-in-from-top-2 duration-300">
+                <label className="text-xs font-semibold uppercase tracking-wider text-charcoal/50">
+                  External Registration URL <span className="text-red-500">*</span>
+                </label>
+                <div className="relative mt-1.5">
+                  <LinkIcon className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-charcoal/30" />
+                  <input
+                    type="url"
+                    required={formData.registrationMode === 'EXTERNAL'}
+                    placeholder="https://example.com/register"
+                    value={formData.externalRegistrationUrl}
+                    onChange={(e) => {
+                      setFormData({ ...formData, externalRegistrationUrl: e.target.value });
+                      if (fieldErrors.externalRegistrationUrl) setFieldErrors({ ...fieldErrors, externalRegistrationUrl: [] });
+                    }}
+                    className={`block w-full rounded-2xl border bg-white py-3 pl-12 pr-4 text-charcoal outline-none transition-all focus:ring-4 focus:ring-primary/5 ${fieldErrors.externalRegistrationUrl ? 'border-red-500' : 'border-charcoal/10 focus:border-primary/30'
+                      }`}
+                  />
+                </div>
+                {fieldErrors.externalRegistrationUrl?.map((err, i) => (
+                  <p key={i} className="mt-1 text-xs font-medium text-red-500">{err}</p>
+                ))}
+                <p className="mt-2 text-xs text-charcoal/50 italic">
+                  Note: For external events, AthleteCult will simply redirect users to this URL when they click "Register".
+                </p>
+              </div>
+            )}
+          </div>
+        </section>
+      )}
 
       {/* Section: Date & Time */}
       <section>
@@ -331,70 +398,72 @@ export default function EventCreateForm() {
         </div>
       </section>
 
-      {/* Section: Registration Types */}
-      <section>
-        <div className="mb-6 flex items-center justify-between border-b border-charcoal/5 pb-2">
-          <div className="flex items-center gap-2">
-            <CheckCircle2 className="h-5 w-5 text-charcoal/40" />
-            <h2 className="text-xl font-bold text-charcoal">Registration Types</h2>
-          </div>
-          <button
-            type="button"
-            onClick={addRegType}
-            className="text-sm font-semibold text-primary hover:underline"
-          >
-            + Add Type
-          </button>
-        </div>
-        <div className="space-y-4">
-          {regTypes.map((rt, idx) => (
-            <div
-              key={idx}
-              className="group relative grid gap-4 rounded-2xl border border-charcoal/5 bg-light-grey/30 p-4 md:grid-cols-4"
-            >
-              <div className="md:col-span-2">
-                <label className="text-[10px] font-bold uppercase text-charcoal/40">Name</label>
-                <input
-                  type="text"
-                  required
-                  placeholder="e.g. Early Bird 21K"
-                  value={rt.name}
-                  onChange={(e) => updateRegType(idx, 'name', e.target.value)}
-                  className="mt-1 w-full bg-transparent text-sm font-medium outline-none"
-                />
-              </div>
-              <div>
-                <label className="text-[10px] font-bold uppercase text-charcoal/40">Distance (km)</label>
-                <input
-                  type="number"
-                  step="0.1"
-                  value={rt.distanceKm}
-                  onChange={(e) => updateRegType(idx, 'distanceKm', parseFloat(e.target.value))}
-                  className="mt-1 w-full bg-transparent text-sm font-medium outline-none"
-                />
-              </div>
-              <div>
-                <label className="text-[10px] font-bold uppercase text-charcoal/40">Price (₹)</label>
-                <input
-                  type="number"
-                  value={rt.price}
-                  onChange={(e) => updateRegType(idx, 'price', parseInt(e.target.value))}
-                  className="mt-1 w-full bg-transparent text-sm font-medium outline-none"
-                />
-              </div>
-              {regTypes.length > 1 && (
-                <button
-                  type="button"
-                  onClick={() => removeRegType(idx)}
-                  className="absolute -right-2 -top-2 hidden h-6 w-6 items-center justify-center rounded-full bg-red-100 text-red-600 shadow-sm group-hover:flex"
-                >
-                  <Trash2 className="h-3 w-3" />
-                </button>
-              )}
+      {/* Section: Registration Types (Only for Internal) */}
+      {formData.registrationMode === 'INTERNAL' && (
+        <section>
+          <div className="mb-6 flex items-center justify-between border-b border-charcoal/5 pb-2">
+            <div className="flex items-center gap-2">
+              <CheckCircle2 className="h-5 w-5 text-charcoal/40" />
+              <h2 className="text-xl font-bold text-charcoal">Registration Types</h2>
             </div>
-          ))}
-        </div>
-      </section>
+            <button
+              type="button"
+              onClick={addRegType}
+              className="text-sm font-semibold text-primary hover:underline"
+            >
+              + Add Type
+            </button>
+          </div>
+          <div className="space-y-4">
+            {regTypes.map((rt, idx) => (
+              <div
+                key={idx}
+                className="group relative grid gap-4 rounded-2xl border border-charcoal/5 bg-light-grey/30 p-4 md:grid-cols-4"
+              >
+                <div className="md:col-span-2">
+                  <label className="text-[10px] font-bold uppercase text-charcoal/40">Name</label>
+                  <input
+                    type="text"
+                    required
+                    placeholder="e.g. Early Bird 21K"
+                    value={rt.name}
+                    onChange={(e) => updateRegType(idx, 'name', e.target.value)}
+                    className="mt-1 w-full bg-transparent text-sm font-medium outline-none"
+                  />
+                </div>
+                <div>
+                  <label className="text-[10px] font-bold uppercase text-charcoal/40">Distance (km)</label>
+                  <input
+                    type="number"
+                    step="0.1"
+                    value={rt.distanceKm}
+                    onChange={(e) => updateRegType(idx, 'distanceKm', parseFloat(e.target.value))}
+                    className="mt-1 w-full bg-transparent text-sm font-medium outline-none"
+                  />
+                </div>
+                <div>
+                  <label className="text-[10px] font-bold uppercase text-charcoal/40">Price (₹)</label>
+                  <input
+                    type="number"
+                    value={rt.price}
+                    onChange={(e) => updateRegType(idx, 'price', parseInt(e.target.value))}
+                    className="mt-1 w-full bg-transparent text-sm font-medium outline-none"
+                  />
+                </div>
+                {regTypes.length > 1 && (
+                  <button
+                    type="button"
+                    onClick={() => removeRegType(idx)}
+                    className="absolute -right-2 -top-2 hidden h-6 w-6 items-center justify-center rounded-full bg-red-100 text-red-600 shadow-sm group-hover:flex"
+                  >
+                    <Trash2 className="h-3 w-3" />
+                  </button>
+                )}
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* Section: Media */}
       <section>
