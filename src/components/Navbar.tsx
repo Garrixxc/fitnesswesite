@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { auth, signOut } from '@/auth';
 import { MobileMenu } from './MobileMenu';
 import { User, LogOut } from 'lucide-react';
+import { NavLinks } from './NavLinks';
 
 // Force dynamic rendering to ensure session is always fresh
 export const dynamic = 'force-dynamic';
@@ -38,19 +39,7 @@ export async function Navbar() {
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-8 md:flex">
-          <Link
-            href="/events"
-            className="text-sm font-medium text-charcoal/80 transition-colors hover:text-charcoal"
-          >
-            Events
-          </Link>
-          {/* ... other nav links stay same */}
-          <Link href="/training" className="text-sm font-medium text-charcoal/80 transition-colors hover:text-charcoal">Training</Link>
-          <Link href="/experts" className="text-sm font-medium text-charcoal/80 transition-colors hover:text-charcoal">Experts</Link>
-          <Link href="/clubs" className="text-sm font-medium text-charcoal/80 transition-colors hover:text-charcoal">Clubs</Link>
-          <Link href="/calculators" className="text-sm font-medium text-charcoal/80 transition-colors hover:text-charcoal">Calculators</Link>
-        </nav>
+        <NavLinks />
 
         <div className="hidden items-center gap-3 md:flex">
           {!session?.user ? (

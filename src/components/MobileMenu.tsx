@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { Menu, X, User, LogOut } from 'lucide-react';
 import { useState } from 'react';
+import { usePathname } from 'next/navigation';
 import type { Session } from 'next-auth';
 
 interface MobileMenuProps {
@@ -14,6 +15,15 @@ interface MobileMenuProps {
 
 export function MobileMenu({ session, isAdmin, isOrganizer, signOutAction }: MobileMenuProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const pathname = usePathname();
+
+  const NAV_LINKS = [
+    { name: 'Events', href: '/events' },
+    { name: 'Training', href: '/training' },
+    { name: 'Experts', href: '/experts' },
+    { name: 'Clubs', href: '/clubs' },
+    { name: 'Calculators', href: '/calculators' },
+  ];
 
   return (
     <>
@@ -33,41 +43,22 @@ export function MobileMenu({ session, isAdmin, isOrganizer, signOutAction }: Mob
           />
           <div className="relative border-t border-charcoal/10 bg-white">
             <nav className="flex flex-col space-y-1 px-6 py-4">
-              <Link
-                href="/events"
-                className="rounded-lg px-4 py-3 text-sm font-medium text-charcoal/80 transition-colors hover:bg-light-grey hover:text-charcoal"
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                Events
-              </Link>
-              <Link
-                href="/training"
-                className="rounded-lg px-4 py-3 text-sm font-medium text-charcoal/80 transition-colors hover:bg-light-grey hover:text-charcoal"
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                Training
-              </Link>
-              <Link
-                href="/experts"
-                className="rounded-lg px-4 py-3 text-sm font-medium text-charcoal/80 transition-colors hover:bg-light-grey hover:text-charcoal"
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                Experts
-              </Link>
-              <Link
-                href="/clubs"
-                className="rounded-lg px-4 py-3 text-sm font-medium text-charcoal/80 transition-colors hover:bg-light-grey hover:text-charcoal"
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                Clubs
-              </Link>
-              <Link
-                href="/calculators"
-                className="rounded-lg px-4 py-3 text-sm font-medium text-charcoal/80 transition-colors hover:bg-light-grey hover:text-charcoal"
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                Calculators
-              </Link>
+              {NAV_LINKS.map((link) => {
+                const isActive = pathname === link.href || (link.href !== '/' && pathname.startsWith(link.href));
+                return (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    className={`rounded-lg px-4 py-3 text-sm font-medium transition-colors ${isActive
+                        ? 'bg-charcoal/5 text-charcoal font-semibold'
+                        : 'text-charcoal/80 hover:bg-light-grey hover:text-charcoal'
+                      }`}
+                    onClick={() => setMobileMenuOpen(false)}
+                  >
+                    {link.name}
+                  </Link>
+                );
+              })}
 
               <div className="border-t border-charcoal/10 pt-4">
                 {!session?.user ? (
