@@ -99,8 +99,9 @@ export default function EventCreateForm() {
       router.push(`/events/${data.event.slug}`);
       router.refresh();
     } catch (err: any) {
+      console.error('Event creation error:', err);
       setError(err.message);
-      setFieldErrors(prev => ({ ...prev })); // Trigger re-render if needed
+      setFieldErrors(prev => ({ ...prev }));
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } finally {
       setLoading(false);
