@@ -193,12 +193,12 @@ export async function POST(req: Request) {
         mapUrl: data.mapUrl ?? null,
         coverImage: data.coverImage ?? null,
         images: data.images ?? [],
-        registrationMode: data.registrationMode,
+        registrationMode: data.registrationMode ?? 'INTERNAL', // Default to internal
         externalRegistrationUrl: data.externalRegistrationUrl,
         tags: data.tags ?? [],
         capacity: data.capacity ?? null,
         currency: data.currency ?? "INR",
-        status: "DRAFT", // Always start as draft
+        status: "PUBLISHED", // Auto-publish user-created events
         organizerId: user.id,
         registrationTypes: data.registrationTypes
           ? {

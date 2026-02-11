@@ -168,19 +168,6 @@ export default function EventCreateForm() {
             ))}
           </div>
 
-          <div>
-            <label className="text-xs font-semibold uppercase tracking-wider text-charcoal/50">
-              Registration URL (External)
-            </label>
-            <input
-              type="url"
-              placeholder="https://..."
-              value={formData.externalRegistrationUrl}
-              onChange={(e) => setFormData({ ...formData, externalRegistrationUrl: e.target.value })}
-              className="mt-1.5 w-full rounded-2xl border border-charcoal/10 bg-white px-4 py-3 text-charcoal outline-none transition-all focus:border-charcoal/30 focus:ring-4 focus:ring-charcoal/5"
-            />
-          </div>
-
           <div className="col-span-2">
             <label className="text-xs font-semibold uppercase tracking-wider text-charcoal/50">
               Description <span className="text-red-500">*</span>
@@ -407,7 +394,7 @@ export default function EventCreateForm() {
         <div>
           <p className="text-sm font-medium text-charcoal">Ready to go?</p>
           <p className="text-xs text-charcoal/60">
-            Your event will be saved as a <span className="font-bold text-amber-600">Draft</span>.
+            Your event will be <span className="font-bold text-emerald-600">published immediately</span> and participants can register for free!
           </p>
         </div>
         <div className="flex w-full items-center gap-3 sm:w-auto">
