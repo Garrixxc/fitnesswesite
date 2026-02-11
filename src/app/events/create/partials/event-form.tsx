@@ -43,6 +43,7 @@ export default function EventCreateForm() {
     coverImage: '',
     images: [] as string[],
     tags: [] as string[],
+    capacity: '',
   });
 
   // Inline registration types
@@ -73,7 +74,13 @@ export default function EventCreateForm() {
     try {
       const payload = {
         ...formData,
-        registrationTypes: regTypes,
+        capacity: formData.capacity ? parseInt(formData.capacity, 10) : null,
+        registrationTypes: regTypes.map(rt => ({
+          name: rt.name,
+          price: rt.price || 0,
+          distanceKm: rt.distanceKm || null,
+          capacity: null,
+        })),
       };
 
       const res = await fetch('/api/events', {
@@ -304,6 +311,21 @@ export default function EventCreateForm() {
               onChange={(e) => setFormData({ ...formData, venue: e.target.value })}
               className="mt-1.5 w-full rounded-2xl border border-charcoal/10 bg-white px-4 py-3 text-charcoal outline-none transition-all focus:border-charcoal/30"
             />
+          </div>
+          <div>
+            <label className="text-xs font-semibold uppercase tracking-wider text-charcoal/50">
+              Capacity (Optional)
+            </label>
+            <input
+              type="number"
+              min="1"
+              max="500"
+              placeholder="e.g. 100"
+              value={formData.capacity}
+              onChange={(e) => setFormData({ ...formData, capacity: e.target.value })}
+              className="mt-1.5 w-full rounded-2xl border border-charcoal/10 bg-white px-4 py-3 text-charcoal outline-none transition-all focus:border-charcoal/30"
+            />
+            <p className="mt-1 text-xs text-charcoal/60">Maximum 500 participants</p>
           </div>
         </div>
       </section>
