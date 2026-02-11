@@ -9,7 +9,9 @@ export const revalidate = 0;
 
 export async function Navbar() {
   const session = await auth();
-  const isAdmin = session?.user?.email === process.env.ADMIN_EMAIL;
+  const role = session?.user && (session.user as any).role;
+  const isAdmin = role === 'ADMIN';
+  const isOrganizer = role === 'ORGANIZER' || isAdmin;
 
   async function doSignOut() {
     'use server';
@@ -20,6 +22,7 @@ export async function Navbar() {
     <header className="sticky top-0 z-50 border-b border-charcoal/10 bg-white/95 backdrop-blur-md">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
         <Link href="/" className="inline-flex items-center gap-2">
+          {/* SVG remains same */}
           <svg width="30" height="30" viewBox="0 0 167 132" xmlns="http://www.w3.org/2000/svg" className="shrink-0">
             <g transform="translate(0,132) scale(0.1,-0.1)" fill="currentColor" stroke="none">
               <path d="M1015 1124 c-34 -37 -34 -102 -1 -141 20 -23 32 -28 69 -28 80 0 128 75 93 143 -20 39 -44 52 -96 52 -31 0 -47 -6 -65 -26z" />
@@ -38,30 +41,11 @@ export async function Navbar() {
           >
             Events
           </Link>
-          <Link
-            href="/training"
-            className="text-sm font-medium text-charcoal/80 transition-colors hover:text-charcoal"
-          >
-            Training
-          </Link>
-          <Link
-            href="/experts"
-            className="text-sm font-medium text-charcoal/80 transition-colors hover:text-charcoal"
-          >
-            Experts
-          </Link>
-          <Link
-            href="/clubs"
-            className="text-sm font-medium text-charcoal/80 transition-colors hover:text-charcoal"
-          >
-            Clubs
-          </Link>
-          <Link
-            href="/calculators"
-            className="text-sm font-medium text-charcoal/80 transition-colors hover:text-charcoal"
-          >
-            Calculators
-          </Link>
+          {/* ... other nav links stay same */}
+          <Link href="/training" className="text-sm font-medium text-charcoal/80 transition-colors hover:text-charcoal">Training</Link>
+          <Link href="/experts" className="text-sm font-medium text-charcoal/80 transition-colors hover:text-charcoal">Experts</Link>
+          <Link href="/clubs" className="text-sm font-medium text-charcoal/80 transition-colors hover:text-charcoal">Clubs</Link>
+          <Link href="/calculators" className="text-sm font-medium text-charcoal/80 transition-colors hover:text-charcoal">Calculators</Link>
         </nav>
 
         <div className="hidden items-center gap-3 md:flex">
@@ -76,14 +60,6 @@ export async function Navbar() {
               <Link href="/events" className="btn-primary-ac text-sm">
                 Browse Events
               </Link>
-              {isAdmin && (
-                <Link
-                  href="/admin"
-                  className="rounded-full bg-charcoal/10 px-4 py-2 text-sm font-semibold text-charcoal hover:bg-charcoal/20"
-                >
-                  Admin
-                </Link>
-              )}
             </>
           ) : (
             <form action={doSignOut} className="flex items-center gap-3">
@@ -92,10 +68,18 @@ export async function Navbar() {
                   {session.user.name ?? session.user.email?.split('@')[0]}
                 </span>
               </div>
+              {isOrganizer && (
+                <Link
+                  href="/events?tab=my-events"
+                  className="rounded-full bg-warm-beige px-4 py-2 text-sm font-semibold text-charcoal hover:bg-warm-beige/80"
+                >
+                  Manage Events
+                </Link>
+              )}
               {isAdmin && (
                 <Link
                   href="/admin"
-                  className="rounded-full bg-warm-beige px-4 py-2 text-sm font-semibold text-charcoal hover:bg-warm-beige/80"
+                  className="rounded-full bg-charcoal/10 px-4 py-2 text-sm font-semibold text-charcoal hover:bg-charcoal/20"
                 >
                   Admin
                 </Link>
@@ -118,7 +102,12 @@ export async function Navbar() {
           )}
         </div>
 
-        <MobileMenu session={session} isAdmin={isAdmin} signOutAction={doSignOut} />
+        <MobileMenu
+          session={session}
+          isAdmin={isAdmin}
+          isOrganizer={isOrganizer}
+          signOutAction={doSignOut}
+        />
       </div>
     </header>
   );

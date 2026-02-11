@@ -8,10 +8,11 @@ import type { Session } from 'next-auth';
 interface MobileMenuProps {
   session: Session | null;
   isAdmin: boolean;
+  isOrganizer: boolean;
   signOutAction: () => Promise<void>;
 }
 
-export function MobileMenu({ session, isAdmin, signOutAction }: MobileMenuProps) {
+export function MobileMenu({ session, isAdmin, isOrganizer, signOutAction }: MobileMenuProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (
@@ -95,13 +96,22 @@ export function MobileMenu({ session, isAdmin, signOutAction }: MobileMenuProps)
                         {session.user.name ?? session.user.email?.split('@')[0]}
                       </span>
                     </div>
-                    {isAdmin && (
+                    {isOrganizer && (
                       <Link
-                        href="/admin"
+                        href="/events?tab=my-events"
                         className="mb-2 block rounded-full bg-warm-beige px-4 py-3 text-center text-sm font-semibold text-charcoal"
                         onClick={() => setMobileMenuOpen(false)}
                       >
-                        Admin
+                        Manage Events
+                      </Link>
+                    )}
+                    {isAdmin && (
+                      <Link
+                        href="/admin"
+                        className="mb-2 block rounded-full bg-charcoal/10 px-4 py-3 text-center text-sm font-semibold text-charcoal hover:bg-charcoal/20"
+                        onClick={() => setMobileMenuOpen(false)}
+                      >
+                        Admin Dashboard
                       </Link>
                     )}
                     <Link

@@ -59,10 +59,35 @@ function toCardData(e: CalendarEvent): EventCardData {
 
 export function EventsPageClient() {
   const { data: session, status: sessionStatus } = useSession();
+  const searchParams = useSearchParams();
+  const router = useRouter();
+
   const isLoggedIn = sessionStatus === 'authenticated';
   const isAdmin = (session?.user as any)?.role === 'ADMIN';
 
-  const [activeTab, setActiveTab] = useState<TabKey>('explore');
+  const [activeTab, setActiveTab] = useState<TabKey>(() => {
+    const tab = searchParams.get('tab') as TabKey;
+    if (tab === 'my-events' && isLoggedIn) return 'my-events';
+    if (tab === 'admin' && isAdmin) return 'admin';
+    return 'explore';
+  });
+
+  // Sync state if URL changes (e.g. via Navbar link)
+  useEffect(() => {
+    const tab = searchParams.get('tab') as TabKey;
+    if (tab === 'my-events' && isLoggedIn) setActiveTab('my-events');
+    else if (tab === 'admin' && isAdmin) setActiveTab('admin');
+    else if (tab === 'explore' || !tab) setActiveTab('explore');
+  }, [searchParams, isLoggedIn, isAdmin]);
+
+  const handleTabChange = (key: TabKey) => {
+    setActiveTab(key);
+    // Update URL without refresh
+    const params = new URLSearchParams(searchParams.toString());
+    if (key === 'explore') params.delete('tab');
+    else params.set('tab', key);
+    router.push(`/events?${params.toString()}`, { scroll: false });
+  };
   const [filters, setFilters] = useState<EventFiltersState>(defaultFilters);
   const [selectedDate, setSelectedDate] = useState<Date | null>(null);
   const [calendarMonth, setCalendarMonth] = useState(() => {
@@ -153,7 +178,7 @@ export function EventsPageClient() {
             .map((t) => (
               <button
                 key={t.key}
-                onClick={() => setActiveTab(t.key)}
+                onClick={() => handleTabChange(t.key)}
                 className={`rounded-lg px-5 py-2.5 text-sm font-semibold transition-all ${activeTab === t.key
                   ? 'bg-white text-charcoal shadow-sm'
                   : 'text-charcoal/50 hover:text-charcoal/80'
