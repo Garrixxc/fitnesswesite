@@ -11,6 +11,7 @@ import { EventTypeChips } from './_components/EventTypeChips';
 import { GoalSelector } from './_components/GoalSelector';
 import { FitnessLevelSelector } from './_components/FitnessLevelSelector';
 import { ProfileCompleteness } from './_components/ProfileCompleteness';
+import { MyRegistrations } from './_components/MyRegistrations';
 
 type UserData = {
   id: string;
@@ -39,10 +40,30 @@ type PreferencesData = {
   monthIntention: string | null;
 };
 
+type Registration = {
+  id: string;
+  status: 'CONFIRMED' | 'PENDING' | 'CANCELLED' | 'WAITLISTED';
+  createdAt: string;
+  registrationOption: {
+    name: string;
+  } | null;
+  event: {
+    id: string;
+    slug: string;
+    title: string;
+    startDate: string;
+    city: string | null;
+    location: string;
+    sport: string;
+    coverImage: string | null;
+  };
+};
+
 interface ProfilePageClientProps {
   initialUser: UserData;
   initialPreferences: PreferencesData;
   initialCompleteness: number;
+  registrations: Registration[];
 }
 
 const AVAILABILITY_OPTIONS = ['Weekends', 'Weekdays', 'Early mornings'];
@@ -51,6 +72,7 @@ export function ProfilePageClient({
   initialUser,
   initialPreferences,
   initialCompleteness,
+  registrations,
 }: ProfilePageClientProps) {
   const router = useRouter();
   const [loading, setLoading] = useState(false);
@@ -148,6 +170,14 @@ export function ProfilePageClient({
             <ProfileCompleteness percentage={completeness} />
           </div>
         </div>
+      </section>
+
+      {/* My Registrations Section */}
+      <section className="mx-auto max-w-7xl px-6 py-8">
+        <h2 className="mb-6 text-2xl font-bold text-charcoal md:text-3xl">
+          My <span className="font-handwriting text-primary text-3xl md:text-4xl">Registrations</span>
+        </h2>
+        <MyRegistrations registrations={registrations} />
       </section>
 
       {/* Main Content - 2 Column Layout */}

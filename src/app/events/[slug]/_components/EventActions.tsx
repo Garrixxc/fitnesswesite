@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { Edit3, Trash2, Send, Archive, Loader2, AlertCircle } from 'lucide-react';
+import { Edit3, Trash2, Send, Archive, Loader2, AlertCircle, Users } from 'lucide-react';
 
 interface EventActionsProps {
     slug: string;
@@ -46,7 +46,7 @@ export function EventActions({ slug, status }: EventActionsProps) {
                     <div className="rounded-lg bg-charcoal/5 px-3 py-1.5">
                         <span className="text-xs font-bold uppercase tracking-wider text-charcoal/40">Status</span>
                         <span className={`ml-2 text-sm font-bold ${status === 'PUBLISHED' ? 'text-emerald-600' :
-                                status === 'DRAFT' ? 'text-amber-600' : 'text-gray-500'
+                            status === 'DRAFT' ? 'text-amber-600' : 'text-gray-500'
                             }`}>
                             {status}
                         </span>
@@ -66,6 +66,14 @@ export function EventActions({ slug, status }: EventActionsProps) {
                     >
                         <Edit3 className="h-4 w-4" />
                         Edit
+                    </Link>
+
+                    <Link
+                        href={`/events/${slug}/participants`}
+                        className="inline-flex items-center gap-2 rounded-xl border border-primary/20 bg-primary/5 px-4 py-2 text-sm font-semibold text-primary transition-colors hover:bg-primary/10"
+                    >
+                        <Users className="h-4 w-4" />
+                        View Participants
                     </Link>
 
                     {status === 'DRAFT' && (

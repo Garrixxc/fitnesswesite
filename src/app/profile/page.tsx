@@ -18,6 +18,30 @@ export default async function ProfilePage() {
       name: true,
       image: true,
       preferences: true,
+      registrations: {
+        include: {
+          event: {
+            select: {
+              id: true,
+              slug: true,
+              title: true,
+              startDate: true,
+              city: true,
+              location: true,
+              sport: true,
+              coverImage: true,
+            },
+          },
+          registrationOption: {
+            select: {
+              name: true,
+            },
+          },
+        },
+        orderBy: {
+          createdAt: 'desc',
+        },
+      },
     },
   });
 
@@ -97,6 +121,16 @@ export default async function ProfilePage() {
       }}
       initialPreferences={preferences}
       initialCompleteness={completeness}
+      registrations={user.registrations.map(reg => ({
+        id: reg.id,
+        status: reg.status as 'CONFIRMED' | 'PENDING' | 'CANCELLED' | 'WAITLISTED',
+        createdAt: reg.createdAt.toISOString(),
+        registrationOption: reg.registrationOption,
+        event: {
+          ...reg.event,
+          startDate: reg.event.startDate.toISOString(),
+        },
+      }))}
     />
   );
 }
