@@ -13,8 +13,21 @@ import { Analytics } from "@vercel/analytics/react";
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
-  title: "AthleteCult – Fuel Your Performance. Every Step of the Way.",
-  description: "Discover and register for running, cycling, swimming, and triathlon events. Join a community that moves.",
+  metadataBase: new URL('https://athletecult.com'),
+  title: {
+    default: "AthleteCult – Discover Your Next Race & Training Plan",
+    template: "%s | AthleteCult"
+  },
+  description: "Join India's most vibrant community of runners, cyclists, and triathletes. Discover local races, expert-designed training plans, and connect with fitness professionals who share your passion.",
+  alternates: {
+    canonical: '/',
+  },
+  openGraph: {
+    type: 'website',
+    locale: 'en_IN',
+    url: 'https://athletecult.com',
+    siteName: 'AthleteCult',
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

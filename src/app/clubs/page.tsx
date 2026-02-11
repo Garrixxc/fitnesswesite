@@ -1,7 +1,16 @@
+import { Metadata } from 'next';
 import { prisma } from '@/lib/prisma';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Building2, MapPin, Globe, Mail, Phone, Instagram, Facebook, Twitter, Users, ArrowRight } from 'lucide-react';
+
+export const metadata: Metadata = {
+    title: "Athletics Clubs & Communities",
+    description: "Find your squad. Discover local running, cycling, and fitness communities across India. Join a group that matches your pace and passion.",
+    alternates: {
+        canonical: '/clubs',
+    },
+};
 
 export const revalidate = 60;
 

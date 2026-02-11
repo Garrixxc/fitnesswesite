@@ -1,7 +1,16 @@
+import { Metadata } from 'next';
 import { prisma } from '@/lib/prisma';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Award, Mail, Phone, Instagram, Facebook, Twitter, Linkedin } from 'lucide-react';
+
+export const metadata: Metadata = {
+    title: "Fitness Experts, Coaches & Nutritionists",
+    description: "Connect with certified professionals to elevate your performance. From marathon coaching to sports nutrition, find the right expert for your fitness journey.",
+    alternates: {
+        canonical: '/experts',
+    },
+};
 
 export const revalidate = 60;
 

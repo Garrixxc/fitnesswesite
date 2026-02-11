@@ -1,5 +1,6 @@
 import { prisma } from '@/lib/prisma';
 import { notFound } from 'next/navigation';
+import { Metadata, ResolvingMetadata } from 'next';
 import { Calendar, MapPin, Mail, Phone, User } from 'lucide-react';
 import { SPORT_LABELS } from '@/lib/events-constants';
 import { Sport } from '@prisma/client';
@@ -7,6 +8,33 @@ import { EventImageCarousel } from './_components/EventImageCarousel';
 import { EventRegistrationSection } from './_components/EventRegistrationSection';
 import { EventActions } from './_components/EventActions';
 import { getCurrentUser, canManageEvent } from '@/lib/auth';
+
+export async function generateMetadata(
+  { params }: { params: { slug: string } },
+  parent: ResolvingMetadata
+): Promise<Metadata> {
+  const event = await prisma.event.findUnique({
+    where: { slug: params.slug },
+    select: { title: true, sport: true, city: true }
+  });
+
+  if (!event) return {};
+
+  const sportLabel = SPORT_LABELS[event.sport as any as Sport] || event.sport;
+
+  return {
+    title: `${event.title} - ${sportLabel} in ${event.city}`,
+    description: `Register for ${event.title}, a ${sportLabel} event in ${event.city}. Get all the details on race day, registration categories, and join the community.`,
+    alternates: {
+      canonical: `/events/${params.slug}`,
+    },
+    openGraph: {
+      title: event.title,
+      description: `Join the ${event.title} in ${event.city}. Register now on AthleteCult.`,
+      url: `https://athletecult.com/events/${params.slug}`,
+    }
+  };
+}
 
 interface PageProps {
   params: { slug: string };

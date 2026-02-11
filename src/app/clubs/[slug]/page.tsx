@@ -1,7 +1,33 @@
 import { prisma } from '@/lib/prisma';
 import { notFound } from 'next/navigation';
+import { Metadata, ResolvingMetadata } from 'next';
 import Link from 'next/link';
 import { MapPin, Globe, Mail, Phone, Instagram, Facebook, Twitter, ArrowLeft } from 'lucide-react';
+
+export async function generateMetadata(
+    { params }: { params: { slug: string } },
+    parent: ResolvingMetadata
+): Promise<Metadata> {
+    const club = await prisma.club.findFirst({
+        where: {
+            OR: [
+                { slug: params.slug },
+                { id: params.slug },
+            ],
+        },
+        select: { name: true, location: true }
+    });
+
+    if (!club) return {};
+
+    return {
+        title: `${club.name} | ${club.location} Fitness Community`,
+        description: `Join ${club.name} in ${club.location}. Connect with local athletes, participate in club events, and grow your fitness network on AthleteCult.`,
+        alternates: {
+            canonical: `/clubs/${params.slug}`,
+        },
+    };
+}
 
 export default async function ClubDetailPage({ params }: { params: { slug: string } }) {
     const club = await prisma.club.findFirst({
