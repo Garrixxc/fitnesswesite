@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import { TrainingPlanSummary } from '@/types/training';
 import { TrainingPlanCard } from './_components/TrainingPlanCard';
 import { FilterBar } from './_components/FilterBar';
+import { TrainingAuthBanner } from './_components/TrainingAuthBanner';
 
 export default function TrainingPage() {
     const [filteredPlans, setFilteredPlans] = useState<TrainingPlanSummary[]>([]);
@@ -64,6 +65,7 @@ export default function TrainingPage() {
             {/* Plans Grid */}
             <section className="px-6 py-16 md:py-24">
                 <div className="mx-auto max-w-7xl">
+                    <TrainingAuthBanner />
                     {loading ? (
                         <div className="text-center text-charcoal/60">Loading plans...</div>
                     ) : filteredPlans.length === 0 ? (

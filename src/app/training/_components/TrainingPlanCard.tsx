@@ -1,4 +1,8 @@
+'use client';
+
 import Link from 'next/link';
+import { useSession } from 'next-auth/react';
+import { useRouter } from 'next/navigation';
 import { TrainingPlanSummary } from '@/types/training';
 import { Calendar, Target, Trophy, Zap } from 'lucide-react';
 
@@ -23,11 +27,20 @@ const LEVEL_COLORS: Record<string, string> = {
 };
 
 export function TrainingPlanCard({ plan }: Props) {
+    const { status } = useSession();
+    const router = useRouter();
     const Icon = SPORT_ICONS[plan.sport] || Target;
     const levelColor = LEVEL_COLORS[plan.level] || 'bg-gray-100 text-gray-700';
 
+    const handleCardClick = (e: React.MouseEvent) => {
+        if (status !== 'authenticated') {
+            e.preventDefault();
+            router.push(`/signin?callbackUrl=/training/${plan.slug}`);
+        }
+    };
+
     return (
-        <Link href={`/training/${plan.slug}`} className="group block">
+        <Link href={`/training/${plan.slug}`} onClick={handleCardClick} className="group block">
             <div className="overflow-hidden rounded-3xl border border-charcoal/10 bg-white p-8 shadow-lg transition-all hover:-translate-y-1 hover:shadow-xl">
                 {/* Header */}
                 <div className="flex items-center justify-between">
