@@ -8,10 +8,9 @@ declare global {
 
 console.log("Initializing Prisma Client from local source: ../generated/client");
 
-// Force clear global instance to pick up new schema fields
-if (process.env.NODE_ENV !== 'production') {
-  global.prisma = undefined;
-}
+// In development, the PrismaClient is attached to the global object to prevent 
+// multiple instances from being created during hot-reloads.
+
 
 export const prisma =
   global.prisma ??
