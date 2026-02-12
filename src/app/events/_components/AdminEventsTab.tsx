@@ -35,6 +35,7 @@ interface AdminEvent {
     deletedAt: string | null;
     organizerId: string | null;
     organizer: { name: string | null; email: string | null } | null;
+    registrationMode: 'INTERNAL' | 'EXTERNAL';
     _count: { registrations: number };
     registrationTypes: { id: string; name: string; price: number }[];
 }
@@ -237,8 +238,12 @@ export function AdminEventsTab() {
                                             </td>
                                             <td className="hidden py-3 pr-4 lg:table-cell">
                                                 <span className="flex items-center gap-1 text-xs text-charcoal/60">
-                                                    <Users className="h-3 w-3" />
-                                                    {event._count.registrations}
+                                                    <Users className="h-3.5 w-3.5" />
+                                                    {event.registrationMode === 'EXTERNAL' ? (
+                                                        <span className="text-[10px] font-bold text-charcoal/40 uppercase">External</span>
+                                                    ) : (
+                                                        event._count.registrations
+                                                    )}
                                                 </span>
                                             </td>
                                             <td className="py-3 text-right">

@@ -7,9 +7,10 @@ import { Edit3, Trash2, Send, Archive, Loader2, AlertCircle, Users } from 'lucid
 interface EventActionsProps {
     slug: string;
     status: 'DRAFT' | 'PUBLISHED' | 'ARCHIVED';
+    registrationMode?: 'INTERNAL' | 'EXTERNAL';
 }
 
-export function EventActions({ slug, status }: EventActionsProps) {
+export function EventActions({ slug, status, registrationMode = 'INTERNAL' }: EventActionsProps) {
     const [loading, setLoading] = useState<string | null>(null);
     const [error, setError] = useState<string | null>(null);
 
@@ -68,13 +69,15 @@ export function EventActions({ slug, status }: EventActionsProps) {
                         Edit
                     </Link>
 
-                    <Link
-                        href={`/events/${slug}/participants`}
-                        className="inline-flex items-center gap-2 rounded-xl border border-primary/20 bg-primary/5 px-4 py-2 text-sm font-semibold text-primary transition-colors hover:bg-primary/10"
-                    >
-                        <Users className="h-4 w-4" />
-                        View Participants
-                    </Link>
+                    {registrationMode === 'INTERNAL' && (
+                        <Link
+                            href={`/events/${slug}/participants`}
+                            className="inline-flex items-center gap-2 rounded-xl border border-primary/20 bg-primary/5 px-4 py-2 text-sm font-semibold text-primary transition-colors hover:bg-primary/10"
+                        >
+                            <Users className="h-4 w-4" />
+                            View Participants
+                        </Link>
+                    )}
 
                     {status === 'DRAFT' && (
                         <button

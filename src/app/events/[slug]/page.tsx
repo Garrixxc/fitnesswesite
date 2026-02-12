@@ -79,7 +79,11 @@ export default async function EventDetailPage({ params }: PageProps) {
 
         {/* Owner/Admin Actions */}
         {isOwnerOrAdmin && (
-          <EventActions slug={event.slug} status={event.status as any} />
+          <EventActions
+            slug={event.slug}
+            status={event.status as any}
+            registrationMode={event.registrationMode as any}
+          />
         )}
 
         {/* Image carousel */}

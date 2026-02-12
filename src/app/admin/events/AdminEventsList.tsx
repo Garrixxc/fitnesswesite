@@ -21,6 +21,7 @@ type EventRow = {
   status: EventStatus;
   deletedAt: string | Date | null;
   featured: boolean;
+  registrationMode: 'INTERNAL' | 'EXTERNAL';
   description: string | null;
   _count: { registrations: number };
 };
@@ -119,12 +120,16 @@ export default function AdminEventsList({ events }: { events: EventRow[] }) {
                         })}
                       </td>
                       <td className="px-6 py-4 text-charcoal/80 text-center">
-                        {event._count.registrations}
+                        {event.registrationMode === 'EXTERNAL' ? (
+                          <span className="text-[10px] font-bold text-charcoal/30 uppercase tracking-tight">Ext</span>
+                        ) : (
+                          event._count.registrations
+                        )}
                       </td>
                       <td className="px-6 py-4">
                         <span
                           className={`inline-flex rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase transition-colors ${event.status === 'PUBLISHED' ? 'bg-emerald-100 text-emerald-800' :
-                              event.status === 'DRAFT' ? 'bg-amber-100 text-amber-800' : 'bg-charcoal/10 text-charcoal/60'
+                            event.status === 'DRAFT' ? 'bg-amber-100 text-amber-800' : 'bg-charcoal/10 text-charcoal/60'
                             }`}
                         >
                           {event.status}

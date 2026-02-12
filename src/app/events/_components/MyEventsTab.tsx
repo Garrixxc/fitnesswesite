@@ -34,6 +34,7 @@ interface MyEvent {
     images: string[];
     createdAt: string;
     updatedAt: string;
+    registrationMode: 'INTERNAL' | 'EXTERNAL';
     externalRegistrationUrl: string | null;
     registrationTypes: { id: string; name: string; price: number; distanceKm: number | null }[];
     _count: { registrations: number };
@@ -253,7 +254,7 @@ export function MyEventsTab() {
                                                 )}
                                                 <span className="flex items-center gap-1">
                                                     <Users className="h-3.5 w-3.5" />
-                                                    {event._count.registrations} registered
+                                                    {event.registrationMode === 'EXTERNAL' ? 'External' : `${event._count.registrations} registered`}
                                                 </span>
                                             </div>
 

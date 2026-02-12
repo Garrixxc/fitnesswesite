@@ -25,13 +25,15 @@ export default async function ManageDashboardPage() {
         select: {
             id: true,
             title: true,
+            registrationMode: true,
             _count: {
                 select: { registrations: true }
             }
         }
     });
 
-    const totalRegistrations = events.reduce((acc, current) => acc + current._count.registrations, 0);
+    const totalRegistrations = events.reduce((acc, current) =>
+        current.registrationMode === 'INTERNAL' ? acc + current._count.registrations : acc, 0);
     const totalEvents = user!._count.organized;
 
     const stats = [
@@ -76,7 +78,13 @@ export default async function ManageDashboardPage() {
                                         <p className="font-semibold text-charcoal truncate max-w-[200px]">{event.title}</p>
                                     </div>
                                     <div className="text-right">
-                                        <p className="text-sm font-bold text-charcoal">{event._count.registrations} registrations</p>
+                                        <p className="text-sm font-bold text-charcoal">
+                                            {event.registrationMode === 'EXTERNAL' ? (
+                                                <span className="text-charcoal/40 font-medium">External</span>
+                                            ) : (
+                                                `${event._count.registrations} registrations`
+                                            )}
+                                        </p>
                                     </div>
                                 </div>
                             ))}
