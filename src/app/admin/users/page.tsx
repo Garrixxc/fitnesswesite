@@ -1,6 +1,6 @@
 import { prisma } from '@/lib/prisma';
 import { AdminHeader } from '@/components/admin/AdminHeader';
-import { User, Shield, ShieldCheck, UserMinus, UserCheck, Eye } from 'lucide-react';
+import { User, Shield, ShieldCheck, UserMinus, UserCheck, Eye, Download } from 'lucide-react';
 import { auth } from '@/auth';
 import { redirect } from 'next/navigation';
 import { revalidatePath } from 'next/cache';
@@ -54,10 +54,19 @@ export default async function AdminUsersPage({
             />
 
             <div className="p-8 space-y-6">
-                <div className="flex justify-between items-center">
+                <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                     <AdminSearchInput defaultValue={query} />
-                    <div className="text-sm text-charcoal/50">
-                        Total {users.length} users
+                    <div className="flex items-center gap-3 w-full sm:w-auto">
+                        <a
+                            href="/api/admin/users/export"
+                            className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-white border border-charcoal/10 rounded-xl text-sm font-bold text-charcoal shadow-sm hover:bg-light-grey transition-all"
+                        >
+                            <Download className="h-4 w-4" />
+                            Export Users
+                        </a>
+                        <div className="text-sm text-charcoal/50 whitespace-nowrap">
+                            Total {users.length} users
+                        </div>
                     </div>
                 </div>
 
