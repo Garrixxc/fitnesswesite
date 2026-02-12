@@ -175,6 +175,11 @@ export async function POST(req: Request) {
       ? `${slug}-${Math.random().toString(36).slice(2, 5)}`
       : slug;
 
+    // Check permissions for external URL
+    if (data.registrationMode === 'EXTERNAL' && user.role !== 'ADMIN') {
+      return errorResponse(403, "FORBIDDEN", `Only admins can create events with external registration URLs (Current role: ${user.role})`);
+    }
+
     const event = await prisma.event.create({
       data: {
         slug: finalSlug,
@@ -213,11 +218,6 @@ export async function POST(req: Request) {
       },
       select: { id: true, slug: true, title: true, status: true },
     });
-
-    // Check permissions for external URL
-    if (data.registrationMode === 'EXTERNAL' && user.role !== 'ADMIN') {
-      return errorResponse(403, "FORBIDDEN", "Only admins can create events with external registration URLs");
-    }
 
     // Auto-promote user to ORGANIZER role on first event creation
     if (user.role === "USER") {
