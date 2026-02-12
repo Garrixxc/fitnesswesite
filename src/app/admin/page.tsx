@@ -1,6 +1,6 @@
 import { auth } from '@/auth';
 import { prisma } from '@/lib/prisma';
-import { Calendar, Users, Building2, Award } from 'lucide-react';
+import { Calendar, Users, Building2, Award, Activity } from 'lucide-react';
 import { AdminHeader } from '@/components/admin/AdminHeader';
 import { StatCard } from '@/components/admin/StatCard';
 import Link from 'next/link';
@@ -27,6 +27,33 @@ export default async function AdminDashboard() {
       _count: { select: { registrations: true } },
     } as any,
   }) as any;
+
+  // Community Insights
+  const allPreferences = await prisma.userPreferences.findMany({
+    select: {
+      sports: true,
+      fitnessLevel: true,
+    }
+  });
+
+  const sportCounts: Record<string, number> = {};
+  const fitnessCounts: Record<string, number> = {};
+
+  allPreferences.forEach(pref => {
+    pref.sports.forEach(sport => {
+      sportCounts[sport] = (sportCounts[sport] || 0) + 1;
+    });
+    if (pref.fitnessLevel) {
+      fitnessCounts[pref.fitnessLevel] = (fitnessCounts[pref.fitnessLevel] || 0) + 1;
+    }
+  });
+
+  const topSports = Object.entries(sportCounts)
+    .sort(([, a], [, b]) => b - a)
+    .slice(0, 5);
+
+  const fitnessLevels = Object.entries(fitnessCounts)
+    .sort(([, a], [, b]) => b - a);
 
   return (
     <>
@@ -120,6 +147,63 @@ export default async function AdminDashboard() {
                 </Link>
               ))
             )}
+          </div>
+        </div>
+
+        <div className="grid gap-8 lg:grid-cols-2">
+          {/* Sport Interests */}
+          <div className="rounded-2xl border border-charcoal/10 bg-white p-6 shadow-sm">
+            <div className="mb-6">
+              <h2 className="font-heading text-xl font-bold text-charcoal flex items-center gap-2">
+                <Award className="h-5 w-5 text-primary" />
+                Top Sports Interests
+              </h2>
+              <p className="mt-1 text-sm text-charcoal/70">Based on user preferences</p>
+            </div>
+            <div className="space-y-4">
+              {topSports.length === 0 ? (
+                <p className="py-8 text-center text-charcoal/40 italic">No preference data yet</p>
+              ) : (
+                topSports.map(([sport, count]) => (
+                  <div key={sport} className="space-y-2">
+                    <div className="flex justify-between text-sm font-bold text-charcoal">
+                      <span>{sport}</span>
+                      <span>{count} users</span>
+                    </div>
+                    <div className="h-2 w-full bg-light-grey rounded-full overflow-hidden">
+                      <div
+                        className="h-full bg-primary"
+                        style={{ width: `${(count / Math.max(allPreferences.length, 1)) * 100}%` }}
+                      />
+                    </div>
+                  </div>
+                ))
+              )}
+            </div>
+          </div>
+
+          {/* Fitness Levels */}
+          <div className="rounded-2xl border border-charcoal/10 bg-white p-6 shadow-sm">
+            <div className="mb-6">
+              <h2 className="font-heading text-xl font-bold text-charcoal flex items-center gap-2">
+                <Activity className="h-5 w-5 text-blue-600" />
+                Fitness Level Distribution
+              </h2>
+              <p className="mt-1 text-sm text-charcoal/70">Community breakdown</p>
+            </div>
+            <div className="grid grid-cols-2 gap-4">
+              {fitnessLevels.length === 0 ? (
+                <p className="col-span-2 py-8 text-center text-charcoal/40 italic">No level data yet</p>
+              ) : (
+                fitnessLevels.map(([level, count]) => (
+                  <div key={level} className="p-4 rounded-xl bg-light-grey/50 border border-charcoal/5">
+                    <p className="text-[10px] font-bold uppercase tracking-wider text-charcoal/40 truncate">{level}</p>
+                    <p className="text-2xl font-bold text-charcoal mt-1">{count}</p>
+                    <p className="text-xs text-charcoal/60">users</p>
+                  </div>
+                ))
+              )}
+            </div>
           </div>
         </div>
 

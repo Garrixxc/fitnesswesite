@@ -1,17 +1,31 @@
 import { prisma } from '@/lib/prisma';
 import { AdminHeader } from '@/components/admin/AdminHeader';
-import { User, Shield, ShieldCheck, UserMinus, UserCheck } from 'lucide-react';
+import { User, Shield, ShieldCheck, UserMinus, UserCheck, Eye } from 'lucide-react';
 import { auth } from '@/auth';
 import { redirect } from 'next/navigation';
 import { revalidatePath } from 'next/cache';
+import Link from 'next/link';
+import { AdminSearchInput } from './_components/AdminSearchInput';
 
-export default async function AdminUsersPage() {
+export default async function AdminUsersPage({
+    searchParams
+}: {
+    searchParams: { q?: string }
+}) {
     const session = await auth();
     if (session?.user?.role !== 'ADMIN') {
         redirect('/');
     }
 
+    const query = searchParams.q?.toLowerCase() || '';
+
     const users = await prisma.user.findMany({
+        where: query ? {
+            OR: [
+                { name: { contains: query, mode: 'insensitive' } },
+                { email: { contains: query, mode: 'insensitive' } },
+            ]
+        } : {},
         orderBy: { createdAt: 'desc' },
         select: {
             id: true,
@@ -39,7 +53,14 @@ export default async function AdminUsersPage() {
                 description="Manage permissions and account status"
             />
 
-            <div className="p-8">
+            <div className="p-8 space-y-6">
+                <div className="flex justify-between items-center">
+                    <AdminSearchInput defaultValue={query} />
+                    <div className="text-sm text-charcoal/50">
+                        Total {users.length} users
+                    </div>
+                </div>
+
                 <div className="bg-white rounded-2xl border border-charcoal/10 shadow-sm overflow-hidden">
                     <div className="overflow-x-auto">
                         <table className="w-full text-left border-collapse">
@@ -93,35 +114,44 @@ export default async function AdminUsersPage() {
                                             {new Date(user.createdAt).toLocaleDateString()}
                                         </td>
                                         <td className="px-6 py-4 text-right">
-                                            {user.email !== session.user.email && (
-                                                <form action={async () => {
-                                                    'use server';
-                                                    await prisma.user.update({
-                                                        where: { id: user.id },
-                                                        data: { isActive: !user.isActive }
-                                                    });
-                                                    revalidatePath('/admin/users');
-                                                }}>
-                                                    <button
-                                                        className={`inline-flex items-center gap-2 text-xs font-bold px-3 py-1.5 rounded-lg transition-all ${user.isActive
+                                            <div className="flex items-center justify-end gap-2">
+                                                <Link
+                                                    href={`/admin/users/${user.id}`}
+                                                    className="inline-flex items-center gap-2 text-xs font-bold px-3 py-1.5 rounded-lg text-charcoal hover:bg-light-grey transition-all"
+                                                >
+                                                    <Eye className="h-3.5 w-3.5" />
+                                                    View Profile
+                                                </Link>
+                                                {user.email !== session.user.email && (
+                                                    <form action={async () => {
+                                                        'use server';
+                                                        await prisma.user.update({
+                                                            where: { id: user.id },
+                                                            data: { isActive: !user.isActive }
+                                                        });
+                                                        revalidatePath('/admin/users');
+                                                    }}>
+                                                        <button
+                                                            className={`inline-flex items-center gap-2 text-xs font-bold px-3 py-1.5 rounded-lg transition-all ${user.isActive
                                                                 ? 'text-red-700 hover:bg-red-50'
                                                                 : 'text-emerald-700 hover:bg-emerald-50'
-                                                            }`}
-                                                    >
-                                                        {user.isActive ? (
-                                                            <>
-                                                                <UserMinus className="h-3.5 w-3.5" />
-                                                                Deactivate
-                                                            </>
-                                                        ) : (
-                                                            <>
-                                                                <UserCheck className="h-3.5 w-3.5" />
-                                                                Activate
-                                                            </>
-                                                        )}
-                                                    </button>
-                                                </form>
-                                            )}
+                                                                }`}
+                                                        >
+                                                            {user.isActive ? (
+                                                                <>
+                                                                    <UserMinus className="h-3.5 w-3.5" />
+                                                                    Deactivate
+                                                                </>
+                                                            ) : (
+                                                                <>
+                                                                    <UserCheck className="h-3.5 w-3.5" />
+                                                                    Activate
+                                                                </>
+                                                            )}
+                                                        </button>
+                                                    </form>
+                                                )}
+                                            </div>
                                         </td>
                                     </tr>
                                 ))}
