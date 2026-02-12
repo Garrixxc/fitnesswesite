@@ -1,7 +1,7 @@
 import { prisma } from '@/lib/prisma';
 import { notFound } from 'next/navigation';
 import { Metadata, ResolvingMetadata } from 'next';
-import { Calendar, MapPin, Mail, Phone, User } from 'lucide-react';
+import { Calendar, MapPin, Mail, Phone, User, ChevronRight } from 'lucide-react';
 import { SPORT_LABELS } from '@/lib/events-constants';
 import { Sport } from '@prisma/client';
 import { EventImageCarousel } from './_components/EventImageCarousel';
@@ -40,6 +40,9 @@ interface PageProps {
   params: { slug: string };
 }
 
+
+
+// Rewriting getEvent to be safe and clean.
 async function getEvent(slug: string) {
   const e = await prisma.event.findUnique({
     where: { slug },
@@ -177,6 +180,25 @@ export default async function EventDetailPage({ params }: PageProps) {
             <div className="mt-2 flex items-center gap-2 text-sm text-charcoal/70">
               <Mail className="h-4 w-4" />
               {event.organizer.email}
+            </div>
+          )}
+          {(event.organizerUrl || event.organizerName) && (
+            <div className="mt-4 border-t border-charcoal/10 pt-4">
+              {event.organizerName && (
+                <div className="font-semibold text-charcoal">
+                  Hosted by: {event.organizerName}
+                </div>
+              )}
+              {event.organizerUrl && (
+                <a
+                  href={event.organizerUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-1 inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline"
+                >
+                  Visit Organizer Website <ChevronRight className="h-3 w-3" />
+                </a>
+              )}
             </div>
           )}
         </section>

@@ -200,6 +200,8 @@ export async function POST(req: Request) {
         images: data.images ?? [],
         registrationMode: data.registrationMode ?? 'INTERNAL',
         externalRegistrationUrl: data.externalRegistrationUrl,
+        organizerName: data.organizerName,
+        organizerUrl: data.organizerUrl,
         tags: data.tags ?? [],
         capacity: data.capacity ?? null,
         currency: data.currency ?? "INR",

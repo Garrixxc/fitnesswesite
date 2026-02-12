@@ -15,6 +15,7 @@ import {
   ChevronRight,
   Plus,
   Trash2,
+  User,
 } from 'lucide-react';
 import { SPORT_OPTIONS, DIFFICULTY_OPTIONS, RACE_MOOD_OPTIONS } from '@/lib/events-constants';
 import type { Sport } from '@prisma/client';
@@ -44,6 +45,8 @@ export default function EventCreateForm({ userRole }: EventCreateFormProps) {
     endDate: '',
     registrationDeadline: '',
     externalRegistrationUrl: '',
+    organizerName: '',
+    organizerUrl: '',
     registrationMode: 'INTERNAL' as 'INTERNAL' | 'EXTERNAL',
     coverImage: '',
     images: [] as string[],
@@ -217,8 +220,8 @@ export default function EventCreateForm({ userRole }: EventCreateFormProps) {
                 type="button"
                 onClick={() => setFormData({ ...formData, registrationMode: 'INTERNAL' })}
                 className={`flex-1 rounded-2xl border-2 px-6 py-4 text-sm font-bold transition-all ${formData.registrationMode === 'INTERNAL'
-                    ? 'border-primary bg-primary text-white'
-                    : 'border-charcoal/10 bg-white text-charcoal hover:border-charcoal/30'
+                  ? 'border-primary bg-primary text-white'
+                  : 'border-charcoal/10 bg-white text-charcoal hover:border-charcoal/30'
                   }`}
               >
                 Internal Registration
@@ -227,8 +230,8 @@ export default function EventCreateForm({ userRole }: EventCreateFormProps) {
                 type="button"
                 onClick={() => setFormData({ ...formData, registrationMode: 'EXTERNAL' })}
                 className={`flex-1 rounded-2xl border-2 px-6 py-4 text-sm font-bold transition-all ${formData.registrationMode === 'EXTERNAL'
-                    ? 'border-primary bg-primary text-white'
-                    : 'border-charcoal/10 bg-white text-charcoal hover:border-charcoal/30'
+                  ? 'border-primary bg-primary text-white'
+                  : 'border-charcoal/10 bg-white text-charcoal hover:border-charcoal/30'
                   }`}
               >
                 External Redirect
@@ -263,6 +266,59 @@ export default function EventCreateForm({ userRole }: EventCreateFormProps) {
                 </p>
               </div>
             )}
+
+            {/* Section: Organizer Details */}
+            <section>
+              <div className="mb-6 flex items-center gap-2 border-b border-charcoal/5 pb-2">
+                <User className="h-5 w-5 text-charcoal/40" />
+                <h2 className="text-xl font-bold text-charcoal">Organizer Details</h2>
+              </div>
+              <div className="grid gap-6 md:grid-cols-2">
+                <div>
+                  <label className="text-xs font-semibold uppercase tracking-wider text-charcoal/50">
+                    Organizer Name (Optional)
+                  </label>
+                  <input
+                    type="text"
+                    placeholder="e.g. Mumbai Road Runners"
+                    value={formData.organizerName}
+                    onChange={(e) => {
+                      setFormData({ ...formData, organizerName: e.target.value });
+                      if (fieldErrors.organizerName) setFieldErrors({ ...fieldErrors, organizerName: [] });
+                    }}
+                    className={`mt-1.5 w-full rounded-2xl border bg-white px-4 py-3 text-charcoal outline-none transition-all ${fieldErrors.organizerName ? 'border-red-500' : 'border-charcoal/10 focus:border-charcoal/30'
+                      }`}
+                  />
+                  <p className="mt-1 text-xs text-charcoal/50">Leave blank to use your profile name</p>
+                  {fieldErrors.organizerName?.map((err, i) => (
+                    <p key={i} className="mt-1 text-xs font-medium text-red-500">{err}</p>
+                  ))}
+                </div>
+
+                <div>
+                  <label className="text-xs font-semibold uppercase tracking-wider text-charcoal/50">
+                    Organizer Website / Social URL (Optional)
+                  </label>
+                  <div className="relative mt-1.5">
+                    <LinkIcon className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-charcoal/30" />
+                    <input
+                      type="url"
+                      placeholder="https://instagram.com/mumbairoadrunners"
+                      value={formData.organizerUrl}
+                      onChange={(e) => {
+                        setFormData({ ...formData, organizerUrl: e.target.value });
+                        if (fieldErrors.organizerUrl) setFieldErrors({ ...fieldErrors, organizerUrl: [] });
+                      }}
+                      className={`block w-full rounded-2xl border bg-white py-3 pl-12 pr-4 text-charcoal outline-none transition-all focus:ring-4 focus:ring-charcoal/5 ${fieldErrors.organizerUrl ? 'border-red-500' : 'border-charcoal/10 focus:border-charcoal/30'
+                        }`}
+                    />
+                  </div>
+                  {fieldErrors.organizerUrl?.map((err, i) => (
+                    <p key={i} className="mt-1 text-xs font-medium text-red-500">{err}</p>
+                  ))}
+                </div>
+              </div>
+            </section>
           </div>
         </section>
       )}

@@ -4070,6 +4070,8 @@ export namespace Prisma {
     updatedAt: Date | null
     externalRegistrationUrl: string | null
     registrationMode: $Enums.RegistrationType | null
+    organizerName: string | null
+    organizerUrl: string | null
   }
 
   export type EventMaxAggregateOutputType = {
@@ -4100,6 +4102,8 @@ export namespace Prisma {
     updatedAt: Date | null
     externalRegistrationUrl: string | null
     registrationMode: $Enums.RegistrationType | null
+    organizerName: string | null
+    organizerUrl: string | null
   }
 
   export type EventCountAggregateOutputType = {
@@ -4132,6 +4136,8 @@ export namespace Prisma {
     updatedAt: number
     externalRegistrationUrl: number
     registrationMode: number
+    organizerName: number
+    organizerUrl: number
     _all: number
   }
 
@@ -4176,6 +4182,8 @@ export namespace Prisma {
     updatedAt?: true
     externalRegistrationUrl?: true
     registrationMode?: true
+    organizerName?: true
+    organizerUrl?: true
   }
 
   export type EventMaxAggregateInputType = {
@@ -4206,6 +4214,8 @@ export namespace Prisma {
     updatedAt?: true
     externalRegistrationUrl?: true
     registrationMode?: true
+    organizerName?: true
+    organizerUrl?: true
   }
 
   export type EventCountAggregateInputType = {
@@ -4238,6 +4248,8 @@ export namespace Prisma {
     updatedAt?: true
     externalRegistrationUrl?: true
     registrationMode?: true
+    organizerName?: true
+    organizerUrl?: true
     _all?: true
   }
 
@@ -4357,6 +4369,8 @@ export namespace Prisma {
     updatedAt: Date
     externalRegistrationUrl: string | null
     registrationMode: $Enums.RegistrationType
+    organizerName: string | null
+    organizerUrl: string | null
     _count: EventCountAggregateOutputType | null
     _avg: EventAvgAggregateOutputType | null
     _sum: EventSumAggregateOutputType | null
@@ -4408,6 +4422,8 @@ export namespace Prisma {
     updatedAt?: boolean
     externalRegistrationUrl?: boolean
     registrationMode?: boolean
+    organizerName?: boolean
+    organizerUrl?: boolean
     organizer?: boolean | Event$organizerArgs<ExtArgs>
     registrations?: boolean | Event$registrationsArgs<ExtArgs>
     registrationTypes?: boolean | Event$registrationTypesArgs<ExtArgs>
@@ -4446,6 +4462,8 @@ export namespace Prisma {
     updatedAt?: boolean
     externalRegistrationUrl?: boolean
     registrationMode?: boolean
+    organizerName?: boolean
+    organizerUrl?: boolean
     organizer?: boolean | Event$organizerArgs<ExtArgs>
   }, ExtArgs["result"]["event"]>
 
@@ -4479,6 +4497,8 @@ export namespace Prisma {
     updatedAt?: boolean
     externalRegistrationUrl?: boolean
     registrationMode?: boolean
+    organizerName?: boolean
+    organizerUrl?: boolean
     organizer?: boolean | Event$organizerArgs<ExtArgs>
   }, ExtArgs["result"]["event"]>
 
@@ -4512,9 +4532,11 @@ export namespace Prisma {
     updatedAt?: boolean
     externalRegistrationUrl?: boolean
     registrationMode?: boolean
+    organizerName?: boolean
+    organizerUrl?: boolean
   }
 
-  export type EventOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "slug" | "title" | "description" | "sport" | "startDate" | "endDate" | "registrationDeadline" | "location" | "city" | "state" | "venue" | "mapUrl" | "coverImage" | "images" | "currency" | "capacity" | "featured" | "status" | "tags" | "rating" | "reviewCount" | "organizerId" | "deletedAt" | "updatedById" | "createdAt" | "updatedAt" | "externalRegistrationUrl" | "registrationMode", ExtArgs["result"]["event"]>
+  export type EventOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "slug" | "title" | "description" | "sport" | "startDate" | "endDate" | "registrationDeadline" | "location" | "city" | "state" | "venue" | "mapUrl" | "coverImage" | "images" | "currency" | "capacity" | "featured" | "status" | "tags" | "rating" | "reviewCount" | "organizerId" | "deletedAt" | "updatedById" | "createdAt" | "updatedAt" | "externalRegistrationUrl" | "registrationMode" | "organizerName" | "organizerUrl", ExtArgs["result"]["event"]>
   export type EventInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     organizer?: boolean | Event$organizerArgs<ExtArgs>
     registrations?: boolean | Event$registrationsArgs<ExtArgs>
@@ -4569,6 +4591,8 @@ export namespace Prisma {
       updatedAt: Date
       externalRegistrationUrl: string | null
       registrationMode: $Enums.RegistrationType
+      organizerName: string | null
+      organizerUrl: string | null
     }, ExtArgs["result"]["event"]>
     composites: {}
   }
@@ -5026,6 +5050,8 @@ export namespace Prisma {
     readonly updatedAt: FieldRef<"Event", 'DateTime'>
     readonly externalRegistrationUrl: FieldRef<"Event", 'String'>
     readonly registrationMode: FieldRef<"Event", 'RegistrationType'>
+    readonly organizerName: FieldRef<"Event", 'String'>
+    readonly organizerUrl: FieldRef<"Event", 'String'>
   }
     
 
@@ -19838,7 +19864,9 @@ export namespace Prisma {
     createdAt: 'createdAt',
     updatedAt: 'updatedAt',
     externalRegistrationUrl: 'externalRegistrationUrl',
-    registrationMode: 'registrationMode'
+    registrationMode: 'registrationMode',
+    organizerName: 'organizerName',
+    organizerUrl: 'organizerUrl'
   };
 
   export type EventScalarFieldEnum = (typeof EventScalarFieldEnum)[keyof typeof EventScalarFieldEnum]
@@ -20573,6 +20601,8 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"Event"> | Date | string
     externalRegistrationUrl?: StringNullableFilter<"Event"> | string | null
     registrationMode?: EnumRegistrationTypeFilter<"Event"> | $Enums.RegistrationType
+    organizerName?: StringNullableFilter<"Event"> | string | null
+    organizerUrl?: StringNullableFilter<"Event"> | string | null
     organizer?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
     registrations?: RegistrationListRelationFilter
     registrationTypes?: RegistrationTypeOptionListRelationFilter
@@ -20610,6 +20640,8 @@ export namespace Prisma {
     updatedAt?: SortOrder
     externalRegistrationUrl?: SortOrderInput | SortOrder
     registrationMode?: SortOrder
+    organizerName?: SortOrderInput | SortOrder
+    organizerUrl?: SortOrderInput | SortOrder
     organizer?: UserOrderByWithRelationInput
     registrations?: RegistrationOrderByRelationAggregateInput
     registrationTypes?: RegistrationTypeOptionOrderByRelationAggregateInput
@@ -20650,6 +20682,8 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"Event"> | Date | string
     externalRegistrationUrl?: StringNullableFilter<"Event"> | string | null
     registrationMode?: EnumRegistrationTypeFilter<"Event"> | $Enums.RegistrationType
+    organizerName?: StringNullableFilter<"Event"> | string | null
+    organizerUrl?: StringNullableFilter<"Event"> | string | null
     organizer?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
     registrations?: RegistrationListRelationFilter
     registrationTypes?: RegistrationTypeOptionListRelationFilter
@@ -20687,6 +20721,8 @@ export namespace Prisma {
     updatedAt?: SortOrder
     externalRegistrationUrl?: SortOrderInput | SortOrder
     registrationMode?: SortOrder
+    organizerName?: SortOrderInput | SortOrder
+    organizerUrl?: SortOrderInput | SortOrder
     _count?: EventCountOrderByAggregateInput
     _avg?: EventAvgOrderByAggregateInput
     _max?: EventMaxOrderByAggregateInput
@@ -20727,6 +20763,8 @@ export namespace Prisma {
     updatedAt?: DateTimeWithAggregatesFilter<"Event"> | Date | string
     externalRegistrationUrl?: StringNullableWithAggregatesFilter<"Event"> | string | null
     registrationMode?: EnumRegistrationTypeWithAggregatesFilter<"Event"> | $Enums.RegistrationType
+    organizerName?: StringNullableWithAggregatesFilter<"Event"> | string | null
+    organizerUrl?: StringNullableWithAggregatesFilter<"Event"> | string | null
   }
 
   export type RegistrationTypeOptionWhereInput = {
@@ -22159,6 +22197,8 @@ export namespace Prisma {
     updatedAt?: Date | string
     externalRegistrationUrl?: string | null
     registrationMode?: $Enums.RegistrationType
+    organizerName?: string | null
+    organizerUrl?: string | null
     organizer?: UserCreateNestedOneWithoutOrganizedInput
     registrations?: RegistrationCreateNestedManyWithoutEventInput
     registrationTypes?: RegistrationTypeOptionCreateNestedManyWithoutEventInput
@@ -22196,6 +22236,8 @@ export namespace Prisma {
     updatedAt?: Date | string
     externalRegistrationUrl?: string | null
     registrationMode?: $Enums.RegistrationType
+    organizerName?: string | null
+    organizerUrl?: string | null
     registrations?: RegistrationUncheckedCreateNestedManyWithoutEventInput
     registrationTypes?: RegistrationTypeOptionUncheckedCreateNestedManyWithoutEventInput
     savedBy?: SavedEventUncheckedCreateNestedManyWithoutEventInput
@@ -22231,6 +22273,8 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     externalRegistrationUrl?: NullableStringFieldUpdateOperationsInput | string | null
     registrationMode?: EnumRegistrationTypeFieldUpdateOperationsInput | $Enums.RegistrationType
+    organizerName?: NullableStringFieldUpdateOperationsInput | string | null
+    organizerUrl?: NullableStringFieldUpdateOperationsInput | string | null
     organizer?: UserUpdateOneWithoutOrganizedNestedInput
     registrations?: RegistrationUpdateManyWithoutEventNestedInput
     registrationTypes?: RegistrationTypeOptionUpdateManyWithoutEventNestedInput
@@ -22268,6 +22312,8 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     externalRegistrationUrl?: NullableStringFieldUpdateOperationsInput | string | null
     registrationMode?: EnumRegistrationTypeFieldUpdateOperationsInput | $Enums.RegistrationType
+    organizerName?: NullableStringFieldUpdateOperationsInput | string | null
+    organizerUrl?: NullableStringFieldUpdateOperationsInput | string | null
     registrations?: RegistrationUncheckedUpdateManyWithoutEventNestedInput
     registrationTypes?: RegistrationTypeOptionUncheckedUpdateManyWithoutEventNestedInput
     savedBy?: SavedEventUncheckedUpdateManyWithoutEventNestedInput
@@ -22304,6 +22350,8 @@ export namespace Prisma {
     updatedAt?: Date | string
     externalRegistrationUrl?: string | null
     registrationMode?: $Enums.RegistrationType
+    organizerName?: string | null
+    organizerUrl?: string | null
   }
 
   export type EventUpdateManyMutationInput = {
@@ -22335,6 +22383,8 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     externalRegistrationUrl?: NullableStringFieldUpdateOperationsInput | string | null
     registrationMode?: EnumRegistrationTypeFieldUpdateOperationsInput | $Enums.RegistrationType
+    organizerName?: NullableStringFieldUpdateOperationsInput | string | null
+    organizerUrl?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type EventUncheckedUpdateManyInput = {
@@ -22367,6 +22417,8 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     externalRegistrationUrl?: NullableStringFieldUpdateOperationsInput | string | null
     registrationMode?: EnumRegistrationTypeFieldUpdateOperationsInput | $Enums.RegistrationType
+    organizerName?: NullableStringFieldUpdateOperationsInput | string | null
+    organizerUrl?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type RegistrationTypeOptionCreateInput = {
@@ -24053,6 +24105,8 @@ export namespace Prisma {
     updatedAt?: SortOrder
     externalRegistrationUrl?: SortOrder
     registrationMode?: SortOrder
+    organizerName?: SortOrder
+    organizerUrl?: SortOrder
   }
 
   export type EventAvgOrderByAggregateInput = {
@@ -24089,6 +24143,8 @@ export namespace Prisma {
     updatedAt?: SortOrder
     externalRegistrationUrl?: SortOrder
     registrationMode?: SortOrder
+    organizerName?: SortOrder
+    organizerUrl?: SortOrder
   }
 
   export type EventMinOrderByAggregateInput = {
@@ -24119,6 +24175,8 @@ export namespace Prisma {
     updatedAt?: SortOrder
     externalRegistrationUrl?: SortOrder
     registrationMode?: SortOrder
+    organizerName?: SortOrder
+    organizerUrl?: SortOrder
   }
 
   export type EventSumOrderByAggregateInput = {
@@ -26585,6 +26643,8 @@ export namespace Prisma {
     updatedAt?: Date | string
     externalRegistrationUrl?: string | null
     registrationMode?: $Enums.RegistrationType
+    organizerName?: string | null
+    organizerUrl?: string | null
     registrations?: RegistrationCreateNestedManyWithoutEventInput
     registrationTypes?: RegistrationTypeOptionCreateNestedManyWithoutEventInput
     savedBy?: SavedEventCreateNestedManyWithoutEventInput
@@ -26620,6 +26680,8 @@ export namespace Prisma {
     updatedAt?: Date | string
     externalRegistrationUrl?: string | null
     registrationMode?: $Enums.RegistrationType
+    organizerName?: string | null
+    organizerUrl?: string | null
     registrations?: RegistrationUncheckedCreateNestedManyWithoutEventInput
     registrationTypes?: RegistrationTypeOptionUncheckedCreateNestedManyWithoutEventInput
     savedBy?: SavedEventUncheckedCreateNestedManyWithoutEventInput
@@ -26828,6 +26890,8 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"Event"> | Date | string
     externalRegistrationUrl?: StringNullableFilter<"Event"> | string | null
     registrationMode?: EnumRegistrationTypeFilter<"Event"> | $Enums.RegistrationType
+    organizerName?: StringNullableFilter<"Event"> | string | null
+    organizerUrl?: StringNullableFilter<"Event"> | string | null
   }
 
   export type RegistrationUpsertWithWhereUniqueWithoutUserInput = {
@@ -27494,6 +27558,8 @@ export namespace Prisma {
     updatedAt?: Date | string
     externalRegistrationUrl?: string | null
     registrationMode?: $Enums.RegistrationType
+    organizerName?: string | null
+    organizerUrl?: string | null
     organizer?: UserCreateNestedOneWithoutOrganizedInput
     registrations?: RegistrationCreateNestedManyWithoutEventInput
     savedBy?: SavedEventCreateNestedManyWithoutEventInput
@@ -27530,6 +27596,8 @@ export namespace Prisma {
     updatedAt?: Date | string
     externalRegistrationUrl?: string | null
     registrationMode?: $Enums.RegistrationType
+    organizerName?: string | null
+    organizerUrl?: string | null
     registrations?: RegistrationUncheckedCreateNestedManyWithoutEventInput
     savedBy?: SavedEventUncheckedCreateNestedManyWithoutEventInput
     discountCodes?: DiscountCodeUncheckedCreateNestedManyWithoutApplicableEventsInput
@@ -27596,6 +27664,8 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     externalRegistrationUrl?: NullableStringFieldUpdateOperationsInput | string | null
     registrationMode?: EnumRegistrationTypeFieldUpdateOperationsInput | $Enums.RegistrationType
+    organizerName?: NullableStringFieldUpdateOperationsInput | string | null
+    organizerUrl?: NullableStringFieldUpdateOperationsInput | string | null
     organizer?: UserUpdateOneWithoutOrganizedNestedInput
     registrations?: RegistrationUpdateManyWithoutEventNestedInput
     savedBy?: SavedEventUpdateManyWithoutEventNestedInput
@@ -27632,6 +27702,8 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     externalRegistrationUrl?: NullableStringFieldUpdateOperationsInput | string | null
     registrationMode?: EnumRegistrationTypeFieldUpdateOperationsInput | $Enums.RegistrationType
+    organizerName?: NullableStringFieldUpdateOperationsInput | string | null
+    organizerUrl?: NullableStringFieldUpdateOperationsInput | string | null
     registrations?: RegistrationUncheckedUpdateManyWithoutEventNestedInput
     savedBy?: SavedEventUncheckedUpdateManyWithoutEventNestedInput
     discountCodes?: DiscountCodeUncheckedUpdateManyWithoutApplicableEventsNestedInput
@@ -27746,6 +27818,8 @@ export namespace Prisma {
     updatedAt?: Date | string
     externalRegistrationUrl?: string | null
     registrationMode?: $Enums.RegistrationType
+    organizerName?: string | null
+    organizerUrl?: string | null
     organizer?: UserCreateNestedOneWithoutOrganizedInput
     registrationTypes?: RegistrationTypeOptionCreateNestedManyWithoutEventInput
     savedBy?: SavedEventCreateNestedManyWithoutEventInput
@@ -27782,6 +27856,8 @@ export namespace Prisma {
     updatedAt?: Date | string
     externalRegistrationUrl?: string | null
     registrationMode?: $Enums.RegistrationType
+    organizerName?: string | null
+    organizerUrl?: string | null
     registrationTypes?: RegistrationTypeOptionUncheckedCreateNestedManyWithoutEventInput
     savedBy?: SavedEventUncheckedCreateNestedManyWithoutEventInput
     discountCodes?: DiscountCodeUncheckedCreateNestedManyWithoutApplicableEventsInput
@@ -28040,6 +28116,8 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     externalRegistrationUrl?: NullableStringFieldUpdateOperationsInput | string | null
     registrationMode?: EnumRegistrationTypeFieldUpdateOperationsInput | $Enums.RegistrationType
+    organizerName?: NullableStringFieldUpdateOperationsInput | string | null
+    organizerUrl?: NullableStringFieldUpdateOperationsInput | string | null
     organizer?: UserUpdateOneWithoutOrganizedNestedInput
     registrationTypes?: RegistrationTypeOptionUpdateManyWithoutEventNestedInput
     savedBy?: SavedEventUpdateManyWithoutEventNestedInput
@@ -28076,6 +28154,8 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     externalRegistrationUrl?: NullableStringFieldUpdateOperationsInput | string | null
     registrationMode?: EnumRegistrationTypeFieldUpdateOperationsInput | $Enums.RegistrationType
+    organizerName?: NullableStringFieldUpdateOperationsInput | string | null
+    organizerUrl?: NullableStringFieldUpdateOperationsInput | string | null
     registrationTypes?: RegistrationTypeOptionUncheckedUpdateManyWithoutEventNestedInput
     savedBy?: SavedEventUncheckedUpdateManyWithoutEventNestedInput
     discountCodes?: DiscountCodeUncheckedUpdateManyWithoutApplicableEventsNestedInput
@@ -28384,6 +28464,8 @@ export namespace Prisma {
     updatedAt?: Date | string
     externalRegistrationUrl?: string | null
     registrationMode?: $Enums.RegistrationType
+    organizerName?: string | null
+    organizerUrl?: string | null
     organizer?: UserCreateNestedOneWithoutOrganizedInput
     registrations?: RegistrationCreateNestedManyWithoutEventInput
     registrationTypes?: RegistrationTypeOptionCreateNestedManyWithoutEventInput
@@ -28420,6 +28502,8 @@ export namespace Prisma {
     updatedAt?: Date | string
     externalRegistrationUrl?: string | null
     registrationMode?: $Enums.RegistrationType
+    organizerName?: string | null
+    organizerUrl?: string | null
     registrations?: RegistrationUncheckedCreateNestedManyWithoutEventInput
     registrationTypes?: RegistrationTypeOptionUncheckedCreateNestedManyWithoutEventInput
     savedBy?: SavedEventUncheckedCreateNestedManyWithoutEventInput
@@ -28675,6 +28759,8 @@ export namespace Prisma {
     updatedAt?: Date | string
     externalRegistrationUrl?: string | null
     registrationMode?: $Enums.RegistrationType
+    organizerName?: string | null
+    organizerUrl?: string | null
     organizer?: UserCreateNestedOneWithoutOrganizedInput
     registrations?: RegistrationCreateNestedManyWithoutEventInput
     registrationTypes?: RegistrationTypeOptionCreateNestedManyWithoutEventInput
@@ -28711,6 +28797,8 @@ export namespace Prisma {
     updatedAt?: Date | string
     externalRegistrationUrl?: string | null
     registrationMode?: $Enums.RegistrationType
+    organizerName?: string | null
+    organizerUrl?: string | null
     registrations?: RegistrationUncheckedCreateNestedManyWithoutEventInput
     registrationTypes?: RegistrationTypeOptionUncheckedCreateNestedManyWithoutEventInput
     discountCodes?: DiscountCodeUncheckedCreateNestedManyWithoutApplicableEventsInput
@@ -28850,6 +28938,8 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     externalRegistrationUrl?: NullableStringFieldUpdateOperationsInput | string | null
     registrationMode?: EnumRegistrationTypeFieldUpdateOperationsInput | $Enums.RegistrationType
+    organizerName?: NullableStringFieldUpdateOperationsInput | string | null
+    organizerUrl?: NullableStringFieldUpdateOperationsInput | string | null
     organizer?: UserUpdateOneWithoutOrganizedNestedInput
     registrations?: RegistrationUpdateManyWithoutEventNestedInput
     registrationTypes?: RegistrationTypeOptionUpdateManyWithoutEventNestedInput
@@ -28886,6 +28976,8 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     externalRegistrationUrl?: NullableStringFieldUpdateOperationsInput | string | null
     registrationMode?: EnumRegistrationTypeFieldUpdateOperationsInput | $Enums.RegistrationType
+    organizerName?: NullableStringFieldUpdateOperationsInput | string | null
+    organizerUrl?: NullableStringFieldUpdateOperationsInput | string | null
     registrations?: RegistrationUncheckedUpdateManyWithoutEventNestedInput
     registrationTypes?: RegistrationTypeOptionUncheckedUpdateManyWithoutEventNestedInput
     discountCodes?: DiscountCodeUncheckedUpdateManyWithoutApplicableEventsNestedInput
@@ -29751,6 +29843,8 @@ export namespace Prisma {
     updatedAt?: Date | string
     externalRegistrationUrl?: string | null
     registrationMode?: $Enums.RegistrationType
+    organizerName?: string | null
+    organizerUrl?: string | null
   }
 
   export type RegistrationCreateManyUserInput = {
@@ -29816,6 +29910,8 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     externalRegistrationUrl?: NullableStringFieldUpdateOperationsInput | string | null
     registrationMode?: EnumRegistrationTypeFieldUpdateOperationsInput | $Enums.RegistrationType
+    organizerName?: NullableStringFieldUpdateOperationsInput | string | null
+    organizerUrl?: NullableStringFieldUpdateOperationsInput | string | null
     registrations?: RegistrationUpdateManyWithoutEventNestedInput
     registrationTypes?: RegistrationTypeOptionUpdateManyWithoutEventNestedInput
     savedBy?: SavedEventUpdateManyWithoutEventNestedInput
@@ -29851,6 +29947,8 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     externalRegistrationUrl?: NullableStringFieldUpdateOperationsInput | string | null
     registrationMode?: EnumRegistrationTypeFieldUpdateOperationsInput | $Enums.RegistrationType
+    organizerName?: NullableStringFieldUpdateOperationsInput | string | null
+    organizerUrl?: NullableStringFieldUpdateOperationsInput | string | null
     registrations?: RegistrationUncheckedUpdateManyWithoutEventNestedInput
     registrationTypes?: RegistrationTypeOptionUncheckedUpdateManyWithoutEventNestedInput
     savedBy?: SavedEventUncheckedUpdateManyWithoutEventNestedInput
@@ -29886,6 +29984,8 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     externalRegistrationUrl?: NullableStringFieldUpdateOperationsInput | string | null
     registrationMode?: EnumRegistrationTypeFieldUpdateOperationsInput | $Enums.RegistrationType
+    organizerName?: NullableStringFieldUpdateOperationsInput | string | null
+    organizerUrl?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type RegistrationUpdateWithoutUserInput = {
@@ -30395,6 +30495,8 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     externalRegistrationUrl?: NullableStringFieldUpdateOperationsInput | string | null
     registrationMode?: EnumRegistrationTypeFieldUpdateOperationsInput | $Enums.RegistrationType
+    organizerName?: NullableStringFieldUpdateOperationsInput | string | null
+    organizerUrl?: NullableStringFieldUpdateOperationsInput | string | null
     organizer?: UserUpdateOneWithoutOrganizedNestedInput
     registrations?: RegistrationUpdateManyWithoutEventNestedInput
     registrationTypes?: RegistrationTypeOptionUpdateManyWithoutEventNestedInput
@@ -30431,6 +30533,8 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     externalRegistrationUrl?: NullableStringFieldUpdateOperationsInput | string | null
     registrationMode?: EnumRegistrationTypeFieldUpdateOperationsInput | $Enums.RegistrationType
+    organizerName?: NullableStringFieldUpdateOperationsInput | string | null
+    organizerUrl?: NullableStringFieldUpdateOperationsInput | string | null
     registrations?: RegistrationUncheckedUpdateManyWithoutEventNestedInput
     registrationTypes?: RegistrationTypeOptionUncheckedUpdateManyWithoutEventNestedInput
     savedBy?: SavedEventUncheckedUpdateManyWithoutEventNestedInput
@@ -30466,6 +30570,8 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     externalRegistrationUrl?: NullableStringFieldUpdateOperationsInput | string | null
     registrationMode?: EnumRegistrationTypeFieldUpdateOperationsInput | $Enums.RegistrationType
+    organizerName?: NullableStringFieldUpdateOperationsInput | string | null
+    organizerUrl?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type TrainingWeekCreateManyPlanInput = {

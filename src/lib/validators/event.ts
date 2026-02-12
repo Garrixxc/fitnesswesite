@@ -39,6 +39,8 @@ export const CreateEventSchema = z
         // Registration Config
         registrationMode: z.enum(["INTERNAL", "EXTERNAL"]).default("INTERNAL"),
         externalRegistrationUrl: optionalUrl,
+        organizerName: nullishString,
+        organizerUrl: optionalUrl,
 
         // Media & links
         coverImage: nullishString,
@@ -102,6 +104,8 @@ export const UpdateEventSchema = z
         registrationDeadline: optionalDate,
         registrationMode: z.enum(["INTERNAL", "EXTERNAL"]).optional(),
         externalRegistrationUrl: optionalUrl,
+        organizerName: nullishString,
+        organizerUrl: optionalUrl,
         coverImage: nullishString,
         images: z.array(z.string()).optional(),
         tags: z.array(z.string()).optional(),

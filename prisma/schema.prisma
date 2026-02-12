@@ -85,6 +85,8 @@ model Event {
   updatedAt               DateTime                 @updatedAt
   externalRegistrationUrl String?
   registrationMode        RegistrationType         @default(EXTERNAL)
+  organizerName           String?
+  organizerUrl            String?
   organizer               User?                    @relation("OrganizerEvents", fields: [organizerId], references: [id])
   registrations           Registration[]
   registrationTypes       RegistrationTypeOption[]
