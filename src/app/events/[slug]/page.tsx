@@ -48,7 +48,7 @@ async function getEvent(slug: string) {
     where: { slug },
     include: {
       registrationTypes: { orderBy: [{ distanceKm: 'asc' }, { price: 'asc' }] },
-      organizer: { select: { id: true, name: true, email: true } },
+      organizer: { select: { id: true, name: true, email: true, role: true } },
     },
   });
   return e;
@@ -174,12 +174,13 @@ export default async function EventDetailPage({ params }: PageProps) {
             Organizer
           </h3>
           <div className="mt-3 font-semibold text-charcoal">
-            {event.organizer?.name || 'Event Organizer'}
+            {event.organizerName ||
+              (event.organizer?.role === 'ADMIN' ? 'Admin' : event.organizer?.name || 'Event Organizer')}
           </div>
-          {event.organizer?.email && (
+          {(event.organizer?.email || (event.organizer?.role === 'ADMIN')) && (
             <div className="mt-2 flex items-center gap-2 text-sm text-charcoal/70">
               <Mail className="h-4 w-4" />
-              {event.organizer.email}
+              {event.organizer?.role === 'ADMIN' ? 'admin@athletecult.com' : event.organizer?.email}
             </div>
           )}
           {(event.organizerUrl || event.organizerName) && (
