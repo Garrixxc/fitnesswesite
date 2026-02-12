@@ -18,9 +18,33 @@ type UserData = {
   email: string;
   name: string | null;
   image: string | null;
+  phone: string | null;
+  dateOfBirth: string | null;
+  gender: string | null;
+  nationality: string | null;
+  addressLine1: string | null;
+  addressLine2: string | null;
+  city: string | null;
+  state: string | null;
+  country: string | null;
+  pincode: string | null;
+  emergencyContactName: string | null;
+  emergencyContactPhone: string | null;
+  emergencyContactRelation: string | null;
+  bloodGroup: string | null;
+  medicalConditions: string | null;
+  allergies: string | null;
+  medications: string | null;
+  idProofType: string | null;
+  idProofNumber: string | null;
+  tshirtSize: string | null;
+  runningCategory: string | null;
+  occupation: string | null;
+  organization: string | null;
 };
 
 type PreferencesData = {
+  // Original Preferences
   displayName: string | null;
   homeCity: string | null;
   sports: string[];
@@ -38,7 +62,7 @@ type PreferencesData = {
   publicProfileSlug: string | null;
   trainingFocus: string | null;
   monthIntention: string | null;
-};
+} & Omit<UserData, 'id' | 'email' | 'name' | 'image'>;
 
 type Registration = {
   id: string;
@@ -78,7 +102,32 @@ export function ProfilePageClient({
   const [loading, setLoading] = useState(false);
   const [completeness, setCompleteness] = useState(initialCompleteness);
 
-  const [formData, setFormData] = useState<PreferencesData>(initialPreferences);
+  const [formData, setFormData] = useState<PreferencesData>({
+    ...initialPreferences,
+    phone: initialUser.phone,
+    dateOfBirth: initialUser.dateOfBirth,
+    gender: initialUser.gender,
+    nationality: initialUser.nationality,
+    addressLine1: initialUser.addressLine1,
+    addressLine2: initialUser.addressLine2,
+    city: initialUser.city,
+    state: initialUser.state,
+    country: initialUser.country,
+    pincode: initialUser.pincode,
+    emergencyContactName: initialUser.emergencyContactName,
+    emergencyContactPhone: initialUser.emergencyContactPhone,
+    emergencyContactRelation: initialUser.emergencyContactRelation,
+    bloodGroup: initialUser.bloodGroup,
+    medicalConditions: initialUser.medicalConditions,
+    allergies: initialUser.allergies,
+    medications: initialUser.medications,
+    idProofType: initialUser.idProofType,
+    idProofNumber: initialUser.idProofNumber,
+    tshirtSize: initialUser.tshirtSize,
+    runningCategory: initialUser.runningCategory,
+    occupation: initialUser.occupation,
+    organization: initialUser.organization,
+  });
 
   const handleSave = async () => {
     setLoading(true);
@@ -351,61 +400,224 @@ export function ProfilePageClient({
                       </div>
                     </div>
 
+                  </div>
+                </div>
+              </div>
+
+              {/* Card 5: Personal & Location */}
+              <div className="rounded-3xl border border-charcoal/10 bg-white p-6 shadow-sm md:p-8">
+                <div className="mb-6 flex items-center gap-3">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10">
+                    <MapPin className="h-5 w-5 text-primary" />
+                  </div>
+                  <h3 className="text-lg font-bold text-charcoal">Personal & Address</h3>
+                </div>
+
+                <div className="grid gap-6 sm:grid-cols-2">
+                  <div>
+                    <label className="text-xs font-bold uppercase tracking-wider text-charcoal/50">Phone</label>
+                    <input
+                      type="tel"
+                      value={formData.phone || ''}
+                      onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                      placeholder="+91..."
+                      className="mt-2 w-full rounded-xl border border-charcoal/10 bg-white px-4 py-3 text-charcoal focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+                    />
+                  </div>
+                  <div>
+                    <label className="text-xs font-bold uppercase tracking-wider text-charcoal/50">Nationality</label>
+                    <input
+                      type="text"
+                      value={formData.nationality || ''}
+                      onChange={(e) => setFormData({ ...formData, nationality: e.target.value })}
+                      placeholder="e.g., Indian"
+                      className="mt-2 w-full rounded-xl border border-charcoal/10 bg-white px-4 py-3 text-charcoal focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+                    />
+                  </div>
+                  <div className="sm:col-span-2">
+                    <label className="text-xs font-bold uppercase tracking-wider text-charcoal/50">Address Line 1</label>
+                    <input
+                      type="text"
+                      value={formData.addressLine1 || ''}
+                      onChange={(e) => setFormData({ ...formData, addressLine1: e.target.value })}
+                      className="mt-2 w-full rounded-xl border border-charcoal/10 bg-white px-4 py-3 text-charcoal focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+                    />
+                  </div>
+                  <div>
+                    <label className="text-xs font-bold uppercase tracking-wider text-charcoal/50">State</label>
+                    <input
+                      type="text"
+                      value={formData.state || ''}
+                      onChange={(e) => setFormData({ ...formData, state: e.target.value })}
+                      className="mt-2 w-full rounded-xl border border-charcoal/10 bg-white px-4 py-3 text-charcoal focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+                    />
+                  </div>
+                  <div>
+                    <label className="text-xs font-bold uppercase tracking-wider text-charcoal/50">Pincode</label>
+                    <input
+                      type="text"
+                      value={formData.pincode || ''}
+                      onChange={(e) => setFormData({ ...formData, pincode: e.target.value })}
+                      className="mt-2 w-full rounded-xl border border-charcoal/10 bg-white px-4 py-3 text-charcoal focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              {/* Card 6: Medical & Emergency */}
+              <div className="rounded-3xl border border-charcoal/10 bg-white p-6 shadow-sm md:p-8">
+                <div className="mb-6 flex items-center gap-3">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-red-50">
+                    <Heart className="h-5 w-5 text-red-600" />
+                  </div>
+                  <h3 className="text-lg font-bold text-charcoal">Medical & Safety</h3>
+                </div>
+
+                <div className="space-y-6">
+                  <div className="grid gap-6 sm:grid-cols-2">
                     <div>
-                      <label className="text-xs font-bold uppercase tracking-wider text-charcoal/50">
-                        Your mantra or inspiration
-                      </label>
+                      <label className="text-xs font-bold uppercase tracking-wider text-charcoal/50">Blood Group</label>
+                      <select
+                        value={formData.bloodGroup || ''}
+                        onChange={(e) => setFormData({ ...formData, bloodGroup: e.target.value })}
+                        className="mt-2 w-full rounded-xl border border-charcoal/10 bg-white px-4 py-3 text-charcoal focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+                      >
+                        <option value="">Select...</option>
+                        {['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'].map(bg => (
+                          <option key={bg} value={bg}>{bg}</option>
+                        ))}
+                      </select>
+                    </div>
+                    <div>
+                      <label className="text-xs font-bold uppercase tracking-wider text-charcoal/50">Allergies</label>
                       <input
                         type="text"
-                        value={formData.mantra || ''}
-                        onChange={(e) => setFormData({ ...formData, mantra: e.target.value })}
-                        placeholder="e.g., One step at a time"
-                        className="mt-3 w-full rounded-xl border border-charcoal/10 bg-white px-4 py-3 text-charcoal placeholder:text-charcoal/30 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+                        value={formData.allergies || ''}
+                        onChange={(e) => setFormData({ ...formData, allergies: e.target.value })}
+                        placeholder="e.g., Penicillin, Nuts"
+                        className="mt-2 w-full rounded-xl border border-charcoal/10 bg-white px-4 py-3 text-charcoal focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+                      />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="text-xs font-bold uppercase tracking-wider text-charcoal/50">Emergency Contact Name</label>
+                    <input
+                      type="text"
+                      value={formData.emergencyContactName || ''}
+                      onChange={(e) => setFormData({ ...formData, emergencyContactName: e.target.value })}
+                      className="mt-2 w-full rounded-xl border border-charcoal/10 bg-white px-4 py-3 text-charcoal focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+                    />
+                  </div>
+
+                  <div className="grid gap-6 sm:grid-cols-2">
+                    <div>
+                      <label className="text-xs font-bold uppercase tracking-wider text-charcoal/50">Emergency Phone</label>
+                      <input
+                        type="tel"
+                        value={formData.emergencyContactPhone || ''}
+                        onChange={(e) => setFormData({ ...formData, emergencyContactPhone: e.target.value })}
+                        className="mt-2 w-full rounded-xl border border-charcoal/10 bg-white px-4 py-3 text-charcoal focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+                      />
+                    </div>
+                    <div>
+                      <label className="text-xs font-bold uppercase tracking-wider text-charcoal/50">Relation</label>
+                      <input
+                        type="text"
+                        value={formData.emergencyContactRelation || ''}
+                        onChange={(e) => setFormData({ ...formData, emergencyContactRelation: e.target.value })}
+                        placeholder="e.g., Spouse, Parent"
+                        className="mt-2 w-full rounded-xl border border-charcoal/10 bg-white px-4 py-3 text-charcoal focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
                       />
                     </div>
                   </div>
                 </div>
               </div>
 
-              {/* Save Button - Desktop */}
-              <div className="mt-8 hidden justify-end md:flex">
-                <button
-                  type="button"
-                  onClick={handleSave}
-                  disabled={loading}
-                  className="rounded-full bg-charcoal px-10 py-4 font-bold text-white shadow-lg transition-all hover:bg-charcoal/90 active:scale-95 disabled:opacity-50"
-                >
-                  {loading ? 'Saving...' : 'Save Preferences'}
-                </button>
+              {/* Card 7: Gear & Info */}
+              <div className="rounded-3xl border border-charcoal/10 bg-white p-6 shadow-sm md:p-8">
+                <div className="mb-6 flex items-center gap-3">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10">
+                    <Sparkles className="h-5 w-5 text-primary" />
+                  </div>
+                  <h3 className="text-lg font-bold text-charcoal">Competition & Gear</h3>
+                </div>
+
+                <div className="grid gap-6 sm:grid-cols-2">
+                  <div>
+                    <label className="text-xs font-bold uppercase tracking-wider text-charcoal/50">T-Shirt Size</label>
+                    <select
+                      value={formData.tshirtSize || ''}
+                      onChange={(e) => setFormData({ ...formData, tshirtSize: e.target.value })}
+                      className="mt-2 w-full rounded-xl border border-charcoal/10 bg-white px-4 py-3 text-charcoal focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+                    >
+                      <option value="">Select...</option>
+                      {['XS', 'S', 'M', 'L', 'XL', 'XXL'].map(size => (
+                        <option key={size} value={size}>{size}</option>
+                      ))}
+                    </select>
+                  </div>
+                  <div>
+                    <label className="text-xs font-bold uppercase tracking-wider text-charcoal/50">Occupation</label>
+                    <input
+                      type="text"
+                      value={formData.occupation || ''}
+                      onChange={(e) => setFormData({ ...formData, occupation: e.target.value })}
+                      className="mt-2 w-full rounded-xl border border-charcoal/10 bg-white px-4 py-3 text-charcoal focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+                    />
+                  </div>
+                  <div className="sm:col-span-2">
+                    <label className="text-xs font-bold uppercase tracking-wider text-charcoal/50">Organization</label>
+                    <input
+                      type="text"
+                      value={formData.organization || ''}
+                      onChange={(e) => setFormData({ ...formData, organization: e.target.value })}
+                      placeholder="Club, Company, or College"
+                      className="mt-2 w-full rounded-xl border border-charcoal/10 bg-white px-4 py-3 text-charcoal focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+                    />
+                  </div>
+                </div>
               </div>
             </div>
-          </div>
 
-          {/* Right Column - CultCard Preview (Sticky on desktop) */}
-          <div className="lg:sticky lg:top-8 lg:h-fit">
-            <h2 className="mb-6 text-xl font-bold text-charcoal md:text-2xl lg:hidden">
-              Your <span className="font-handwriting text-primary text-2xl md:text-3xl">CultCard</span>
-            </h2>
-            <div className="mx-auto max-w-md lg:max-w-none">
-              <CultCard
-                displayName={formData.displayName}
-                homeCity={formData.homeCity}
-                sports={formData.sports}
-                eventTypesBySport={formData.eventTypesBySport}
-                goal={formData.goal}
-                fitnessLevel={formData.fitnessLevel}
-                availability={formData.availability}
-                mantra={formData.mantra}
-                image={initialUser.image}
-                isPublic={formData.isPublic}
-                publicProfileSlug={formData.publicProfileSlug}
-                onTogglePublic={(isPublic) => {
-                  setFormData({ ...formData, isPublic });
-                  // Auto-save when toggling public
-                  setTimeout(handleSave, 100);
-                }}
-              />
+            {/* Save Button - Desktop */}
+            <div className="mt-8 hidden justify-end md:flex">
+              <button
+                type="button"
+                onClick={handleSave}
+                disabled={loading}
+                className="rounded-full bg-charcoal px-10 py-4 font-bold text-white shadow-lg transition-all hover:bg-charcoal/90 active:scale-95 disabled:opacity-50"
+              >
+                {loading ? 'Saving...' : 'Save Preferences'}
+              </button>
             </div>
+          </div>
+        </div>
+
+        {/* Right Column - CultCard Preview (Sticky on desktop) */}
+        <div className="lg:sticky lg:top-8 lg:h-fit">
+          <h2 className="mb-6 text-xl font-bold text-charcoal md:text-2xl lg:hidden">
+            Your <span className="font-handwriting text-primary text-2xl md:text-3xl">CultCard</span>
+          </h2>
+          <div className="mx-auto max-w-md lg:max-w-none">
+            <CultCard
+              displayName={formData.displayName}
+              homeCity={formData.homeCity}
+              sports={formData.sports}
+              eventTypesBySport={formData.eventTypesBySport}
+              goal={formData.goal}
+              fitnessLevel={formData.fitnessLevel}
+              availability={formData.availability}
+              mantra={formData.mantra}
+              image={initialUser.image}
+              isPublic={formData.isPublic}
+              publicProfileSlug={formData.publicProfileSlug}
+              onTogglePublic={(isPublic) => {
+                setFormData({ ...formData, isPublic });
+                // Auto-save when toggling public
+                setTimeout(handleSave, 100);
+              }}
+            />
           </div>
         </div>
       </section>

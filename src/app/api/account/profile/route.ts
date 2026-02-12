@@ -149,45 +149,75 @@ export async function PUT(req: Request) {
             publicProfileSlug = `${baseName}-${randomSuffix}`;
         }
 
-        // Upsert preferences
-        const preferences = await prisma.userPreferences.upsert({
-            where: { userId: user.id },
-            create: {
-                userId: user.id,
-                displayName: body.displayName || null,
-                homeCity: body.homeCity || null,
-                sports: body.sports || [],
-                eventTypesBySport: body.eventTypesBySport || {},
-                goal: body.goal || null,
-                fitnessLevel: body.fitnessLevel || null,
-                notifications: body.notifications || {
-                    newEventsInCity: true,
-                    newEventsInSports: true,
-                    featuredEvents: false,
+        // Update User and Upsert preferences
+        const [updatedUser, preferences] = await prisma.$transaction([
+            prisma.user.update({
+                where: { id: user.id },
+                data: {
+                    phone: body.phone,
+                    dateOfBirth: body.dateOfBirth ? new Date(body.dateOfBirth) : null,
+                    gender: body.gender,
+                    nationality: body.nationality,
+                    addressLine1: body.addressLine1,
+                    addressLine2: body.addressLine2,
+                    city: body.city,
+                    state: body.state,
+                    country: body.country,
+                    pincode: body.pincode,
+                    emergencyContactName: body.emergencyContactName,
+                    emergencyContactPhone: body.emergencyContactPhone,
+                    emergencyContactRelation: body.emergencyContactRelation,
+                    bloodGroup: body.bloodGroup,
+                    medicalConditions: body.medicalConditions,
+                    allergies: body.allergies,
+                    medications: body.medications,
+                    idProofType: body.idProofType,
+                    idProofNumber: body.idProofNumber,
+                    tshirtSize: body.tshirtSize,
+                    runningCategory: body.runningCategory,
+                    occupation: body.occupation,
+                    organization: body.organization,
+                }
+            }),
+            prisma.userPreferences.upsert({
+                where: { userId: user.id },
+                create: {
+                    userId: user.id,
+                    displayName: body.displayName || null,
+                    homeCity: body.homeCity || null,
+                    sports: body.sports || [],
+                    eventTypesBySport: body.eventTypesBySport || {},
+                    goal: body.goal || null,
+                    fitnessLevel: body.fitnessLevel || null,
+                    notifications: body.notifications || {
+                        newEventsInCity: true,
+                        newEventsInSports: true,
+                        featuredEvents: false,
+                    },
+                    availability: body.availability || [],
+                    mantra: body.mantra || null,
+                    isPublic: body.isPublic || false,
+                    publicProfileSlug: publicProfileSlug || null,
+                    trainingFocus: body.trainingFocus || null,
+                    monthIntention: body.monthIntention || null,
                 },
-                availability: body.availability || [],
-                mantra: body.mantra || null,
-                isPublic: body.isPublic || false,
-                publicProfileSlug: publicProfileSlug || null,
-                trainingFocus: body.trainingFocus || null,
-                monthIntention: body.monthIntention || null,
-            },
-            update: {
-                displayName: body.displayName,
-                homeCity: body.homeCity,
-                sports: body.sports,
-                eventTypesBySport: body.eventTypesBySport,
-                goal: body.goal,
-                fitnessLevel: body.fitnessLevel,
-                notifications: body.notifications,
-                availability: body.availability,
-                mantra: body.mantra,
-                isPublic: body.isPublic,
-                publicProfileSlug: body.isPublic ? publicProfileSlug : null,
-                trainingFocus: body.trainingFocus,
-                monthIntention: body.monthIntention,
-            },
-        });
+                update: {
+                    displayName: body.displayName,
+                    homeCity: body.homeCity,
+                    sports: body.sports,
+                    eventTypesBySport: body.eventTypesBySport,
+                    goal: body.goal,
+                    fitnessLevel: body.fitnessLevel,
+                    notifications: body.notifications,
+                    availability: body.availability,
+                    mantra: body.mantra,
+                    isPublic: body.isPublic,
+                    publicProfileSlug: body.isPublic ? publicProfileSlug : null,
+                    trainingFocus: body.trainingFocus,
+                    monthIntention: body.monthIntention,
+                },
+            })
+        ]);
 
         const completeness = calculateCompleteness(preferences);
 
