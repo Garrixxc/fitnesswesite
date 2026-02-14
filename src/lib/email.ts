@@ -10,24 +10,14 @@ interface SendEmailOptions {
 }
 
 export async function sendEmail({ to, subject, html }: SendEmailOptions) {
-  if (!process.env.RESEND_API_KEY) {
-    console.warn('RESEND_API_KEY is not set. Email not sent.');
-    return { error: 'API key missing' };
-  }
+  // Disabling automated emails via Resend as per user request
+  console.log('--- EMAIL SIMULATION ---');
+  console.log(`To: ${to}`);
+  console.log(`Subject: ${subject}`);
+  console.log('Content: [HTML Content Hidden]');
+  console.log('------------------------');
 
-  try {
-    const data = await resend.emails.send({
-      from: `AthleteCult <${fromEmail}>`,
-      to,
-      subject,
-      html,
-    });
-
-    return { data };
-  } catch (error) {
-    console.error('Failed to send email:', error);
-    return { error };
-  }
+  return { data: { id: 'simulated-id' } };
 }
 
 export function getRegistrationConfirmationHtml(eventTitle: string, userName: string, date: string, location: string) {

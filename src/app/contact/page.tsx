@@ -149,8 +149,8 @@ export default function ContactPage() {
                                     </div>
                                     <h3 className="font-bold">Email Us</h3>
                                     <p className="mt-2 text-sm text-charcoal/50">Support & Inquiries</p>
-                                    <a href="mailto:support@athletecult.com" className="mt-4 block font-bold text-primary hover:underline">
-                                        support@athletecult.com
+                                    <a href="mailto:admin@athletecult.com" className="mt-4 block font-bold text-primary hover:underline">
+                                        admin@athletecult.com
                                     </a>
                                 </div>
                                 <div className="rounded-3xl border border-charcoal/5 bg-white p-8 shadow-xl shadow-charcoal/5">

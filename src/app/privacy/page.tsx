@@ -236,7 +236,7 @@ export default function PrivacyPage() {
                         <p className="leading-relaxed text-charcoal/80">
                             For privacy questions or requests:
                             <br />
-                            Email: <a href="mailto:hello@athletecult.com" className="font-medium text-primary hover:underline">hello@athletecult.com</a>
+                            Email: <a href="mailto:admin@athletecult.com" className="font-medium text-primary hover:underline">admin@athletecult.com</a>
                         </p>
                     </section>
                 </div>
