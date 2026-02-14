@@ -13,7 +13,7 @@ export default function PrivacyPage() {
                     Privacy Policy
                 </h1>
                 <p className="mb-8 text-sm text-charcoal/60">
-                    Last Updated: February 8, 2026
+                    Last Updated: February 13, 2026
                 </p>
 
                 <div className="prose prose-charcoal max-w-none">
@@ -64,11 +64,16 @@ export default function PrivacyPage() {
                             We do not require your phone number for account creation.
                         </p>
 
-                        <h4 className="mb-2 font-semibold text-charcoal">b) Optional profile preferences:</h4>
+                        <h4 className="mb-2 font-semibold text-charcoal">b) Detailed Profile Information (Optional):</h4>
                         <p className="mb-4 leading-relaxed text-charcoal/80">
-                            You may optionally provide preferences like sport interests or experience level. If you do
-                            not provide them, you can still use the Platform.
+                            To enhance your experience and ensure event safety, you may optionally provide:
                         </p>
+                        <ul className="mb-4 ml-6 list-disc space-y-2 text-charcoal/80">
+                            <li><strong>Personal:</strong> Date of birth, gender, nationality, occupation, and organization.</li>
+                            <li><strong>Physical/Medical:</strong> Blood group, medical conditions, allergies, medications, and T-shirt size.</li>
+                            <li><strong>Contact & Safety:</strong> Phone number and emergency contact details (name, phone, relation).</li>
+                            <li><strong>Address:</strong> Full address details (Line 1, Line 2, City, State, and Pincode).</li>
+                        </ul>
 
                         <h4 className="mb-2 font-semibold text-charcoal">c) Communications:</h4>
                         <p className="mb-6 leading-relaxed text-charcoal/80">
@@ -126,14 +131,15 @@ export default function PrivacyPage() {
                         </ul>
                     </section>
 
-                    {/* Third-Party Links */}
+                    {/* Third-Party Links & Event Organizers */}
                     <section className="mb-12">
-                        <h2 className="mb-4 text-2xl font-bold text-charcoal">Third-Party Links (Organizer Registration)</h2>
+                        <h2 className="mb-4 text-2xl font-bold text-charcoal">Third-Party Links & Event Organizers</h2>
                         <ul className="mb-4 ml-6 list-disc space-y-2 text-charcoal/80">
-                            <li>Event "Register" buttons may redirect you to third-party organizer websites</li>
-                            <li>Their privacy practices are governed by their own policies</li>
-                            <li>AthleteCult is not responsible for third-party sites</li>
-                            <li>Please review the organizer's policy before providing any information or payment details</li>
+                            <li>Event "Register" buttons may redirect you to third-party organizer websites.</li>
+                            <li><strong>Data Sharing for Registrations:</strong> When you register for an event hosted on our platform, we may share your registration data (including name, email, phone, and relevant medical/emergency info) with the event organizer to facilitate the event and ensure participant safety.</li>
+                            <li>Organizers are independent data controllers for the information they receive. Their privacy practices are governed by their own policies.</li>
+                            <li>AthleteCult is not responsible for the privacy practices of third-party sites or organizers.</li>
+                            <li>Please review the organizer's policy before providing additional information or payment details.</li>
                         </ul>
                     </section>
 

@@ -13,7 +13,7 @@ export default function TermsPage() {
                     Terms of Service
                 </h1>
                 <p className="mb-8 text-sm text-charcoal/60">
-                    Last Updated: February 8, 2026
+                    Last Updated: February 13, 2026
                 </p>
 
                 <div className="prose prose-charcoal max-w-none">
@@ -81,18 +81,34 @@ export default function TermsPage() {
                         </ul>
                     </section>
 
-                    {/* Event Registration */}
+                    {/* Event Registration & Third-Party Services */}
                     <section className="mb-12">
-                        <h2 className="mb-4 text-2xl font-bold text-charcoal">5. Event Registration & Third-Party Services</h2>
+                        <h2 className="mb-4 text-2xl font-bold text-charcoal">5. Event Registration & Organizers</h2>
+                        <h3 className="mb-3 text-xl font-semibold text-charcoal">5.1 Participant Information</h3>
                         <p className="mb-4 leading-relaxed text-charcoal/80">
-                            When you click "Register" for an event, you may be redirected to a third-party organizer's
-                            website. AthleteCult:
+                            When you register for an event, AthleteCult may provide the event organizer with your
+                            participant data (name, contact info, emergency info) to facilitate the event.
+                        </p>
+
+                        <h3 className="mb-3 text-xl font-semibold text-charcoal">5.2 Responsibilities of Event Organizers</h3>
+                        <p className="mb-4 leading-relaxed text-charcoal/80">
+                            Organizers who receive participant data from AthleteCult agree to:
                         </p>
                         <ul className="mb-4 ml-6 list-disc space-y-2 text-charcoal/80">
-                            <li>Does not process event registrations or payments directly</li>
-                            <li>Is not responsible for the organizer's services, policies, or conduct</li>
-                            <li>Does not guarantee event availability, accuracy, or quality</li>
-                            <li>Is not liable for any disputes between you and event organizers</li>
+                            <li>Use participants' personal data ONLY for the purpose of the specific event.</li>
+                            <li>Maintain strict confidentiality and industry-standard security measures for all data received.</li>
+                            <li>Comply with all applicable data protection laws and regulations.</li>
+                            <li>Not sell, rent, or share participant data with any third parties without explicit user consent.</li>
+                        </ul>
+
+                        <h3 className="mb-3 text-xl font-semibold text-charcoal">5.3 AthleteCult Disclaimer</h3>
+                        <p className="mb-4 leading-relaxed text-charcoal/80">
+                            AthleteCult:
+                        </p>
+                        <ul className="mb-4 ml-6 list-disc space-y-2 text-charcoal/80">
+                            <li>Does not guarantee event availability, accuracy, or quality.</li>
+                            <li>Is not responsible for the organizer's conduct, safety measures, or data handling.</li>
+                            <li>Is not liable for any disputes or injuries arising from event participation.</li>
                         </ul>
                         <p className="leading-relaxed text-charcoal/80">
                             Please review the organizer's terms and policies before registering or making payments.

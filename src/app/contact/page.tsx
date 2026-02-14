@@ -160,7 +160,7 @@ export default function ContactPage() {
                                     <h3 className="font-bold">Location</h3>
                                     <p className="mt-2 text-sm text-charcoal/50">HQ Base</p>
                                     <p className="mt-4 font-bold text-charcoal">
-                                        Bangalore, India
+                                        Mumbai, India
                                     </p>
                                 </div>
                             </div>
