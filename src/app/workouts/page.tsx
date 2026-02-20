@@ -54,7 +54,7 @@ export default function WorkoutsPage() {
                             Home <span className="font-handwriting text-primary">Workouts</span>
                         </h1>
                         <p className="mx-auto mt-6 max-w-2xl text-xl text-charcoal/60">
-                            Zero equipment. Zero excuses. Follow guided step-by-step workouts with built-in timers — right from your living room.
+                            Zero equipment. Zero excuses. Follow guided step-by-step workouts with built-in timers - right from your living room.
                         </p>
                     </div>
                 </div>
@@ -106,7 +106,7 @@ export default function WorkoutsPage() {
                             },
                             {
                                 title: 'Auto-Advance',
-                                description: 'Steps flow seamlessly — rest periods start automatically.',
+                                description: 'Steps flow seamlessly - rest periods start automatically.',
                             },
                             {
                                 title: 'Rep Tracking',
