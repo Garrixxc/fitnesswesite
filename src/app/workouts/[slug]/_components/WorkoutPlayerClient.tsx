@@ -272,7 +272,7 @@ export function WorkoutPlayerClient({ program }: { program: WorkoutProgram }) {
             try {
                 await navigator.share({
                     title: program.title,
-                    text: `I just completed "${program.title}" on AthleteCult! 💪`,
+                    text: `I just completed "${program.title}" on AthleteCult!`,
                     url,
                 });
             } catch {
@@ -307,7 +307,7 @@ export function WorkoutPlayerClient({ program }: { program: WorkoutProgram }) {
                         <div className="mx-auto mb-6 flex h-24 w-24 items-center justify-center rounded-full bg-green-100">
                             <Trophy className="h-12 w-12 text-green-600" />
                         </div>
-                        <h2 className="text-3xl font-bold text-charcoal">Workout Completed! 🎉</h2>
+                        <h2 className="text-3xl font-bold text-charcoal">Workout Completed</h2>
                         <p className="mt-4 text-lg text-charcoal/60">
                             You crushed <span className="font-bold text-charcoal">{program.title}</span>
                         </p>
@@ -329,7 +329,7 @@ export function WorkoutPlayerClient({ program }: { program: WorkoutProgram }) {
                             <p className="mt-6 text-sm text-charcoal/50">Saving your progress...</p>
                         )}
                         {completionSaved && (
-                            <p className="mt-6 text-sm font-medium text-green-600">✅ Saved to your profile</p>
+                            <p className="mt-6 text-sm font-medium text-green-600">Saved to your profile</p>
                         )}
 
                         <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:justify-center">
@@ -545,8 +545,8 @@ export function WorkoutPlayerClient({ program }: { program: WorkoutProgram }) {
                                     <button
                                         onClick={() => setVoiceEnabled(!voiceEnabled)}
                                         className={`flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium transition-all ${voiceEnabled
-                                                ? 'bg-primary/10 text-primary'
-                                                : 'bg-charcoal/5 text-charcoal/40'
+                                            ? 'bg-primary/10 text-primary'
+                                            : 'bg-charcoal/5 text-charcoal/40'
                                             }`}
                                         title={voiceEnabled ? 'Mute voice coach' : 'Enable voice coach'}
                                     >

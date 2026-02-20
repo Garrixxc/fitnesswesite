@@ -48,7 +48,7 @@ export default function WorkoutsPage() {
                 <div className="relative mx-auto max-w-7xl px-6">
                     <div className="text-center">
                         <div className="mx-auto mb-6 inline-flex items-center gap-2 rounded-full bg-primary/10 px-5 py-2 text-sm font-bold uppercase tracking-wide text-primary">
-                            <span>🏠</span> No Equipment Needed
+                            No Equipment Needed
                         </div>
                         <h1 className="text-5xl font-bold tracking-tight text-charcoal sm:text-7xl lg:text-8xl">
                             Home <span className="font-handwriting text-primary">Workouts</span>
@@ -101,22 +101,18 @@ export default function WorkoutsPage() {
                     <div className="mt-16 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
                         {[
                             {
-                                icon: '⏱️',
                                 title: 'Guided Timers',
                                 description: 'Auto-counting timers for every timed step so you never lose track.',
                             },
                             {
-                                icon: '🔄',
                                 title: 'Auto-Advance',
                                 description: 'Steps flow seamlessly — rest periods start automatically.',
                             },
                             {
-                                icon: '✅',
                                 title: 'Rep Tracking',
                                 description: 'Tap "Done" when you finish your reps to move to the next step.',
                             },
                             {
-                                icon: '📊',
                                 title: 'Completion History',
                                 description: 'Every workout you finish is saved to your profile.',
                             },
@@ -125,7 +121,6 @@ export default function WorkoutsPage() {
                                 key={idx}
                                 className="rounded-3xl border border-charcoal/10 p-8 transition-all hover:border-primary/20 hover:bg-warm-beige/20"
                             >
-                                <div className="mb-4 text-3xl">{feature.icon}</div>
                                 <h3 className="text-lg font-bold text-charcoal">{feature.title}</h3>
                                 <p className="mt-2 text-sm leading-relaxed text-charcoal/60">{feature.description}</p>
                             </div>
