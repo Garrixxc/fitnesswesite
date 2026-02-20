@@ -12,6 +12,8 @@ import {
     Trophy,
     ChevronDown,
     ChevronUp,
+    Volume2,
+    VolumeX,
 } from 'lucide-react';
 import { track } from '@/lib/analytics';
 
@@ -45,6 +47,35 @@ function formatTime(seconds: number): string {
     return `${m}:${s.toString().padStart(2, '0')}`;
 }
 
+/* ─── Voice Coach ─── */
+function speak(text: string, voiceEnabled: boolean) {
+    if (!voiceEnabled) return;
+    if (typeof window === 'undefined' || !window.speechSynthesis) return;
+    // Cancel any in-progress speech to avoid overlap
+    window.speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.rate = 1.05;
+    utterance.pitch = 1.0;
+    utterance.volume = 0.9;
+    // Pick a good English voice if available
+    const voices = window.speechSynthesis.getVoices();
+    const preferred = voices.find(
+        (v) => v.lang.startsWith('en') && (v.name.includes('Samantha') || v.name.includes('Google') || v.name.includes('Daniel'))
+    );
+    if (preferred) utterance.voice = preferred;
+    window.speechSynthesis.speak(utterance);
+}
+
+function getStepAnnouncement(step: { title: string; stepType: string; durationSeconds: number | null; reps: number | null; instructions: string | null }): string {
+    if (step.stepType === 'REST') {
+        return `Rest. ${step.durationSeconds} seconds.`;
+    }
+    if (step.stepType === 'REPS') {
+        return `${step.title}. ${step.reps} reps. ${step.instructions || 'Go!'}`;
+    }
+    return `${step.title}. ${step.durationSeconds} seconds. Let's go!`;
+}
+
 /* ─── Component ─── */
 export function WorkoutPlayerClient({ program }: { program: WorkoutProgram }) {
     const steps = program.steps;
@@ -59,6 +90,7 @@ export function WorkoutPlayerClient({ program }: { program: WorkoutProgram }) {
     const [savingCompletion, setSavingCompletion] = useState(false);
     const [completionSaved, setCompletionSaved] = useState(false);
     const [showStepList, setShowStepList] = useState(false);
+    const [voiceEnabled, setVoiceEnabled] = useState(true);
 
     // Refs for interval
     const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
@@ -101,6 +133,14 @@ export function WorkoutPlayerClient({ program }: { program: WorkoutProgram }) {
             }, 300);
             return () => clearTimeout(timer);
         }
+        // Countdown voice cues
+        if (status === 'running' && isTimedStep && voiceEnabled) {
+            if (timeLeft === 10) speak('10 seconds', voiceEnabled);
+            else if (timeLeft === 5) speak('5', voiceEnabled);
+            else if (timeLeft === 3) speak('3', voiceEnabled);
+            else if (timeLeft === 2) speak('2', voiceEnabled);
+            else if (timeLeft === 1) speak('1', voiceEnabled);
+        }
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [timeLeft, status, currentStepIdx]);
 
@@ -141,6 +181,7 @@ export function WorkoutPlayerClient({ program }: { program: WorkoutProgram }) {
         track('workout_started', { programId: program.id });
 
         const step = steps[0];
+        speak(`Let's go! ${getStepAnnouncement(step)}`, voiceEnabled);
         if (step.stepType === 'TIMER' || step.stepType === 'REST') {
             startTimer(step.durationSeconds || 0);
         }
@@ -149,6 +190,9 @@ export function WorkoutPlayerClient({ program }: { program: WorkoutProgram }) {
     const pauseWorkout = () => {
         setStatus('paused');
         clearTimers();
+        if (typeof window !== 'undefined' && window.speechSynthesis) {
+            window.speechSynthesis.cancel();
+        }
     };
 
     const resumeWorkout = () => {
@@ -170,10 +214,12 @@ export function WorkoutPlayerClient({ program }: { program: WorkoutProgram }) {
             // Workout complete
             setStatus('completed');
             clearTimers();
+            speak('Workout complete! Amazing work!', voiceEnabled);
             saveCompletion(newCompleted.size);
         } else {
             setCurrentStepIdx(nextIdx);
             const nextStep = steps[nextIdx];
+            speak(getStepAnnouncement(nextStep), voiceEnabled);
             if (nextStep.stepType === 'TIMER' || nextStep.stepType === 'REST') {
                 startTimer(nextStep.durationSeconds || 0);
             } else {
@@ -190,6 +236,9 @@ export function WorkoutPlayerClient({ program }: { program: WorkoutProgram }) {
 
     const restartWorkout = () => {
         clearTimers();
+        if (typeof window !== 'undefined' && window.speechSynthesis) {
+            window.speechSynthesis.cancel();
+        }
         setStatus('idle');
         setCurrentStepIdx(0);
         setTimeLeft(0);
@@ -343,10 +392,10 @@ export function WorkoutPlayerClient({ program }: { program: WorkoutProgram }) {
                                 <div className="mb-4 flex items-center gap-3">
                                     <span
                                         className={`rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wide ${currentStep.stepType === 'REST'
-                                                ? 'bg-blue-100 text-blue-700'
-                                                : currentStep.stepType === 'REPS'
-                                                    ? 'bg-purple-100 text-purple-700'
-                                                    : 'bg-orange-100 text-orange-700'
+                                            ? 'bg-blue-100 text-blue-700'
+                                            : currentStep.stepType === 'REPS'
+                                                ? 'bg-purple-100 text-purple-700'
+                                                : 'bg-orange-100 text-orange-700'
                                             }`}
                                     >
                                         {currentStep.stepType}
@@ -491,6 +540,24 @@ export function WorkoutPlayerClient({ program }: { program: WorkoutProgram }) {
                                     )}
                                 </div>
 
+                                {/* Voice toggle */}
+                                <div className="mt-4 flex justify-center">
+                                    <button
+                                        onClick={() => setVoiceEnabled(!voiceEnabled)}
+                                        className={`flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium transition-all ${voiceEnabled
+                                                ? 'bg-primary/10 text-primary'
+                                                : 'bg-charcoal/5 text-charcoal/40'
+                                            }`}
+                                        title={voiceEnabled ? 'Mute voice coach' : 'Enable voice coach'}
+                                    >
+                                        {voiceEnabled ? (
+                                            <><Volume2 className="h-4 w-4" /> Voice On</>
+                                        ) : (
+                                            <><VolumeX className="h-4 w-4" /> Voice Off</>
+                                        )}
+                                    </button>
+                                </div>
+
                                 {/* Elapsed total */}
                                 {status !== 'idle' && (
                                     <div className="mt-6 text-center text-sm text-charcoal/40">
@@ -515,18 +582,18 @@ export function WorkoutPlayerClient({ program }: { program: WorkoutProgram }) {
                                         <div
                                             key={step.id}
                                             className={`flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm transition-colors ${isCurrent
-                                                    ? 'bg-primary/10 font-semibold text-primary'
-                                                    : isDone
-                                                        ? 'text-charcoal/40 line-through'
-                                                        : 'text-charcoal/70'
+                                                ? 'bg-primary/10 font-semibold text-primary'
+                                                : isDone
+                                                    ? 'text-charcoal/40 line-through'
+                                                    : 'text-charcoal/70'
                                                 }`}
                                         >
                                             <div
                                                 className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-bold ${isDone
-                                                        ? 'bg-green-100 text-green-600'
-                                                        : isCurrent
-                                                            ? 'bg-primary text-white'
-                                                            : 'bg-charcoal/10 text-charcoal/50'
+                                                    ? 'bg-green-100 text-green-600'
+                                                    : isCurrent
+                                                        ? 'bg-primary text-white'
+                                                        : 'bg-charcoal/10 text-charcoal/50'
                                                     }`}
                                             >
                                                 {isDone ? <Check className="h-3.5 w-3.5" /> : idx + 1}
@@ -574,18 +641,18 @@ export function WorkoutPlayerClient({ program }: { program: WorkoutProgram }) {
                                             <div
                                                 key={step.id}
                                                 className={`flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm ${isCurrent
-                                                        ? 'bg-primary/10 font-semibold text-primary'
-                                                        : isDone
-                                                            ? 'text-charcoal/40 line-through'
-                                                            : 'text-charcoal/70'
+                                                    ? 'bg-primary/10 font-semibold text-primary'
+                                                    : isDone
+                                                        ? 'text-charcoal/40 line-through'
+                                                        : 'text-charcoal/70'
                                                     }`}
                                             >
                                                 <div
                                                     className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-bold ${isDone
-                                                            ? 'bg-green-100 text-green-600'
-                                                            : isCurrent
-                                                                ? 'bg-primary text-white'
-                                                                : 'bg-charcoal/10 text-charcoal/50'
+                                                        ? 'bg-green-100 text-green-600'
+                                                        : isCurrent
+                                                            ? 'bg-primary text-white'
+                                                            : 'bg-charcoal/10 text-charcoal/50'
                                                         }`}
                                                 >
                                                     {isDone ? <Check className="h-3.5 w-3.5" /> : idx + 1}
