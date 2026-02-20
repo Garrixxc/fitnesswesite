@@ -57,8 +57,10 @@ export const EVENT_TYPES_BY_SPORT: Record<Sport, { value: string; label: string 
     { value: 'Full', label: 'Full Ironman' },
   ],
   TREK: [
-    { value: 'Day Trek', label: 'Day Trek' },
-    { value: 'Multi-day', label: 'Multi-day' },
+    { value: 'Daytime', label: 'Daytime' },
+    { value: 'Nighttime', label: 'Nighttime' },
+    { value: 'One Day', label: 'One Day' },
+    { value: 'Multi Day', label: 'Multi Day' },
   ],
   OTHER: [
     { value: 'Custom', label: 'Custom' },

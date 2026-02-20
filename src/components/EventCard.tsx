@@ -126,15 +126,15 @@ export function EventCard({ event }: EventCardProps) {
                         </div>
                     )}
 
-                    {/* Price & CTA */}
+                    {/* CTA */}
                     <div className="mt-4 flex items-center justify-between border-t border-white/10 pt-4">
-                        <div>
-                            <div className="text-xs text-[#9CA3AF]">Starting from</div>
-                            <div className="text-xl font-bold text-primary-300">₹{minPrice.toLocaleString()}</div>
+                        <div className="flex items-center gap-1.5 font-semibold text-primary-300">
+                            <span className="h-2 w-2 rounded-full bg-primary-400 animate-pulse" />
+                            Free Entry
                         </div>
 
                         <button className="rounded-xl bg-primary px-5 py-2.5 text-sm font-semibold text-white transition-all duration-300 hover:bg-primary/90 hover:shadow-brand hover:-translate-y-0.5">
-                            {isUpcoming ? 'Register' : 'View Details'}
+                            {isUpcoming ? 'Register Now' : 'View Details'}
                         </button>
                     </div>
                 </div>

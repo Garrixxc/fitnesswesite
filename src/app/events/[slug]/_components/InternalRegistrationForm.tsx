@@ -7,6 +7,12 @@ import { toast } from 'sonner';
 interface InternalRegistrationFormProps {
     eventId: string;
     eventTitle: string;
+    registrationTypes: {
+        id: string;
+        name: string;
+        distanceKm: number | null;
+        price: number;
+    }[];
     initialData?: {
         name?: string;
         email?: string;
@@ -14,7 +20,7 @@ interface InternalRegistrationFormProps {
     };
 }
 
-export function InternalRegistrationForm({ eventId, eventTitle, initialData }: InternalRegistrationFormProps) {
+export function InternalRegistrationForm({ eventId, eventTitle, registrationTypes, initialData }: InternalRegistrationFormProps) {
     const [loading, setLoading] = useState(false);
     const [success, setSuccess] = useState(false);
     const [formData, setFormData] = useState({
@@ -25,6 +31,7 @@ export function InternalRegistrationForm({ eventId, eventTitle, initialData }: I
         gender: '',
         city: '',
         emergencyContact: '',
+        registrationTypeId: registrationTypes?.[0]?.id || '',
     });
 
     const handleSubmit = async (e: React.FormEvent) => {
@@ -83,6 +90,21 @@ export function InternalRegistrationForm({ eventId, eventTitle, initialData }: I
 
             <form onSubmit={handleSubmit} className="space-y-4">
                 <div className="grid gap-4 sm:grid-cols-2">
+                    <div className="sm:col-span-2">
+                        <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-charcoal/50">Registration Category *</label>
+                        <select
+                            value={formData.registrationTypeId}
+                            onChange={(e) => setFormData({ ...formData, registrationTypeId: e.target.value })}
+                            required
+                            className="w-full rounded-xl border border-charcoal/10 px-4 py-2.5 text-sm focus:border-primary focus:outline-none focus:ring-4 focus:ring-primary/5 transition-all appearance-none"
+                        >
+                            {registrationTypes.map((type) => (
+                                <option key={type.id} value={type.id}>
+                                    {type.name} {type.distanceKm ? `(${type.distanceKm} km)` : ''}
+                                </option>
+                            ))}
+                        </select>
+                    </div>
                     <div>
                         <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-charcoal/50">Full Name *</label>
                         <input

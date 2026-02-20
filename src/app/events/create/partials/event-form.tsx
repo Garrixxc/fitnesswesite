@@ -17,7 +17,7 @@ import {
   Trash2,
   User,
 } from 'lucide-react';
-import { SPORT_OPTIONS, DIFFICULTY_OPTIONS, RACE_MOOD_OPTIONS } from '@/lib/events-constants';
+import { SPORT_OPTIONS, DIFFICULTY_OPTIONS, RACE_MOOD_OPTIONS, EVENT_TYPES_BY_SPORT } from '@/lib/events-constants';
 import type { Sport } from '@prisma/client';
 import { ImageUpload } from '@/components/admin/ImageUpload';
 
@@ -56,11 +56,11 @@ export default function EventCreateForm({ userRole }: EventCreateFormProps) {
 
   // Inline registration types
   const [regTypes, setRegTypes] = useState([
-    { name: 'General Registration', price: 0, distanceKm: 0 },
+    { name: 'General Registration', distanceKm: 0 },
   ]);
 
   function addRegType() {
-    setRegTypes([...regTypes, { name: '', price: 0, distanceKm: 0 }]);
+    setRegTypes([...regTypes, { name: '', distanceKm: 0 }]);
   }
 
   function removeRegType(idx: number) {
@@ -70,6 +70,10 @@ export default function EventCreateForm({ userRole }: EventCreateFormProps) {
 
   function updateRegType(idx: number, field: string, value: any) {
     const next = [...regTypes];
+    // Fix: distance cannot be negative
+    if (field === 'distanceKm') {
+      value = Math.max(0, parseFloat(value) || 0);
+    }
     next[idx] = { ...next[idx], [field]: value };
     setRegTypes(next);
   }
@@ -85,7 +89,7 @@ export default function EventCreateForm({ userRole }: EventCreateFormProps) {
         capacity: formData.capacity ? parseInt(formData.capacity, 10) : null,
         registrationTypes: formData.registrationMode === 'INTERNAL' ? regTypes.map(rt => ({
           name: rt.name,
-          price: Number(rt.price) || 0,
+          price: 0, // All events are free
           distanceKm: rt.distanceKm ? Number(rt.distanceKm) : null,
           capacity: null,
         })) : [],
@@ -478,31 +482,37 @@ export default function EventCreateForm({ userRole }: EventCreateFormProps) {
               >
                 <div className="md:col-span-2">
                   <label className="text-[10px] font-bold uppercase text-charcoal/40">Name</label>
-                  <input
-                    type="text"
-                    required
-                    placeholder="e.g. Early Bird 21K"
-                    value={rt.name}
-                    onChange={(e) => updateRegType(idx, 'name', e.target.value)}
-                    className="mt-1 w-full bg-transparent text-sm font-medium outline-none"
-                  />
+                  {formData.sport === 'TREK' ? (
+                    <select
+                      value={rt.name}
+                      onChange={(e) => updateRegType(idx, 'name', e.target.value)}
+                      className="mt-1 w-full bg-transparent text-sm font-medium outline-none appearance-none"
+                    >
+                      <option value="">Select Trek Type</option>
+                      {EVENT_TYPES_BY_SPORT.TREK.map(t => (
+                        <option key={t.value} value={t.value}>{t.label}</option>
+                      ))}
+                    </select>
+                  ) : (
+                    <input
+                      type="text"
+                      required
+                      placeholder="e.g. Early Bird 21K"
+                      value={rt.name}
+                      onChange={(e) => updateRegType(idx, 'name', e.target.value)}
+                      className="mt-1 w-full bg-transparent text-sm font-medium outline-none"
+                    />
+                  )}
                 </div>
-                <div>
+                <div className="md:col-span-2">
                   <label className="text-[10px] font-bold uppercase text-charcoal/40">Distance (km)</label>
                   <input
                     type="number"
                     step="0.1"
+                    min="0"
+                    placeholder="0"
                     value={rt.distanceKm}
-                    onChange={(e) => updateRegType(idx, 'distanceKm', parseFloat(e.target.value))}
-                    className="mt-1 w-full bg-transparent text-sm font-medium outline-none"
-                  />
-                </div>
-                <div>
-                  <label className="text-[10px] font-bold uppercase text-charcoal/40">Price (₹)</label>
-                  <input
-                    type="number"
-                    value={rt.price}
-                    onChange={(e) => updateRegType(idx, 'price', parseInt(e.target.value))}
+                    onChange={(e) => updateRegType(idx, 'distanceKm', e.target.value)}
                     className="mt-1 w-full bg-transparent text-sm font-medium outline-none"
                   />
                 </div>

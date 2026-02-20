@@ -11,7 +11,7 @@ export async function POST(req: NextRequest) {
 
         // Validate request body
         const validatedData = RegistrationSchema.parse(body);
-        const { eventId, name, email, phone, age, gender, city, emergencyContact } = validatedData;
+        const { eventId, name, email, phone, age, gender, city, emergencyContact, registrationTypeId } = validatedData;
 
         // Check if event exists and is internal/free
         const event = await prisma.event.findUnique({
@@ -51,6 +51,7 @@ export async function POST(req: NextRequest) {
         const registration = await prisma.registration.create({
             data: {
                 eventId,
+                registrationTypeId: registrationTypeId || null,
                 userId: session?.user?.id || null, // Link to user if logged in
                 name,
                 email,

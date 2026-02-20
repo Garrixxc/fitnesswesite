@@ -9,6 +9,12 @@ interface EventRegistrationSectionProps {
         title: string;
         registrationMode: 'INTERNAL' | 'EXTERNAL';
         externalRegistrationUrl: string | null;
+        registrationTypes: {
+            id: string;
+            name: string;
+            distanceKm: number | null;
+            price: number;
+        }[];
     };
     user?: {
         id: string;
@@ -51,6 +57,7 @@ export function EventRegistrationSection({ event, user }: EventRegistrationSecti
         <InternalRegistrationForm
             eventId={event.id}
             eventTitle={event.title}
+            registrationTypes={event.registrationTypes}
             initialData={{
                 name: user?.name || '',
                 email: user?.email || '',
