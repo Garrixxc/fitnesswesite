@@ -10,11 +10,11 @@ datasource db {
 }
 
 model User {
-  id                       String           @id @default(cuid())
-  email                    String           @unique
+  id                       String              @id @default(cuid())
+  email                    String              @unique
   name                     String?
   image                    String?
-  role                     Role             @default(USER)
+  role                     Role                @default(USER)
   passwordHash             String?
   emailVerified            DateTime?
   verificationToken        String?
@@ -42,14 +42,15 @@ model User {
   runningCategory          String?
   occupation               String?
   organization             String?
-  isActive                 Boolean          @default(true)
-  createdAt                DateTime         @default(now())
-  updatedAt                DateTime         @updatedAt
-  organized                Event[]          @relation("OrganizerEvents")
+  isActive                 Boolean             @default(true)
+  createdAt                DateTime            @default(now())
+  updatedAt                DateTime            @updatedAt
+  organized                Event[]             @relation("OrganizerEvents")
   registrations            Registration[]
   savedEvents              SavedEvent[]
   preferences              UserPreferences?
   savedTrainingPlans       UserSavedPlan[]
+  workoutCompletions       WorkoutCompletion[]
 
   @@index([role])
   @@index([email])
@@ -406,4 +407,56 @@ enum EventStatus {
 enum DiscountType {
   PERCENTAGE
   FIXED_AMOUNT
+}
+
+enum StepType {
+  TIMER
+  REPS
+  REST
+}
+
+model WorkoutProgram {
+  id               String              @id @default(cuid())
+  slug             String              @unique
+  title            String
+  tagline          String
+  description      String?
+  difficulty       String              @default("Beginner")
+  durationEstimate String              @default("10 min")
+  isPublished      Boolean             @default(false)
+  createdAt        DateTime            @default(now())
+  updatedAt        DateTime            @updatedAt
+  steps            WorkoutStep[]
+  completions      WorkoutCompletion[]
+
+  @@index([slug])
+  @@index([isPublished])
+}
+
+model WorkoutStep {
+  id              String         @id @default(cuid())
+  programId       String
+  order           Int
+  title           String
+  stepType        StepType
+  durationSeconds Int?
+  reps            Int?
+  instructions    String?
+  program         WorkoutProgram @relation(fields: [programId], references: [id], onDelete: Cascade)
+
+  @@index([programId, order])
+}
+
+model WorkoutCompletion {
+  id                  String         @id @default(cuid())
+  userId              String
+  programId           String
+  completedAt         DateTime       @default(now())
+  totalTimeSeconds    Int
+  stepsCompletedCount Int
+  user                User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  program             WorkoutProgram @relation(fields: [programId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([programId])
 }

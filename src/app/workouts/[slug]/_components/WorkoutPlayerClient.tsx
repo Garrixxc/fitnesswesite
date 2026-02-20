@@ -1,0 +1,612 @@
+'use client';
+
+import { useState, useRef, useCallback, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import {
+    Play,
+    Pause,
+    SkipForward,
+    RotateCcw,
+    Check,
+    Share2,
+    Trophy,
+    ChevronDown,
+    ChevronUp,
+} from 'lucide-react';
+import { track } from '@/lib/analytics';
+
+/* ─── Types ─── */
+interface WorkoutStep {
+    id: string;
+    order: number;
+    title: string;
+    stepType: 'TIMER' | 'REPS' | 'REST';
+    durationSeconds: number | null;
+    reps: number | null;
+    instructions: string | null;
+}
+
+interface WorkoutProgram {
+    id: string;
+    slug: string;
+    title: string;
+    tagline: string;
+    difficulty: string;
+    durationEstimate: string;
+    steps: WorkoutStep[];
+}
+
+type PlayerStatus = 'idle' | 'running' | 'paused' | 'completed';
+
+/* ─── Helpers ─── */
+function formatTime(seconds: number): string {
+    const m = Math.floor(seconds / 60);
+    const s = seconds % 60;
+    return `${m}:${s.toString().padStart(2, '0')}`;
+}
+
+/* ─── Component ─── */
+export function WorkoutPlayerClient({ program }: { program: WorkoutProgram }) {
+    const steps = program.steps;
+    const totalSteps = steps.length;
+
+    // State
+    const [currentStepIdx, setCurrentStepIdx] = useState(0);
+    const [status, setStatus] = useState<PlayerStatus>('idle');
+    const [timeLeft, setTimeLeft] = useState(0);
+    const [completedSteps, setCompletedSteps] = useState<Set<number>>(new Set());
+    const [elapsedTotal, setElapsedTotal] = useState(0);
+    const [savingCompletion, setSavingCompletion] = useState(false);
+    const [completionSaved, setCompletionSaved] = useState(false);
+    const [showStepList, setShowStepList] = useState(false);
+
+    // Refs for interval
+    const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
+    const totalTimerRef = useRef<ReturnType<typeof setInterval> | null>(null);
+
+    const currentStep = steps[currentStepIdx];
+    const isTimedStep = currentStep?.stepType === 'TIMER' || currentStep?.stepType === 'REST';
+
+    // ----- Timer control -----
+    const clearTimers = useCallback(() => {
+        if (intervalRef.current) {
+            clearInterval(intervalRef.current);
+            intervalRef.current = null;
+        }
+    }, []);
+
+    const startTimer = useCallback(
+        (seconds: number) => {
+            clearTimers();
+            setTimeLeft(seconds);
+            intervalRef.current = setInterval(() => {
+                setTimeLeft((prev) => {
+                    if (prev <= 1) {
+                        clearTimers();
+                        return 0;
+                    }
+                    return prev - 1;
+                });
+            }, 1000);
+        },
+        [clearTimers]
+    );
+
+    // Auto-advance when timer hits 0
+    useEffect(() => {
+        if (status === 'running' && isTimedStep && timeLeft === 0 && intervalRef.current === null) {
+            // Timer just finished — mark step and advance
+            const timer = setTimeout(() => {
+                markStepDone(currentStepIdx);
+            }, 300);
+            return () => clearTimeout(timer);
+        }
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [timeLeft, status, currentStepIdx]);
+
+    // Total elapsed counter
+    useEffect(() => {
+        if (status === 'running') {
+            totalTimerRef.current = setInterval(() => {
+                setElapsedTotal((prev) => prev + 1);
+            }, 1000);
+        } else {
+            if (totalTimerRef.current) {
+                clearInterval(totalTimerRef.current);
+                totalTimerRef.current = null;
+            }
+        }
+        return () => {
+            if (totalTimerRef.current) {
+                clearInterval(totalTimerRef.current);
+            }
+        };
+    }, [status]);
+
+    // Cleanup on unmount
+    useEffect(() => {
+        return () => {
+            clearTimers();
+            if (totalTimerRef.current) clearInterval(totalTimerRef.current);
+        };
+    }, [clearTimers]);
+
+    // ----- Actions -----
+    const startWorkout = () => {
+        setStatus('running');
+        setCurrentStepIdx(0);
+        setCompletedSteps(new Set());
+        setElapsedTotal(0);
+        setCompletionSaved(false);
+        track('workout_started', { programId: program.id });
+
+        const step = steps[0];
+        if (step.stepType === 'TIMER' || step.stepType === 'REST') {
+            startTimer(step.durationSeconds || 0);
+        }
+    };
+
+    const pauseWorkout = () => {
+        setStatus('paused');
+        clearTimers();
+    };
+
+    const resumeWorkout = () => {
+        setStatus('running');
+        if (isTimedStep && timeLeft > 0) {
+            startTimer(timeLeft);
+        }
+    };
+
+    const markStepDone = (idx: number) => {
+        const newCompleted = new Set(completedSteps);
+        newCompleted.add(idx);
+        setCompletedSteps(newCompleted);
+
+        track('step_completed', { programId: program.id, stepIndex: idx });
+
+        const nextIdx = idx + 1;
+        if (nextIdx >= totalSteps) {
+            // Workout complete
+            setStatus('completed');
+            clearTimers();
+            saveCompletion(newCompleted.size);
+        } else {
+            setCurrentStepIdx(nextIdx);
+            const nextStep = steps[nextIdx];
+            if (nextStep.stepType === 'TIMER' || nextStep.stepType === 'REST') {
+                startTimer(nextStep.durationSeconds || 0);
+            } else {
+                clearTimers();
+                setTimeLeft(0);
+            }
+        }
+    };
+
+    const skipStep = () => {
+        if (status !== 'running' && status !== 'paused') return;
+        markStepDone(currentStepIdx);
+    };
+
+    const restartWorkout = () => {
+        clearTimers();
+        setStatus('idle');
+        setCurrentStepIdx(0);
+        setTimeLeft(0);
+        setCompletedSteps(new Set());
+        setElapsedTotal(0);
+        setCompletionSaved(false);
+    };
+
+    const saveCompletion = async (stepsCount: number) => {
+        try {
+            setSavingCompletion(true);
+            await fetch(`/api/workouts/${program.slug}/complete`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    totalTimeSeconds: elapsedTotal,
+                    stepsCompletedCount: stepsCount,
+                }),
+            });
+            setCompletionSaved(true);
+        } catch (err) {
+            console.error('Failed to save completion:', err);
+        } finally {
+            setSavingCompletion(false);
+        }
+    };
+
+    const handleShare = async () => {
+        const url = window.location.href;
+        if (navigator.share) {
+            try {
+                await navigator.share({
+                    title: program.title,
+                    text: `I just completed "${program.title}" on AthleteCult! 💪`,
+                    url,
+                });
+            } catch {
+                // cancelled
+            }
+        } else {
+            await navigator.clipboard.writeText(url);
+            alert('Link copied to clipboard!');
+        }
+    };
+
+    // ----- Progress -----
+    const progressPercent = totalSteps > 0 ? (completedSteps.size / totalSteps) * 100 : 0;
+    const timerPercent =
+        isTimedStep && currentStep.durationSeconds
+            ? ((currentStep.durationSeconds - timeLeft) / currentStep.durationSeconds) * 100
+            : 0;
+
+    // ----- Render -----
+
+    // Completed state
+    if (status === 'completed') {
+        return (
+            <section className="px-6 py-16">
+                <div className="mx-auto max-w-2xl">
+                    <motion.div
+                        initial={{ scale: 0.8, opacity: 0 }}
+                        animate={{ scale: 1, opacity: 1 }}
+                        transition={{ type: 'spring', stiffness: 200, damping: 20 }}
+                        className="rounded-3xl border border-charcoal/10 bg-white p-12 text-center shadow-xl"
+                    >
+                        <div className="mx-auto mb-6 flex h-24 w-24 items-center justify-center rounded-full bg-green-100">
+                            <Trophy className="h-12 w-12 text-green-600" />
+                        </div>
+                        <h2 className="text-3xl font-bold text-charcoal">Workout Completed! 🎉</h2>
+                        <p className="mt-4 text-lg text-charcoal/60">
+                            You crushed <span className="font-bold text-charcoal">{program.title}</span>
+                        </p>
+
+                        <div className="mt-8 grid grid-cols-2 gap-4">
+                            <div className="rounded-2xl bg-warm-beige/30 p-6">
+                                <div className="text-2xl font-bold text-charcoal">{formatTime(elapsedTotal)}</div>
+                                <div className="mt-1 text-sm text-charcoal/60">Total Time</div>
+                            </div>
+                            <div className="rounded-2xl bg-warm-beige/30 p-6">
+                                <div className="text-2xl font-bold text-charcoal">
+                                    {completedSteps.size}/{totalSteps}
+                                </div>
+                                <div className="mt-1 text-sm text-charcoal/60">Steps Done</div>
+                            </div>
+                        </div>
+
+                        {savingCompletion && (
+                            <p className="mt-6 text-sm text-charcoal/50">Saving your progress...</p>
+                        )}
+                        {completionSaved && (
+                            <p className="mt-6 text-sm font-medium text-green-600">✅ Saved to your profile</p>
+                        )}
+
+                        <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:justify-center">
+                            <button
+                                onClick={restartWorkout}
+                                className="flex items-center justify-center gap-2 rounded-full border border-charcoal/20 bg-white px-6 py-3 font-semibold text-charcoal transition-all hover:bg-light-grey active:scale-95"
+                            >
+                                <RotateCcw className="h-4 w-4" />
+                                Do Again
+                            </button>
+                            <button
+                                onClick={handleShare}
+                                className="flex items-center justify-center gap-2 rounded-full bg-charcoal px-6 py-3 font-semibold text-white transition-all hover:bg-primary active:scale-95"
+                            >
+                                <Share2 className="h-4 w-4" />
+                                Share
+                            </button>
+                        </div>
+                    </motion.div>
+                </div>
+            </section>
+        );
+    }
+
+    return (
+        <section className="px-6 py-8 md:py-12">
+            <div className="mx-auto max-w-5xl">
+                <div className="grid gap-8 lg:grid-cols-[1fr_320px]">
+                    {/* Main Panel */}
+                    <div>
+                        {/* Progress Bar */}
+                        <div className="mb-8">
+                            <div className="mb-2 flex items-center justify-between text-sm">
+                                <span className="font-semibold text-charcoal">
+                                    Step {currentStepIdx + 1} of {totalSteps}
+                                </span>
+                                <span className="text-charcoal/50">{Math.round(progressPercent)}% done</span>
+                            </div>
+                            <div className="h-2 overflow-hidden rounded-full bg-charcoal/10">
+                                <motion.div
+                                    className="h-full rounded-full bg-primary"
+                                    initial={false}
+                                    animate={{ width: `${progressPercent}%` }}
+                                    transition={{ duration: 0.3 }}
+                                />
+                            </div>
+                        </div>
+
+                        {/* Current Step Card */}
+                        <AnimatePresence mode="wait">
+                            <motion.div
+                                key={currentStepIdx}
+                                initial={{ opacity: 0, y: 20 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                exit={{ opacity: 0, y: -20 }}
+                                transition={{ duration: 0.25 }}
+                                className="rounded-3xl border border-charcoal/10 bg-white p-8 shadow-xl md:p-12"
+                            >
+                                {/* Step Type Badge */}
+                                <div className="mb-4 flex items-center gap-3">
+                                    <span
+                                        className={`rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wide ${currentStep.stepType === 'REST'
+                                                ? 'bg-blue-100 text-blue-700'
+                                                : currentStep.stepType === 'REPS'
+                                                    ? 'bg-purple-100 text-purple-700'
+                                                    : 'bg-orange-100 text-orange-700'
+                                            }`}
+                                    >
+                                        {currentStep.stepType}
+                                    </span>
+                                    {status === 'running' && (
+                                        <span className="flex items-center gap-1.5 text-xs font-medium text-green-600">
+                                            <span className="h-2 w-2 animate-pulse rounded-full bg-green-500" />
+                                            Active
+                                        </span>
+                                    )}
+                                </div>
+
+                                {/* Step Title */}
+                                <h2 className="text-3xl font-bold text-charcoal md:text-4xl">
+                                    {currentStep.title}
+                                </h2>
+
+                                {currentStep.instructions && (
+                                    <p className="mt-3 text-charcoal/60">{currentStep.instructions}</p>
+                                )}
+
+                                {/* Timer Display */}
+                                {isTimedStep && (
+                                    <div className="mt-8 flex flex-col items-center">
+                                        {/* Circular progress ring */}
+                                        <div className="relative h-48 w-48 md:h-56 md:w-56">
+                                            <svg className="h-full w-full -rotate-90" viewBox="0 0 100 100">
+                                                <circle
+                                                    cx="50"
+                                                    cy="50"
+                                                    r="44"
+                                                    fill="none"
+                                                    className="stroke-charcoal/10"
+                                                    strokeWidth="6"
+                                                />
+                                                <circle
+                                                    cx="50"
+                                                    cy="50"
+                                                    r="44"
+                                                    fill="none"
+                                                    className={
+                                                        currentStep.stepType === 'REST'
+                                                            ? 'stroke-blue-500'
+                                                            : 'stroke-primary'
+                                                    }
+                                                    strokeWidth="6"
+                                                    strokeLinecap="round"
+                                                    strokeDasharray={`${2 * Math.PI * 44}`}
+                                                    strokeDashoffset={`${2 * Math.PI * 44 * (1 - timerPercent / 100)}`}
+                                                    style={{ transition: 'stroke-dashoffset 0.3s ease' }}
+                                                />
+                                            </svg>
+                                            <div className="absolute inset-0 flex flex-col items-center justify-center">
+                                                <span className="text-5xl font-bold tabular-nums text-charcoal md:text-6xl">
+                                                    {status === 'idle' ? formatTime(currentStep.durationSeconds || 0) : formatTime(timeLeft)}
+                                                </span>
+                                                <span className="mt-1 text-sm text-charcoal/50">
+                                                    {currentStep.stepType === 'REST' ? 'rest' : 'remaining'}
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                )}
+
+                                {/* Reps Display */}
+                                {currentStep.stepType === 'REPS' && (
+                                    <div className="mt-8 flex flex-col items-center">
+                                        <div className="flex h-48 w-48 flex-col items-center justify-center rounded-full border-4 border-purple-200 bg-purple-50 md:h-56 md:w-56">
+                                            <span className="text-5xl font-bold text-charcoal md:text-6xl">
+                                                {currentStep.reps}
+                                            </span>
+                                            <span className="mt-1 text-sm text-charcoal/50">reps</span>
+                                        </div>
+
+                                        {status === 'running' && (
+                                            <button
+                                                onClick={() => markStepDone(currentStepIdx)}
+                                                className="mt-8 flex items-center gap-2 rounded-full bg-primary px-8 py-4 text-lg font-bold text-white shadow-lg transition-all hover:bg-primary/90 active:scale-95"
+                                            >
+                                                <Check className="h-5 w-5" />
+                                                Done
+                                            </button>
+                                        )}
+                                    </div>
+                                )}
+
+                                {/* Controls */}
+                                <div className="mt-10 flex items-center justify-center gap-4">
+                                    {status === 'idle' && (
+                                        <button
+                                            onClick={startWorkout}
+                                            className="flex items-center gap-3 rounded-full bg-charcoal px-10 py-4 text-lg font-bold text-white shadow-lg transition-all hover:bg-primary active:scale-95"
+                                        >
+                                            <Play className="h-5 w-5" fill="white" />
+                                            Start Workout
+                                        </button>
+                                    )}
+
+                                    {status === 'running' && (
+                                        <>
+                                            <button
+                                                onClick={pauseWorkout}
+                                                className="flex h-14 w-14 items-center justify-center rounded-full border-2 border-charcoal/20 bg-white text-charcoal transition-all hover:border-charcoal/40 active:scale-95"
+                                                title="Pause"
+                                            >
+                                                <Pause className="h-6 w-6" />
+                                            </button>
+                                            <button
+                                                onClick={skipStep}
+                                                className="flex h-14 w-14 items-center justify-center rounded-full border-2 border-charcoal/20 bg-white text-charcoal transition-all hover:border-charcoal/40 active:scale-95"
+                                                title="Skip step"
+                                            >
+                                                <SkipForward className="h-6 w-6" />
+                                            </button>
+                                            <button
+                                                onClick={restartWorkout}
+                                                className="flex h-14 w-14 items-center justify-center rounded-full border-2 border-charcoal/20 bg-white text-charcoal transition-all hover:border-charcoal/40 active:scale-95"
+                                                title="Restart"
+                                            >
+                                                <RotateCcw className="h-5 w-5" />
+                                            </button>
+                                        </>
+                                    )}
+
+                                    {status === 'paused' && (
+                                        <>
+                                            <button
+                                                onClick={resumeWorkout}
+                                                className="flex items-center gap-3 rounded-full bg-charcoal px-8 py-4 text-lg font-bold text-white shadow-lg transition-all hover:bg-primary active:scale-95"
+                                            >
+                                                <Play className="h-5 w-5" fill="white" />
+                                                Resume
+                                            </button>
+                                            <button
+                                                onClick={restartWorkout}
+                                                className="flex h-14 w-14 items-center justify-center rounded-full border-2 border-charcoal/20 bg-white text-charcoal transition-all hover:border-charcoal/40 active:scale-95"
+                                                title="Restart"
+                                            >
+                                                <RotateCcw className="h-5 w-5" />
+                                            </button>
+                                        </>
+                                    )}
+                                </div>
+
+                                {/* Elapsed total */}
+                                {status !== 'idle' && (
+                                    <div className="mt-6 text-center text-sm text-charcoal/40">
+                                        Total elapsed: {formatTime(elapsedTotal)}
+                                    </div>
+                                )}
+                            </motion.div>
+                        </AnimatePresence>
+                    </div>
+
+                    {/* Step List Sidebar (desktop) */}
+                    <div className="hidden lg:block">
+                        <div className="sticky top-24 rounded-3xl border border-charcoal/10 bg-white p-6 shadow-card">
+                            <h3 className="mb-4 text-sm font-bold uppercase tracking-wide text-charcoal/40">
+                                Steps
+                            </h3>
+                            <div className="space-y-2">
+                                {steps.map((step, idx) => {
+                                    const isDone = completedSteps.has(idx);
+                                    const isCurrent = idx === currentStepIdx && status !== 'idle';
+                                    return (
+                                        <div
+                                            key={step.id}
+                                            className={`flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm transition-colors ${isCurrent
+                                                    ? 'bg-primary/10 font-semibold text-primary'
+                                                    : isDone
+                                                        ? 'text-charcoal/40 line-through'
+                                                        : 'text-charcoal/70'
+                                                }`}
+                                        >
+                                            <div
+                                                className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-bold ${isDone
+                                                        ? 'bg-green-100 text-green-600'
+                                                        : isCurrent
+                                                            ? 'bg-primary text-white'
+                                                            : 'bg-charcoal/10 text-charcoal/50'
+                                                    }`}
+                                            >
+                                                {isDone ? <Check className="h-3.5 w-3.5" /> : idx + 1}
+                                            </div>
+                                            <span className="flex-1 truncate">{step.title}</span>
+                                            <span className="shrink-0 text-xs text-charcoal/40">
+                                                {step.stepType === 'REPS'
+                                                    ? `${step.reps}r`
+                                                    : step.durationSeconds
+                                                        ? `${step.durationSeconds}s`
+                                                        : ''}
+                                            </span>
+                                        </div>
+                                    );
+                                })}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                {/* Step List (mobile) */}
+                <div className="mt-6 lg:hidden">
+                    <button
+                        onClick={() => setShowStepList(!showStepList)}
+                        className="flex w-full items-center justify-between rounded-2xl border border-charcoal/10 bg-white px-6 py-4 font-semibold text-charcoal"
+                    >
+                        <span>All Steps ({totalSteps})</span>
+                        {showStepList ? <ChevronUp className="h-5 w-5" /> : <ChevronDown className="h-5 w-5" />}
+                    </button>
+
+                    <AnimatePresence>
+                        {showStepList && (
+                            <motion.div
+                                initial={{ height: 0, opacity: 0 }}
+                                animate={{ height: 'auto', opacity: 1 }}
+                                exit={{ height: 0, opacity: 0 }}
+                                transition={{ duration: 0.2 }}
+                                className="overflow-hidden"
+                            >
+                                <div className="mt-2 rounded-2xl border border-charcoal/10 bg-white p-4 space-y-1">
+                                    {steps.map((step, idx) => {
+                                        const isDone = completedSteps.has(idx);
+                                        const isCurrent = idx === currentStepIdx && status !== 'idle';
+                                        return (
+                                            <div
+                                                key={step.id}
+                                                className={`flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm ${isCurrent
+                                                        ? 'bg-primary/10 font-semibold text-primary'
+                                                        : isDone
+                                                            ? 'text-charcoal/40 line-through'
+                                                            : 'text-charcoal/70'
+                                                    }`}
+                                            >
+                                                <div
+                                                    className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-bold ${isDone
+                                                            ? 'bg-green-100 text-green-600'
+                                                            : isCurrent
+                                                                ? 'bg-primary text-white'
+                                                                : 'bg-charcoal/10 text-charcoal/50'
+                                                        }`}
+                                                >
+                                                    {isDone ? <Check className="h-3.5 w-3.5" /> : idx + 1}
+                                                </div>
+                                                <span className="flex-1 truncate">{step.title}</span>
+                                                <span className="shrink-0 text-xs text-charcoal/40">
+                                                    {step.stepType === 'REPS'
+                                                        ? `${step.reps}r`
+                                                        : step.durationSeconds
+                                                            ? `${step.durationSeconds}s`
+                                                            : ''}
+                                                </span>
+                                            </div>
+                                        );
+                                    })}
+                                </div>
+                            </motion.div>
+                        )}
+                    </AnimatePresence>
+                </div>
+            </div>
+        </section>
+    );
+}

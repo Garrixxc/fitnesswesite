@@ -2,13 +2,13 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Home, Calendar, Users, UserCircle, Award } from 'lucide-react';
+import { Home, Calendar, Users, UserCircle, Award, Dumbbell } from 'lucide-react';
 
 const items = [
   { href: '/', label: 'Home', icon: Home },
   { href: '/events', label: 'Events', icon: Calendar },
+  { href: '/workouts', label: 'Workouts', icon: Dumbbell },
   { href: '/clubs', label: 'Clubs', icon: Users },
-  { href: '/experts', label: 'Experts', icon: Award },
   { href: '/profile', label: 'Profile', icon: UserCircle },
 ];
 

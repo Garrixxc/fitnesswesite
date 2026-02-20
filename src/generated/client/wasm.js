@@ -369,6 +369,39 @@ exports.Prisma.UserSavedPlanScalarFieldEnum = {
   createdAt: 'createdAt'
 };
 
+exports.Prisma.WorkoutProgramScalarFieldEnum = {
+  id: 'id',
+  slug: 'slug',
+  title: 'title',
+  tagline: 'tagline',
+  description: 'description',
+  difficulty: 'difficulty',
+  durationEstimate: 'durationEstimate',
+  isPublished: 'isPublished',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.WorkoutStepScalarFieldEnum = {
+  id: 'id',
+  programId: 'programId',
+  order: 'order',
+  title: 'title',
+  stepType: 'stepType',
+  durationSeconds: 'durationSeconds',
+  reps: 'reps',
+  instructions: 'instructions'
+};
+
+exports.Prisma.WorkoutCompletionScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  programId: 'programId',
+  completedAt: 'completedAt',
+  totalTimeSeconds: 'totalTimeSeconds',
+  stepsCompletedCount: 'stepsCompletedCount'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -465,6 +498,12 @@ exports.WorkoutIntensity = exports.$Enums.WorkoutIntensity = {
   HARD: 'HARD'
 };
 
+exports.StepType = exports.$Enums.StepType = {
+  TIMER: 'TIMER',
+  REPS: 'REPS',
+  REST: 'REST'
+};
+
 exports.Prisma.ModelName = {
   User: 'User',
   Event: 'Event',
@@ -479,7 +518,10 @@ exports.Prisma.ModelName = {
   TrainingPlan: 'TrainingPlan',
   TrainingWeek: 'TrainingWeek',
   TrainingWorkout: 'TrainingWorkout',
-  UserSavedPlan: 'UserSavedPlan'
+  UserSavedPlan: 'UserSavedPlan',
+  WorkoutProgram: 'WorkoutProgram',
+  WorkoutStep: 'WorkoutStep',
+  WorkoutCompletion: 'WorkoutCompletion'
 };
 
 /**

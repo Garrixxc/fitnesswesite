@@ -20,6 +20,7 @@ export function MobileMenu({ session, isAdmin, isOrganizer, signOutAction }: Mob
   const NAV_LINKS = [
     { name: 'Events', href: '/events' },
     { name: 'Training', href: '/training' },
+    { name: 'Workouts', href: '/workouts' },
     { name: 'Experts', href: '/experts' },
     { name: 'Clubs', href: '/clubs' },
     { name: 'Calculators', href: '/calculators' },
@@ -50,8 +51,8 @@ export function MobileMenu({ session, isAdmin, isOrganizer, signOutAction }: Mob
                     key={link.href}
                     href={link.href}
                     className={`rounded-lg px-4 py-3 text-sm font-medium transition-colors ${isActive
-                        ? 'bg-charcoal/5 text-charcoal font-semibold'
-                        : 'text-charcoal/80 hover:bg-light-grey hover:text-charcoal'
+                      ? 'bg-charcoal/5 text-charcoal font-semibold'
+                      : 'text-charcoal/80 hover:bg-light-grey hover:text-charcoal'
                       }`}
                     onClick={() => setMobileMenuOpen(false)}
                   >
