@@ -2,11 +2,13 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { Calendar, MapPin, Users, Plus, Pencil, Search, AlertCircle, Archive } from 'lucide-react';
 import { AdminHeader } from '@/components/admin/AdminHeader';
 import { DeleteButton } from '@/components/admin/DeleteButton';
 import { SPORT_LABELS } from '@/lib/events-constants';
 import type { Sport } from '@prisma/client';
+import { useRequirePhoneVerified } from '@/hooks/useRequirePhoneVerified';
 
 type EventStatus = 'DRAFT' | 'PUBLISHED' | 'ARCHIVED';
 
@@ -28,6 +30,8 @@ type EventRow = {
 
 export default function AdminEventsList({ events }: { events: EventRow[] }) {
   const [search, setSearch] = useState('');
+  const router = useRouter();
+  const { requirePhone, PhoneVerificationUI } = useRequirePhoneVerified();
 
   const filtered = search.trim()
     ? events.filter(
@@ -40,6 +44,7 @@ export default function AdminEventsList({ events }: { events: EventRow[] }) {
 
   return (
     <>
+      {PhoneVerificationUI}
       <AdminHeader title="Events" description="Create and manage events across the platform" />
 
       <div className="space-y-6 bg-light-grey-alt p-6 md:p-8">
@@ -54,13 +59,13 @@ export default function AdminEventsList({ events }: { events: EventRow[] }) {
               className="w-full rounded-xl border border-charcoal/10 bg-white py-2.5 pl-10 pr-4 text-charcoal placeholder:text-charcoal/50 outline-none focus:border-charcoal/30"
             />
           </div>
-          <Link
-            href="/events/create"
+          <button
+            onClick={() => requirePhone(() => router.push('/events/create'))}
             className="btn-primary-ac inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm"
           >
             <Plus className="h-5 w-5" />
             New Event
-          </Link>
+          </button>
         </div>
 
         <p className="text-sm text-charcoal/70">
@@ -142,13 +147,13 @@ export default function AdminEventsList({ events }: { events: EventRow[] }) {
                       </td>
                       <td className="px-6 py-4">
                         <div className="flex gap-2">
-                          <Link
-                            href={`/events/${event.slug}/edit`}
+                          <button
+                            onClick={() => requirePhone(() => router.push(`/events/${event.slug}/edit`))}
                             className="rounded-lg border border-charcoal/15 p-2 text-charcoal transition-colors hover:bg-light-grey"
                             title="Edit"
                           >
                             <Pencil className="h-4 w-4" />
-                          </Link>
+                          </button>
                           <DeleteButton
                             id={event.id}
                             endpoint="/api/admin/events"

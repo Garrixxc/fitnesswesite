@@ -74,6 +74,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         (token as any).uid = dbUser.id;
         (token as any).role = dbUser.role;
         (token as any).isActive = dbUser.isActive;
+        (token as any).phoneVerified = dbUser.phoneVerified;
         token.name = dbUser.name ?? token.name;
         token.picture = dbUser.image ?? token.picture;
       }
@@ -110,6 +111,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         : isOrganizer
           ? "ORGANIZER"
           : "USER";
+      (session.user as any).phoneVerified = (token as any).phoneVerified ?? false;
       session.user.name = token.name ?? session.user.name ?? null;
       (session.user as any).image =
         (token as any).picture ?? (session.user as any).image ?? null;

@@ -21,6 +21,13 @@ export function requireAdmin(user: NonNullable<SessionUser>): void {
     }
 }
 
+/** Throw 403 if user is not phone-verified */
+export function requirePhoneVerified(user: NonNullable<SessionUser>): void {
+    if (!user.phoneVerified) {
+        throw new AuthError(403, "PHONE_VERIFICATION_REQUIRED", "Phone verification required to perform this action");
+    }
+}
+
 /** Throw 403 if user cannot manage the given event */
 export function requireEventAccess(
     user: NonNullable<SessionUser>,

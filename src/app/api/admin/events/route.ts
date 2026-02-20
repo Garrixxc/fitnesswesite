@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { Sport, type Prisma } from "@prisma/client";
-import { requireAuth, requireAdmin, AuthError, errorResponse } from "@/lib/rbac";
+import { requireAuth, requireAdmin, requirePhoneVerified, AuthError, errorResponse } from "@/lib/rbac";
 
 export const dynamic = "force-dynamic";
 
@@ -89,6 +89,7 @@ export async function POST(req: NextRequest) {
     try {
         const user = await requireAuth();
         requireAdmin(user);
+        requirePhoneVerified(user);
 
         const body = await req.json();
         const {

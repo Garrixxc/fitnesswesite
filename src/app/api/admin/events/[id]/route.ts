@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { auth } from '@/auth';
 import { prisma } from '@/lib/prisma';
 import { Sport, EventStatus } from '@prisma/client';
+import { requireAuth, requireAdmin, requirePhoneVerified, AuthError, errorResponse } from '@/lib/rbac';
 
 // Helper function to generate slug from title
 function generateSlug(title: string): string {
@@ -17,10 +17,8 @@ export async function GET(
     { params }: { params: { id: string } }
 ) {
     try {
-        const session = await auth();
-        if (!session?.user?.email || (session.user as any).role !== 'ADMIN') {
-            return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-        }
+        const user = await requireAuth();
+        requireAdmin(user);
 
         const event = await prisma.event.findUnique({
             where: { id: params.id },
@@ -37,11 +35,11 @@ export async function GET(
 
         return NextResponse.json(event);
     } catch (error: any) {
+        if (error instanceof AuthError) {
+            return errorResponse(error.status, error.code, error.message);
+        }
         console.error('GET event error:', error);
-        return NextResponse.json(
-            { error: error.message || 'Failed to fetch event' },
-            { status: 500 }
-        );
+        return errorResponse(500, 'INTERNAL_ERROR', error.message || 'Failed to fetch event');
     }
 }
 
@@ -51,10 +49,9 @@ export async function PUT(
     { params }: { params: { id: string } }
 ) {
     try {
-        const session = await auth();
-        if (!session?.user?.email || (session.user as any).role !== 'ADMIN') {
-            return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-        }
+        const user = await requireAuth();
+        requireAdmin(user);
+        requirePhoneVerified(user);
 
         const body = await req.json();
         const {
@@ -156,11 +153,11 @@ export async function PUT(
 
         return NextResponse.json(result);
     } catch (error: any) {
+        if (error instanceof AuthError) {
+            return errorResponse(error.status, error.code, error.message);
+        }
         console.error('PUT event error:', error);
-        return NextResponse.json(
-            { error: error.message || 'Failed to update event' },
-            { status: 500 }
-        );
+        return errorResponse(500, 'INTERNAL_ERROR', error.message || 'Failed to update event');
     }
 }
 
@@ -170,10 +167,9 @@ export async function DELETE(
     { params }: { params: { id: string } }
 ) {
     try {
-        const session = await auth();
-        if (!session?.user?.email || (session.user as any).role !== 'ADMIN') {
-            return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-        }
+        const user = await requireAuth();
+        requireAdmin(user);
+        requirePhoneVerified(user);
 
         // Perform soft delete
         await prisma.event.update({
@@ -186,10 +182,10 @@ export async function DELETE(
 
         return NextResponse.json({ message: 'Event soft-deleted successfully' });
     } catch (error: any) {
+        if (error instanceof AuthError) {
+            return errorResponse(error.status, error.code, error.message);
+        }
         console.error('DELETE event error:', error);
-        return NextResponse.json(
-            { error: error.message || 'Failed to delete event' },
-            { status: 500 }
-        );
+        return errorResponse(500, 'INTERNAL_ERROR', error.message || 'Failed to delete event');
     }
 }

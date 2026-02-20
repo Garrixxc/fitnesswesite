@@ -155,7 +155,11 @@ exports.Prisma.UserScalarFieldEnum = {
   organization: 'organization',
   isActive: 'isActive',
   createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
+  updatedAt: 'updatedAt',
+  phoneE164: 'phoneE164',
+  phoneVerified: 'phoneVerified',
+  phoneVerifiedAt: 'phoneVerifiedAt',
+  phoneCountry: 'phoneCountry'
 };
 
 exports.Prisma.EventScalarFieldEnum = {
@@ -402,6 +406,29 @@ exports.Prisma.WorkoutCompletionScalarFieldEnum = {
   stepsCompletedCount: 'stepsCompletedCount'
 };
 
+exports.Prisma.PhoneVerificationScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  phoneE164: 'phoneE164',
+  otpHash: 'otpHash',
+  expiresAt: 'expiresAt',
+  sendCount: 'sendCount',
+  attemptCount: 'attemptCount',
+  lastSentAt: 'lastSentAt',
+  verifiedAt: 'verifiedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.RateLimitScalarFieldEnum = {
+  id: 'id',
+  key: 'key',
+  count: 'count',
+  expiresAt: 'expiresAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -521,7 +548,9 @@ exports.Prisma.ModelName = {
   UserSavedPlan: 'UserSavedPlan',
   WorkoutProgram: 'WorkoutProgram',
   WorkoutStep: 'WorkoutStep',
-  WorkoutCompletion: 'WorkoutCompletion'
+  WorkoutCompletion: 'WorkoutCompletion',
+  PhoneVerification: 'PhoneVerification',
+  RateLimit: 'RateLimit'
 };
 
 /**

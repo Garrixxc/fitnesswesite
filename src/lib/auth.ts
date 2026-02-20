@@ -6,6 +6,7 @@ export type SessionUser = {
   id: string;
   email: string;
   role: "USER" | "ORGANIZER" | "ADMIN";
+  phoneVerified: boolean;
 } | null;
 
 /**
@@ -20,10 +21,11 @@ export async function getCurrentUser(): Promise<SessionUser> {
   const id = user.id ?? null;
   const email = user.email ?? null;
   const role = (user.role as "USER" | "ORGANIZER" | "ADMIN") ?? "USER";
+  const phoneVerified = (user as any).phoneVerified === true;
 
   if (!id || !email) return null;
 
-  return { id, email, role };
+  return { id, email, role, phoneVerified };
 }
 
 /** Common guard: only ADMIN or the event organizer can manage */
