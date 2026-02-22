@@ -46,7 +46,7 @@ interface WorkoutStep {
     durationSeconds: number | null;
     reps: number | null;
     instructions: string | null;
-    metValue: number | null;
+    metValue?: number | null;
 }
 
 interface WorkoutProgram {
@@ -54,6 +54,7 @@ interface WorkoutProgram {
     slug: string;
     title: string;
     tagline: string;
+    description?: string | null;
     difficulty: string;
     durationEstimate: string;
     steps: WorkoutStep[];

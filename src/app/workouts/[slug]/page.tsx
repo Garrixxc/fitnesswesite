@@ -13,6 +13,7 @@ interface WorkoutStep {
     durationSeconds: number | null;
     reps: number | null;
     instructions: string | null;
+    metValue?: number | null;
 }
 
 interface WorkoutProgram {
