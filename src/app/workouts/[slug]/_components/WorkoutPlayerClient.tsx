@@ -460,6 +460,7 @@ export function WorkoutPlayerClient({ program, demoVideo }: { program: WorkoutPr
                             <div className="lg:sticky lg:top-24 lg:self-start">
                                 <WorkoutDemoVideo
                                     mp4Url={videoToShow.mp4Url}
+                                    imageUrl={videoToShow.imageUrl}
                                     posterUrl={videoToShow.posterUrl}
                                     title={currentStep?.title || program.title}
                                     attribution={videoToShow.attribution}
