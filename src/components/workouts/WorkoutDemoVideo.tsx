@@ -1,18 +1,16 @@
 'use client';
 
 /**
- * WorkoutDemoVideo — looping background demo for a workout.
+ * WorkoutDemoVideo — looping background demo OR static image for a workout step.
  *
  * Features:
- *  - Autoplay (muted), loop, playsInline
+ *  - Image mode: renders a static image (great for yoga poses, etc.)
+ *  - Video mode: autoplay (muted), loop, playsInline
  *  - Safari autoplay-failure fallback → "Tap to Play" overlay
  *  - Respects `prefers-reduced-motion` → poster + play button, no autoplay
  *  - Minimal manual controls: Play/Pause, Mute/Unmute
  *  - Optional attribution link
  *  - Keyboard accessible, aria-labeled
- *
- * TODO Phase 2: Accept a `currentSegmentUrl` prop so the video
- *              source can switch per-exercise during the workout.
  */
 
 import { useRef, useState, useEffect, useCallback } from 'react';
@@ -21,8 +19,10 @@ import type { VideoAttribution } from '@/lib/workout-videos';
 
 /* ─── Props ─── */
 export interface WorkoutDemoVideoProps {
-    /** URL to the mp4 file (e.g. /videos/workouts/slug.mp4) */
-    mp4Url: string;
+    /** URL to the mp4 file (e.g. /videos/workouts/slug.mp4). May be empty if imageUrl is set. */
+    mp4Url?: string;
+    /** Optional static image URL — if set, renders an image instead of a video */
+    imageUrl?: string;
     /** Optional poster image shown before video loads */
     posterUrl?: string;
     /** Workout title, used for accessible labels */
@@ -34,6 +34,7 @@ export interface WorkoutDemoVideoProps {
 /* ─── Component ─── */
 export function WorkoutDemoVideo({
     mp4Url,
+    imageUrl,
     posterUrl,
     title,
     attribution,
@@ -44,6 +45,8 @@ export function WorkoutDemoVideo({
     const [showPlayOverlay, setShowPlayOverlay] = useState(false);
     const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
     const [hasError, setHasError] = useState(false);
+
+    const isImageMode = !!imageUrl && !mp4Url;
 
     /* ── Reduced-motion detection ── */
     useEffect(() => {
@@ -56,6 +59,8 @@ export function WorkoutDemoVideo({
 
     /* ── Handle video source changes (per-exercise switching) ── */
     useEffect(() => {
+        if (isImageMode) return;
+
         setHasError(false);
 
         const video = videoRef.current;
@@ -82,7 +87,7 @@ export function WorkoutDemoVideo({
 
         const t = setTimeout(tryAutoplay, 150);
         return () => clearTimeout(t);
-    }, [prefersReducedMotion, mp4Url]);
+    }, [prefersReducedMotion, mp4Url, isImageMode]);
 
     /* ── Play / Pause ── */
     const togglePlay = useCallback(() => {
@@ -120,12 +125,20 @@ export function WorkoutDemoVideo({
         <div className="flex flex-col gap-2">
             {/* Label */}
             <span className="text-xs font-bold uppercase tracking-wider text-charcoal/40">
-                Workout Demo
+                {isImageMode ? title : 'Workout Demo'}
             </span>
 
-            {/* Video container — 16 : 9 */}
+            {/* Media container — 16 : 9 */}
             <div className="relative aspect-video w-full overflow-hidden rounded-2xl border border-charcoal/10 bg-charcoal/5 shadow-card">
-                {hasError ? (
+                {isImageMode ? (
+                    /* ── Image mode ── */
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                        src={imageUrl}
+                        alt={`${title} demonstration`}
+                        className="h-full w-full object-cover"
+                    />
+                ) : hasError ? (
                     /* Fallback when the video can't load at all */
                     <div className="flex h-full w-full items-center justify-center bg-charcoal/5">
                         {posterUrl ? (
@@ -203,7 +216,7 @@ export function WorkoutDemoVideo({
             {/* Attribution link */}
             {attribution && (
                 <p className="text-xs text-charcoal/40">
-                    Video credit:{' '}
+                    {isImageMode ? 'Image' : 'Video'} credit:{' '}
                     <a
                         href={attribution.sourceUrl}
                         target="_blank"
