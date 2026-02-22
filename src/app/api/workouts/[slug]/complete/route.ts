@@ -26,7 +26,7 @@ export async function POST(
         }
 
         const body = await request.json();
-        const { totalTimeSeconds, stepsCompletedCount } = body;
+        const { totalTimeSeconds, stepsCompletedCount, caloriesBurned, intensity, pace, startedAt } = body;
 
         const completion = await prisma.workoutCompletion.create({
             data: {
@@ -34,6 +34,10 @@ export async function POST(
                 programId: program.id,
                 totalTimeSeconds: totalTimeSeconds || 0,
                 stepsCompletedCount: stepsCompletedCount || 0,
+                caloriesBurned: caloriesBurned || 0,
+                intensity: intensity || 'Standard',
+                pace: pace || 'Normal',
+                startedAt: startedAt ? new Date(startedAt) : new Date(),
             },
         });
 
@@ -42,6 +46,9 @@ export async function POST(
             programId: program.id,
             totalTimeSeconds,
             stepsCompletedCount,
+            caloriesBurned,
+            intensity,
+            pace,
         });
 
         return NextResponse.json({ completion }, { status: 201 });

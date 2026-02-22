@@ -383,7 +383,8 @@ exports.Prisma.WorkoutProgramScalarFieldEnum = {
   durationEstimate: 'durationEstimate',
   isPublished: 'isPublished',
   createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
+  updatedAt: 'updatedAt',
+  defaultMet: 'defaultMet'
 };
 
 exports.Prisma.WorkoutStepScalarFieldEnum = {
@@ -394,7 +395,19 @@ exports.Prisma.WorkoutStepScalarFieldEnum = {
   stepType: 'stepType',
   durationSeconds: 'durationSeconds',
   reps: 'reps',
-  instructions: 'instructions'
+  instructions: 'instructions',
+  category: 'category',
+  metValue: 'metValue'
+};
+
+exports.Prisma.FitnessProfileScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  age: 'age',
+  heightCm: 'heightCm',
+  weightKg: 'weightKg',
+  sex: 'sex',
+  updatedAt: 'updatedAt'
 };
 
 exports.Prisma.WorkoutCompletionScalarFieldEnum = {
@@ -403,7 +416,11 @@ exports.Prisma.WorkoutCompletionScalarFieldEnum = {
   programId: 'programId',
   completedAt: 'completedAt',
   totalTimeSeconds: 'totalTimeSeconds',
-  stepsCompletedCount: 'stepsCompletedCount'
+  stepsCompletedCount: 'stepsCompletedCount',
+  caloriesBurned: 'caloriesBurned',
+  intensity: 'intensity',
+  pace: 'pace',
+  startedAt: 'startedAt'
 };
 
 exports.Prisma.PhoneVerificationScalarFieldEnum = {
@@ -531,6 +548,21 @@ exports.StepType = exports.$Enums.StepType = {
   REST: 'REST'
 };
 
+exports.StepCategory = exports.$Enums.StepCategory = {
+  WARMUP: 'WARMUP',
+  STRENGTH: 'STRENGTH',
+  HIIT: 'HIIT',
+  CORE: 'CORE',
+  YOGA: 'YOGA',
+  REST: 'REST'
+};
+
+exports.Sex = exports.$Enums.Sex = {
+  MALE: 'MALE',
+  FEMALE: 'FEMALE',
+  OTHER: 'OTHER'
+};
+
 exports.Prisma.ModelName = {
   User: 'User',
   Event: 'Event',
@@ -548,6 +580,7 @@ exports.Prisma.ModelName = {
   UserSavedPlan: 'UserSavedPlan',
   WorkoutProgram: 'WorkoutProgram',
   WorkoutStep: 'WorkoutStep',
+  FitnessProfile: 'FitnessProfile',
   WorkoutCompletion: 'WorkoutCompletion',
   PhoneVerification: 'PhoneVerification',
   RateLimit: 'RateLimit'

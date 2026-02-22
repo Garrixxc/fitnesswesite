@@ -51,6 +51,7 @@ model User {
   preferences              UserPreferences?
   savedTrainingPlans       UserSavedPlan[]
   workoutCompletions       WorkoutCompletion[]
+  fitnessProfile           FitnessProfile?
 
   phoneE164          String?             @unique
   phoneVerified      Boolean             @default(false)
@@ -434,6 +435,7 @@ model WorkoutProgram {
   updatedAt        DateTime            @updatedAt
   steps            WorkoutStep[]
   completions      WorkoutCompletion[]
+  defaultMet       Float?              @default(5.0)
 
   @@index([slug])
   @@index([isPublished])
@@ -449,8 +451,23 @@ model WorkoutStep {
   reps            Int?
   instructions    String?
   program         WorkoutProgram @relation(fields: [programId], references: [id], onDelete: Cascade)
+  category        StepCategory?  @default(STRENGTH)
+  metValue        Float?
 
   @@index([programId, order])
+}
+
+model FitnessProfile {
+  id        String   @id @default(cuid())
+  userId    String   @unique
+  age       Int
+  heightCm  Int
+  weightKg  Float
+  sex       Sex?
+  updatedAt DateTime @updatedAt
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
 }
 
 model WorkoutCompletion {
@@ -462,9 +479,28 @@ model WorkoutCompletion {
   stepsCompletedCount Int
   user                User           @relation(fields: [userId], references: [id], onDelete: Cascade)
   program             WorkoutProgram @relation(fields: [programId], references: [id], onDelete: Cascade)
+  caloriesBurned      Float?
+  intensity           String?        @default("Standard")
+  pace                String?        @default("Normal")
+  startedAt           DateTime?      @default(now())
 
   @@index([userId])
   @@index([programId])
+}
+
+enum Sex {
+  MALE
+  FEMALE
+  OTHER
+}
+
+enum StepCategory {
+  WARMUP
+  STRENGTH
+  HIIT
+  CORE
+  YOGA
+  REST
 }
 
 model PhoneVerification {

@@ -16,6 +16,26 @@ import {
     VolumeX,
 } from 'lucide-react';
 import { track } from '@/lib/analytics';
+import {
+    Intensity,
+    Pace,
+    estimateSegmentCalories,
+    estimateWorkoutCalories,
+    INTENSITY_MULTIPLIER,
+    PACE_SECONDS_PER_REP,
+    FitnessProfile
+} from '@/lib/calories';
+import { FitnessProfileModal } from '@/components/workouts/FitnessProfileModal';
+import { Badge } from '@/components/ui/badge';
+import { Flame, Clock, Zap, Gauge } from 'lucide-react';
+import {
+    Select,
+    SelectContent,
+    SelectItem,
+    SelectTrigger,
+    SelectValue,
+} from '@/components/ui/select';
+import { Label } from '@/components/ui/label';
 
 /* ─── Types ─── */
 interface WorkoutStep {
@@ -26,6 +46,7 @@ interface WorkoutStep {
     durationSeconds: number | null;
     reps: number | null;
     instructions: string | null;
+    metValue: number | null;
 }
 
 interface WorkoutProgram {
@@ -91,6 +112,30 @@ export function WorkoutPlayerClient({ program }: { program: WorkoutProgram }) {
     const [completionSaved, setCompletionSaved] = useState(false);
     const [showStepList, setShowStepList] = useState(false);
     const [voiceEnabled, setVoiceEnabled] = useState(true);
+
+    // Calorie & Profile State
+    const [profile, setProfile] = useState<FitnessProfile | null>(null);
+    const [showProfileModal, setShowProfileModal] = useState(false);
+    const [intensity, setIntensity] = useState<Intensity>('Standard');
+    const [pace, setPace] = useState<Pace>('Normal');
+    const [caloriesBurned, setCaloriesBurned] = useState(0);
+    const [startTime, setStartTime] = useState<Date | null>(null);
+
+    // Fetch profile on mount
+    useEffect(() => {
+        const fetchProfile = async () => {
+            try {
+                const res = await fetch('/api/profile/fitness');
+                if (res.ok) {
+                    const data = await res.json();
+                    if (data.profile) setProfile(data.profile);
+                }
+            } catch (err) {
+                console.error('Error fetching profile:', err);
+            }
+        };
+        fetchProfile();
+    }, []);
 
     // Refs for interval
     const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
@@ -172,13 +217,25 @@ export function WorkoutPlayerClient({ program }: { program: WorkoutProgram }) {
     }, [clearTimers]);
 
     // ----- Actions -----
-    const startWorkout = () => {
+    const startWorkout = (userProfile?: FitnessProfile) => {
+        const activeProfile = userProfile || profile;
+        if (!activeProfile) {
+            setShowProfileModal(true);
+            return;
+        }
+
         setStatus('running');
         setCurrentStepIdx(0);
         setCompletedSteps(new Set());
         setElapsedTotal(0);
+        setCaloriesBurned(0);
+        setStartTime(new Date());
         setCompletionSaved(false);
-        track('workout_started', { programId: program.id });
+        track('workout_started', {
+            programId: program.id,
+            intensity,
+            pace
+        });
 
         const step = steps[0];
         speak(`Let's go! ${getStepAnnouncement(step)}`, voiceEnabled);
@@ -203,6 +260,14 @@ export function WorkoutPlayerClient({ program }: { program: WorkoutProgram }) {
     };
 
     const markStepDone = (idx: number) => {
+        const step = steps[idx];
+
+        // Add calories for the current step
+        if (profile) {
+            const stepCalories = estimateSegmentCalories(step, profile, intensity, pace);
+            setCaloriesBurned(prev => prev + stepCalories);
+        }
+
         const newCompleted = new Set(completedSteps);
         newCompleted.add(idx);
         setCompletedSteps(newCompleted);
@@ -215,6 +280,9 @@ export function WorkoutPlayerClient({ program }: { program: WorkoutProgram }) {
             setStatus('completed');
             clearTimers();
             speak('Workout complete! Amazing work!', voiceEnabled);
+
+            // Final calorie adjustment for the whole workout might be more accurate
+            // but incremental addition is better for real-time display.
             saveCompletion(newCompleted.size);
         } else {
             setCurrentStepIdx(nextIdx);
@@ -256,6 +324,10 @@ export function WorkoutPlayerClient({ program }: { program: WorkoutProgram }) {
                 body: JSON.stringify({
                     totalTimeSeconds: elapsedTotal,
                     stepsCompletedCount: stepsCount,
+                    caloriesBurned: Math.round(caloriesBurned),
+                    intensity,
+                    pace,
+                    startedAt: startTime?.toISOString() || new Date().toISOString(),
                 }),
             });
             setCompletionSaved(true);
@@ -322,6 +394,19 @@ export function WorkoutPlayerClient({ program }: { program: WorkoutProgram }) {
                                     {completedSteps.size}/{totalSteps}
                                 </div>
                                 <div className="mt-1 text-sm text-charcoal/60">Steps Done</div>
+                            </div>
+                            <div className="rounded-2xl bg-orange-50 p-6 border border-orange-100 col-span-2">
+                                <div className="flex items-center justify-center gap-2 mb-1">
+                                    <Flame className="h-5 w-5 text-orange-600 fill-orange-600" />
+                                    <span className="text-sm font-semibold uppercase tracking-wider text-orange-600">Est. Calories Burned</span>
+                                </div>
+                                <div className="text-4xl font-black text-charcoal">
+                                    {Math.round(caloriesBurned)} kcal
+                                </div>
+                                <div className="mt-2 flex items-center justify-center gap-4 text-xs font-medium text-charcoal/40">
+                                    <span className="flex items-center gap-1"><Zap className="h-3 w-3" /> {intensity} Intensity</span>
+                                    <span className="flex items-center gap-1"><Gauge className="h-3 w-3" /> {pace} Pace</span>
+                                </div>
                             </div>
                         </div>
 
@@ -482,88 +567,132 @@ export function WorkoutPlayerClient({ program }: { program: WorkoutProgram }) {
                                     </div>
                                 )}
 
+                                {/* Calorie Estimation Progress */}
+                                {status === 'running' && profile && (
+                                    <motion.div
+                                        initial={{ opacity: 0 }}
+                                        animate={{ opacity: 1 }}
+                                        className="mt-8 flex items-center justify-center gap-2 text-charcoal/40 bg-warm-beige/20 py-2 px-4 rounded-full w-fit mx-auto"
+                                    >
+                                        <Flame className="h-4 w-4 text-orange-500 fill-orange-500" />
+                                        <span className="text-sm font-medium">Estimated {Math.round(caloriesBurned)} kcal so far</span>
+                                    </motion.div>
+                                )}
+
                                 {/* Controls */}
-                                <div className="mt-10 flex items-center justify-center gap-4">
+                                <div className="mt-10 flex flex-col items-center gap-6">
                                     {status === 'idle' && (
-                                        <button
-                                            onClick={startWorkout}
-                                            className="flex items-center gap-3 rounded-full bg-charcoal px-10 py-4 text-lg font-bold text-white shadow-lg transition-all hover:bg-primary active:scale-95"
-                                        >
-                                            <Play className="h-5 w-5" fill="white" />
-                                            Start Workout
-                                        </button>
-                                    )}
-
-                                    {status === 'running' && (
                                         <>
+                                            <div className="grid grid-cols-2 gap-4 w-full max-w-sm">
+                                                <div className="space-y-1.5">
+                                                    <Label className="text-xs font-bold uppercase tracking-wider text-charcoal/40 pl-1">Intensity</Label>
+                                                    <Select value={intensity} onValueChange={(v) => setIntensity(v as Intensity)}>
+                                                        <SelectTrigger className="rounded-xl border-charcoal/10">
+                                                            <SelectValue />
+                                                        </SelectTrigger>
+                                                        <SelectContent>
+                                                            <SelectItem value="Easy">Easy (0.9x)</SelectItem>
+                                                            <SelectItem value="Standard">Standard (1.0x)</SelectItem>
+                                                            <SelectItem value="Beast">Beast (1.15x)</SelectItem>
+                                                        </SelectContent>
+                                                    </Select>
+                                                </div>
+                                                <div className="space-y-1.5">
+                                                    <Label className="text-xs font-bold uppercase tracking-wider text-charcoal/40 pl-1">Pace</Label>
+                                                    <Select value={pace} onValueChange={(v) => setPace(v as Pace)}>
+                                                        <SelectTrigger className="rounded-xl border-charcoal/10">
+                                                            <SelectValue />
+                                                        </SelectTrigger>
+                                                        <SelectContent>
+                                                            <SelectItem value="Slow">Slow</SelectItem>
+                                                            <SelectItem value="Normal">Normal</SelectItem>
+                                                            <SelectItem value="Fast">Fast</SelectItem>
+                                                        </SelectContent>
+                                                    </Select>
+                                                </div>
+                                            </div>
                                             <button
-                                                onClick={pauseWorkout}
-                                                className="flex h-14 w-14 items-center justify-center rounded-full border-2 border-charcoal/20 bg-white text-charcoal transition-all hover:border-charcoal/40 active:scale-95"
-                                                title="Pause"
-                                            >
-                                                <Pause className="h-6 w-6" />
-                                            </button>
-                                            <button
-                                                onClick={skipStep}
-                                                className="flex h-14 w-14 items-center justify-center rounded-full border-2 border-charcoal/20 bg-white text-charcoal transition-all hover:border-charcoal/40 active:scale-95"
-                                                title="Skip step"
-                                            >
-                                                <SkipForward className="h-6 w-6" />
-                                            </button>
-                                            <button
-                                                onClick={restartWorkout}
-                                                className="flex h-14 w-14 items-center justify-center rounded-full border-2 border-charcoal/20 bg-white text-charcoal transition-all hover:border-charcoal/40 active:scale-95"
-                                                title="Restart"
-                                            >
-                                                <RotateCcw className="h-5 w-5" />
-                                            </button>
-                                        </>
-                                    )}
-
-                                    {status === 'paused' && (
-                                        <>
-                                            <button
-                                                onClick={resumeWorkout}
-                                                className="flex items-center gap-3 rounded-full bg-charcoal px-8 py-4 text-lg font-bold text-white shadow-lg transition-all hover:bg-primary active:scale-95"
+                                                onClick={() => startWorkout()}
+                                                className="flex items-center gap-3 rounded-full bg-charcoal px-10 py-4 text-lg font-bold text-white shadow-lg transition-all hover:bg-primary active:scale-95"
                                             >
                                                 <Play className="h-5 w-5" fill="white" />
-                                                Resume
-                                            </button>
-                                            <button
-                                                onClick={restartWorkout}
-                                                className="flex h-14 w-14 items-center justify-center rounded-full border-2 border-charcoal/20 bg-white text-charcoal transition-all hover:border-charcoal/40 active:scale-95"
-                                                title="Restart"
-                                            >
-                                                <RotateCcw className="h-5 w-5" />
+                                                Start Workout
                                             </button>
                                         </>
                                     )}
-                                </div>
 
-                                {/* Voice toggle */}
-                                <div className="mt-4 flex justify-center">
-                                    <button
-                                        onClick={() => setVoiceEnabled(!voiceEnabled)}
-                                        className={`flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium transition-all ${voiceEnabled
-                                            ? 'bg-primary/10 text-primary'
-                                            : 'bg-charcoal/5 text-charcoal/40'
-                                            }`}
-                                        title={voiceEnabled ? 'Mute voice coach' : 'Enable voice coach'}
-                                    >
-                                        {voiceEnabled ? (
-                                            <><Volume2 className="h-4 w-4" /> Voice On</>
-                                        ) : (
-                                            <><VolumeX className="h-4 w-4" /> Voice Off</>
+                                    <div className="flex items-center justify-center gap-4">
+                                        {status === 'running' && (
+                                            <>
+                                                <button
+                                                    onClick={pauseWorkout}
+                                                    className="flex h-14 w-14 items-center justify-center rounded-full border-2 border-charcoal/20 bg-white text-charcoal transition-all hover:border-charcoal/40 active:scale-95"
+                                                    title="Pause"
+                                                >
+                                                    <Pause className="h-6 w-6" />
+                                                </button>
+                                                <button
+                                                    onClick={skipStep}
+                                                    className="flex h-14 w-14 items-center justify-center rounded-full border-2 border-charcoal/20 bg-white text-charcoal transition-all hover:border-charcoal/40 active:scale-95"
+                                                    title="Skip step"
+                                                >
+                                                    <SkipForward className="h-6 w-6" />
+                                                </button>
+                                                <button
+                                                    onClick={restartWorkout}
+                                                    className="flex h-14 w-14 items-center justify-center rounded-full border-2 border-charcoal/20 bg-white text-charcoal transition-all hover:border-charcoal/40 active:scale-95"
+                                                    title="Restart"
+                                                >
+                                                    <RotateCcw className="h-5 w-5" />
+                                                </button>
+                                            </>
                                         )}
-                                    </button>
-                                </div>
 
-                                {/* Elapsed total */}
-                                {status !== 'idle' && (
-                                    <div className="mt-6 text-center text-sm text-charcoal/40">
-                                        Total elapsed: {formatTime(elapsedTotal)}
+                                        {status === 'paused' && (
+                                            <>
+                                                <button
+                                                    onClick={resumeWorkout}
+                                                    className="flex items-center gap-3 rounded-full bg-charcoal px-8 py-4 text-lg font-bold text-white shadow-lg transition-all hover:bg-primary active:scale-95"
+                                                >
+                                                    <Play className="h-5 w-5" fill="white" />
+                                                    Resume
+                                                </button>
+                                                <button
+                                                    onClick={restartWorkout}
+                                                    className="flex h-14 w-14 items-center justify-center rounded-full border-2 border-charcoal/20 bg-white text-charcoal transition-all hover:border-charcoal/40 active:scale-95"
+                                                    title="Restart"
+                                                >
+                                                    <RotateCcw className="h-5 w-5" />
+                                                </button>
+                                            </>
+                                        )}
                                     </div>
-                                )}
+
+                                    {/* Voice toggle */}
+                                    <div className="mt-4 flex justify-center">
+                                        <button
+                                            onClick={() => setVoiceEnabled(!voiceEnabled)}
+                                            className={`flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium transition-all ${voiceEnabled
+                                                ? 'bg-primary/10 text-primary'
+                                                : 'bg-charcoal/5 text-charcoal/40'
+                                                }`}
+                                            title={voiceEnabled ? 'Mute voice coach' : 'Enable voice coach'}
+                                        >
+                                            {voiceEnabled ? (
+                                                <><Volume2 className="h-4 w-4" /> Voice On</>
+                                            ) : (
+                                                <><VolumeX className="h-4 w-4" /> Voice Off</>
+                                            )}
+                                        </button>
+                                    </div>
+
+                                    {/* Elapsed total */}
+                                    {status !== 'idle' && (
+                                        <div className="mt-6 text-center text-sm text-charcoal/40">
+                                            Total elapsed: {formatTime(elapsedTotal)}
+                                        </div>
+                                    )}
+                                </div>
                             </motion.div>
                         </AnimatePresence>
                     </div>
@@ -674,6 +803,15 @@ export function WorkoutPlayerClient({ program }: { program: WorkoutProgram }) {
                     </AnimatePresence>
                 </div>
             </div>
+
+            <FitnessProfileModal
+                isOpen={showProfileModal}
+                onClose={() => setShowProfileModal(false)}
+                onSuccess={(newProfile) => {
+                    setProfile(newProfile);
+                    startWorkout(newProfile);
+                }}
+            />
         </section>
     );
 }
