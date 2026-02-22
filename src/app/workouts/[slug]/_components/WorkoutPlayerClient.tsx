@@ -28,6 +28,7 @@ import {
 import { FitnessProfileModal } from '@/components/workouts/FitnessProfileModal';
 import { WorkoutDemoVideo } from '@/components/workouts/WorkoutDemoVideo';
 import type { DemoVideo } from '@/lib/workout-videos';
+import { getExerciseVideo } from '@/lib/workout-videos';
 import { Badge } from '@/components/ui/badge';
 import { Flame, Clock, Zap, Gauge } from 'lucide-react';
 import {
@@ -445,19 +446,27 @@ export function WorkoutPlayerClient({ program, demoVideo }: { program: WorkoutPr
     return (
         <section className="px-6 py-8 md:py-12">
             <div className="mx-auto max-w-6xl">
-                <div className={`grid gap-8 ${demoVideo ? 'lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)_280px]' : 'lg:grid-cols-[1fr_320px]'}`}>
+                <div className={`grid gap-8 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)_280px]`}>
 
                     {/* Video Panel (left on desktop, top on mobile) */}
-                    {demoVideo && (
-                        <div className="lg:sticky lg:top-24 lg:self-start">
-                            <WorkoutDemoVideo
-                                mp4Url={demoVideo.mp4Url}
-                                posterUrl={demoVideo.posterUrl}
-                                title={program.title}
-                                attribution={demoVideo.attribution}
-                            />
-                        </div>
-                    )}
+                    {(() => {
+                        const currentStep = steps[currentStepIdx];
+                        const currentStepVideo = currentStep
+                            ? getExerciseVideo(currentStep.title, currentStep.stepType)
+                            : demoVideo;
+                        const videoToShow = currentStepVideo || demoVideo;
+                        if (!videoToShow) return null;
+                        return (
+                            <div className="lg:sticky lg:top-24 lg:self-start">
+                                <WorkoutDemoVideo
+                                    mp4Url={videoToShow.mp4Url}
+                                    posterUrl={videoToShow.posterUrl}
+                                    title={currentStep?.title || program.title}
+                                    attribution={videoToShow.attribution}
+                                />
+                            </div>
+                        );
+                    })()}
 
                     {/* Main Panel */}
                     <div>

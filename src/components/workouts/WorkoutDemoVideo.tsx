@@ -54,11 +54,17 @@ export function WorkoutDemoVideo({
         return () => mq.removeEventListener('change', handler);
     }, []);
 
-    /* ── Autoplay attempt ── */
+    /* ── Handle video source changes (per-exercise switching) ── */
     useEffect(() => {
+        setHasError(false);
+
         const video = videoRef.current;
-        if (!video || prefersReducedMotion) {
-            // Reduced motion → show poster + play button
+        if (!video) return;
+
+        // Reload the new source
+        video.load();
+
+        if (prefersReducedMotion) {
             setShowPlayOverlay(true);
             return;
         }
@@ -69,14 +75,12 @@ export function WorkoutDemoVideo({
                 setIsPlaying(true);
                 setShowPlayOverlay(false);
             } catch {
-                // Autoplay blocked (e.g. Safari) → show overlay
                 setShowPlayOverlay(true);
                 setIsPlaying(false);
             }
         };
 
-        // Wait a tick so the element is in the DOM
-        const t = setTimeout(tryAutoplay, 100);
+        const t = setTimeout(tryAutoplay, 150);
         return () => clearTimeout(t);
     }, [prefersReducedMotion, mp4Url]);
 
