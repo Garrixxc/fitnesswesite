@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import { ArrowLeft } from 'lucide-react';
 import { WorkoutPlayerClient } from './_components/WorkoutPlayerClient';
+import { getDemoVideo } from '@/lib/workout-videos';
 
 interface WorkoutStep {
     id: string;
@@ -110,7 +111,7 @@ export default function WorkoutPlayerPage() {
             </section>
 
             {/* Player */}
-            <WorkoutPlayerClient program={program} />
+            <WorkoutPlayerClient program={program} demoVideo={getDemoVideo(slug)} />
         </div>
     );
 }

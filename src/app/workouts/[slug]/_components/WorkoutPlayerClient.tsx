@@ -26,6 +26,8 @@ import {
     FitnessProfile
 } from '@/lib/calories';
 import { FitnessProfileModal } from '@/components/workouts/FitnessProfileModal';
+import { WorkoutDemoVideo } from '@/components/workouts/WorkoutDemoVideo';
+import type { DemoVideo } from '@/lib/workout-videos';
 import { Badge } from '@/components/ui/badge';
 import { Flame, Clock, Zap, Gauge } from 'lucide-react';
 import {
@@ -99,7 +101,7 @@ function getStepAnnouncement(step: { title: string; stepType: string; durationSe
 }
 
 /* ─── Component ─── */
-export function WorkoutPlayerClient({ program }: { program: WorkoutProgram }) {
+export function WorkoutPlayerClient({ program, demoVideo }: { program: WorkoutProgram; demoVideo?: DemoVideo }) {
     const steps = program.steps;
     const totalSteps = steps.length;
 
@@ -442,8 +444,21 @@ export function WorkoutPlayerClient({ program }: { program: WorkoutProgram }) {
 
     return (
         <section className="px-6 py-8 md:py-12">
-            <div className="mx-auto max-w-5xl">
-                <div className="grid gap-8 lg:grid-cols-[1fr_320px]">
+            <div className="mx-auto max-w-6xl">
+                <div className={`grid gap-8 ${demoVideo ? 'lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)_280px]' : 'lg:grid-cols-[1fr_320px]'}`}>
+
+                    {/* Video Panel (left on desktop, top on mobile) */}
+                    {demoVideo && (
+                        <div className="lg:sticky lg:top-24 lg:self-start">
+                            <WorkoutDemoVideo
+                                mp4Url={demoVideo.mp4Url}
+                                posterUrl={demoVideo.posterUrl}
+                                title={program.title}
+                                attribution={demoVideo.attribution}
+                            />
+                        </div>
+                    )}
+
                     {/* Main Panel */}
                     <div>
                         {/* Progress Bar */}
