@@ -53,22 +53,22 @@ const EXERCISE_MEDIA: ExerciseEntry[] = [
     {
         keywords: ['high knee', 'sprinting in place'],
         media: {
-            mp4Url: 'https://videos.pexels.com/video-files/8026949/8026949-sd_360_640_25fps.mp4',
-            attribution: { sourceName: 'Pexels', sourceUrl: 'https://www.pexels.com/video/a-man-exercising-at-home-8026949/', author: 'Mart Production', license: 'Pexels License' },
+            mp4Url: 'https://videos.pexels.com/video-files/8691726/8691726-uhd_2160_3840_30fps.mp4',
+            attribution: { sourceName: 'Pexels', sourceUrl: 'https://www.pexels.com/video/women-stationary-jogging-with-high-knees-8691726/', author: 'Maksim Goncharenok', license: 'Pexels License' },
         },
     },
     {
         keywords: ['mountain climber'],
         media: {
-            mp4Url: 'https://videos.pexels.com/video-files/6525478/6525478-sd_640_360_25fps.mp4',
-            attribution: { sourceName: 'Pexels', sourceUrl: 'https://www.pexels.com/video/woman-doing-mountain-climbers-exercise-6525469/', author: 'Polina Tankilevitch', license: 'Pexels License' },
+            mp4Url: 'https://videos.pexels.com/video-files/6525467/6525467-uhd_2160_3840_25fps.mp4',
+            attribution: { sourceName: 'Pexels', sourceUrl: 'https://www.pexels.com/video/woman-doing-mountain-climbers-exercise-6525467/', author: 'Polina Tankilevitch', license: 'Pexels License' },
         },
     },
     {
         keywords: ['jump squat'],
         media: {
-            mp4Url: 'https://videos.pexels.com/video-files/4260553/4260553-sd_360_640_25fps.mp4',
-            attribution: { sourceName: 'Pexels', sourceUrl: 'https://www.pexels.com/video/jumping-sport-strong-fitness-4260553/', author: 'Michelangelo Buonarroti', license: 'Pexels License' },
+            mp4Url: 'https://videos.pexels.com/video-files/8858442/8858442-uhd_2560_1440_25fps.mp4',
+            attribution: { sourceName: 'Pexels', sourceUrl: 'https://www.pexels.com/video/a-man-and-a-woman-doing-exercise-8858442/', author: 'Mart Production', license: 'Pexels License' },
         },
     },
     {
@@ -81,15 +81,22 @@ const EXERCISE_MEDIA: ExerciseEntry[] = [
     {
         keywords: ['tuck jump'],
         media: {
-            mp4Url: 'https://videos.pexels.com/video-files/4260553/4260553-sd_360_640_25fps.mp4',
-            attribution: { sourceName: 'Pexels', sourceUrl: 'https://www.pexels.com/video/jumping-sport-strong-fitness-4260553/', author: 'Michelangelo Buonarroti', license: 'Pexels License' },
+            mp4Url: 'https://videos.pexels.com/video-files/4761426/4761426-uhd_2160_4096_25fps.mp4',
+            attribution: { sourceName: 'Pexels', sourceUrl: 'https://www.pexels.com/video/two-men-using-jump-ropes-in-exercising-4761426/', author: 'cottonbro studio', license: 'Pexels License' },
         },
     },
     {
         keywords: ['plank jack'],
         media: {
-            mp4Url: 'https://videos.pexels.com/video-files/30911560/13223282_640_360_30fps.mp4',
-            attribution: { sourceName: 'Pexels', sourceUrl: 'https://www.pexels.com/video/dynamic-plank-workout-for-core-strength-31035752/', author: 'Aliaksei Masiukevich', license: 'Pexels License' },
+            mp4Url: 'https://videos.pexels.com/video-files/6525493/6525493-uhd_2160_3840_25fps.mp4',
+            attribution: { sourceName: 'Pexels', sourceUrl: 'https://www.pexels.com/video/woman-exercising-with-an-online-class-6525493/', author: 'Polina Tankilevitch', license: 'Pexels License' },
+        },
+    },
+    {
+        keywords: ['sprinting in place', 'sprint'],
+        media: {
+            mp4Url: 'https://videos.pexels.com/video-files/8544782/8544782-uhd_2160_3840_25fps.mp4',
+            attribution: { sourceName: 'Pexels', sourceUrl: 'https://www.pexels.com/video/person-doing-work-out-8544782/', author: 'Aleksey Leonenko', license: 'Pexels License' },
         },
     },
     {
@@ -125,7 +132,7 @@ const EXERCISE_MEDIA: ExerciseEntry[] = [
     {
         keywords: ['glute bridge'],
         media: {
-            mp4Url: 'https://videos.pexels.com/video-files/6525487/6525487-sd_360_640_25fps.mp4',
+            mp4Url: 'https://videos.pexels.com/video-files/6525487/6525487-uhd_2160_3840_25fps.mp4',
             attribution: { sourceName: 'Pexels', sourceUrl: 'https://www.pexels.com/video/woman-doing-glute-bridge-exercise-6525487/', author: 'Pavel Danilyuk', license: 'Pexels License' },
         },
     },
@@ -169,8 +176,8 @@ const EXERCISE_MEDIA: ExerciseEntry[] = [
     {
         keywords: ['bear crawl', 'bear crawl (forward/back)'],
         media: {
-            mp4Url: 'https://videos.pexels.com/video-files/30911560/13223282_640_360_30fps.mp4',
-            attribution: { sourceName: 'Pexels', sourceUrl: 'https://www.pexels.com/video/dynamic-plank-workout-for-core-strength-31035752/', author: 'Aliaksei Masiukevich', license: 'Pexels License' },
+            mp4Url: 'https://videos.pexels.com/video-files/7339134/7339134-uhd_3840_2160_25fps.mp4',
+            attribution: { sourceName: 'Pexels', sourceUrl: 'https://www.pexels.com/video/people-working-out-on-the-court-7339134/', author: 'Allan Mas', license: 'Pexels License' },
         },
     },
     {
@@ -197,8 +204,8 @@ const EXERCISE_MEDIA: ExerciseEntry[] = [
     {
         keywords: ['superman'],
         media: {
-            mp4Url: 'https://videos.pexels.com/video-files/31794150/13544691_2560_1440_24fps.mp4',
-            attribution: { sourceName: 'Pexels', sourceUrl: 'https://www.pexels.com/video/man-practicing-yoga-in-industrial-loft-space-31794150/', author: 'Kelly', license: 'Pexels License' },
+            mp4Url: 'https://videos.pexels.com/video-files/31035756/13265287_1080_1920_25fps.mp4',
+            attribution: { sourceName: 'Pexels', sourceUrl: 'https://www.pexels.com/video/woman-exercising-in-fitness-studio-doing-floor-workout-31035756/', author: 'Aliaksei Masiukevich', license: 'Pexels License' },
         },
     },
 
