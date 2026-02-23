@@ -102,7 +102,6 @@ export async function POST(req: NextRequest) {
     try {
         const user = await requireAuth();
         requireAdmin(user);
-        requirePhoneVerified(user);
 
         const body = await req.json();
         const parsed = AdminCreateEventSchema.safeParse(body);

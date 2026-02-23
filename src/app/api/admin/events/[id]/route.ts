@@ -53,7 +53,6 @@ export async function PUT(
     try {
         const user = await requireAuth();
         requireAdmin(user);
-        requirePhoneVerified(user);
 
         const body = await req.json();
         const {
@@ -182,7 +181,6 @@ export async function DELETE(
     try {
         const user = await requireAuth();
         requireAdmin(user);
-        requirePhoneVerified(user);
 
         // Perform soft delete
         const deletedEvent = await prisma.event.update({
