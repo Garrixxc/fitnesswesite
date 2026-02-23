@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { auth } from '@/auth';
 import { prisma } from '@/lib/prisma';
+import { requireAuth, requireAdmin, errorResponse } from '@/lib/rbac';
+import { UpdateClubSchema } from '@/lib/validators/club';
 
 // Helper function to generate slug from name
 function generateSlug(name: string): string {
@@ -16,21 +17,20 @@ export async function GET(
     { params }: { params: { id: string } }
 ) {
     try {
-        const session = await auth();
-        if (!session?.user?.email || session.user.email !== process.env.ADMIN_EMAIL) {
-            return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-        }
+        const user = await requireAuth();
+        requireAdmin(user);
 
         const club = await prisma.club.findUnique({
             where: { id: params.id },
         });
 
         if (!club) {
-            return NextResponse.json({ error: 'Club not found' }, { status: 404 });
+            return errorResponse(404, 'NOT_FOUND', 'Club not found');
         }
 
         return NextResponse.json(club);
     } catch (error: any) {
+        if (error.status) return errorResponse(error.status, 'UNAUTHORIZED', error.message);
         console.error('GET club error:', error);
         return NextResponse.json(
             { error: error.message || 'Failed to fetch club' },
@@ -45,21 +45,25 @@ export async function PUT(
     { params }: { params: { id: string } }
 ) {
     try {
-        const session = await auth();
-        if (!session?.user?.email || session.user.email !== process.env.ADMIN_EMAIL) {
-            return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-        }
+        const user = await requireAuth();
+        requireAdmin(user);
 
-        const data = await req.json();
-
-        // Check if club exists
         const existingClub = await prisma.club.findUnique({
             where: { id: params.id },
         });
 
         if (!existingClub) {
-            return NextResponse.json({ error: 'Club not found' }, { status: 404 });
+            return errorResponse(404, 'NOT_FOUND', 'Club not found');
         }
+
+        const body = await req.json();
+        const parsed = UpdateClubSchema.safeParse(body);
+
+        if (!parsed.success) {
+            return errorResponse(400, 'VALIDATION_ERROR', 'Invalid club data', parsed.error.flatten());
+        }
+
+        const data = parsed.data;
 
         // Update slug if name changed
         let slug = existingClub.slug;
@@ -81,22 +85,15 @@ export async function PUT(
         const club = await prisma.club.update({
             where: { id: params.id },
             data: {
-                name: data.name,
+                ...data,
                 slug,
-                description: data.description,
-                logo: data.logo,
-                location: data.location,
-                website: data.website,
-                instagram: data.instagram,
-                facebook: data.facebook,
-                twitter: data.twitter,
-                email: data.email,
-                phone: data.phone,
+                sourceUrls: data.sourceUrls !== undefined ? (data.sourceUrls || []) : undefined,
             },
         });
 
         return NextResponse.json(club);
     } catch (error: any) {
+        if (error.status) return errorResponse(error.status, 'UNAUTHORIZED', error.message);
         console.error('PUT club error:', error);
         return NextResponse.json(
             { error: error.message || 'Failed to update club' },
@@ -111,10 +108,8 @@ export async function DELETE(
     { params }: { params: { id: string } }
 ) {
     try {
-        const session = await auth();
-        if (!session?.user?.email || session.user.email !== process.env.ADMIN_EMAIL) {
-            return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-        }
+        const user = await requireAuth();
+        requireAdmin(user);
 
         await prisma.club.delete({
             where: { id: params.id },
@@ -122,6 +117,7 @@ export async function DELETE(
 
         return NextResponse.json({ message: 'Club deleted successfully' });
     } catch (error: any) {
+        if (error.status) return errorResponse(error.status, 'UNAUTHORIZED', error.message);
         console.error('DELETE club error:', error);
         return NextResponse.json(
             { error: error.message || 'Failed to delete club' },

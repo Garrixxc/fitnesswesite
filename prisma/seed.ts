@@ -1,6 +1,7 @@
 import { PrismaClient, Prisma, Sport, Role, RegistrationType, EventStatus } from '../src/generated/client';
 import bcrypt from 'bcrypt';
 import { seedTrainingPlans } from './seed-training';
+import { seedClubs } from './seed-clubs';
 
 
 const prisma = new PrismaClient();
@@ -284,6 +285,9 @@ async function main() {
 
   // Seed training plans
   await seedTrainingPlans();
+
+  // Seed clubs
+  await seedClubs(prisma);
 
   console.log('🎉 Seeding complete!');
 }

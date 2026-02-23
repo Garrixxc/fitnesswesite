@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { auth } from '@/auth';
 import { prisma } from '@/lib/prisma';
+import { requireAuth, requireAdmin, errorResponse } from '@/lib/rbac';
+import { ClubSchema } from '@/lib/validators/club';
 
 // Helper function to generate slug from name
 function generateSlug(name: string): string {
@@ -10,25 +11,23 @@ function generateSlug(name: string): string {
         .replace(/(^-|-$)/g, '');
 }
 
-// GET - List all clubs (with pagination)
+// GET - List all clubs (with pagination and basic filters)
 export async function GET(req: NextRequest) {
     try {
-        const session = await auth();
-        if (!session?.user?.email || session.user.email !== process.env.ADMIN_EMAIL) {
-            return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-        }
+        const user = await requireAuth();
+        requireAdmin(user);
 
         const { searchParams } = new URL(req.url);
         const page = parseInt(searchParams.get('page') || '1');
         const limit = parseInt(searchParams.get('limit') || '20');
         const search = searchParams.get('search') || '';
-
         const skip = (page - 1) * limit;
 
         const where: any = {};
         if (search) {
             where.OR = [
                 { name: { contains: search, mode: 'insensitive' } },
+                { city: { contains: search, mode: 'insensitive' } },
                 { location: { contains: search, mode: 'insensitive' } },
             ];
         }
@@ -53,6 +52,7 @@ export async function GET(req: NextRequest) {
             },
         });
     } catch (error: any) {
+        if (error.status) return errorResponse(error.status, 'UNAUTHORIZED', error.message);
         console.error('GET clubs error:', error);
         return NextResponse.json(
             { error: error.message || 'Failed to fetch clubs' },
@@ -64,20 +64,17 @@ export async function GET(req: NextRequest) {
 // POST - Create new club
 export async function POST(req: NextRequest) {
     try {
-        const session = await auth();
-        if (!session?.user?.email || session.user.email !== process.env.ADMIN_EMAIL) {
-            return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+        const user = await requireAuth();
+        requireAdmin(user);
+
+        const body = await req.json();
+        const parsed = ClubSchema.safeParse(body);
+
+        if (!parsed.success) {
+            return errorResponse(400, 'VALIDATION_ERROR', 'Invalid club data', parsed.error.flatten());
         }
 
-        const data = await req.json();
-
-        // Validate required fields
-        if (!data.name || !data.description) {
-            return NextResponse.json(
-                { error: 'Missing required fields (name, description)' },
-                { status: 400 }
-            );
-        }
+        const data = parsed.data;
 
         // Generate unique slug
         let slug = generateSlug(data.name);
@@ -91,22 +88,15 @@ export async function POST(req: NextRequest) {
 
         const club = await prisma.club.create({
             data: {
-                name: data.name,
+                ...data,
                 slug,
-                description: data.description,
-                logo: data.logo || null,
-                location: data.location || null,
-                website: data.website || null,
-                instagram: data.instagram || null,
-                facebook: data.facebook || null,
-                twitter: data.twitter || null,
-                email: data.email || null,
-                phone: data.phone || null,
+                sourceUrls: data.sourceUrls || [],
             },
         });
 
         return NextResponse.json(club, { status: 201 });
     } catch (error: any) {
+        if (error.status) return errorResponse(error.status, 'UNAUTHORIZED', error.message);
         console.error('POST club error:', error);
         return NextResponse.json(
             { error: error.message || 'Failed to create club' },

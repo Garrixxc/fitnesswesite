@@ -156,10 +156,10 @@ exports.Prisma.UserScalarFieldEnum = {
   isActive: 'isActive',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
+  phoneCountry: 'phoneCountry',
   phoneE164: 'phoneE164',
   phoneVerified: 'phoneVerified',
-  phoneVerifiedAt: 'phoneVerifiedAt',
-  phoneCountry: 'phoneCountry'
+  phoneVerifiedAt: 'phoneVerifiedAt'
 };
 
 exports.Prisma.EventScalarFieldEnum = {
@@ -256,7 +256,21 @@ exports.Prisma.ClubScalarFieldEnum = {
   email: 'email',
   phone: 'phone',
   createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
+  updatedAt: 'updatedAt',
+  city: 'city',
+  clubType: 'clubType',
+  country: 'country',
+  coverImage: 'coverImage',
+  dataQualityStatus: 'dataQualityStatus',
+  featured: 'featured',
+  joinUrl: 'joinUrl',
+  primarySport: 'primarySport',
+  sourceUrls: 'sourceUrls',
+  state: 'state',
+  strava: 'strava',
+  tagline: 'tagline',
+  verified: 'verified',
+  youtube: 'youtube'
 };
 
 exports.Prisma.ExpertScalarFieldEnum = {
@@ -509,6 +523,19 @@ exports.PaymentStatus = exports.$Enums.PaymentStatus = {
   COMPLETED: 'COMPLETED',
   FAILED: 'FAILED',
   REFUNDED: 'REFUNDED'
+};
+
+exports.ClubType = exports.$Enums.ClubType = {
+  COMMUNITY: 'COMMUNITY',
+  PROFESSIONAL: 'PROFESSIONAL',
+  EVENT_ORGANIZER: 'EVENT_ORGANIZER',
+  RUN_CREW: 'RUN_CREW'
+};
+
+exports.DataQualityStatus = exports.$Enums.DataQualityStatus = {
+  COMPLETE: 'COMPLETE',
+  PARTIAL: 'PARTIAL',
+  NEEDS_INPUT: 'NEEDS_INPUT'
 };
 
 exports.DiscountType = exports.$Enums.DiscountType = {

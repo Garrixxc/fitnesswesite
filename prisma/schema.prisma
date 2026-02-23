@@ -10,11 +10,11 @@ datasource db {
 }
 
 model User {
-  id                       String           @id @default(cuid())
-  email                    String           @unique
+  id                       String              @id @default(cuid())
+  email                    String              @unique
   name                     String?
   image                    String?
-  role                     Role             @default(USER)
+  role                     Role                @default(USER)
   passwordHash             String?
   emailVerified            DateTime?
   verificationToken        String?
@@ -42,22 +42,21 @@ model User {
   runningCategory          String?
   occupation               String?
   organization             String?
-  isActive                 Boolean          @default(true)
-  createdAt                DateTime         @default(now())
-  updatedAt                DateTime         @updatedAt
-  organized                Event[]              @relation("OrganizerEvents")
+  isActive                 Boolean             @default(true)
+  createdAt                DateTime            @default(now())
+  updatedAt                DateTime            @updatedAt
+  phoneCountry             String?
+  phoneE164                String?             @unique
+  phoneVerified            Boolean             @default(false)
+  phoneVerifiedAt          DateTime?
+  organized                Event[]             @relation("OrganizerEvents")
+  fitnessProfile           FitnessProfile?
+  phoneVerifications       PhoneVerification?
   registrations            Registration[]
   savedEvents              SavedEvent[]
   preferences              UserPreferences?
   savedTrainingPlans       UserSavedPlan[]
   workoutCompletions       WorkoutCompletion[]
-  fitnessProfile           FitnessProfile?
-  
-  phoneE164                String?              @unique
-  phoneVerified            Boolean              @default(false)
-  phoneVerifiedAt          DateTime?
-  phoneCountry             String?
-  phoneVerifications       PhoneVerification[]
 
   @@index([role])
   @@index([email])
@@ -174,22 +173,39 @@ model Payment {
 }
 
 model Club {
-  id          String   @id @default(cuid())
-  slug        String?  @unique
-  name        String
-  description String
-  logo        String?
-  location    String?
-  website     String?
-  instagram   String?
-  facebook    String?
-  twitter     String?
-  email       String?
-  phone       String?
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  id                String            @id @default(cuid())
+  slug              String            @unique
+  name              String
+  description       String
+  logo              String?
+  location          String?
+  website           String?
+  instagram         String?
+  facebook          String?
+  twitter           String?
+  email             String?
+  phone             String?
+  createdAt         DateTime          @default(now())
+  updatedAt         DateTime          @updatedAt
+  city              String?
+  clubType          ClubType          @default(COMMUNITY)
+  country           String            @default("India")
+  coverImage        String?
+  dataQualityStatus DataQualityStatus @default(NEEDS_INPUT)
+  featured          Boolean           @default(false)
+  joinUrl           String?
+  primarySport      Sport             @default(RUN)
+  sourceUrls        Json?
+  state             String?
+  strava            String?
+  tagline           String?
+  verified          Boolean           @default(false)
+  youtube           String?
 
   @@index([slug])
+  @@index([city, primarySport])
+  @@index([clubType])
+  @@index([verified])
 }
 
 model Expert {
@@ -345,6 +361,113 @@ model UserSavedPlan {
   @@index([planId])
 }
 
+model WorkoutProgram {
+  id               String              @id @default(cuid())
+  slug             String              @unique
+  title            String
+  tagline          String
+  description      String?
+  difficulty       String              @default("Beginner")
+  durationEstimate String              @default("10 min")
+  isPublished      Boolean             @default(false)
+  createdAt        DateTime            @default(now())
+  updatedAt        DateTime            @updatedAt
+  defaultMet       Float?              @default(5.0)
+  completions      WorkoutCompletion[]
+  steps            WorkoutStep[]
+
+  @@index([slug])
+  @@index([isPublished])
+}
+
+model WorkoutStep {
+  id              String         @id @default(cuid())
+  programId       String
+  order           Int
+  title           String
+  stepType        StepType
+  durationSeconds Int?
+  reps            Int?
+  instructions    String?
+  category        StepCategory?  @default(STRENGTH)
+  metValue        Float?
+  program         WorkoutProgram @relation(fields: [programId], references: [id], onDelete: Cascade)
+
+  @@index([programId, order])
+}
+
+model FitnessProfile {
+  id        String   @id @default(cuid())
+  userId    String   @unique
+  age       Int
+  heightCm  Int
+  weightKg  Float
+  sex       Sex?
+  updatedAt DateTime @updatedAt
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model WorkoutCompletion {
+  id                  String         @id @default(cuid())
+  userId              String
+  programId           String
+  completedAt         DateTime       @default(now())
+  totalTimeSeconds    Int
+  stepsCompletedCount Int
+  caloriesBurned      Float?
+  intensity           String?        @default("Standard")
+  pace                String?        @default("Normal")
+  startedAt           DateTime?      @default(now())
+  program             WorkoutProgram @relation(fields: [programId], references: [id], onDelete: Cascade)
+  user                User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([programId])
+}
+
+model PhoneVerification {
+  id           String    @id @default(cuid())
+  userId       String    @unique
+  phoneE164    String
+  otpHash      String
+  expiresAt    DateTime
+  sendCount    Int       @default(0)
+  attemptCount Int       @default(0)
+  lastSentAt   DateTime?
+  verifiedAt   DateTime?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+  user         User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([phoneE164])
+}
+
+model RateLimit {
+  id        String   @id @default(cuid())
+  key       String   @unique
+  count     Int      @default(0)
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([expiresAt])
+}
+
+enum ClubType {
+  COMMUNITY
+  PROFESSIONAL
+  EVENT_ORGANIZER
+  RUN_CREW
+}
+
+enum DataQualityStatus {
+  COMPLETE
+  PARTIAL
+  NEEDS_INPUT
+}
+
 enum Role {
   USER
   ADMIN
@@ -422,72 +545,6 @@ enum StepType {
   REST
 }
 
-model WorkoutProgram {
-  id               String              @id @default(cuid())
-  slug             String              @unique
-  title            String
-  tagline          String
-  description      String?
-  difficulty       String              @default("Beginner")
-  durationEstimate String              @default("10 min")
-  isPublished      Boolean             @default(false)
-  createdAt        DateTime            @default(now())
-  updatedAt        DateTime            @updatedAt
-  steps            WorkoutStep[]
-  completions      WorkoutCompletion[]
-  defaultMet       Float?              @default(5.0)
-
-  @@index([slug])
-  @@index([isPublished])
-}
-
-model WorkoutStep {
-  id              String         @id @default(cuid())
-  programId       String
-  order           Int
-  title           String
-  stepType        StepType
-  durationSeconds Int?
-  reps            Int?
-  instructions    String?
-  program         WorkoutProgram @relation(fields: [programId], references: [id], onDelete: Cascade)
-  category        StepCategory?  @default(STRENGTH)
-  metValue        Float?
-
-  @@index([programId, order])
-}
-
-model FitnessProfile {
-  id        String   @id @default(cuid())
-  userId    String   @unique
-  age       Int
-  heightCm  Int
-  weightKg  Float
-  sex       Sex?
-  updatedAt DateTime @updatedAt
-  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-
-  @@index([userId])
-}
-
-model WorkoutCompletion {
-  id                  String         @id @default(cuid())
-  userId              String
-  programId           String
-  completedAt         DateTime       @default(now())
-  totalTimeSeconds    Int
-  stepsCompletedCount Int
-  user                User           @relation(fields: [userId], references: [id], onDelete: Cascade)
-  program             WorkoutProgram @relation(fields: [programId], references: [id], onDelete: Cascade)
-  caloriesBurned      Float?
-  intensity           String?        @default("Standard")
-  pace                String?        @default("Normal")
-  startedAt           DateTime?      @default(now())
-
-  @@index([userId])
-  @@index([programId])
-}
-
 enum Sex {
   MALE
   FEMALE
@@ -501,32 +558,4 @@ enum StepCategory {
   CORE
   YOGA
   REST
-}
-
-model PhoneVerification {
-  id           String    @id @default(cuid())
-  userId       String    @unique
-  phoneE164    String
-  otpHash      String
-  expiresAt    DateTime
-  sendCount    Int       @default(0)
-  attemptCount Int       @default(0)
-  lastSentAt   DateTime?
-  verifiedAt   DateTime?
-  createdAt    DateTime  @default(now())
-  updatedAt    DateTime  @updatedAt
-  user         User      @relation(fields: [userId], references: [id], onDelete: Cascade)
-
-  @@index([phoneE164])
-}
-
-model RateLimit {
-  id        String   @id @default(cuid())
-  key       String   @unique // e.g., "ip:1.2.3.4:action"
-  count     Int      @default(0)
-  expiresAt DateTime
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-
-  @@index([expiresAt])
 }
