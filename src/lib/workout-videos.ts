@@ -46,8 +46,8 @@ const EXERCISE_MEDIA: ExerciseEntry[] = [
     {
         keywords: ['burpee'],
         media: {
-            mp4Url: 'https://videos.pexels.com/video-files/8858142/8858142-sd_360_640_25fps.mp4',
-            attribution: { sourceName: 'Pexels', sourceUrl: 'https://www.pexels.com/video/a-man-doing-burpees-8858142/', author: 'Mart Production', license: 'Pexels License' },
+            mp4Url: 'https://videos.pexels.com/video-files/8858142/8858142-uhd_2560_1440_25fps.mp4',
+            attribution: { sourceName: 'Pexels', sourceUrl: 'https://www.pexels.com/video/a-man-doing-burpees-8858142/', author: 'Pavel Danilyuk', license: 'Pexels License' },
         },
     },
     {
@@ -116,7 +116,7 @@ const EXERCISE_MEDIA: ExerciseEntry[] = [
         },
     },
     {
-        keywords: ['lunge', 'reverse lunge', 'alternating lunge'],
+        keywords: ['lunge', 'reverse lunge', 'alternating lunge', 'reverse lunges to knee drive'],
         media: {
             mp4Url: 'https://videos.pexels.com/video-files/4488004/4488004-sd_360_640_25fps.mp4',
             attribution: { sourceName: 'Pexels', sourceUrl: 'https://www.pexels.com/video/woman-doing-leg-lunges-4488004/', author: 'olia danilevich', license: 'Pexels License' },
@@ -160,10 +160,24 @@ const EXERCISE_MEDIA: ExerciseEntry[] = [
         },
     },
     {
-        keywords: ['dead bug', 'bear crawl'],
+        keywords: ['dead bug'],
         media: {
             mp4Url: 'https://videos.pexels.com/video-files/30911560/13223282_640_360_30fps.mp4',
             attribution: { sourceName: 'Pexels', sourceUrl: 'https://www.pexels.com/video/dynamic-plank-workout-for-core-strength-31035752/', author: 'Aliaksei Masiukevich', license: 'Pexels License' },
+        },
+    },
+    {
+        keywords: ['bear crawl', 'bear crawl (forward/back)'],
+        media: {
+            mp4Url: 'https://videos.pexels.com/video-files/30911560/13223282_640_360_30fps.mp4',
+            attribution: { sourceName: 'Pexels', sourceUrl: 'https://www.pexels.com/video/dynamic-plank-workout-for-core-strength-31035752/', author: 'Aliaksei Masiukevich', license: 'Pexels License' },
+        },
+    },
+    {
+        keywords: ['commando', 'plank to push-up'],
+        media: {
+            mp4Url: 'https://videos.pexels.com/video-files/31035751/13265271_1920_1080_25fps.mp4',
+            attribution: { sourceName: 'Pexels', sourceUrl: 'https://www.pexels.com/video/woman-performing-plank-exercise-in-gym-31035751/', author: 'Aliaksei Masiukevich', license: 'Pexels License' },
         },
     },
     {
@@ -180,34 +194,41 @@ const EXERCISE_MEDIA: ExerciseEntry[] = [
             attribution: { sourceName: 'Pexels', sourceUrl: 'https://www.pexels.com/photo/13849307/', license: 'Pexels License' },
         },
     },
+    {
+        keywords: ['superman'],
+        media: {
+            mp4Url: 'https://videos.pexels.com/video-files/31794150/13544691_2560_1440_24fps.mp4',
+            attribution: { sourceName: 'Pexels', sourceUrl: 'https://www.pexels.com/video/man-practicing-yoga-in-industrial-loft-space-31794150/', author: 'Kelly', license: 'Pexels License' },
+        },
+    },
 
     /* ── Yoga / Recovery (images) ── */
     {
         keywords: ['warrior'],
         media: {
-            imageUrl: 'https://images.pexels.com/photos/3822691/pexels-photo-3822691.jpeg?auto=compress&cs=tinysrgb&dpr=1&w=500',
-            attribution: { sourceName: 'Pexels', sourceUrl: 'https://www.pexels.com/photo/3822691/', license: 'Pexels License' },
+            mp4Url: 'https://videos.pexels.com/video-files/6739133/6739133-hd_1080_1920_30fps.mp4',
+            attribution: { sourceName: 'Pexels', sourceUrl: 'https://www.pexels.com/video/woman-in-warrior-pose-6739133/', author: 'Polina Tankilevitch', license: 'Pexels License' },
         },
     },
     {
         keywords: ['tree pose'],
         media: {
-            imageUrl: 'https://images.pexels.com/photos/3150250/pexels-photo-3150250.jpeg?auto=compress&cs=tinysrgb&dpr=1&w=500',
-            attribution: { sourceName: 'Pexels', sourceUrl: 'https://www.pexels.com/photo/3150250/', license: 'Pexels License' },
+            mp4Url: 'https://videos.pexels.com/video-files/3760967/3760967-uhd_2560_1440_25fps.mp4',
+            attribution: { sourceName: 'Pexels', sourceUrl: 'https://www.pexels.com/video/woman-in-pink-jacket-doing-yoga-3760967/', author: 'Alexy Almond', license: 'Pexels License' },
         },
     },
     {
         keywords: ['chair pose'],
         media: {
-            imageUrl: 'https://images.pexels.com/photos/7480085/pexels-photo-7480085.jpeg?auto=compress&cs=tinysrgb&dpr=1&w=500',
-            attribution: { sourceName: 'Pexels', sourceUrl: 'https://www.pexels.com/photo/7480085/', license: 'Pexels License' },
+            mp4Url: 'https://videos.pexels.com/video-files/3761095/3761095-uhd_1440_2560_25fps.mp4',
+            attribution: { sourceName: 'Pexels', sourceUrl: 'https://www.pexels.com/video/a-woman-doing-exercise-movements-over-a-mat-on-the-bedroom-floor-3761095/', author: 'Alexy Almond', license: 'Pexels License' },
         },
     },
     {
-        keywords: ['superman', 'cooldown', 'stretch', 'breathing', 'warm-up', 'warm up', 'dynamic warm', 'mobility', 'shavasana', 'march', 'zen'],
+        keywords: ['cooldown', 'stretch', 'breathing', 'warm-up', 'warm up', 'dynamic warm', 'mobility', 'shavasana', 'march', 'zen', 'dynamic warmup'],
         media: {
-            imageUrl: 'https://images.pexels.com/photos/374694/pexels-photo-374694.jpeg?auto=compress&cs=tinysrgb&dpr=1&w=500',
-            attribution: { sourceName: 'Pexels', sourceUrl: 'https://www.pexels.com/photo/374694/', license: 'Pexels License' },
+            mp4Url: 'https://videos.pexels.com/video-files/5310754/5310754-uhd_2560_1440_25fps.mp4',
+            attribution: { sourceName: 'Pexels', sourceUrl: 'https://www.pexels.com/video/woman-doing-stretching-5310754/', author: 'cottonbro studio', license: 'Pexels License' },
         },
     },
 ];
