@@ -1,10 +1,12 @@
 {
   "extends": [
     "next/core-web-vitals",
-    "plugin:@typescript-eslint/recommended"
+    "plugin:@typescript-eslint/recommended",
+    "plugin:security/recommended-legacy"
   ],
   "plugins": [
-    "@typescript-eslint"
+    "@typescript-eslint",
+    "security"
   ],
   "parser": "@typescript-eslint/parser",
   "rules": {
@@ -12,11 +14,18 @@
     "@typescript-eslint/no-unused-vars": "off",
     "react/no-unescaped-entities": "off",
     "prefer-rest-params": "off",
-    "prefer-const": "warn"
+    "prefer-const": "warn",
+    "security/detect-eval-with-expression": "error",
+    "security/detect-non-literal-regexp": "warn",
+    "security/detect-object-injection": "off",
+    "security/detect-possible-timing-attacks": "warn",
+    "security/detect-non-literal-fs-filename": "warn"
   },
   "ignorePatterns": [
     "src/generated/**",
     ".next/**",
-    "node_modules/**"
+    "node_modules/**",
+    "vitest.config.ts",
+    "playwright.config.ts"
   ]
 }

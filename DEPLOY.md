@@ -113,3 +113,29 @@ I've also implemented a redirect in `src/middleware.ts` that will catch any requ
 Your site will be live at `https://athletecult.com`!
 
 Every time you push to GitHub, Vercel auto-deploys. No manual work needed! 🚀
+
+---
+
+## 🔒 QA & Security
+
+Run these locally before pushing to production:
+
+```bash
+# Unit tests (RBAC, validators, rate-limiter, S3 validation)
+pnpm test
+
+# TypeScript type check
+pnpm typecheck
+
+# ESLint (includes security rules)
+pnpm lint
+
+# E2E tests (requires: pnpm dev running in another terminal)
+pnpm playwright install chromium  # first time only
+pnpm e2e
+
+# Dependency vulnerability audit
+pnpm audit
+```
+
+See [SECURITY.md](./SECURITY.md) for the full security report, remaining risks, and improvement recommendations.

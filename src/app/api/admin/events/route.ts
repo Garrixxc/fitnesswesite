@@ -1,7 +1,18 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { Sport, type Prisma } from "@prisma/client";
+import { Sport } from "@prisma/client";
+import { type Prisma } from "@prisma/client";
 import { requireAuth, requireAdmin, requirePhoneVerified, AuthError, errorResponse } from "@/lib/rbac";
+import { CreateEventSchema, generateSlug } from "@/lib/validators/event";
+import { z } from "zod";
+
+// Admin can additionally set `featured` and `status` fields
+const AdminCreateEventSchema = CreateEventSchema.extend({
+    featured: z.boolean().optional().default(false),
+    status: z.enum(["DRAFT", "PUBLISHED", "ARCHIVED"]).optional().default("PUBLISHED"),
+});
+
+type AdminCreateEventInput = z.infer<typeof AdminCreateEventSchema>;
 
 export const dynamic = "force-dynamic";
 
@@ -84,7 +95,7 @@ export async function GET(req: NextRequest) {
     }
 }
 
-// POST /api/admin/events — admin create event (same as public but admin-only with extra fields)
+// POST /api/admin/events — admin create event (admin-only with extra fields)
 export async function POST(req: NextRequest) {
     try {
         const user = await requireAuth();
@@ -92,47 +103,20 @@ export async function POST(req: NextRequest) {
         requirePhoneVerified(user);
 
         const body = await req.json();
-        const {
-            title,
-            description,
-            sport,
-            startDate,
-            endDate,
-            registrationDeadline,
-            location,
-            city,
-            state,
-            venue,
-            mapUrl,
-            coverImage,
-            images,
-            currency,
-            capacity,
-            featured,
-            status,
-            tags,
-            registrationMode,
-            externalRegistrationUrl,
-            registrationTypes,
-        } = body;
+        const parsed = AdminCreateEventSchema.safeParse(body);
 
-        if (!title || !description || !sport || !startDate || !location) {
-            return errorResponse(400, "MISSING_FIELDS", "Missing required fields");
+        if (!parsed.success) {
+            return errorResponse(400, "VALIDATION_ERROR", "Invalid event data", parsed.error.flatten());
         }
 
-        // Generate unique slug
-        function generateSlug(t: string): string {
-            return t
-                .toLowerCase()
-                .replace(/[^a-z0-9]+/g, "-")
-                .replace(/(^-|-$)/g, "");
-        }
+        const data: AdminCreateEventInput = parsed.data;
 
-        let slug = generateSlug(title);
+        // Generate unique slug (with counter to ensure uniqueness)
+        let slug = generateSlug(data.title);
         let existing = await prisma.event.findUnique({ where: { slug } });
         let counter = 1;
         while (existing) {
-            slug = `${generateSlug(title)}-${counter}`;
+            slug = `${generateSlug(data.title)}-${counter}`;
             existing = await prisma.event.findUnique({ where: { slug } });
             counter++;
         }
@@ -140,30 +124,32 @@ export async function POST(req: NextRequest) {
         const event = await prisma.event.create({
             data: {
                 slug,
-                title,
-                description,
-                sport: sport as Sport,
-                startDate: new Date(startDate),
-                endDate: endDate ? new Date(endDate) : null,
-                registrationDeadline: registrationDeadline ? new Date(registrationDeadline) : null,
-                location,
-                city: city ?? null,
-                state: state ?? null,
-                venue: venue ?? null,
-                mapUrl: mapUrl ?? null,
-                coverImage: coverImage ?? null,
-                images: images || [],
-                currency: currency || "INR",
-                capacity: capacity ?? null,
-                featured: featured || false,
-                status: status || "PUBLISHED",
-                tags: tags || [],
-                registrationMode: registrationMode || "EXTERNAL",
-                externalRegistrationUrl: externalRegistrationUrl || null,
+                title: data.title,
+                description: data.description,
+                sport: data.sport as Sport,
+                startDate: new Date(data.startDate),
+                endDate: data.endDate ? new Date(data.endDate) : null,
+                registrationDeadline: data.registrationDeadline
+                    ? new Date(data.registrationDeadline)
+                    : null,
+                location: data.location,
+                city: data.city ?? null,
+                state: data.state ?? null,
+                venue: data.venue ?? null,
+                mapUrl: data.mapUrl ?? null,
+                coverImage: data.coverImage ?? null,
+                images: data.images ?? [],
+                currency: data.currency ?? "INR",
+                capacity: data.capacity ?? null,
+                featured: data.featured ?? false,
+                status: data.status ?? "PUBLISHED",
+                tags: data.tags ?? [],
+                registrationMode: data.registrationMode ?? "EXTERNAL",
+                externalRegistrationUrl: data.externalRegistrationUrl ?? null,
                 organizerId: user.id,
-                registrationTypes: registrationTypes
+                registrationTypes: data.registrationTypes?.length
                     ? {
-                        create: registrationTypes.map((rt: any) => ({
+                        create: data.registrationTypes.map((rt) => ({
                             name: rt.name,
                             distanceKm: rt.distanceKm ?? null,
                             price: rt.price ?? 0,

@@ -2,6 +2,9 @@ import { NextRequest, NextResponse } from 'next/server';
 import { auth } from '@/auth';
 import { uploadImageToS3 } from '@/lib/s3-upload';
 
+// Allowlist of valid S3 folder prefixes to prevent path traversal
+const ALLOWED_FOLDERS = new Set(['events', 'experts', 'clubs', 'profile', 'uploads']);
+
 export async function POST(req: NextRequest) {
   try {
     // Check authentication
@@ -16,7 +19,17 @@ export async function POST(req: NextRequest) {
     // Get form data
     const formData = await req.formData();
     const file = formData.get('file') as File;
-    const folder = (formData.get('folder') as string) || 'uploads';
+    const rawFolder = (formData.get('folder') as string) || 'uploads';
+
+    // ── Path traversal guard ───────────────────────────────────────
+    // Only allow known folder names; reject anything with slashes, dots, etc.
+    const folder = rawFolder.replace(/[^a-z0-9-_]/gi, '');
+    if (!ALLOWED_FOLDERS.has(folder)) {
+      return NextResponse.json(
+        { error: `Invalid upload folder. Allowed: ${[...ALLOWED_FOLDERS].join(', ')}` },
+        { status: 400 }
+      );
+    }
 
     if (!file) {
       return NextResponse.json(
