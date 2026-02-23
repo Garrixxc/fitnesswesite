@@ -10348,7 +10348,7 @@ export namespace Prisma {
 
   export type ClubGroupByOutputType = {
     id: string
-    slug: string
+    slug: string | null
     name: string
     description: string
     logo: string | null
@@ -10525,7 +10525,7 @@ export namespace Prisma {
     objects: {}
     scalars: $Extensions.GetPayloadResult<{
       id: string
-      slug: string
+      slug: string | null
       name: string
       description: string
       logo: string | null
@@ -29139,7 +29139,7 @@ export namespace Prisma {
     OR?: ClubWhereInput[]
     NOT?: ClubWhereInput | ClubWhereInput[]
     id?: StringFilter<"Club"> | string
-    slug?: StringFilter<"Club"> | string
+    slug?: StringNullableFilter<"Club"> | string | null
     name?: StringFilter<"Club"> | string
     description?: StringFilter<"Club"> | string
     logo?: StringNullableFilter<"Club"> | string | null
@@ -29170,7 +29170,7 @@ export namespace Prisma {
 
   export type ClubOrderByWithRelationInput = {
     id?: SortOrder
-    slug?: SortOrder
+    slug?: SortOrderInput | SortOrder
     name?: SortOrder
     description?: SortOrder
     logo?: SortOrderInput | SortOrder
@@ -29235,7 +29235,7 @@ export namespace Prisma {
 
   export type ClubOrderByWithAggregationInput = {
     id?: SortOrder
-    slug?: SortOrder
+    slug?: SortOrderInput | SortOrder
     name?: SortOrder
     description?: SortOrder
     logo?: SortOrderInput | SortOrder
@@ -29272,7 +29272,7 @@ export namespace Prisma {
     OR?: ClubScalarWhereWithAggregatesInput[]
     NOT?: ClubScalarWhereWithAggregatesInput | ClubScalarWhereWithAggregatesInput[]
     id?: StringWithAggregatesFilter<"Club"> | string
-    slug?: StringWithAggregatesFilter<"Club"> | string
+    slug?: StringNullableWithAggregatesFilter<"Club"> | string | null
     name?: StringWithAggregatesFilter<"Club"> | string
     description?: StringWithAggregatesFilter<"Club"> | string
     logo?: StringNullableWithAggregatesFilter<"Club"> | string | null
@@ -31397,7 +31397,7 @@ export namespace Prisma {
 
   export type ClubCreateInput = {
     id?: string
-    slug: string
+    slug?: string | null
     name: string
     description: string
     logo?: string | null
@@ -31428,7 +31428,7 @@ export namespace Prisma {
 
   export type ClubUncheckedCreateInput = {
     id?: string
-    slug: string
+    slug?: string | null
     name: string
     description: string
     logo?: string | null
@@ -31459,7 +31459,7 @@ export namespace Prisma {
 
   export type ClubUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
-    slug?: StringFieldUpdateOperationsInput | string
+    slug?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
     logo?: NullableStringFieldUpdateOperationsInput | string | null
@@ -31490,7 +31490,7 @@ export namespace Prisma {
 
   export type ClubUncheckedUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
-    slug?: StringFieldUpdateOperationsInput | string
+    slug?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
     logo?: NullableStringFieldUpdateOperationsInput | string | null
@@ -31521,7 +31521,7 @@ export namespace Prisma {
 
   export type ClubCreateManyInput = {
     id?: string
-    slug: string
+    slug?: string | null
     name: string
     description: string
     logo?: string | null
@@ -31552,7 +31552,7 @@ export namespace Prisma {
 
   export type ClubUpdateManyMutationInput = {
     id?: StringFieldUpdateOperationsInput | string
-    slug?: StringFieldUpdateOperationsInput | string
+    slug?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
     logo?: NullableStringFieldUpdateOperationsInput | string | null
@@ -31583,7 +31583,7 @@ export namespace Prisma {
 
   export type ClubUncheckedUpdateManyInput = {
     id?: StringFieldUpdateOperationsInput | string
-    slug?: StringFieldUpdateOperationsInput | string
+    slug?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
     logo?: NullableStringFieldUpdateOperationsInput | string | null

@@ -12,7 +12,7 @@ interface ClubCardProps {
 export function ClubCard({ club }: ClubCardProps) {
     return (
         <Link
-            href={`/clubs/${club.slug}`}
+            href={club.slug ? `/clubs/${club.slug}` : "#"}
             className="group relative flex flex-col overflow-hidden rounded-[2.5rem] border border-charcoal/10 bg-white shadow-2xl shadow-charcoal/5 transition-all hover:-translate-y-2 hover:border-primary/30 hover:shadow-primary/10"
         >
             {/* Visual Identity */}

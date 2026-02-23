@@ -3,7 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 
 type Club = {
-  slug: string;
+  slug: string | null;
   name: string;
   city?: string | null;
   sports: string[];
@@ -21,7 +21,7 @@ export default function ClubCard({ club }: { club: Club }) {
 
   return (
     <Link
-      href={`/clubs/${club.slug}`}
+      href={club.slug ? `/clubs/${club.slug}` : "#"}
       className="group relative block overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04]
                  shadow-[0_20px_60px_-30px_rgba(0,0,0,.6)] transition-all
                  hover:-translate-y-0.5 hover:border-white/20 hover:bg-white/[0.06]"
@@ -79,7 +79,7 @@ export default function ClubCard({ club }: { club: Club }) {
       </div>
       {/* subtle animated border glow */}
       <div className="pointer-events-none absolute inset-0 -z-10 rounded-2xl opacity-0 blur-2xl transition-opacity duration-700 group-hover:opacity-40"
-           style={{ background: "radial-gradient(600px 200px at 20% 0%, rgba(99,91,255,.25), transparent 60%)" }} />
+        style={{ background: "radial-gradient(600px 200px at 20% 0%, rgba(99,91,255,.25), transparent 60%)" }} />
     </Link>
   );
 }
