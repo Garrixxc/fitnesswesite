@@ -4,9 +4,18 @@ import type { NextRequest } from 'next/server';
 // ── Security Headers ────────────────────────────────────────────────────────
 // Content-Security-Policy: allow self, Google OAuth, Pexels videos/images,
 // Vercel analytics, and the Cloudflare Turnstile widget.
+// TODO(CSP-NONCE): Path to remove 'unsafe-inline' from script-src:
+//   1. Generate a cryptographic nonce per request in this middleware.
+//   2. Expose it via a response header (e.g. X-Nonce) for layout.tsx to read.
+//   3. Apply nonce to all <Script> / inline <script> tags in layout.tsx.
+//   4. Replace "'unsafe-inline'" with "'nonce-{nonce}'" below.
+//   5. Verify Cloudflare Turnstile and Vercel Analytics scripts still load.
+//   Tailwind (CSS) does NOT require 'unsafe-inline' for styles post-purge.
 const CSP = [
   "default-src 'self'",
   // Scripts: self + Next.js inline chunks + Turnstile + Vercel analytics
+  // 'unsafe-inline' is required by Next.js's edge runtime inline hydration chunks.
+  // See TODO(CSP-NONCE) above for the path to remove it.
   "script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com https://va.vercel-scripts.com",
   // Styles: self + inline (Tailwind purge keeps this safe; no external stylesheets)
   "style-src 'self' 'unsafe-inline'",
@@ -16,6 +25,9 @@ const CSP = [
   "media-src 'self' https://videos.pexels.com",
   // Frames: Cloudflare Turnstile iframe only
   "frame-src https://challenges.cloudflare.com",
+  // Clickjacking protection via CSP (frame-ancestors supersedes X-Frame-Options
+  // in modern browsers; keep X-Frame-Options for legacy compat).
+  "frame-ancestors 'self'",
   // Connect: self + Vercel analytics endpoint
   "connect-src 'self' https://va.vercel-scripts.com https://vitals.vercel-insights.com",
   // Fonts: self
@@ -37,11 +49,15 @@ function addSecurityHeaders(response: NextResponse): NextResponse {
     'Permissions-Policy',
     'camera=(), microphone=(), geolocation=(), payment=(), usb=()'
   );
-  // HSTS — only in production; 1 year, include subdomains
+  // HSTS — production only; 1-year max-age.
+  // NOTE: 'includeSubDomains' is intentionally omitted. Only add it when you
+  // can guarantee every subdomain (including dev/staging/preview) is HTTPS.
+  // Premature inclusion will break HTTP-only subdomains for an entire year
+  // with no easy rollback (HSTS is enforced by the browser, not the server).
   if (process.env.NODE_ENV === 'production') {
     response.headers.set(
       'Strict-Transport-Security',
-      'max-age=31536000; includeSubDomains'
+      'max-age=31536000'
     );
   }
   return response;

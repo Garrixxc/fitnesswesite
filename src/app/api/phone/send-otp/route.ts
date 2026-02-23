@@ -5,6 +5,7 @@ import { otpService } from "@/lib/otp/otpService";
 import { rateLimit, getIp } from "@/lib/security/rateLimit";
 import { verifyTurnstileToken } from "@/lib/security/turnstile";
 import { prisma } from "@/lib/prisma";
+import { logger } from "@/lib/logger";
 
 export async function POST(req: Request) {
     try {
@@ -64,7 +65,7 @@ export async function POST(req: Request) {
 
         return NextResponse.json({ ok: true });
     } catch (error) {
-        console.error("API Error [send-otp]:", error);
+        logger.error("API Error [send-otp]:", { error });
         return NextResponse.json({ error: "Internal server error" }, { status: 500 });
     }
 }

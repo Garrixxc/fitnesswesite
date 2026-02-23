@@ -273,6 +273,19 @@ exports.Prisma.ClubScalarFieldEnum = {
   youtube: 'youtube'
 };
 
+exports.Prisma.AdminAuditLogScalarFieldEnum = {
+  id: 'id',
+  adminUserId: 'adminUserId',
+  action: 'action',
+  entityType: 'entityType',
+  entityId: 'entityId',
+  beforeJson: 'beforeJson',
+  afterJson: 'afterJson',
+  ip: 'ip',
+  userAgent: 'userAgent',
+  createdAt: 'createdAt'
+};
+
 exports.Prisma.ExpertScalarFieldEnum = {
   id: 'id',
   name: 'name',
@@ -597,6 +610,7 @@ exports.Prisma.ModelName = {
   Registration: 'Registration',
   Payment: 'Payment',
   Club: 'Club',
+  AdminAuditLog: 'AdminAuditLog',
   Expert: 'Expert',
   DiscountCode: 'DiscountCode',
   UserPreferences: 'UserPreferences',

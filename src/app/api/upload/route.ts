@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { auth } from '@/auth';
 import { uploadImageToS3 } from '@/lib/s3-upload';
+import { rateLimit } from '@/lib/rate-limit';
+import { logger } from '@/lib/logger';
 
 // Allowlist of valid S3 folder prefixes to prevent path traversal
 const ALLOWED_FOLDERS = new Set(['events', 'experts', 'clubs', 'profile', 'uploads']);
@@ -13,6 +15,16 @@ export async function POST(req: NextRequest) {
       return NextResponse.json(
         { error: 'Unauthorized' },
         { status: 401 }
+      );
+    }
+
+    // Rate limit: 30 uploads per hour per user (serverless-safe DB store)
+    const userId = (session.user as any).id as string;
+    const rl = await rateLimit(userId, 'upload', 30, 3600);
+    if (!rl.ok) {
+      return NextResponse.json(
+        { error: 'Upload limit reached. Please try again later.' },
+        { status: 429 }
       );
     }
 
@@ -53,7 +65,7 @@ export async function POST(req: NextRequest) {
       url: result.url,
     });
   } catch (error: any) {
-    console.error('Upload API error:', error);
+    logger.error('Upload API error:', { error });
     return NextResponse.json(
       { error: error.message || 'Failed to upload image' },
       { status: 500 }

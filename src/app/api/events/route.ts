@@ -2,10 +2,10 @@ import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { Sport, type Prisma } from "@prisma/client";
 import { revalidatePath } from "next/cache";
-import { getCurrentUser } from "@/lib/auth";
 import { requireAuth, AuthError, errorResponse } from "@/lib/rbac";
 import { CreateEventSchema, generateSlug } from "@/lib/validators/event";
 import { rateLimit } from "@/lib/rate-limit";
+import { logger } from "@/lib/logger";
 
 export const dynamic = "force-dynamic";
 
@@ -140,7 +140,7 @@ export async function GET(req: NextRequest) {
 
     return NextResponse.json({ events: filtered });
   } catch (e: any) {
-    console.error("GET /api/events error:", e);
+    logger.error("GET /api/events error:", { err: e });
     return NextResponse.json(
       { error: e?.message ?? "Failed to fetch events" },
       { status: 500 }
@@ -153,8 +153,8 @@ export async function POST(req: Request) {
   try {
     const user = await requireAuth();
 
-    // Rate limit: 10 creates per minute
-    const rl = rateLimit(user.id, "create-event", 10);
+    // Rate limit: 10 creates per minute per user (serverless-safe DB store)
+    const rl = await rateLimit(user.id, "create-event", 10, 60);
     if (!rl.ok) {
       return errorResponse(429, "RATE_LIMITED", "Too many requests. Please wait a moment.");
     }
@@ -242,7 +242,7 @@ export async function POST(req: Request) {
     if (e instanceof AuthError) {
       return errorResponse(e.status, e.code, e.message);
     }
-    console.error("POST /api/events error:", e);
+    logger.error("POST /api/events error:", { err: e });
     return errorResponse(500, "INTERNAL_ERROR", e?.message ?? "Failed to create event");
   }
 }

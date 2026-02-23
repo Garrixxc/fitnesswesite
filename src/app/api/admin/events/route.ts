@@ -5,6 +5,8 @@ import { type Prisma } from "@prisma/client";
 import { requireAuth, requireAdmin, requirePhoneVerified, AuthError, errorResponse } from "@/lib/rbac";
 import { CreateEventSchema, generateSlug } from "@/lib/validators/event";
 import { z } from "zod";
+import { logAdminAction } from "@/lib/audit";
+import { logger } from "@/lib/logger";
 
 // Admin can additionally set `featured` and `status` fields
 const AdminCreateEventSchema = CreateEventSchema.extend({
@@ -166,12 +168,22 @@ export async function POST(req: NextRequest) {
             },
         });
 
+        // Audit log
+        void logAdminAction({
+            adminUserId: user.id,
+            action: 'event.create',
+            entityType: 'Event',
+            entityId: event.id,
+            after: event as unknown as Record<string, unknown>,
+            req,
+        });
+
         return NextResponse.json(event, { status: 201 });
     } catch (e: any) {
         if (e instanceof AuthError) {
             return errorResponse(e.status, e.code, e.message);
         }
-        console.error("POST /api/admin/events error:", e);
+        logger.error("POST /api/admin/events", { err: e });
         return errorResponse(500, "INTERNAL_ERROR", e?.message ?? "Failed to create event");
     }
 }

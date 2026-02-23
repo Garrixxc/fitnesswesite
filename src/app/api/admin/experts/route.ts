@@ -1,14 +1,14 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { auth } from '@/auth';
 import { prisma } from '@/lib/prisma';
+import { requireAuth, requireAdmin, errorResponse, AuthError } from '@/lib/rbac';
+import { logAdminAction } from '@/lib/audit';
+import { logger } from '@/lib/logger';
 
 // GET - List all experts (with pagination)
 export async function GET(req: NextRequest) {
     try {
-        const session = await auth();
-        if (!session?.user?.email || session.user.email !== process.env.ADMIN_EMAIL) {
-            return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-        }
+        const user = await requireAuth();
+        requireAdmin(user);
 
         const { searchParams } = new URL(req.url);
         const page = parseInt(searchParams.get('page') || '1');
@@ -45,7 +45,10 @@ export async function GET(req: NextRequest) {
             },
         });
     } catch (error: any) {
-        console.error('GET experts error:', error);
+        if (error instanceof AuthError) {
+            return errorResponse(error.status, error.code, error.message);
+        }
+        logger.error('GET admin experts list error:', { error });
         return NextResponse.json(
             { error: error.message || 'Failed to fetch experts' },
             { status: 500 }
@@ -56,10 +59,8 @@ export async function GET(req: NextRequest) {
 // POST - Create new expert
 export async function POST(req: NextRequest) {
     try {
-        const session = await auth();
-        if (!session?.user?.email || session.user.email !== process.env.ADMIN_EMAIL) {
-            return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-        }
+        const user = await requireAuth();
+        requireAdmin(user);
 
         const data = await req.json();
 
@@ -88,9 +89,22 @@ export async function POST(req: NextRequest) {
             },
         });
 
+        // Audit log
+        void logAdminAction({
+            adminUserId: user.id,
+            action: 'expert.create',
+            entityType: 'Expert',
+            entityId: expert.id,
+            after: expert as unknown as Record<string, unknown>,
+            req,
+        });
+
         return NextResponse.json(expert, { status: 201 });
     } catch (error: any) {
-        console.error('POST expert error:', error);
+        if (error instanceof AuthError) {
+            return errorResponse(error.status, error.code, error.message);
+        }
+        logger.error('POST admin expert create error:', { error });
         return NextResponse.json(
             { error: error.message || 'Failed to create expert' },
             { status: 500 }

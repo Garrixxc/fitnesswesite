@@ -2,6 +2,8 @@ import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { requireAuth, requireAdmin, errorResponse } from '@/lib/rbac';
 import { ClubSchema } from '@/lib/validators/club';
+import { logAdminAction } from '@/lib/audit';
+import { logger } from '@/lib/logger';
 
 // Helper function to generate slug from name
 function generateSlug(name: string): string {
@@ -53,7 +55,7 @@ export async function GET(req: NextRequest) {
         });
     } catch (error: any) {
         if (error.status) return errorResponse(error.status, 'UNAUTHORIZED', error.message);
-        console.error('GET clubs error:', error);
+        logger.error('GET admin clubs list error:', { error });
         return NextResponse.json(
             { error: error.message || 'Failed to fetch clubs' },
             { status: 500 }
@@ -94,10 +96,20 @@ export async function POST(req: NextRequest) {
             },
         });
 
+        // Audit log
+        void logAdminAction({
+            adminUserId: user.id,
+            action: 'club.create',
+            entityType: 'Club',
+            entityId: club.id,
+            after: club as unknown as Record<string, unknown>,
+            req,
+        });
+
         return NextResponse.json(club, { status: 201 });
     } catch (error: any) {
         if (error.status) return errorResponse(error.status, 'UNAUTHORIZED', error.message);
-        console.error('POST club error:', error);
+        logger.error('POST admin club create error:', { error });
         return NextResponse.json(
             { error: error.message || 'Failed to create club' },
             { status: 500 }

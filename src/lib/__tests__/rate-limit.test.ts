@@ -1,71 +1,88 @@
 // src/lib/__tests__/rate-limit.test.ts
-// Unit tests for the in-memory rate limiter (src/lib/rate-limit.ts)
-import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+// Unit tests for the Postgres-backed rate limiter (src/lib/rate-limit.ts)
+// The underlying DB call is mocked so tests remain fast and isolated.
+import { describe, it, expect, vi, beforeEach } from 'vitest';
 
-// We need to reload the module fresh each test to reset the in-memory store.
-// Use dynamic imports + vi.resetModules() for isolation.
+// Mock the security/rateLimit module that rate-limit.ts wraps
+vi.mock('@/lib/security/rateLimit', () => ({
+    rateLimit: vi.fn(),
+}));
 
-describe('rateLimit', () => {
+import { rateLimit as dbRateLimit } from '@/lib/security/rateLimit';
+import { rateLimit } from '../rate-limit';
+
+const mockDbRateLimit = vi.mocked(dbRateLimit);
+
+describe('rateLimit (DB-backed wrapper)', () => {
     beforeEach(() => {
-        vi.resetModules();
-        vi.useFakeTimers();
+        vi.clearAllMocks();
     });
 
-    afterEach(() => {
-        vi.useRealTimers();
-    });
+    it('returns ok=true and correct remaining when DB says success', async () => {
+        mockDbRateLimit.mockResolvedValueOnce({
+            success: true,
+            remaining: 4,
+            reset: new Date(),
+        });
 
-    it('allows the first request and returns remaining correctly', async () => {
-        const { rateLimit } = await import('../rate-limit');
-        const result = rateLimit('user1', 'test-action', 5);
+        const result = await rateLimit('user1', 'test-action', 5);
         expect(result.ok).toBe(true);
         expect(result.remaining).toBe(4);
     });
 
-    it('counts consecutive requests within the window', async () => {
-        const { rateLimit } = await import('../rate-limit');
-        rateLimit('user2', 'test-action', 3); // 1 used
-        rateLimit('user2', 'test-action', 3); // 2 used
-        const third = rateLimit('user2', 'test-action', 3); // 3 used — at limit
-        expect(third.ok).toBe(true);
-        expect(third.remaining).toBe(0);
+    it('returns ok=false when DB says rate limit exceeded', async () => {
+        mockDbRateLimit.mockResolvedValueOnce({
+            success: false,
+            remaining: 0,
+            reset: new Date(),
+        });
 
-        const fourth = rateLimit('user2', 'test-action', 3); // 4 — over limit
-        expect(fourth.ok).toBe(false);
+        const result = await rateLimit('user2', 'test-action', 3);
+        expect(result.ok).toBe(false);
+        expect(result.remaining).toBe(0);
     });
 
-    it('resets after the time window expires', async () => {
-        const { rateLimit } = await import('../rate-limit');
-        // Exhaust the limit
-        rateLimit('user3', 'test-action', 2);
-        rateLimit('user3', 'test-action', 2);
-        const over = rateLimit('user3', 'test-action', 2);
-        expect(over.ok).toBe(false);
+    it('passes the correct key format to db rateLimit', async () => {
+        mockDbRateLimit.mockResolvedValueOnce({
+            success: true,
+            remaining: 9,
+            reset: new Date(),
+        });
 
-        // Advance time past the 1-minute window
-        vi.advanceTimersByTime(61_000);
+        await rateLimit('userA', 'create-event', 10, 60);
 
-        // Should be reset now
-        const afterReset = rateLimit('user3', 'test-action', 2);
-        expect(afterReset.ok).toBe(true);
+        expect(mockDbRateLimit).toHaveBeenCalledWith({
+            key: 'create-event:userA',
+            limit: 10,
+            windowSeconds: 60,
+        });
     });
 
-    it('tracks different user+action keys independently', async () => {
-        const { rateLimit } = await import('../rate-limit');
-        rateLimit('userA', 'action-x', 1); // exhausted for userA
-        const userAResult = rateLimit('userA', 'action-x', 1);
-        expect(userAResult.ok).toBe(false);
+    it('uses the default max (20) when no max argument is passed', async () => {
+        mockDbRateLimit.mockResolvedValueOnce({
+            success: true,
+            remaining: 19,
+            reset: new Date(),
+        });
 
-        // Different user — should still be ok
-        const userBResult = rateLimit('userB', 'action-x', 1);
-        expect(userBResult.ok).toBe(true);
+        await rateLimit('user4', 'test-action');
+
+        expect(mockDbRateLimit).toHaveBeenCalledWith(
+            expect.objectContaining({ limit: 20 })
+        );
     });
 
-    it('uses the default max when no max argument is passed', async () => {
-        const { rateLimit } = await import('../rate-limit');
-        const result = rateLimit('user4', 'test-action');
-        expect(result.ok).toBe(true);
-        // Default max is 20, so remaining should be 19
-        expect(result.remaining).toBe(19);
+    it('uses default 60-second window when not specified', async () => {
+        mockDbRateLimit.mockResolvedValueOnce({
+            success: true,
+            remaining: 9,
+            reset: new Date(),
+        });
+
+        await rateLimit('user5', 'test-action', 10);
+
+        expect(mockDbRateLimit).toHaveBeenCalledWith(
+            expect.objectContaining({ windowSeconds: 60 })
+        );
     });
 });

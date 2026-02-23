@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { getCurrentUser } from "@/lib/auth";
 import { normalizePhone } from "@/lib/otp/normalizePhone";
 import { otpService } from "@/lib/otp/otpService";
+import { logger } from "@/lib/logger";
 
 export async function POST(req: Request) {
     try {
@@ -31,7 +32,7 @@ export async function POST(req: Request) {
 
         return NextResponse.json({ verified: true });
     } catch (error) {
-        console.error("API Error [verify-otp]:", error);
+        logger.error("API Error [verify-otp]:", { error });
         return NextResponse.json({ error: "Internal server error" }, { status: 500 });
     }
 }

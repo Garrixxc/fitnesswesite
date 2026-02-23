@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { auth } from '@/auth';
 import { prisma } from '@/lib/prisma';
+import { requireAuth, requireAdmin, errorResponse, AuthError } from '@/lib/rbac';
+import { logAdminAction } from '@/lib/audit';
+import { logger } from '@/lib/logger';
 
 // GET - Get single expert
 export async function GET(
@@ -8,10 +10,8 @@ export async function GET(
     { params }: { params: { id: string } }
 ) {
     try {
-        const session = await auth();
-        if (!session?.user?.email || session.user.email !== process.env.ADMIN_EMAIL) {
-            return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-        }
+        const user = await requireAuth();
+        requireAdmin(user);
 
         const expert = await prisma.expert.findUnique({
             where: { id: params.id },
@@ -23,7 +23,10 @@ export async function GET(
 
         return NextResponse.json(expert);
     } catch (error: any) {
-        console.error('GET expert error:', error);
+        if (error instanceof AuthError) {
+            return errorResponse(error.status, error.code, error.message);
+        }
+        logger.error('GET admin expert error:', { expertId: params.id, error });
         return NextResponse.json(
             { error: error.message || 'Failed to fetch expert' },
             { status: 500 }
@@ -37,9 +40,15 @@ export async function PUT(
     { params }: { params: { id: string } }
 ) {
     try {
-        const session = await auth();
-        if (!session?.user?.email || session.user.email !== process.env.ADMIN_EMAIL) {
-            return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+        const user = await requireAuth();
+        requireAdmin(user);
+
+        const existingExpert = await prisma.expert.findUnique({
+            where: { id: params.id },
+        });
+
+        if (!existingExpert) {
+            return NextResponse.json({ error: 'Expert not found' }, { status: 404 });
         }
 
         const data = await req.json();
@@ -62,9 +71,23 @@ export async function PUT(
             },
         });
 
+        // Audit log
+        void logAdminAction({
+            adminUserId: user.id,
+            action: 'expert.update',
+            entityType: 'Expert',
+            entityId: params.id,
+            before: existingExpert as unknown as Record<string, unknown>,
+            after: expert as unknown as Record<string, unknown>,
+            req,
+        });
+
         return NextResponse.json(expert);
     } catch (error: any) {
-        console.error('PUT expert error:', error);
+        if (error instanceof AuthError) {
+            return errorResponse(error.status, error.code, error.message);
+        }
+        logger.error('PUT admin expert error:', { expertId: params.id, error });
         return NextResponse.json(
             { error: error.message || 'Failed to update expert' },
             { status: 500 }
@@ -78,18 +101,29 @@ export async function DELETE(
     { params }: { params: { id: string } }
 ) {
     try {
-        const session = await auth();
-        if (!session?.user?.email || session.user.email !== process.env.ADMIN_EMAIL) {
-            return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-        }
+        const user = await requireAuth();
+        requireAdmin(user);
 
-        await prisma.expert.delete({
+        const expert = await prisma.expert.delete({
             where: { id: params.id },
+        });
+
+        // Audit log
+        void logAdminAction({
+            adminUserId: user.id,
+            action: 'expert.delete',
+            entityType: 'Expert',
+            entityId: params.id,
+            before: expert as unknown as Record<string, unknown>,
+            req,
         });
 
         return NextResponse.json({ message: 'Expert deleted successfully' });
     } catch (error: any) {
-        console.error('DELETE expert error:', error);
+        if (error instanceof AuthError) {
+            return errorResponse(error.status, error.code, error.message);
+        }
+        logger.error('DELETE admin expert error:', { expertId: params.id, error });
         return NextResponse.json(
             { error: error.message || 'Failed to delete expert' },
             { status: 500 }

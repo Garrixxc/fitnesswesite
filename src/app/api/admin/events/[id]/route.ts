@@ -2,6 +2,8 @@ import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { Sport, EventStatus } from '@prisma/client';
 import { requireAuth, requireAdmin, requirePhoneVerified, AuthError, errorResponse } from '@/lib/rbac';
+import { logAdminAction } from '@/lib/audit';
+import { logger } from '@/lib/logger';
 
 // Helper function to generate slug from title
 function generateSlug(title: string): string {
@@ -38,7 +40,7 @@ export async function GET(
         if (error instanceof AuthError) {
             return errorResponse(error.status, error.code, error.message);
         }
-        console.error('GET event error:', error);
+        logger.error('GET admin event', { eventId: params.id, err: error });
         return errorResponse(500, 'INTERNAL_ERROR', error.message || 'Failed to fetch event');
     }
 }
@@ -151,12 +153,23 @@ export async function PUT(
             });
         });
 
+        // Audit log
+        void logAdminAction({
+            adminUserId: user.id,
+            action: 'event.update',
+            entityType: 'Event',
+            entityId: params.id,
+            before: existingEvent as unknown as Record<string, unknown>,
+            after: result as unknown as Record<string, unknown>,
+            req,
+        });
+
         return NextResponse.json(result);
     } catch (error: any) {
         if (error instanceof AuthError) {
             return errorResponse(error.status, error.code, error.message);
         }
-        console.error('PUT event error:', error);
+        logger.error('PUT admin event', { eventId: params.id, err: error });
         return errorResponse(500, 'INTERNAL_ERROR', error.message || 'Failed to update event');
     }
 }
@@ -172,7 +185,7 @@ export async function DELETE(
         requirePhoneVerified(user);
 
         // Perform soft delete
-        await prisma.event.update({
+        const deletedEvent = await prisma.event.update({
             where: { id: params.id },
             data: {
                 deletedAt: new Date(),
@@ -180,12 +193,22 @@ export async function DELETE(
             },
         });
 
+        // Audit log
+        void logAdminAction({
+            adminUserId: user.id,
+            action: 'event.delete',
+            entityType: 'Event',
+            entityId: params.id,
+            before: { id: params.id, status: deletedEvent.status, title: deletedEvent.title } as unknown as Record<string, unknown>,
+            req,
+        });
+
         return NextResponse.json({ message: 'Event soft-deleted successfully' });
     } catch (error: any) {
         if (error instanceof AuthError) {
             return errorResponse(error.status, error.code, error.message);
         }
-        console.error('DELETE event error:', error);
+        logger.error('DELETE admin event', { eventId: params.id, err: error });
         return errorResponse(500, 'INTERNAL_ERROR', error.message || 'Failed to delete event');
     }
 }

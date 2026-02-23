@@ -208,6 +208,23 @@ model Club {
   @@index([verified])
 }
 
+model AdminAuditLog {
+  id          String   @id @default(cuid())
+  adminUserId String
+  action      String // e.g. "event.create", "event.update", "event.delete", "club.update"
+  entityType  String // e.g. "Event", "Club", "Expert"
+  entityId    String
+  beforeJson  Json? // redacted snapshot before mutation
+  afterJson   Json? // redacted snapshot after mutation
+  ip          String?
+  userAgent   String?
+  createdAt   DateTime @default(now())
+
+  @@index([adminUserId])
+  @@index([entityType, entityId])
+  @@index([createdAt])
+}
+
 model Expert {
   id          String   @id @default(cuid())
   name        String

@@ -2,6 +2,8 @@ import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { requireAuth, requireAdmin, errorResponse } from '@/lib/rbac';
 import { UpdateClubSchema } from '@/lib/validators/club';
+import { logAdminAction } from '@/lib/audit';
+import { logger } from '@/lib/logger';
 
 // Helper function to generate slug from name
 function generateSlug(name: string): string {
@@ -31,7 +33,7 @@ export async function GET(
         return NextResponse.json(club);
     } catch (error: any) {
         if (error.status) return errorResponse(error.status, 'UNAUTHORIZED', error.message);
-        console.error('GET club error:', error);
+        logger.error('GET admin club error:', { clubId: params.id, error });
         return NextResponse.json(
             { error: error.message || 'Failed to fetch club' },
             { status: 500 }
@@ -91,10 +93,21 @@ export async function PUT(
             },
         });
 
+        // Audit log
+        void logAdminAction({
+            adminUserId: user.id,
+            action: 'club.update',
+            entityType: 'Club',
+            entityId: params.id,
+            before: existingClub as unknown as Record<string, unknown>,
+            after: club as unknown as Record<string, unknown>,
+            req,
+        });
+
         return NextResponse.json(club);
     } catch (error: any) {
         if (error.status) return errorResponse(error.status, 'UNAUTHORIZED', error.message);
-        console.error('PUT club error:', error);
+        logger.error('PUT admin club error:', { clubId: params.id, error });
         return NextResponse.json(
             { error: error.message || 'Failed to update club' },
             { status: 500 }
@@ -111,14 +124,24 @@ export async function DELETE(
         const user = await requireAuth();
         requireAdmin(user);
 
-        await prisma.club.delete({
+        const club = await prisma.club.delete({
             where: { id: params.id },
+        });
+
+        // Audit log
+        void logAdminAction({
+            adminUserId: user.id,
+            action: 'club.delete',
+            entityType: 'Club',
+            entityId: params.id,
+            before: club as unknown as Record<string, unknown>,
+            req,
         });
 
         return NextResponse.json({ message: 'Club deleted successfully' });
     } catch (error: any) {
         if (error.status) return errorResponse(error.status, 'UNAUTHORIZED', error.message);
-        console.error('DELETE club error:', error);
+        logger.error('DELETE admin club error:', { clubId: params.id, error });
         return NextResponse.json(
             { error: error.message || 'Failed to delete club' },
             { status: 500 }

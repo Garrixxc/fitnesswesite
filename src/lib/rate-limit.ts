@@ -1,38 +1,30 @@
 // src/lib/rate-limit.ts
-// Simple in-memory rate limiter (per-user, per-minute)
-// For production at scale, swap to Redis-backed (e.g. upstash/ratelimit)
+// Serverless-safe DB-backed rate limiter (wraps security/rateLimit.ts).
+// Replaces the previous in-memory implementation that reset on every cold start.
 
-const store = new Map<string, { count: number; resetAt: number }>();
+import {
+    rateLimit as dbRateLimit,
+} from "@/lib/security/rateLimit";
 
-const WINDOW_MS = 60_000; // 1 minute
+const WINDOW_SECONDS = 60; // 1 minute
 const DEFAULT_MAX = 20; // requests per window
 
-export function rateLimit(
+/**
+ * Rate-limit a user+action pair using the Postgres-backed store.
+ * Serverless-safe: state persists across function instances.
+ *
+ * @returns Promise<{ ok: boolean; remaining: number }>
+ */
+export async function rateLimit(
     userId: string,
     action: string,
-    max: number = DEFAULT_MAX
-): { ok: boolean; remaining: number } {
-    const key = `${action}:${userId}`;
-    const now = Date.now();
-    const entry = store.get(key);
-
-    if (!entry || now > entry.resetAt) {
-        store.set(key, { count: 1, resetAt: now + WINDOW_MS });
-        return { ok: true, remaining: max - 1 };
-    }
-
-    if (entry.count >= max) {
-        return { ok: false, remaining: 0 };
-    }
-
-    entry.count++;
-    return { ok: true, remaining: max - entry.count };
+    max: number = DEFAULT_MAX,
+    windowSeconds: number = WINDOW_SECONDS
+): Promise<{ ok: boolean; remaining: number }> {
+    const result = await dbRateLimit({
+        key: `${action}:${userId}`,
+        limit: max,
+        windowSeconds,
+    });
+    return { ok: result.success, remaining: result.remaining };
 }
-
-// Cleanup stale entries every 5 minutes
-setInterval(() => {
-    const now = Date.now();
-    for (const [key, entry] of store) {
-        if (now > entry.resetAt) store.delete(key);
-    }
-}, 5 * 60_000);
