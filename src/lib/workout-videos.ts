@@ -51,10 +51,17 @@ const EXERCISE_MEDIA: ExerciseEntry[] = [
         },
     },
     {
-        keywords: ['high knee', 'sprinting in place'],
+        keywords: ['high knee'],
         media: {
             mp4Url: 'https://videos.pexels.com/video-files/8691726/8691726-uhd_2732_1440_24fps.mp4',
             attribution: { sourceName: 'Pexels', sourceUrl: 'https://www.pexels.com/video/women-stationary-jogging-with-high-knees-8691726/', author: 'Yaroslav Shuraev', license: 'Pexels License' },
+        },
+    },
+    {
+        keywords: ['sprinting in place', 'sprint'],
+        media: {
+            mp4Url: 'https://videos.pexels.com/video-files/8544782/8544782-uhd_2560_1440_25fps.mp4',
+            attribution: { sourceName: 'Pexels', sourceUrl: 'https://www.pexels.com/video/person-doing-work-out-8544782/', author: 'KoolShooters', license: 'Pexels License' },
         },
     },
     {
@@ -90,13 +97,6 @@ const EXERCISE_MEDIA: ExerciseEntry[] = [
         media: {
             mp4Url: 'https://videos.pexels.com/video-files/6525493/6525493-hd_1080_1920_30fps.mp4',
             attribution: { sourceName: 'Pexels', sourceUrl: 'https://www.pexels.com/video/woman-exercising-with-an-online-class-6525493/', author: 'Polina Tankilevitch', license: 'Pexels License' },
-        },
-    },
-    {
-        keywords: ['sprinting in place', 'sprint'],
-        media: {
-            mp4Url: 'https://videos.pexels.com/video-files/8544782/8544782-uhd_2560_1440_25fps.mp4',
-            attribution: { sourceName: 'Pexels', sourceUrl: 'https://www.pexels.com/video/person-doing-work-out-8544782/', author: 'KoolShooters', license: 'Pexels License' },
         },
     },
     {
