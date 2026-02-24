@@ -116,7 +116,7 @@ export default async function ClubDetailPage({ params }: { params: { slug: strin
                                 </div>
                                 <h1 className="text-5xl font-black tracking-tighter text-white sm:text-7xl lg:text-8xl">{club.name}</h1>
                                 {club.tagline && (
-                                    <p className="mt-4 text-xl font-medium text-white/60 sm:text-2xl italic tracking-tight uppercase">{club.tagline}</p>
+                                    <p className="mt-4 font-handwriting text-3xl text-white/80 md:text-4xl">{club.tagline}</p>
                                 )}
                             </div>
                         </div>

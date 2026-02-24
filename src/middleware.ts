@@ -18,7 +18,7 @@ const CSP = [
   // See TODO(CSP-NONCE) above for the path to remove it.
   "script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com https://va.vercel-scripts.com",
   // Styles: self + inline (Tailwind purge keeps this safe; no external stylesheets)
-  "style-src 'self' 'unsafe-inline'",
+  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
   // Images: self + S3 + Google avatars + Unsplash + Pexels images + data URIs
   "img-src 'self' data: blob: https://fitnesshub-uploads.s3.us-west-2.amazonaws.com https://lh3.googleusercontent.com https://images.unsplash.com https://images.pexels.com",
   // Media: Pexels video CDN
@@ -30,8 +30,8 @@ const CSP = [
   "frame-ancestors 'self'",
   // Connect: self + Vercel analytics endpoint
   "connect-src 'self' https://va.vercel-scripts.com https://vitals.vercel-insights.com",
-  // Fonts: self
-  "font-src 'self'",
+  // Fonts: self + Google fonts
+  "font-src 'self' https://fonts.gstatic.com",
   // Explicitly block object/embed
   "object-src 'none'",
   // Block base tag hijacking

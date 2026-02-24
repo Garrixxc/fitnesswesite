@@ -56,11 +56,12 @@ export function LottieOrPlaceholder({ src, className = '', fallback }: Props) {
 
   return (
     <LottieErrorBoundary fallback={fallback}>
-      <div className={className}>
+      <div className={`flex items-center justify-center min-h-[100px] ${className}`}>
         <DotLottieReact
           src={src}
           autoplay
           loop
+          style={{ width: '100%', height: '100%' }}
           // eslint-disable-next-line @typescript-eslint/no-explicit-any
           dotLottieRefCallback={dotLottieRefCallback as any}
         />

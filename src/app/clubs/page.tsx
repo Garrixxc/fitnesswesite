@@ -73,7 +73,7 @@ export default async function ClubsPage({
                             EXPLORE ATHLETE COMMUNITIES
                         </div>
                         <h1 className="text-6xl font-black tracking-tighter text-charcoal sm:text-8xl lg:text-9xl animate-in fade-in slide-in-from-bottom-8 duration-700">
-                            Find Your <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-orange-600">Squad.</span>
+                            Find Your <span className="font-handwriting text-primary">Squad.</span>
                         </h1>
                         <p className="mx-auto mt-8 max-w-2xl text-xl font-medium leading-relaxed text-charcoal/60 md:text-2xl animate-in fade-in slide-in-from-bottom-10 duration-1000">
                             Discover premium running crews, cycling collectives, and fitness communities designed to push you further.
