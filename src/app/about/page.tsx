@@ -1,9 +1,9 @@
 'use client';
 
-import { DotLottieReact } from '@lottiefiles/dotlottie-react';
 import { motion, useInView } from 'framer-motion';
 import { Search, Users, TrendingUp, Sparkles, Smartphone, Heart, Target } from 'lucide-react';
 import { useRef } from 'react';
+import { LottieOrPlaceholder } from '@/components/athletecult/home/LottieOrPlaceholder';
 
 export default function AboutPage() {
     const valuesRef = useRef(null);
@@ -35,11 +35,10 @@ export default function AboutPage() {
                             className="flex justify-center"
                         >
                             <div className="w-full max-w-md">
-                                <DotLottieReact
+                                <LottieOrPlaceholder
                                     src="/animations/about.lottie"
-                                    loop
-                                    autoplay
                                     className="h-auto w-full"
+                                    fallback={<div className="flex aspect-square w-full items-center justify-center rounded-full bg-warm-beige/30 text-6xl">🔥</div>}
                                 />
                             </div>
                         </motion.div>
@@ -275,11 +274,10 @@ export default function AboutPage() {
                         className="flex flex-col items-center gap-8 text-center md:flex-row md:gap-12 md:text-left"
                     >
                         <div className="flex-shrink-0">
-                            <DotLottieReact
+                            <LottieOrPlaceholder
                                 src="/animations/fistbump.lottie"
-                                loop
-                                autoplay
                                 className="h-48 w-48 md:h-60 md:w-60"
+                                fallback={<div className="flex h-48 w-48 items-center justify-center rounded-full bg-warm-beige/30 text-6xl md:h-60 md:w-60">👊</div>}
                             />
                         </div>
                         <div>

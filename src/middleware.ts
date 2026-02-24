@@ -13,10 +13,10 @@ import type { NextRequest } from 'next/server';
 //   Tailwind (CSS) does NOT require 'unsafe-inline' for styles post-purge.
 const CSP = [
   "default-src 'self'",
-  // Scripts: self + Next.js inline chunks + Turnstile + Vercel analytics
+  // Scripts: self + Next.js inline chunks + Turnstile + Vercel analytics + WASM
   // 'unsafe-inline' is required by Next.js's edge runtime inline hydration chunks.
   // See TODO(CSP-NONCE) above for the path to remove it.
-  "script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com https://va.vercel-scripts.com",
+  "script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://challenges.cloudflare.com https://va.vercel-scripts.com",
   // Styles: self + inline (Tailwind purge keeps this safe; no external stylesheets)
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
   // Images: self + S3 + Google avatars + Unsplash + Pexels images + data URIs
@@ -32,6 +32,8 @@ const CSP = [
   "connect-src 'self' https://va.vercel-scripts.com https://vitals.vercel-insights.com",
   // Fonts: self + Google fonts
   "font-src 'self' https://fonts.gstatic.com",
+  // Workers: self + blob (needed for some Lottie/canvas players)
+  "worker-src 'self' blob:",
   // Explicitly block object/embed
   "object-src 'none'",
   // Block base tag hijacking

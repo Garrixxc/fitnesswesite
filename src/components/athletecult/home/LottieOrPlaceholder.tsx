@@ -58,6 +58,7 @@ export function LottieOrPlaceholder({ src, className = '', fallback }: Props) {
     <LottieErrorBoundary fallback={fallback}>
       <div className={`flex items-center justify-center min-h-[100px] ${className}`}>
         <DotLottieReact
+          key={src}
           src={src}
           autoplay
           loop
