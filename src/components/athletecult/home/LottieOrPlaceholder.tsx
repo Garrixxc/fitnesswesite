@@ -63,7 +63,7 @@ export function LottieOrPlaceholder({ src, className = '', fallback }: Props) {
 
   return (
     <LottieErrorBoundary fallback={fallback}>
-      <div className={`flex items-center justify-center min-h-[100px] ${className}`}>
+      <div className={`relative flex items-center justify-center min-h-[100px] overflow-hidden outline outline-1 outline-red-500/30 ${className}`}>
         <DotLottieReact
           key={src}
           src={src}
