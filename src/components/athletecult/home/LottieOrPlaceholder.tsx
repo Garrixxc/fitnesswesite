@@ -37,6 +37,18 @@ export function LottieOrPlaceholder({ src, className = '', fallback }: Props) {
 
   useEffect(() => {
     setIsMounted(true);
+
+    // Timeout fallback: if the animation hasn't rendered in 4s, show the fallback
+    const timer = setTimeout(() => {
+      setError(true);
+    }, 4000);
+
+    return () => clearTimeout(timer);
+  }, []);
+
+  const handleLoadSuccess = useCallback(() => {
+    // Animation loaded successfully — cancel the timeout by marking no error
+    setError(false);
   }, []);
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -53,7 +65,6 @@ export function LottieOrPlaceholder({ src, className = '', fallback }: Props) {
       } | null;
       if (!dotLottie) return;
 
-      // Force play in case autoplay is suppressed on mobile
       if (typeof dotLottie.play === 'function') {
         setTimeout(() => { dotLottie.play?.(); }, 200);
       }
@@ -61,27 +72,27 @@ export function LottieOrPlaceholder({ src, className = '', fallback }: Props) {
       if (typeof dotLottie.addEventListener !== 'function') return;
       try {
         (dotLottie.addEventListener as (type: string, fn: (e?: unknown) => void) => void)(
-          'loadError',
-          handleLoadError
+          'loadError', handleLoadError
+        );
+        (dotLottie.addEventListener as (type: string, fn: (e?: unknown) => void) => void)(
+          'load', handleLoadSuccess
         );
       } catch {
         // ignore if event not supported
       }
     },
-    [handleLoadError]
+    [handleLoadError, handleLoadSuccess]
   );
 
   if (!isMounted) return <div className={`flex items-center justify-center min-h-[100px] ${className}`} />;
   if (error && fallback) return <>{fallback}</>;
   if (error) return null;
 
-  // Use an absolute URL so the Lottie runtime can fetch the file correctly
-  // when the page is accessed from a mobile device on the local network.
   const absoluteSrc = src.startsWith('http') ? src : `${window.location.origin}${src}`;
 
   return (
     <LottieErrorBoundary fallback={fallback}>
-      <div className={`relative flex items-center justify-center min-h-[100px] overflow-hidden outline outline-1 outline-red-500/30 ${className}`}>
+      <div className={`relative flex items-center justify-center min-h-[100px] overflow-hidden ${className}`}>
         <DotLottieReact
           key={absoluteSrc}
           src={absoluteSrc}
