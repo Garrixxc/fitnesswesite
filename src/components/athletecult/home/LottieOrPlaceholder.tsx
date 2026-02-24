@@ -39,6 +39,7 @@ export function LottieOrPlaceholder({ src, className = '', fallback }: Props) {
     setIsMounted(true);
   }, []);
 
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const handleLoadError = useCallback((e?: any) => {
     console.error(`Lottie load error for ${src}:`, e);
     setError(true);
@@ -47,44 +48,45 @@ export function LottieOrPlaceholder({ src, className = '', fallback }: Props) {
   const dotLottieRefCallback = useCallback(
     (ref: unknown) => {
       const dotLottie = ref as {
-        addEventListener?: (type: string, fn: (e?: any) => void) => void;
+        addEventListener?: (type: string, fn: (e?: unknown) => void) => void;
         play?: () => void;
       } | null;
       if (!dotLottie) return;
 
-      console.log(`Lottie ref received for: ${src}`);
-
-      // Force play just in case autoplay fails on mobile
+      // Force play in case autoplay is suppressed on mobile
       if (typeof dotLottie.play === 'function') {
-        setTimeout(() => {
-          dotLottie.play?.();
-          console.log(`Lottie force play called for: ${src}`);
-        }, 100);
+        setTimeout(() => { dotLottie.play?.(); }, 200);
       }
 
       if (typeof dotLottie.addEventListener !== 'function') return;
       try {
-        (dotLottie.addEventListener as (type: string, fn: (e?: any) => void) => void)('loadError', handleLoadError);
+        (dotLottie.addEventListener as (type: string, fn: (e?: unknown) => void) => void)(
+          'loadError',
+          handleLoadError
+        );
       } catch {
         // ignore if event not supported
       }
     },
-    [handleLoadError, src]
+    [handleLoadError]
   );
 
   if (!isMounted) return <div className={`flex items-center justify-center min-h-[100px] ${className}`} />;
   if (error && fallback) return <>{fallback}</>;
   if (error) return null;
 
+  // Use an absolute URL so the Lottie runtime can fetch the file correctly
+  // when the page is accessed from a mobile device on the local network.
+  const absoluteSrc = src.startsWith('http') ? src : `${window.location.origin}${src}`;
+
   return (
     <LottieErrorBoundary fallback={fallback}>
       <div className={`relative flex items-center justify-center min-h-[100px] overflow-hidden outline outline-1 outline-red-500/30 ${className}`}>
         <DotLottieReact
-          key={src}
-          src={src}
+          key={absoluteSrc}
+          src={absoluteSrc}
           autoplay
           loop
-          data-lottie-test="active"
           style={{ width: '100%', height: '100%', display: 'block' }}
           // eslint-disable-next-line @typescript-eslint/no-explicit-any
           dotLottieRefCallback={dotLottieRefCallback as any}
