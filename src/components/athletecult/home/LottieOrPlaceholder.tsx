@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useCallback, Component, type ReactNode } from 'react';
+import { useState, useCallback, useEffect, Component, type ReactNode } from 'react';
 import dynamic from 'next/dynamic';
 
 const DotLottieReact = dynamic(
@@ -33,10 +33,16 @@ class LottieErrorBoundary extends Component<
 
 export function LottieOrPlaceholder({ src, className = '', fallback }: Props) {
   const [error, setError] = useState(false);
+  const [isMounted, setIsMounted] = useState(false);
+
+  useEffect(() => {
+    setIsMounted(true);
+  }, []);
 
   const handleLoadError = useCallback(() => {
+    console.error(`Lottie load error for: ${src}`);
     setError(true);
-  }, []);
+  }, [src]);
 
   const dotLottieRefCallback = useCallback(
     (ref: unknown) => {
@@ -51,6 +57,7 @@ export function LottieOrPlaceholder({ src, className = '', fallback }: Props) {
     [handleLoadError]
   );
 
+  if (!isMounted) return <div className={`flex items-center justify-center min-h-[100px] ${className}`} />;
   if (error && fallback) return <>{fallback}</>;
   if (error) return null;
 
@@ -62,7 +69,7 @@ export function LottieOrPlaceholder({ src, className = '', fallback }: Props) {
           src={src}
           autoplay
           loop
-          style={{ width: '100%', height: '100%' }}
+          style={{ width: '100%', height: '100%', display: 'block' }}
           // eslint-disable-next-line @typescript-eslint/no-explicit-any
           dotLottieRefCallback={dotLottieRefCallback as any}
         />

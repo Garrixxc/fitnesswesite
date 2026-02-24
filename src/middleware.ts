@@ -16,7 +16,7 @@ const CSP = [
   // Scripts: self + Next.js inline chunks + Turnstile + Vercel analytics + WASM
   // 'unsafe-inline' is required by Next.js's edge runtime inline hydration chunks.
   // See TODO(CSP-NONCE) above for the path to remove it.
-  "script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://challenges.cloudflare.com https://va.vercel-scripts.com",
+  "script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob: https://challenges.cloudflare.com https://va.vercel-scripts.com",
   // Styles: self + inline (Tailwind purge keeps this safe; no external stylesheets)
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
   // Images: self + S3 + Google avatars + Unsplash + Pexels images + data URIs

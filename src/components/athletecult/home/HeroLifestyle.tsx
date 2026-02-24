@@ -87,7 +87,6 @@ export function HeroLifestyle() {
 
         <motion.div
           className="relative mt-12 flex h-64 w-full max-w-md items-center justify-center md:mt-0 md:h-96 md:max-w-lg"
-          style={{ opacity: lottieOpacity }}
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.8, delay: 0.3 }}
