@@ -3,7 +3,10 @@
 import { useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
 import { Dumbbell, Users, TrendingUp } from 'lucide-react';
-import { LottieOrPlaceholder } from './LottieOrPlaceholder';
+import { LottieAnimation } from '@/components/athletecult/LottieAnimation';
+import trainingData from '../../../../public/animations/training.json';
+import communityData from '../../../../public/animations/community.json';
+import progressData from '../../../../public/animations/progress.json';
 
 const CARDS = [
   {
@@ -11,21 +14,21 @@ const CARDS = [
     title: 'Training',
     subtitle: 'Build consistency.',
     icon: Dumbbell,
-    animationSrc: '/animations/training.lottie'
+    animationData: trainingData as object,
   },
   {
     id: 'community',
     title: 'Community',
     subtitle: 'Find your people.',
     icon: Users,
-    animationSrc: '/animations/community.lottie'
+    animationData: communityData as object,
   },
   {
     id: 'progress',
     title: 'Progress',
     subtitle: 'Track your movement.',
     icon: TrendingUp,
-    animationSrc: '/animations/progress.lottie'
+    animationData: progressData as object,
   },
 ];
 
@@ -64,8 +67,8 @@ export function AthleteCultureSection() {
                 className="group relative overflow-hidden rounded-3xl border border-charcoal/10 bg-gradient-to-br from-light-grey to-white p-8 shadow-[0_4px_24px_-4px_rgba(0,0,0,0.06)] transition-shadow hover:shadow-[0_12px_40px_-8px_rgba(0,0,0,0.1)]"
               >
                 <div className="relative flex h-32 items-center justify-center rounded-2xl bg-white/80">
-                  <LottieOrPlaceholder
-                    src={card.animationSrc}
+                  <LottieAnimation
+                    animationData={card.animationData}
                     className="h-24 w-24 opacity-80"
                     fallback={<Icon className="h-14 w-14 text-primary/40" />}
                   />

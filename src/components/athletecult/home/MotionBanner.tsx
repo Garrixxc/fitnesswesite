@@ -2,7 +2,8 @@
 
 import { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
-import { LottieOrPlaceholder } from './LottieOrPlaceholder';
+import { LottieAnimation } from '@/components/athletecult/LottieAnimation';
+import triathlonData from '../../../../public/animations/triathlon.json';
 
 export function MotionBanner() {
   const ref = useRef<HTMLElement>(null);
@@ -31,8 +32,8 @@ export function MotionBanner() {
         className="absolute inset-0 flex items-center justify-center overflow-hidden opacity-[0.12]"
         style={{ opacity }}
       >
-        <LottieOrPlaceholder
-          src="/animations/triathlon.lottie"
+        <LottieAnimation
+          animationData={triathlonData as object}
           className="h-full w-full max-w-2xl"
         />
       </motion.div>

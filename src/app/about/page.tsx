@@ -3,7 +3,9 @@
 import { motion, useInView } from 'framer-motion';
 import { Search, Users, TrendingUp, Sparkles, Smartphone, Heart, Target } from 'lucide-react';
 import { useRef } from 'react';
-import { LottieOrPlaceholder } from '@/components/athletecult/home/LottieOrPlaceholder';
+import { LottieAnimation } from '@/components/athletecult/LottieAnimation';
+import aboutData from '../../../public/animations/about.json';
+import fistbumpData from '../../../public/animations/fistbump.json';
 
 export default function AboutPage() {
     const valuesRef = useRef(null);
@@ -35,8 +37,8 @@ export default function AboutPage() {
                             className="flex justify-center"
                         >
                             <div className="w-full max-w-md">
-                                <LottieOrPlaceholder
-                                    src="/animations/about.lottie"
+                                <LottieAnimation
+                                    animationData={aboutData as object}
                                     className="h-auto w-full"
                                     fallback={<div className="flex aspect-square w-full items-center justify-center rounded-full bg-warm-beige/30 text-6xl">🔥</div>}
                                 />
@@ -274,8 +276,8 @@ export default function AboutPage() {
                         className="flex flex-col items-center gap-8 text-center md:flex-row md:gap-12 md:text-left"
                     >
                         <div className="flex-shrink-0">
-                            <LottieOrPlaceholder
-                                src="/animations/fistbump.lottie"
+                            <LottieAnimation
+                                animationData={fistbumpData as object}
                                 className="h-48 w-48 md:h-60 md:w-60"
                                 fallback={<div className="flex h-48 w-48 items-center justify-center rounded-full bg-warm-beige/30 text-6xl md:h-60 md:w-60">👊</div>}
                             />

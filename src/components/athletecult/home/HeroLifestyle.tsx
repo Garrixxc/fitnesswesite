@@ -4,7 +4,8 @@ import Link from 'next/link';
 import { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { ArrowRight, Sparkles } from 'lucide-react';
-import { LottieOrPlaceholder } from './LottieOrPlaceholder';
+import { LottieAnimation } from '@/components/athletecult/LottieAnimation';
+import triathlonData from '../../../../public/animations/triathlon.json';
 
 export function HeroLifestyle() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -92,8 +93,8 @@ export function HeroLifestyle() {
           transition={{ duration: 0.8, delay: 0.3 }}
         >
           <div className="absolute inset-0 flex items-center justify-center">
-            <LottieOrPlaceholder
-              src="/animations/triathlon.lottie"
+            <LottieAnimation
+              animationData={triathlonData as object}
               className="h-full w-full"
               fallback={
                 <div className="flex h-48 w-48 items-center justify-center rounded-full bg-warm-beige/60 text-6xl">
