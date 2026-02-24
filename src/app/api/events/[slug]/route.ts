@@ -81,7 +81,7 @@ export async function PATCH(
   try {
     const user = await requireAuth();
 
-    const rl = rateLimit(user.id, "update-event", 30);
+    const rl = await rateLimit(user.id, "update-event", 30);
     if (!rl.ok) {
       return errorResponse(429, "RATE_LIMITED", "Too many requests");
     }

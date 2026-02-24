@@ -1,4 +1,5 @@
 import { prisma } from '@/lib/prisma';
+import Image from 'next/image';
 import Link from 'next/link';
 import { Plus, Award } from 'lucide-react';
 import { AdminHeader } from '@/components/admin/AdminHeader';
@@ -56,11 +57,15 @@ export default async function AdminExpertsPage() {
               >
                 <div className="mb-4 flex justify-center">
                   {expert.image ? (
-                    <img
-                      src={expert.image}
-                      alt={expert.name}
-                      className="h-24 w-24 rounded-full border-2 border-charcoal/10 object-cover"
-                    />
+                    <div className="relative h-24 w-24 overflow-hidden rounded-full border-2 border-charcoal/10">
+                      <Image
+                        src={expert.image}
+                        alt={expert.name}
+                        fill
+                        className="object-cover"
+                        sizes="96px"
+                      />
+                    </div>
                   ) : (
                     <div className="flex h-24 w-24 items-center justify-center rounded-full border-2 border-charcoal/10 bg-light-grey">
                       <Award className="h-10 w-10 text-charcoal/40" />

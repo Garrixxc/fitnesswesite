@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { AdminHeader } from '@/components/admin/AdminHeader';
 import { DeleteButton } from '@/components/admin/DeleteButton';
@@ -115,7 +116,13 @@ export default function AdminClubsPage() {
                   <div className="flex items-start gap-6">
                     <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-2xl bg-light-grey/50 border border-charcoal/5">
                       {club.logo ? (
-                        <img src={club.logo} alt={club.name} className="h-full w-full object-cover" />
+                        <Image
+                          src={club.logo}
+                          alt={club.name}
+                          fill
+                          className="object-cover"
+                          sizes="80px"
+                        />
                       ) : (
                         <div className="flex h-full w-full items-center justify-center">
                           <Building2 className="h-8 w-8 text-charcoal/20" />
@@ -178,8 +185,8 @@ export default function AdminClubsPage() {
                     key={i}
                     onClick={() => fetchClubs(i + 1)}
                     className={`h-10 w-10 rounded-xl font-bold transition-all ${pagination.page === i + 1
-                        ? 'bg-charcoal text-white shadow-lg'
-                        : 'bg-white text-charcoal hover:bg-light-grey'
+                      ? 'bg-charcoal text-white shadow-lg'
+                      : 'bg-white text-charcoal hover:bg-light-grey'
                       }`}
                   >
                     {i + 1}

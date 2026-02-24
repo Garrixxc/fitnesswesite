@@ -4,7 +4,7 @@ import bcrypt from 'bcrypt';
 import { logger } from '@/lib/logger';
 import { z } from 'zod';
 
-const RegistrationSchema = z.z.object({
+const RegistrationSchema = z.object({
     email: z.string().email(),
     password: z.string().min(8, 'Password must be at least 8 characters long'),
     name: z.string().min(2, 'Name is required'),

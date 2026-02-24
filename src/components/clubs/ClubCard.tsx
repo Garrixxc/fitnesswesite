@@ -18,10 +18,12 @@ export function ClubCard({ club }: ClubCardProps) {
             {/* Visual Identity */}
             <div className="relative aspect-[16/10] overflow-hidden bg-warm-beige/20">
                 {(club.coverImage || club.logo) ? (
-                    <img
+                    <Image
                         src={club.coverImage || club.logo}
                         alt={club.name}
-                        className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
+                        fill
+                        className="object-cover transition-transform duration-700 group-hover:scale-110"
+                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                     />
                 ) : (
                     <div className="flex h-full w-full items-center justify-center bg-grid-light opacity-30" />

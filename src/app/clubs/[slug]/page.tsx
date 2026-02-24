@@ -1,4 +1,5 @@
 import { prisma } from '@/lib/prisma';
+import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import { Metadata, ResolvingMetadata } from 'next';
 import Link from 'next/link';
@@ -62,10 +63,13 @@ export default async function ClubDetailPage({ params }: { params: { slug: strin
             <section className="relative h-[40vh] min-h-[400px] w-full overflow-hidden bg-charcoal md:h-[50vh]">
                 {/* Cover Image Background */}
                 {club.coverImage ? (
-                    <img
+                    <Image
                         src={club.coverImage}
                         alt=""
-                        className="absolute inset-0 h-full w-full object-cover opacity-60 scale-105 transition-transform duration-[20s] hover:scale-100"
+                        fill
+                        className="object-cover opacity-60 scale-105 transition-transform duration-[20s] hover:scale-100"
+                        sizes="100vw"
+                        priority
                     />
                 ) : (
                     <div className="absolute inset-0 bg-grid-white opacity-10" />
@@ -88,10 +92,12 @@ export default async function ClubDetailPage({ params }: { params: { slug: strin
                             {/* Logo */}
                             {club.logo && (
                                 <div className="relative h-48 w-48 overflow-hidden rounded-[2.5rem] bg-white shadow-2xl ring-8 ring-charcoal/20">
-                                    <img
+                                    <Image
                                         src={club.logo}
                                         alt={club.name}
-                                        className="h-full w-full object-cover transition-transform duration-500 hover:scale-110"
+                                        fill
+                                        className="object-cover transition-transform duration-500 hover:scale-110"
+                                        sizes="(max-width: 768px) 192px, 192px"
                                     />
                                 </div>
                             )}
