@@ -27,8 +27,8 @@ const CSP = [
   // Clickjacking protection via CSP (frame-ancestors supersedes X-Frame-Options
   // in modern browsers; keep X-Frame-Options for legacy compat).
   "frame-ancestors 'self'",
-  // Connect: self + Vercel analytics endpoint
-  "connect-src 'self' https://va.vercel-scripts.com https://vitals.vercel-insights.com",
+  // Connect: self + Vercel analytics endpoint + data:
+  "connect-src 'self' data: https://va.vercel-scripts.com https://vitals.vercel-insights.com",
   // Fonts: self + Google fonts
   "font-src 'self' https://fonts.gstatic.com",
   // Workers: self + blob (needed for some Lottie/canvas players)

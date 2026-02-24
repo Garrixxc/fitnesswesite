@@ -39,22 +39,37 @@ export function LottieOrPlaceholder({ src, className = '', fallback }: Props) {
     setIsMounted(true);
   }, []);
 
-  const handleLoadError = useCallback(() => {
-    console.error(`Lottie load error for: ${src}`);
+  const handleLoadError = useCallback((e?: any) => {
+    console.error(`Lottie load error for ${src}:`, e);
     setError(true);
   }, [src]);
 
   const dotLottieRefCallback = useCallback(
     (ref: unknown) => {
-      const dotLottie = ref as { addEventListener?: (type: string, fn: () => void) => void } | null;
-      if (!dotLottie || typeof dotLottie.addEventListener !== 'function') return;
+      const dotLottie = ref as {
+        addEventListener?: (type: string, fn: (e?: any) => void) => void;
+        play?: () => void;
+      } | null;
+      if (!dotLottie) return;
+
+      console.log(`Lottie ref received for: ${src}`);
+
+      // Force play just in case autoplay fails on mobile
+      if (typeof dotLottie.play === 'function') {
+        setTimeout(() => {
+          dotLottie.play?.();
+          console.log(`Lottie force play called for: ${src}`);
+        }, 100);
+      }
+
+      if (typeof dotLottie.addEventListener !== 'function') return;
       try {
-        (dotLottie.addEventListener as (type: string, fn: () => void) => void)('loadError', handleLoadError);
+        (dotLottie.addEventListener as (type: string, fn: (e?: any) => void) => void)('loadError', handleLoadError);
       } catch {
         // ignore if event not supported
       }
     },
-    [handleLoadError]
+    [handleLoadError, src]
   );
 
   if (!isMounted) return <div className={`flex items-center justify-center min-h-[100px] ${className}`} />;
@@ -69,6 +84,7 @@ export function LottieOrPlaceholder({ src, className = '', fallback }: Props) {
           src={src}
           autoplay
           loop
+          data-lottie-test="active"
           style={{ width: '100%', height: '100%', display: 'block' }}
           // eslint-disable-next-line @typescript-eslint/no-explicit-any
           dotLottieRefCallback={dotLottieRefCallback as any}
