@@ -37,18 +37,6 @@ export function LottieOrPlaceholder({ src, className = '', fallback }: Props) {
 
   useEffect(() => {
     setIsMounted(true);
-
-    // Timeout fallback: if the animation hasn't rendered in 4s, show the fallback
-    const timer = setTimeout(() => {
-      setError(true);
-    }, 4000);
-
-    return () => clearTimeout(timer);
-  }, []);
-
-  const handleLoadSuccess = useCallback(() => {
-    // Animation loaded successfully — cancel the timeout by marking no error
-    setError(false);
   }, []);
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -65,8 +53,9 @@ export function LottieOrPlaceholder({ src, className = '', fallback }: Props) {
       } | null;
       if (!dotLottie) return;
 
+      // Ensure autoplay even if browser delays it
       if (typeof dotLottie.play === 'function') {
-        setTimeout(() => { dotLottie.play?.(); }, 200);
+        setTimeout(() => { dotLottie.play?.(); }, 100);
       }
 
       if (typeof dotLottie.addEventListener !== 'function') return;
@@ -74,20 +63,19 @@ export function LottieOrPlaceholder({ src, className = '', fallback }: Props) {
         (dotLottie.addEventListener as (type: string, fn: (e?: unknown) => void) => void)(
           'loadError', handleLoadError
         );
-        (dotLottie.addEventListener as (type: string, fn: (e?: unknown) => void) => void)(
-          'load', handleLoadSuccess
-        );
       } catch {
-        // ignore if event not supported
+        // ignore
       }
     },
-    [handleLoadError, handleLoadSuccess]
+    [handleLoadError]
   );
 
+  // Wait for client mount before rendering (prevents SSR issues)
   if (!isMounted) return <div className={`flex items-center justify-center min-h-[100px] ${className}`} />;
   if (error && fallback) return <>{fallback}</>;
   if (error) return null;
 
+  // Use absolute URL for reliability across all environments
   const absoluteSrc = src.startsWith('http') ? src : `${window.location.origin}${src}`;
 
   return (
