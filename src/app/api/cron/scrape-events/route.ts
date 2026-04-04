@@ -18,8 +18,12 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { PrismaClient, EventSource } from '@/generated/client';
 import { ScrapedEvent, log, makeSlug } from '@/lib/scrapers/base';
-import { scrapeIndiaRunning } from '@/lib/scrapers/india-running';
-import { scrapeProcam } from '@/lib/scrapers/procam';
+import { scrapeIndiaRunning }     from '@/lib/scrapers/india-running';
+import { scrapeProcam }           from '@/lib/scrapers/procam';
+import { scrapeRunizen }          from '@/lib/scrapers/runizen';
+import { scrapeBookMyMarathon }   from '@/lib/scrapers/bookmymarathon';
+import { scrapeBSFIndia }         from '@/lib/scrapers/bsfindia';
+import { scrapeTriathlonBharath } from '@/lib/scrapers/triathlon-bharath';
 
 // Edge runtime not used — we need Node.js fs / DNS for cheerio + fetch
 export const runtime = 'nodejs';
@@ -51,8 +55,12 @@ export async function GET(req: NextRequest) {
 
     try {
         const scrapers: Array<{ name: string; run: () => Promise<ScrapedEvent[]> }> = [
-            { name: 'IndiaRunning', run: scrapeIndiaRunning },
-            { name: 'Procam',       run: scrapeProcam       },
+            { name: 'IndiaRunning',     run: scrapeIndiaRunning     },
+            { name: 'Procam',           run: scrapeProcam           },
+            { name: 'Runizen',          run: scrapeRunizen          },
+            { name: 'BookMyMarathon',   run: scrapeBookMyMarathon   },
+            { name: 'BSFIndia',         run: scrapeBSFIndia         },
+            { name: 'TriathlonBharath', run: scrapeTriathlonBharath },
         ];
 
         for (const scraper of scrapers) {

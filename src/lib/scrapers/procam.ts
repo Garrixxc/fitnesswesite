@@ -1,26 +1,25 @@
 /**
  * Procam International scraper
  *
- * Target:  https://procam.in
- * Method:  Cheerio HTML parsing of the events listing page.
+ * Architecture (confirmed 2026-04-04):
+ *   procam.in        — corporate branding site, NO event pages
+ *   *.procam.in      — each flagship race has its OWN subdomain:
+ *                        tatamumbaimarathon.procam.in
+ *                        vedantadelhihalfmarathon.procam.in
+ *                        tcsworld10k.procam.in
+ *                        tatasteelworld25k.procam.in
  *
- * Robots:  procam.in/robots.txt → "User-agent: * / Allow: /" — fully permitted.
+ * Each subdomain is a Next.js SSR site. The event date is rendered as
+ * plain text in the body ("17th January 2027"). There is no JSON-LD or
+ * og:date — we extract the date with a regex over the full body text.
  *
- * NOTE:    As of April 2026, procam.in's /events route returns a 404 (their
- *          Next.js app does not server-render that path) and individual event
- *          pages are also unreachable without JavaScript execution.
- *          The scraper will attempt the listing URL, log what it finds, and
- *          gracefully return [] when no events are parsed.
+ * City is known per-subdomain (hardcoded in KNOWN_EVENTS).
  *
- *          When Procam exposes a static / SSR listing page, update
- *          LISTING_URL and the SELECTORS below to match the HTML structure.
- *          A Cheerio selector audit against the live page is the only change
- *          needed — all rate-limiting, robots.txt, and dedup logic is reused.
+ * Robots:  procam.in/robots.txt → "User-agent: * / Allow: /" — permitted.
+ *          Each subdomain also allows all bots (same robots.txt).
  *
- * HOW TO FIND SELECTORS:
- *   curl -A "AthleteCultBot/1.0" https://procam.in/events | \
- *     python3 -c "import sys; print(sys.stdin.read()[:5000])"
- *   Then update SELECTORS below to match the actual card HTML.
+ * Add new events to KNOWN_EVENTS when Procam announces a new race
+ * (check procam.in homepage for new subdomain links).
  */
 
 import * as cheerio from 'cheerio';
@@ -30,244 +29,168 @@ import {
     isAllowedByRobots,
     log,
     makeRateLimiter,
-    parseDistanceKm,
 } from './base';
 
-// ─── Configuration ────────────────────────────────────────────────────────────
+// ─── Known Procam event subdomains ────────────────────────────────────────────
 
-const ORIGIN      = 'https://procam.in';
-const LISTING_PATH = '/events';
-const LISTING_URL  = `${ORIGIN}${LISTING_PATH}`;
+interface ProcamEvent {
+    url:   string;  // full subdomain URL
+    city:  string;  // known city (not on the page in structured form)
+    state: string;
+}
 
 /**
- * CSS selectors to update when the site's HTML structure changes.
- * Audit with: cheerio.load(html)('.event-card').length
+ * Confirmed Procam event subdomains as of 2026-04-04.
+ * Add new entries here when Procam announces new races.
  */
-const SELECTORS = {
-    card:            '.event-card, [class*="event-item"], article.event',
-    title:           'h2, h3, [class*="title"], [class*="name"]',
-    date:            '[class*="date"], time',
-    city:            '[class*="city"], [class*="location"]',
-    distance:        '[class*="distance"], [class*="category"]',
-    registerLink:    'a[href*="register"], a[class*="register"], a[href*="event"]',
-};
-
-// Known Procam events that can be individually checked when listing is unavailable
-const KNOWN_EVENT_SLUGS = [
-    '/tata-mumbai-marathon',
-    '/airtel-delhi-half-marathon',
-    '/vedanta-delhi-half-marathon',
-    '/standard-chartered-mumbai-marathon',
-    '/wipro-championship-of-chase',
-    '/tata-steel-kolkata-25k',
+const KNOWN_EVENTS: ProcamEvent[] = [
+    {
+        url:   'https://tatamumbaimarathon.procam.in',
+        city:  'Mumbai',
+        state: 'Maharashtra',
+    },
+    {
+        url:   'https://vedantadelhihalfmarathon.procam.in',
+        city:  'Delhi',
+        state: 'Delhi',
+    },
+    {
+        url:   'https://tcsworld10k.procam.in',
+        city:  'Bengaluru',
+        state: 'Karnataka',
+    },
+    {
+        url:   'https://tatasteelworld25k.procam.in',
+        city:  'Kolkata',
+        state: 'West Bengal',
+    },
 ];
+
+// Regex that matches date strings present in Procam page body text:
+//   "17th January 2027"  "17th JANUARY, 2027"
+//   "October 18, 2026"   "APRIL 26, 2026"
+//   "26th APRIL, 2026"   "20 December 2026"
+const DATE_RE = /\b(\d{1,2})(?:st|nd|rd|th)?\s+([A-Za-z]{3,9}),?\s+(\d{4})\b|\b([A-Za-z]{3,9})\s+(\d{1,2})(?:st|nd|rd|th)?,?\s+(\d{4})\b/gi;
 
 // ─── Scraper ─────────────────────────────────────────────────────────────────
 
 export async function scrapeProcam(): Promise<ScrapedEvent[]> {
-    log.info('Procam scraper starting', { origin: ORIGIN });
-
-    // 1. Robots.txt check
-    const allowed = await isAllowedByRobots(ORIGIN, LISTING_PATH);
-    if (!allowed) {
-        log.warn('Procam: disallowed by robots.txt — aborting');
-        return [];
-    }
+    log.info('Procam scraper starting', { subdomains: KNOWN_EVENTS.length });
 
     const throttle = makeRateLimiter(2500);
-    const results:  ScrapedEvent[] = [];
+    const today    = new Date();
+    today.setHours(0, 0, 0, 0);
 
-    // 2. Attempt the main listing page
-    const listingResults = await scrapeListingPage(throttle);
-    results.push(...listingResults);
+    const results: ScrapedEvent[] = [];
 
-    // 3. If listing returned nothing, fall back to known individual event pages
-    if (results.length === 0) {
-        log.info('Procam: listing page yielded no events — trying known event pages');
-        for (const slug of KNOWN_EVENT_SLUGS) {
-            await throttle();
-            const pageResults = await scrapeEventPage(`${ORIGIN}${slug}`);
-            results.push(...pageResults);
+    for (const event of KNOWN_EVENTS) {
+        // Robots.txt check per subdomain
+        const origin  = new URL(event.url).origin;
+        const allowed = await isAllowedByRobots(origin, '/');
+        if (!allowed) {
+            log.warn('Procam: disallowed by robots.txt', { url: event.url });
+            continue;
         }
+
+        await throttle();
+
+        let html: string;
+        try {
+            html = await fetchHtml(event.url);
+        } catch (err) {
+            log.warn('Procam: fetch failed', { url: event.url, err: String(err) });
+            continue;
+        }
+
+        const $ = cheerio.load(html);
+
+        // Event name — prefer <title>, fall back to first <h1>
+        const rawTitle = $('title').first().text().trim()
+                      || $('h1').first().text().trim();
+        // Strip boilerplate prefixes injected by Procam's CMS
+        const name = rawTitle
+            .replace(/^welcome\s+to\s+/i, '')
+            .replace(/^join\s+/i, '')
+            .replace(/^the\s+/i, '')
+            .replace(/[!]+$/, '')
+            .trim() || 'Procam Event';
+
+        // Extract date from body text using regex
+        const bodyText  = $('body').text();
+        const startDate = extractFirstFutureDate(bodyText, today);
+
+        if (!startDate) {
+            log.warn('Procam: could not find a future date in page text', {
+                url:  event.url,
+                name,
+            });
+            continue;
+        }
+
+        // Registration URL — prefer a "register" link, fall back to subdomain root
+        const regHref = $('a[href*="register"], a[href*="registration"]').first().attr('href') ?? '';
+        const registrationUrl = regHref.startsWith('http')
+            ? regHref
+            : event.url;
+
+        log.info('Procam: found event', {
+            name,
+            date: startDate.toISOString().substring(0, 10),
+            city: event.city,
+        });
+
+        results.push({
+            name,
+            date:           startDate.toISOString().substring(0, 10),
+            city:           event.city,
+            state:          event.state,
+            sportType:      'RUN',
+            registrationUrl,
+            scrapedFromUrl: event.url,
+            organizerName:  'Procam International',
+        });
     }
 
     log.info('Procam scraper complete', { eventsFound: results.length });
     return results;
 }
 
-// ─── Listing page parser ──────────────────────────────────────────────────────
-
-async function scrapeListingPage(
-    throttle: () => Promise<void>,
-): Promise<ScrapedEvent[]> {
-    await throttle();
-
-    let html: string;
-    try {
-        html = await fetchHtml(LISTING_URL);
-    } catch (err) {
-        log.warn('Procam: listing page fetch failed', { err: String(err) });
-        return [];
-    }
-
-    const $ = cheerio.load(html);
-    const cards = $(SELECTORS.card);
-
-    if (cards.length === 0) {
-        log.warn(
-            'Procam: no event cards found on listing page. ' +
-            'The page likely requires JavaScript to render. ' +
-            `Tried selector: "${SELECTORS.card}"`,
-        );
-        return [];
-    }
-
-    log.info('Procam: found event cards on listing page', { count: cards.length });
-
-    const today   = new Date();
-    const results: ScrapedEvent[] = [];
-
-    cards.each((_i, el) => {
-        const card  = $(el);
-        const title = card.find(SELECTORS.title).first().text().trim();
-        const dateRaw = card.find(SELECTORS.date).first().text().trim() ||
-                        card.find('time').attr('datetime') || '';
-        const city  = card.find(SELECTORS.city).first().text().trim();
-        const distRaw = card.find(SELECTORS.distance).first().text().trim();
-        const href  = card.find(SELECTORS.registerLink).first().attr('href') || '';
-
-        if (!title || !dateRaw) {
-            log.warn('Procam: skipping card — missing title or date', { title, dateRaw });
-            return;
-        }
-
-        const startDate = parseDate(dateRaw);
-        if (!startDate || startDate < today) return;
-
-        const registrationUrl = href.startsWith('http')
-            ? href
-            : href.startsWith('/')
-                ? `${ORIGIN}${href}`
-                : LISTING_URL;
-
-        results.push({
-            name:           title,
-            date:           startDate.toISOString().substring(0, 10),
-            city:           city || 'India',
-            sportType:      'RUN',  // Procam is exclusively running/road racing
-            distanceKm:     parseDistanceKm(distRaw),
-            registrationUrl,
-            scrapedFromUrl: LISTING_URL,
-            organizerName:  'Procam International',
-        });
-    });
-
-    return results;
-}
-
-// ─── Individual event page parser ─────────────────────────────────────────────
-
-async function scrapeEventPage(url: string): Promise<ScrapedEvent[]> {
-    let html: string;
-    try {
-        html = await fetchHtml(url);
-    } catch (err) {
-        log.warn('Procam: event page fetch failed', { url, err: String(err) });
-        return [];
-    }
-
-    const $    = cheerio.load(html);
-    const today = new Date();
-
-    // Check for JSON-LD structured data (Event schema.org) — most reliable
-    const jsonLd = $('script[type="application/ld+json"]').text();
-    if (jsonLd) {
-        try {
-            const schemas = JSON.parse(jsonLd);
-            const arr     = Array.isArray(schemas) ? schemas : [schemas];
-            const eventSchema = arr.find(
-                (s: Record<string, unknown>) => s['@type'] === 'Event' || s['@type'] === 'SportsEvent',
-            );
-            if (eventSchema) {
-                return parseJsonLdEvent(eventSchema, url, today);
-            }
-        } catch {
-            /* ignore JSON parse errors */
-        }
-    }
-
-    // Fallback: look for og: meta tags
-    const name      = $('meta[property="og:title"]').attr('content')?.trim() || $('h1').first().text().trim();
-    const dateStr   = $('meta[property="event:start_time"]').attr('content') ||
-                      $('time').first().attr('datetime') || '';
-
-    if (!name || !dateStr) {
-        log.warn('Procam: could not extract event data from page', { url });
-        return [];
-    }
-
-    const startDate = parseDate(dateStr);
-    if (!startDate || startDate < today) return [];
-
-    return [{
-        name,
-        date:           startDate.toISOString().substring(0, 10),
-        city:           'India',
-        sportType:      'RUN',
-        registrationUrl: url,
-        scrapedFromUrl: url,
-        organizerName:  'Procam International',
-    }];
-}
-
 // ─── Helpers ─────────────────────────────────────────────────────────────────
 
-function parseJsonLdEvent(
-    schema: Record<string, unknown>,
-    url:    string,
-    today:  Date,
-): ScrapedEvent[] {
-    const name    = typeof schema.name === 'string' ? schema.name.trim() : '';
-    const dateStr = typeof schema.startDate === 'string' ? schema.startDate : '';
-    if (!name || !dateStr) return [];
+/**
+ * Scans body text for date patterns and returns the first one that is in
+ * the future. Returns null if none found.
+ *
+ * Handles:
+ *   "17th January 2027"   "17 January 2027"
+ *   "October 18, 2026"    "October 18 2026"
+ *   "26 April 2026"
+ */
+function extractFirstFutureDate(text: string, today: Date): Date | null {
+    // Reset lastIndex before iterating
+    DATE_RE.lastIndex = 0;
 
-    const startDate = new Date(dateStr);
-    if (isNaN(startDate.getTime()) || startDate < today) return [];
+    let match: RegExpExecArray | null;
+    const candidates: Date[] = [];
 
-    const locationObj = schema.location as Record<string, unknown> | undefined;
-    const city = typeof locationObj?.address === 'object'
-        ? (locationObj.address as Record<string, unknown>)?.addressLocality as string || 'India'
-        : typeof locationObj?.name === 'string'
-            ? locationObj.name
-            : 'India';
+    while ((match = DATE_RE.exec(text)) !== null) {
+        let dateStr: string;
 
-    const regUrl = typeof (schema.offers as Record<string, unknown>)?.url === 'string'
-        ? (schema.offers as Record<string, unknown>).url as string
-        : url;
+        if (match[1] && match[2] && match[3]) {
+            // "17th January 2027" → "17 January 2027"
+            dateStr = `${match[1]} ${match[2]} ${match[3]}`;
+        } else if (match[4] && match[5] && match[6]) {
+            // "October 18, 2026" → "October 18 2026"
+            dateStr = `${match[4]} ${match[5]} ${match[6]}`;
+        } else {
+            continue;
+        }
 
-    return [{
-        name,
-        date:           startDate.toISOString().substring(0, 10),
-        city,
-        sportType:      'RUN',
-        registrationUrl: regUrl,
-        scrapedFromUrl: url,
-        organizerName:  'Procam International',
-    }];
-}
+        const d = new Date(dateStr);
+        if (!isNaN(d.getTime())) candidates.push(d);
+    }
 
-/** Tries several date formats and returns a Date or null. */
-function parseDate(raw: string): Date | null {
-    if (!raw) return null;
-
-    // ISO already
-    const iso = new Date(raw);
-    if (!isNaN(iso.getTime())) return iso;
-
-    // "Jan 15 2027", "15 Jan 2027", "January 15, 2027"
-    const cleaned = raw.replace(/(\d+)(st|nd|rd|th)/i, '$1');
-    const attempt = new Date(cleaned);
-    if (!isNaN(attempt.getTime())) return attempt;
-
-    return null;
+    // Return the earliest future date
+    const future = candidates.filter(d => d >= today).sort((a, b) => a.getTime() - b.getTime());
+    return future[0] ?? null;
 }

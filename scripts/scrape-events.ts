@@ -18,8 +18,12 @@
 
 import { PrismaClient, EventSource } from '../src/generated/client/index.js';
 import { ScrapedEvent, log, makeSlug } from '../src/lib/scrapers/base.js';
-import { scrapeIndiaRunning } from '../src/lib/scrapers/india-running.js';
-import { scrapeProcam } from '../src/lib/scrapers/procam.js';
+import { scrapeIndiaRunning }    from '../src/lib/scrapers/india-running.js';
+import { scrapeProcam }          from '../src/lib/scrapers/procam.js';
+import { scrapeRunizen }         from '../src/lib/scrapers/runizen.js';
+import { scrapeBookMyMarathon }  from '../src/lib/scrapers/bookmymarathon.js';
+import { scrapeBSFIndia }        from '../src/lib/scrapers/bsfindia.js';
+import { scrapeTriathlonBharath } from '../src/lib/scrapers/triathlon-bharath.js';
 
 // ─── Config ───────────────────────────────────────────────────────────────────
 
@@ -33,8 +37,12 @@ const SCRAPERS: Array<{
     name:   string;
     run:    () => Promise<ScrapedEvent[]>;
 }> = [
-    { name: 'IndiaRunning', run: scrapeIndiaRunning },
-    { name: 'Procam',       run: scrapeProcam       },
+    { name: 'IndiaRunning',     run: scrapeIndiaRunning     },
+    { name: 'Procam',           run: scrapeProcam           },
+    { name: 'Runizen',          run: scrapeRunizen          },
+    { name: 'BookMyMarathon',   run: scrapeBookMyMarathon   },
+    { name: 'BSFIndia',         run: scrapeBSFIndia         },
+    { name: 'TriathlonBharath', run: scrapeTriathlonBharath },
 ];
 
 // ─── Main ─────────────────────────────────────────────────────────────────────
