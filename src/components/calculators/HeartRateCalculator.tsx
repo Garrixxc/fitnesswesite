@@ -1,148 +1,148 @@
 'use client';
 
-import { useState } from 'react';
-import { Heart, Activity, RotateCcw, Info } from 'lucide-react';
+import { useState, useEffect } from 'react';
+import { Heart, Activity, Info } from 'lucide-react';
+
+interface Zone {
+    name:    string;
+    short:   string;
+    lo:      number;
+    hi:      number;
+    pctLo:   number;
+    pctHi:   number;
+    color:   string;
+    barColor: string;
+    trains:  string;
+}
+
+const ZONE_DEFS = [
+    { name: 'Zone 1 — Recovery',           short: 'Z1', pctLo: 0.50, pctHi: 0.60, color: '#60A5FA', trains: 'Active recovery, warm-up & cool-down. Very easy conversational pace.' },
+    { name: 'Zone 2 — Endurance',          short: 'Z2', pctLo: 0.60, pctHi: 0.70, color: '#34D399', trains: 'Aerobic base building, fat burning, improves cardiovascular efficiency.' },
+    { name: 'Zone 3 — Aerobic',            short: 'Z3', pctLo: 0.70, pctHi: 0.80, color: '#FCD34D', trains: 'Sustained effort, improves aerobic capacity and race-pace fitness.' },
+    { name: 'Zone 4 — Threshold',          short: 'Z4', pctLo: 0.80, pctHi: 0.90, color: '#FB923C', trains: 'Raises lactate threshold. Hard but sustainable for 20–40 min intervals.' },
+    { name: 'Zone 5 — Max Effort',         short: 'Z5', pctLo: 0.90, pctHi: 1.00, color: '#F87171', trains: 'Sprints, VO₂ max intervals, neuromuscular power. Short high-intensity bursts.' },
+];
 
 export function HeartRateCalculator() {
-    const [age, setAge] = useState('');
-    const [restingHR, setRestingHR] = useState('');
-    const [result, setResult] = useState<{
-        maxHR: number;
-        zones: { name: string; range: string; intensity: string; color: string }[];
-    } | null>(null);
+    const [age, setAge]           = useState('');
+    const [restHR, setRestHR]     = useState('');
+    const [zones, setZones]       = useState<Zone[] | null>(null);
+    const [maxHR, setMaxHR]       = useState<number | null>(null);
 
-    const calculate = () => {
-        const a = parseFloat(age);
-        const rhr = parseFloat(restingHR) || 0;
+    useEffect(() => {
+        const a   = parseFloat(age || '0');
+        const rhr = parseFloat(restHR || '0');
 
-        if (a > 0) {
-            // Karvonen Formula: Target Heart Rate = ((Max HR − Resting HR) × %Intensity) + Resting HR
-            // Using 220 - age for simple Max HR estimation
-            const maxHR = 220 - a;
-            const hrReserve = maxHR - rhr;
+        if (a < 5 || a > 120) { setZones(null); setMaxHR(null); return; }
 
-            const zones = [
-                {
-                    name: 'Zone 1: Warm Up',
-                    range: `${Math.round(hrReserve * 0.5 + rhr)} - ${Math.round(hrReserve * 0.6 + rhr)} bpm`,
-                    intensity: '50-60%',
-                    color: 'bg-blue-500',
-                },
-                {
-                    name: 'Zone 2: Fat Burn',
-                    range: `${Math.round(hrReserve * 0.6 + rhr)} - ${Math.round(hrReserve * 0.7 + rhr)} bpm`,
-                    intensity: '60-70%',
-                    color: 'bg-green-500',
-                },
-                {
-                    name: 'Zone 3: Aerobic',
-                    range: `${Math.round(hrReserve * 0.7 + rhr)} - ${Math.round(hrReserve * 0.8 + rhr)} bpm`,
-                    intensity: '70-80%',
-                    color: 'bg-yellow-500',
-                },
-                {
-                    name: 'Zone 4: Anaerobic',
-                    range: `${Math.round(hrReserve * 0.8 + rhr)} - ${Math.round(hrReserve * 0.9 + rhr)} bpm`,
-                    intensity: '80-90%',
-                    color: 'bg-orange-500',
-                },
-                {
-                    name: 'Zone 5: Red Line',
-                    range: `${Math.round(hrReserve * 0.9 + rhr)} - ${maxHR} bpm`,
-                    intensity: '90-100%',
-                    color: 'bg-red-500',
-                },
-            ];
+        const mhr       = 220 - a;
+        const hrReserve = rhr > 0 ? mhr - rhr : mhr; // Karvonen if resting HR given
 
-            setResult({ maxHR, zones });
-        }
-    };
+        const computed: Zone[] = ZONE_DEFS.map(z => {
+            const lo = rhr > 0
+                ? Math.round(hrReserve * z.pctLo + rhr)   // Karvonen
+                : Math.round(mhr * z.pctLo);               // % of MHR
+            const hi = z.pctHi === 1.00
+                ? mhr
+                : rhr > 0
+                    ? Math.round(hrReserve * z.pctHi + rhr)
+                    : Math.round(mhr * z.pctHi);
 
-    const reset = () => {
-        setAge('');
-        setRestingHR('');
-        setResult(null);
-    };
+            return { ...z, lo, hi, barColor: z.color };
+        });
+
+        setMaxHR(mhr);
+        setZones(computed);
+    }, [age, restHR]);
 
     return (
         <div className="space-y-8">
             <div className="grid gap-6 sm:grid-cols-2">
+                {/* Age */}
                 <div className="space-y-3">
                     <label className="flex items-center gap-2 text-sm font-bold uppercase tracking-widest text-charcoal/40">
-                        <Activity className="h-4 w-4 text-primary" />
-                        Age
+                        <Activity className="h-4 w-4 text-primary" /> Age
                     </label>
-                    <input
-                        type="number"
-                        placeholder="25"
-                        value={age}
-                        onChange={(e) => setAge(e.target.value)}
-                        className="w-full rounded-xl border border-charcoal/10 bg-warm-beige/20 px-4 py-3 font-bold focus:border-primary outline-none transition-all"
-                    />
+                    <input type="number" placeholder="28" min="5" max="120" value={age}
+                        onChange={e => setAge(e.target.value)}
+                        className="w-full rounded-xl border border-charcoal/10 bg-warm-beige/20 px-4 py-3 font-bold focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all" />
                 </div>
+
+                {/* Resting HR */}
                 <div className="space-y-3">
                     <label className="flex items-center gap-2 text-sm font-bold uppercase tracking-widest text-charcoal/40">
-                        <Heart className="h-4 w-4 text-primary" />
-                        Resting Heart Rate (Optional)
+                        <Heart className="h-4 w-4 text-primary" /> Resting Heart Rate
+                        <span className="ml-1 rounded-full bg-warm-beige px-2 py-0.5 text-[10px] font-bold uppercase text-charcoal/40">Optional</span>
                     </label>
-                    <input
-                        type="number"
-                        placeholder="60"
-                        value={restingHR}
-                        onChange={(e) => setRestingHR(e.target.value)}
-                        className="w-full rounded-xl border border-charcoal/10 bg-warm-beige/20 px-4 py-3 font-bold focus:border-primary outline-none transition-all"
-                    />
-                    <p className="text-[10px] text-charcoal/40 italic flex gap-1 items-start">
-                        <Info className="h-3 w-3 mt-0.5 shrink-0" />
-                        Entering resting HR allows using the Karvonen formula for more accurate zones.
+                    <input type="number" placeholder="60 bpm" min="30" max="120" value={restHR}
+                        onChange={e => setRestHR(e.target.value)}
+                        className="w-full rounded-xl border border-charcoal/10 bg-warm-beige/20 px-4 py-3 font-bold focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all" />
+                    <p className="flex items-start gap-1.5 text-[11px] text-charcoal/40">
+                        <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-primary" />
+                        Adding resting HR uses the Karvonen formula for more precise zone targets.
                     </p>
                 </div>
             </div>
 
-            <div className="flex flex-col sm:flex-row gap-4">
-                <button
-                    onClick={calculate}
-                    className="flex-1 rounded-2xl bg-charcoal py-4 font-bold text-white transition-all hover:bg-primary active:scale-95"
-                >
-                    Calculate Zones
-                </button>
-                <button
-                    onClick={reset}
-                    className="flex items-center justify-center gap-2 rounded-2xl border border-charcoal/10 bg-white px-8 py-4 font-bold text-charcoal transition-all hover:bg-warm-beige active:scale-95"
-                >
-                    <RotateCcw className="h-4 w-4" />
-                    Reset
-                </button>
-            </div>
-
-            {result && (
-                <div className="rounded-[2rem] bg-warm-beige/30 p-10 animate-fade-in space-y-8">
-                    <div className="text-center">
-                        <h3 className="text-sm font-bold uppercase tracking-widest text-charcoal/40">Estimated Max Heart Rate</h3>
-                        <div className="mt-4 text-6xl font-bold text-charcoal">{result.maxHR}</div>
-                        <p className="text-sm font-medium text-charcoal/40 mt-2">Beats Per Minute (BPM)</p>
+            {/* Result */}
+            {zones && maxHR ? (
+                <div className="rounded-[2rem] bg-warm-beige/30 p-8 animate-slide-up space-y-6">
+                    {/* Max HR headline */}
+                    <div className="flex items-end justify-between">
+                        <div>
+                            <p className="text-xs font-bold uppercase tracking-widest text-charcoal/40">Max Heart Rate (220 − age)</p>
+                            <p className="mt-1 text-6xl font-bold text-charcoal tabular-nums">{maxHR} <span className="text-xl text-charcoal/40">bpm</span></p>
+                        </div>
+                        {parseFloat(restHR) > 0 && (
+                            <div className="text-right">
+                                <p className="text-xs font-bold uppercase tracking-widest text-charcoal/40">Resting HR</p>
+                                <p className="mt-1 text-2xl font-bold text-charcoal tabular-nums">{restHR} <span className="text-sm text-charcoal/40">bpm</span></p>
+                            </div>
+                        )}
                     </div>
 
-                    <div className="space-y-3">
-                        {result.zones.map((zone, i) => (
-                            <div key={i} className="flex items-center gap-4 rounded-2xl bg-white p-4 border border-charcoal/5 shadow-sm">
-                                <div className={`h-12 w-1.5 rounded-full ${zone.color}`} />
-                                <div className="flex-1">
-                                    <div className="text-xs font-bold uppercase tracking-widest text-charcoal/40">{zone.name}</div>
-                                    <div className="text-lg font-bold text-charcoal">{zone.range}</div>
+                    {/* Colour spectrum bar */}
+                    <div className="space-y-1.5">
+                        <p className="text-xs font-bold uppercase tracking-widest text-charcoal/40">Training Zones</p>
+                        <div className="flex h-5 w-full overflow-hidden rounded-full">
+                            {zones.map(z => (
+                                <div key={z.short} className="flex-1" style={{ backgroundColor: z.barColor }} />
+                            ))}
+                        </div>
+                        <div className="flex">
+                            {zones.map(z => (
+                                <div key={z.short} className="flex-1 text-center text-[9px] font-bold text-charcoal/40 pt-0.5">{z.short}</div>
+                            ))}
+                        </div>
+                    </div>
+
+                    {/* Zone cards */}
+                    <div className="space-y-2.5">
+                        {zones.map((z, i) => (
+                            <div key={i} className="flex gap-4 rounded-2xl border border-charcoal/5 bg-white p-4 shadow-sm">
+                                {/* Colour bar */}
+                                <div className="w-1.5 shrink-0 rounded-full" style={{ backgroundColor: z.barColor }} />
+                                <div className="min-w-0 flex-1">
+                                    <div className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
+                                        <p className="text-sm font-bold text-charcoal">{z.name}</p>
+                                        <p className="text-xs text-charcoal/40">{z.pctLo * 100}–{z.pctHi * 100}%</p>
+                                    </div>
+                                    <p className="mt-0.5 text-xs leading-relaxed text-charcoal/50">{z.trains}</p>
                                 </div>
-                                <div className="text-right">
-                                    <div className="text-sm font-bold text-primary">{zone.intensity}</div>
-                                    <div className="text-[10px] text-charcoal/30 font-medium">Intensity</div>
+                                <div className="shrink-0 text-right">
+                                    <p className="text-lg font-bold tabular-nums text-charcoal">{z.lo}–{z.hi}</p>
+                                    <p className="text-[10px] text-charcoal/40">bpm</p>
                                 </div>
                             </div>
                         ))}
                     </div>
 
-                    <p className="text-[11px] text-charcoal/50 leading-relaxed text-center italic max-w-sm mx-auto">
-                        *Training zones are estimates. For competitive athletes, we recommend VO2 Max testing for precise measurements.
+                    <p className="text-center text-[11px] italic text-charcoal/40">
+                        * Zones are estimates. For precision, consider a VO₂ max test or lactate threshold test.
                     </p>
                 </div>
+            ) : (
+                <p className="text-center text-sm text-charcoal/40">Enter your age to calculate your heart rate zones.</p>
             )}
         </div>
     );
