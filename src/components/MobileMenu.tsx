@@ -18,12 +18,11 @@ export function MobileMenu({ session, isAdmin, isOrganizer, signOutAction }: Mob
   const pathname = usePathname();
 
   const NAV_LINKS = [
-    { name: 'Events', href: '/events' },
-    { name: 'Training', href: '/training' },
-    { name: 'Workouts', href: '/workouts' },
-    { name: 'Experts', href: '/experts' },
-    { name: 'Clubs', href: '/clubs' },
-    { name: 'Calculators', href: '/calculators' },
+    { name: 'Events',      href: '/events'      },
+    { name: 'Train',       href: '/train'        },
+    { name: 'Experts',     href: '/experts'      },
+    { name: 'Clubs',       href: '/clubs'        },
+    { name: 'Calculators', href: '/calculators'  },
   ];
 
   return (

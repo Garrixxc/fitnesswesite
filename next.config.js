@@ -1,5 +1,19 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  async redirects() {
+    return [
+      {
+        source:      '/training',
+        destination: '/train?tab=plans',
+        permanent:   true,  // 308
+      },
+      {
+        source:      '/workouts',
+        destination: '/train?tab=workouts',
+        permanent:   true,  // 308
+      },
+    ];
+  },
   images: {
     remotePatterns: [
       {
