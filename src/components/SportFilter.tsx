@@ -1,6 +1,6 @@
 'use client';
 
-import { Sport } from '@prisma/client';
+import { Sport } from '@/generated/client';
 import { useRouter, useSearchParams } from 'next/navigation';
 
 const sports = [

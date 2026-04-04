@@ -2,7 +2,7 @@
 
 import { useRef } from 'react';
 import { SPORT_OPTIONS, DIFFICULTY_OPTIONS, RACE_MOOD_OPTIONS, SPORT_COLORS, getEventTypesForSport } from '@/lib/events-constants';
-import type { Sport } from '@prisma/client';
+import type { Sport } from '@/generated/client';
 
 export interface EventFiltersState {
   sport: Sport | '';

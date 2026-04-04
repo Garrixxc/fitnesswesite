@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { Sport, type Prisma } from "@prisma/client";
+import { Sport, type Prisma } from '@/generated/client';
 import { revalidatePath } from "next/cache";
 import { requireAuth, AuthError, errorResponse } from "@/lib/rbac";
 import { CreateEventSchema, generateSlug } from "@/lib/validators/event";

@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import { EventCardAthleteCult } from './EventCardAthleteCult';
-import type { Sport } from '@prisma/client';
+import type { Sport } from '@/generated/client';
 
 export type EventForCard = {
   id: string;

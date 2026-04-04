@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import Image from 'next/image';
-import { Sport } from '@prisma/client';
+import { Sport } from '@/generated/client';
 
 const sportData = [
     {

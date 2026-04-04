@@ -1,4 +1,4 @@
-import { Sport } from '@prisma/client';
+import { Sport } from '@/generated/client';
 
 /** Sport colors: Running=teal, Cycling=orange, Swimming=blue, Triathlon=purple */
 export const SPORT_COLORS: Record<Sport, string> = {

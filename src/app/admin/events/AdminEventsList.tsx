@@ -7,7 +7,7 @@ import { Calendar, MapPin, Users, Plus, Pencil, Search, AlertCircle, Archive } f
 import { AdminHeader } from '@/components/admin/AdminHeader';
 import { DeleteButton } from '@/components/admin/DeleteButton';
 import { SPORT_LABELS } from '@/lib/events-constants';
-import type { Sport } from '@prisma/client';
+import type { Sport } from '@/generated/client';
 import { useRequirePhoneVerified } from '@/hooks/useRequirePhoneVerified';
 
 type EventStatus = 'DRAFT' | 'PUBLISHED' | 'ARCHIVED';

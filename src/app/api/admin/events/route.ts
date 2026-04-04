@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { Sport } from "@prisma/client";
-import { type Prisma } from "@prisma/client";
+import { Sport } from '@/generated/client';
+import { type Prisma } from '@/generated/client';
 import { requireAuth, requireAdmin, requirePhoneVerified, AuthError, errorResponse } from "@/lib/rbac";
 import { CreateEventSchema, generateSlug } from "@/lib/validators/event";
 import { z } from "zod";

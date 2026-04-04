@@ -4,7 +4,7 @@ import { useState, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { SPORT_LABELS, SPORT_COLORS } from '@/lib/events-constants';
-import type { Sport } from '@prisma/client';
+import type { Sport } from '@/generated/client';
 
 const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 

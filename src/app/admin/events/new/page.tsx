@@ -7,7 +7,7 @@ import { FormSection } from '@/components/admin/FormSection';
 import { ImageUpload } from '@/components/admin/ImageUpload';
 import { Loader2, Save, Check } from 'lucide-react';
 import { SPORT_OPTIONS, getEventTypesForSport, DIFFICULTY_OPTIONS, RACE_MOOD_OPTIONS } from '@/lib/events-constants';
-import type { Sport } from '@prisma/client';
+import type { Sport } from '@/generated/client';
 
 const CURRENCY_OPTIONS = [
   { value: 'INR', label: 'INR (₹)', symbol: '₹' },

@@ -18,7 +18,7 @@ import {
     Save,
 } from 'lucide-react';
 import { SPORT_OPTIONS, EVENT_TYPES_BY_SPORT } from '@/lib/events-constants';
-import type { Sport } from '@prisma/client';
+import type { Sport } from '@/generated/client';
 import { ImageUpload } from '@/components/admin/ImageUpload';
 
 interface EditEventFormProps {

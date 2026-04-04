@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
-import { Sport, EventStatus } from '@prisma/client';
+import { Sport, EventStatus } from '@/generated/client';
 import { requireAuth, requireAdmin, requirePhoneVerified, AuthError, errorResponse } from '@/lib/rbac';
 import { logAdminAction } from '@/lib/audit';
 import { logger } from '@/lib/logger';

@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation';
 import { Metadata, ResolvingMetadata } from 'next';
 import { Calendar, MapPin, Mail, Phone, User, ChevronRight } from 'lucide-react';
 import { SPORT_LABELS } from '@/lib/events-constants';
-import { Sport } from '@prisma/client';
+import { Sport } from '@/generated/client';
 import { EventImageCarousel } from './_components/EventImageCarousel';
 import { EventRegistrationSection } from './_components/EventRegistrationSection';
 import { EventActions } from './_components/EventActions';

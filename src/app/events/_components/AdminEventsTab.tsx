@@ -17,7 +17,7 @@ import {
     ChevronRight,
 } from 'lucide-react';
 import { SPORT_LABELS, SPORT_COLOR_HEX } from '@/lib/events-constants';
-import type { Sport } from '@prisma/client';
+import type { Sport } from '@/generated/client';
 
 type EventStatus = 'DRAFT' | 'PUBLISHED' | 'ARCHIVED';
 

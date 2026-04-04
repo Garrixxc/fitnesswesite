@@ -5,7 +5,7 @@ import Image from 'next/image';
 import { motion } from 'framer-motion';
 import { Calendar, MapPin, ExternalLink } from 'lucide-react';
 import { SPORT_LABELS, SPORT_COLOR_HEX } from '@/lib/events-constants';
-import type { Sport } from '@prisma/client';
+import type { Sport } from '@/generated/client';
 
 const SPORT_ICONS: Record<Sport, string> = {
   RUN: '🏃',
