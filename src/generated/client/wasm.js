@@ -193,7 +193,10 @@ exports.Prisma.EventScalarFieldEnum = {
   externalRegistrationUrl: 'externalRegistrationUrl',
   registrationMode: 'registrationMode',
   organizerName: 'organizerName',
-  organizerUrl: 'organizerUrl'
+  organizerUrl: 'organizerUrl',
+  source: 'source',
+  scrapedFromUrl: 'scrapedFromUrl',
+  lastScrapedAt: 'lastScrapedAt'
 };
 
 exports.Prisma.RegistrationTypeOptionScalarFieldEnum = {
@@ -522,6 +525,12 @@ exports.EventStatus = exports.$Enums.EventStatus = {
 exports.RegistrationType = exports.$Enums.RegistrationType = {
   INTERNAL: 'INTERNAL',
   EXTERNAL: 'EXTERNAL'
+};
+
+exports.EventSource = exports.$Enums.EventSource = {
+  manual: 'manual',
+  scraped: 'scraped',
+  submitted: 'submitted'
 };
 
 exports.RegStatus = exports.$Enums.RegStatus = {

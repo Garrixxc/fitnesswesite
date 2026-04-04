@@ -94,6 +94,9 @@ model Event {
   registrationMode        RegistrationType         @default(EXTERNAL)
   organizerName           String?
   organizerUrl            String?
+  source                  EventSource              @default(manual)
+  scrapedFromUrl          String?
+  lastScrapedAt           DateTime?
   organizer               User?                    @relation("OrganizerEvents", fields: [organizerId], references: [id])
   registrations           Registration[]
   registrationTypes       RegistrationTypeOption[]
@@ -549,6 +552,12 @@ enum EventStatus {
   DRAFT
   PUBLISHED
   ARCHIVED
+}
+
+enum EventSource {
+  manual
+  scraped
+  submitted
 }
 
 enum DiscountType {

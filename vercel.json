@@ -5,6 +5,10 @@
         {
             "path": "/api/cron/cleanup-events",
             "schedule": "0 2 * * *"
+        },
+        {
+            "path": "/api/cron/scrape-events",
+            "schedule": "30 20 * * 6"
         }
     ]
 }
