@@ -17,9 +17,9 @@
 
 import { NextRequest, NextResponse } from 'next/server';
 import { PrismaClient, EventSource } from '@/generated/client';
-import { ScrapedEvent, log, makeSlug } from '@/../scripts/scrapers/base';
-import { scrapeIndiaRunning } from '@/../scripts/scrapers/india-running';
-import { scrapeProcam } from '@/../scripts/scrapers/procam';
+import { ScrapedEvent, log, makeSlug } from '@/lib/scrapers/base';
+import { scrapeIndiaRunning } from '@/lib/scrapers/india-running';
+import { scrapeProcam } from '@/lib/scrapers/procam';
 
 // Edge runtime not used — we need Node.js fs / DNS for cheerio + fetch
 export const runtime = 'nodejs';

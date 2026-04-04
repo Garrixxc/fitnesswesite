@@ -17,9 +17,9 @@
  */
 
 import { PrismaClient, EventSource } from '../src/generated/client/index.js';
-import { ScrapedEvent, log, makeSlug } from './scrapers/base.js';
-import { scrapeIndiaRunning } from './scrapers/india-running.js';
-import { scrapeProcam } from './scrapers/procam.js';
+import { ScrapedEvent, log, makeSlug } from '../src/lib/scrapers/base.js';
+import { scrapeIndiaRunning } from '../src/lib/scrapers/india-running.js';
+import { scrapeProcam } from '../src/lib/scrapers/procam.js';
 
 // ─── Config ───────────────────────────────────────────────────────────────────
 
