@@ -467,6 +467,16 @@ exports.Prisma.PhoneVerificationScalarFieldEnum = {
   updatedAt: 'updatedAt'
 };
 
+exports.Prisma.EventReviewScalarFieldEnum = {
+  id: 'id',
+  eventId: 'eventId',
+  userId: 'userId',
+  rating: 'rating',
+  comment: 'comment',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
 exports.Prisma.RateLimitScalarFieldEnum = {
   id: 'id',
   key: 'key',
@@ -633,6 +643,7 @@ exports.Prisma.ModelName = {
   FitnessProfile: 'FitnessProfile',
   WorkoutCompletion: 'WorkoutCompletion',
   PhoneVerification: 'PhoneVerification',
+  EventReview: 'EventReview',
   RateLimit: 'RateLimit'
 };
 

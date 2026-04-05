@@ -8,6 +8,7 @@ import { EventImageCarousel } from './_components/EventImageCarousel';
 import { EventRegistrationSection } from './_components/EventRegistrationSection';
 import { EventActions } from './_components/EventActions';
 import { getCurrentUser, canManageEvent } from '@/lib/auth';
+import { ReviewsSection } from './_components/ReviewsSection';
 
 export async function generateMetadata(
   { params }: { params: { slug: string } },
@@ -42,31 +43,95 @@ interface PageProps {
 
 
 
-// Rewriting getEvent to be safe and clean.
 async function getEvent(slug: string) {
-  const e = await prisma.event.findUnique({
+  return prisma.event.findUnique({
     where: { slug },
     include: {
       registrationTypes: { orderBy: [{ distanceKm: 'asc' }, { price: 'asc' }] },
       organizer: { select: { id: true, name: true, email: true, role: true } },
     },
   });
-  return e;
+}
+
+async function getReviewsData(eventId: string, userId: string | null) {
+  const PAGE_SIZE = 10;
+
+  const [reviews, total, breakdown] = await Promise.all([
+    prisma.eventReview.findMany({
+      where:   { eventId },
+      orderBy: { createdAt: 'desc' },
+      take:    PAGE_SIZE,
+      select: {
+        id:        true,
+        rating:    true,
+        comment:   true,
+        createdAt: true,
+        user: {
+          select: {
+            id:    true,
+            name:  true,
+            image: true,
+            preferences: { select: { displayName: true } },
+          },
+        },
+      },
+    }),
+    prisma.eventReview.count({ where: { eventId } }),
+    prisma.eventReview.groupBy({
+      by:    ['rating'],
+      where: { eventId },
+      _count: { rating: true },
+    }),
+  ]);
+
+  const stars: Record<number, number> = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
+  breakdown.forEach(b => { stars[b.rating] = b._count.rating; });
+
+  const userReview = userId
+    ? (reviews.find(r => r.user.id === userId) ?? null)
+    : null;
+
+  return { reviews, total, stars, userReview };
+}
+
+async function checkCanReview(
+  eventId:   string,
+  startDate: Date,
+  userId:    string | null,
+): Promise<boolean> {
+  if (!userId) return false;
+  // Event must have started
+  if (new Date(startDate) > new Date()) return false;
+  // Must have a confirmed registration
+  const reg = await prisma.registration.findFirst({
+    where:  { eventId, userId, status: 'CONFIRMED' },
+    select: { id: true },
+  });
+  if (!reg) return false;
+  // Must not have reviewed already
+  const existing = await prisma.eventReview.findUnique({
+    where:  { userId_eventId: { userId, eventId } },
+    select: { id: true },
+  });
+  return !existing;
 }
 
 export default async function EventDetailPage({ params }: PageProps) {
   const event = await getEvent(params.slug);
-  const user = await getCurrentUser();
+  const user  = await getCurrentUser();
 
   if (!event || (event as any).deletedAt) notFound();
 
   const isOwnerOrAdmin = canManageEvent(user, (event as any).organizerId);
-  const isPublished = (event as any).status === 'PUBLISHED';
+  const isPublished    = (event as any).status === 'PUBLISHED';
 
-  // If not published and not owner/admin, 404
-  if (!isPublished && !isOwnerOrAdmin) {
-    notFound();
-  }
+  if (!isPublished && !isOwnerOrAdmin) notFound();
+
+  // Fetch reviews + eligibility in parallel
+  const [{ reviews, total, stars, userReview }, canReview] = await Promise.all([
+    getReviewsData(event.id, user?.id ?? null),
+    checkCanReview(event.id, event.startDate, user?.id ?? null),
+  ]);
 
   const eventDate = new Date(event.startDate);
   const locationLine = [event.city, event.state].filter(Boolean).join(', ');
@@ -207,6 +272,20 @@ export default async function EventDetailPage({ params }: PageProps) {
             </div>
           )}
         </section>
+
+        {/* Reviews */}
+        <ReviewsSection
+          eventSlug={event.slug}
+          initialReviews={reviews as any}
+          totalCount={total}
+          averageRating={event.rating ?? 0}
+          stars={stars}
+          canReview={canReview}
+          isLoggedIn={!!user}
+          currentUserId={user?.id ?? null}
+          userReview={userReview as any}
+        />
+
       </div>
     </main>
   );

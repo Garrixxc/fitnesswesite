@@ -57,6 +57,7 @@ model User {
   preferences              UserPreferences?
   savedTrainingPlans       UserSavedPlan[]
   workoutCompletions       WorkoutCompletion[]
+  eventReviews             EventReview[]
 
   @@index([role])
   @@index([email])
@@ -102,6 +103,7 @@ model Event {
   registrationTypes       RegistrationTypeOption[]
   savedBy                 SavedEvent[]
   discountCodes           DiscountCode[]           @relation("EventDiscounts")
+  reviews                 EventReview[]
 
   @@index([organizerId])
   @@index([status, deletedAt])
@@ -462,6 +464,22 @@ model PhoneVerification {
   user         User      @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([phoneE164])
+}
+
+model EventReview {
+  id        String   @id @default(cuid())
+  eventId   String
+  userId    String
+  rating    Int // 1–5
+  comment   String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  event     Event    @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, eventId])
+  @@index([eventId, createdAt])
+  @@index([userId])
 }
 
 model RateLimit {
