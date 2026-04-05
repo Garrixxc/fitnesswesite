@@ -96,6 +96,7 @@ async function getReviewsData(eventId: string, userId: string | null) {
 
 async function checkCanReview(
   eventId:   string,
+  startDate: Date,
   userId:    string | null,
   userRole:  string | null,
 ): Promise<boolean> {
@@ -111,12 +112,11 @@ async function checkCanReview(
   // Admins can always review (for moderation / testing)
   if (userRole === 'ADMIN') return true;
 
-  // Everyone else needs a confirmed registration
-  const reg = await prisma.registration.findFirst({
-    where:  { eventId, userId, status: 'CONFIRMED' },
-    select: { id: true },
-  });
-  return !!reg;
+  // Any logged-in user can review once the event has taken place.
+  // We don't require an internal registration because most events redirect
+  // to external sites (Procam, BookMyMarathon, etc.) and never create a
+  // Registration row in our database.
+  return new Date(startDate) <= new Date();
 }
 
 export default async function EventDetailPage({ params }: PageProps) {
@@ -133,7 +133,7 @@ export default async function EventDetailPage({ params }: PageProps) {
   // Fetch reviews + eligibility in parallel
   const [{ reviews, total, stars, userReview }, canReview] = await Promise.all([
     getReviewsData(event.id, user?.id ?? null),
-    checkCanReview(event.id, user?.id ?? null, user?.role ?? null),
+    checkCanReview(event.id, event.startDate, user?.id ?? null, user?.role ?? null),
   ]);
 
   const eventDate = new Date(event.startDate);

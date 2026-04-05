@@ -404,7 +404,7 @@ export function ReviewsSection({
                                     <a href="/signin" className="font-semibold text-primary hover:underline">Sign in</a>
                                     {' '}to leave a review. Only confirmed participants can review events.
                                   </>
-                                : 'Only confirmed participants can leave a review.'
+                                : 'Reviews open once the event has taken place.'
                             }
                         </div>
                     )}

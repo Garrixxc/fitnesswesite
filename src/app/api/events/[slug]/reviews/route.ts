@@ -74,24 +74,20 @@ export async function POST(
 
     const event = await prisma.event.findUnique({
         where:  { slug: params.slug },
-        select: { id: true, status: true },
+        select: { id: true, status: true, startDate: true },
     });
     if (!event || event.status !== 'PUBLISHED') {
         return NextResponse.json({ error: 'Event not found' }, { status: 404 });
     }
 
-    // Admins can always review; everyone else needs a confirmed registration
-    if (user.role !== 'ADMIN') {
-        const registration = await prisma.registration.findFirst({
-            where: { eventId: event.id, userId: user.id, status: 'CONFIRMED' },
-            select: { id: true },
-        });
-        if (!registration) {
-            return NextResponse.json(
-                { error: 'Only confirmed participants can review this event' },
-                { status: 403 },
-            );
-        }
+    // Admins can always review.
+    // Everyone else: event must have taken place. No registration check —
+    // most events use external registration (no row in our DB).
+    if (user.role !== 'ADMIN' && new Date(event.startDate) > new Date()) {
+        return NextResponse.json(
+            { error: 'Reviews open after the event takes place' },
+            { status: 400 },
+        );
     }
 
     // Duplicate check (unique constraint will also catch this, but give a nicer message)
