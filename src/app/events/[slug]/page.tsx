@@ -96,24 +96,27 @@ async function getReviewsData(eventId: string, userId: string | null) {
 
 async function checkCanReview(
   eventId:   string,
-  startDate: Date,
   userId:    string | null,
+  userRole:  string | null,
 ): Promise<boolean> {
   if (!userId) return false;
-  // Event must have started
-  if (new Date(startDate) > new Date()) return false;
-  // Must have a confirmed registration
-  const reg = await prisma.registration.findFirst({
-    where:  { eventId, userId, status: 'CONFIRMED' },
-    select: { id: true },
-  });
-  if (!reg) return false;
+
   // Must not have reviewed already
   const existing = await prisma.eventReview.findUnique({
     where:  { userId_eventId: { userId, eventId } },
     select: { id: true },
   });
-  return !existing;
+  if (existing) return false;
+
+  // Admins can always review (for moderation / testing)
+  if (userRole === 'ADMIN') return true;
+
+  // Everyone else needs a confirmed registration
+  const reg = await prisma.registration.findFirst({
+    where:  { eventId, userId, status: 'CONFIRMED' },
+    select: { id: true },
+  });
+  return !!reg;
 }
 
 export default async function EventDetailPage({ params }: PageProps) {
@@ -130,7 +133,7 @@ export default async function EventDetailPage({ params }: PageProps) {
   // Fetch reviews + eligibility in parallel
   const [{ reviews, total, stars, userReview }, canReview] = await Promise.all([
     getReviewsData(event.id, user?.id ?? null),
-    checkCanReview(event.id, event.startDate, user?.id ?? null),
+    checkCanReview(event.id, user?.id ?? null, user?.role ?? null),
   ]);
 
   const eventDate = new Date(event.startDate);
