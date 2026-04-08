@@ -62,7 +62,7 @@ export default async function ClubsPage({
     return (
         <div className="min-h-screen bg-warm-beige/30 text-charcoal selection:bg-primary selection:text-white">
             {/* Elegant Hero Header */}
-            <section className="relative overflow-hidden border-b border-charcoal/5 bg-white pb-20 pt-24 md:pb-32 md:pt-40">
+            <section className="relative overflow-hidden border-b border-charcoal/5 bg-white pb-12 pt-12 md:pb-16 md:pt-20">
                 <div className="absolute inset-x-0 top-0 -z-10 h-full bg-[radial-gradient(circle_at_top_right,rgba(255,87,34,0.05),transparent_40%)]" />
                 <div className="absolute inset-x-0 bottom-0 -z-10 h-full bg-[radial-gradient(circle_at_bottom_left,rgba(255,87,34,0.03),transparent_40%)]" />
 
@@ -72,10 +72,10 @@ export default async function ClubsPage({
                             <Sparkles className="h-4 w-4" />
                             EXPLORE ATHLETE COMMUNITIES
                         </div>
-                        <h1 className="text-6xl font-black tracking-tighter text-charcoal sm:text-8xl lg:text-9xl animate-in fade-in slide-in-from-bottom-8 duration-700">
+                        <h1 className="text-5xl font-black tracking-tighter text-charcoal sm:text-7xl lg:text-8xl animate-in fade-in slide-in-from-bottom-8 duration-700">
                             Find Your <span className="font-handwriting text-primary">Squad.</span>
                         </h1>
-                        <p className="mx-auto mt-8 max-w-2xl text-xl font-medium leading-relaxed text-charcoal/60 md:text-2xl animate-in fade-in slide-in-from-bottom-10 duration-1000">
+                        <p className="mx-auto mt-6 max-w-2xl text-xl text-charcoal/60 animate-in fade-in slide-in-from-bottom-10 duration-1000">
                             Discover premium running crews, cycling collectives, and fitness communities designed to push you further.
                         </p>
                     </div>

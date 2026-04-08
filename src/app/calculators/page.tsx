@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { FastForward, User, Flame, ArrowLeft } from 'lucide-react';
+import { FastForward, User, Flame } from 'lucide-react';
 import Link from 'next/link';
 import { PaceCalculator } from '@/components/calculators/PaceCalculator';
 import { BMICalculator } from '@/components/calculators/BMICalculator';
@@ -27,30 +27,20 @@ export default function CalculatorsPage() {
             <section className="relative overflow-hidden border-b border-charcoal/10 bg-white pb-12 pt-12 md:pb-20 md:pt-20">
                 <div className="absolute inset-0 -z-10 bg-grid-light opacity-60" />
                 <div className="mx-auto max-w-5xl px-6">
-                    <Link
-                        href="/"
-                        className="group inline-flex items-center gap-2 text-sm font-bold uppercase tracking-widest text-charcoal/40 transition-colors hover:text-charcoal"
-                    >
-                        <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-1" />
-                        Back to Home
-                    </Link>
-
-                    <div className="mt-10">
-                        <h1 className="text-5xl font-bold tracking-tight text-charcoal sm:text-7xl">
-                            Fitness <span className="font-handwriting text-primary">Calculators</span>
-                        </h1>
-                        <p className="mt-6 max-w-2xl text-xl text-charcoal/60">
-                            Precise tools to help you measure progress and optimize your performance.
-                        </p>
-                    </div>
+                    <h1 className="text-5xl font-bold tracking-tight text-charcoal sm:text-7xl lg:text-8xl">
+                        Fitness <span className="font-handwriting text-primary">Calculators</span>
+                    </h1>
+                    <p className="mt-6 max-w-2xl text-xl text-charcoal/60">
+                        Precise tools to help you measure progress and optimize your performance.
+                    </p>
                 </div>
             </section>
 
             {/* Main Content */}
-            <section className="px-6 py-12 md:py-20">
+            <section className="px-6 py-8 md:py-12">
                 <div className="mx-auto max-w-5xl">
                     {/* Tabs Navigation */}
-                    <div className="flex flex-wrap gap-4 mb-12">
+                    <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 mb-12">
                         {CALCULATORS.map((calc) => {
                             const Icon = calc.icon;
                             const isActive = activeTab === calc.id;
@@ -58,7 +48,7 @@ export default function CalculatorsPage() {
                                 <button
                                     key={calc.id}
                                     onClick={() => setActiveTab(calc.id)}
-                                    className={`group flex flex-1 min-w-[200px] items-center gap-4 rounded-3xl border p-6 text-left transition-all ${isActive
+                                    className={`group flex items-center gap-4 rounded-3xl border p-6 text-left transition-all ${isActive
                                         ? 'border-primary bg-white shadow-xl shadow-primary/5 ring-1 ring-primary'
                                         : 'border-charcoal/10 bg-white/50 hover:bg-white hover:border-charcoal/20'
                                         }`}

@@ -22,7 +22,7 @@ export default async function ExpertsPage() {
     return (
         <div className="min-h-screen bg-warm-beige/30 text-charcoal">
             {/* Hero Section */}
-            <section className="relative overflow-hidden border-b border-charcoal/10 bg-white pb-16 pt-12 md:pb-24 md:pt-20">
+            <section className="relative overflow-hidden border-b border-charcoal/10 bg-white pb-12 pt-12 md:pb-16 md:pt-20">
                 <div className="absolute inset-0 -z-10 bg-grid-light opacity-60" />
                 <div className="relative mx-auto max-w-7xl px-6">
                     <div className="text-center">
@@ -41,9 +41,17 @@ export default async function ExpertsPage() {
                 <div className="mx-auto max-w-7xl">
                     {experts.length === 0 ? (
                         <div className="rounded-[2rem] border border-charcoal/10 bg-white p-16 text-center shadow-2xl shadow-charcoal/5">
-                            <Award className="mx-auto h-16 w-16 text-charcoal/20" />
-                            <h3 className="mt-6 text-2xl font-bold text-charcoal">No experts yet</h3>
-                            <p className="mt-2 text-charcoal/50">Check back soon for fitness professionals!</p>
+                            <svg className="mx-auto h-24 w-24 text-charcoal/10" viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                <circle cx="48" cy="32" r="18" stroke="currentColor" strokeWidth="3" />
+                                <path d="M16 80c0-17.673 14.327-32 32-32s32 14.327 32 32" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
+                                <path d="M62 44l6 6-6 6M34 44l-6 6 6 6" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+                            </svg>
+                            <h3 className="mt-6 text-2xl font-bold text-charcoal">Expert Coaches Coming Soon</h3>
+                            <p className="mt-3 max-w-md mx-auto text-charcoal/50 leading-relaxed">
+                                We&apos;re curating a roster of certified coaches, nutritionists, and sports professionals.
+                                Want to be listed? Reach out at{' '}
+                                <a href="mailto:hello@athletecult.com" className="font-semibold text-primary hover:underline">hello@athletecult.com</a>
+                            </p>
                         </div>
                     ) : (
                         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
