@@ -26,6 +26,7 @@ import {
     log,
     makeRateLimiter,
     parseDistanceKm,
+    extractImage,
     SCRAPER_UA,
 } from './base';
 
@@ -108,6 +109,7 @@ export async function scrapeRunizen(): Promise<ScrapedEvent[]> {
     log.info('Runizen: found event cards', { count: cards.length });
 
     const results: ScrapedEvent[] = [];
+    const pageImage = extractImage($, ORIGIN);
 
     cards.each((_i, el) => {
         const card    = $(el);
@@ -136,6 +138,12 @@ export async function scrapeRunizen(): Promise<ScrapedEvent[]> {
                 ? `${ORIGIN}${href}`
                 : LISTING_URL;
 
+        // Try card-level image first, fall back to page og:image
+        const cardImgSrc = card.find('img').first().attr('src');
+        const coverImage = cardImgSrc
+            ? (cardImgSrc.startsWith('http') ? cardImgSrc : `${ORIGIN}${cardImgSrc}`)
+            : pageImage;
+
         results.push({
             name:           title,
             date:           startDate.toISOString().substring(0, 10),
@@ -145,6 +153,7 @@ export async function scrapeRunizen(): Promise<ScrapedEvent[]> {
             registrationUrl,
             scrapedFromUrl: LISTING_URL,
             organizerName:  'Runizen',
+            coverImage,
         });
     });
 

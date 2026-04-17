@@ -25,6 +25,7 @@ import {
     isAllowedByRobots,
     log,
     makeRateLimiter,
+    extractImage,
 } from './base';
 
 // ─── Config ───────────────────────────────────────────────────────────────────
@@ -104,6 +105,7 @@ export async function scrapeBSFIndia(): Promise<ScrapedEvent[]> {
 
         log.info(`BSFIndia: found ${cards.length} event cards at ${path}`);
         const results: ScrapedEvent[] = [];
+        const pageImage = extractImage($, ORIGIN);
 
         cards.each((_i, el) => {
             const card    = $(el);
@@ -131,6 +133,11 @@ export async function scrapeBSFIndia(): Promise<ScrapedEvent[]> {
                     ? `${ORIGIN}${href}`
                     : url;
 
+            const cardImgSrc = card.find('img').first().attr('src');
+            const coverImage = cardImgSrc
+                ? (cardImgSrc.startsWith('http') ? cardImgSrc : `${ORIGIN}${cardImgSrc}`)
+                : pageImage;
+
             results.push({
                 name:           title,
                 date:           startDate.toISOString().substring(0, 10),
@@ -140,6 +147,7 @@ export async function scrapeBSFIndia(): Promise<ScrapedEvent[]> {
                 registrationUrl,
                 scrapedFromUrl: url,
                 organizerName:  'Bicycle Sports Federation of India',
+                coverImage,
             });
         });
 

@@ -24,6 +24,7 @@ import {
     isAllowedByRobots,
     log,
     makeRateLimiter,
+    extractImage,
 } from './base';
 
 // ─── Config ───────────────────────────────────────────────────────────────────
@@ -92,7 +93,8 @@ export async function scrapeTriathlonBharath(): Promise<ScrapedEvent[]> {
         const $ = cheerio.load(html);
 
         // First: try JSON-LD Event schemas embedded in the page
-        const jsonLdResults = extractJsonLdEvents($, url, today);
+        const pageImage = extractImage($, ORIGIN);
+        const jsonLdResults = extractJsonLdEvents($, url, today, pageImage);
         if (jsonLdResults.length > 0) {
             log.info('TriathlonBharath: found events via JSON-LD', {
                 count: jsonLdResults.length,
@@ -142,6 +144,11 @@ export async function scrapeTriathlonBharath(): Promise<ScrapedEvent[]> {
                     ? `${ORIGIN}${href}`
                     : url;
 
+            const cardImgSrc = card.find('img').first().attr('src');
+            const coverImage = cardImgSrc
+                ? (cardImgSrc.startsWith('http') ? cardImgSrc : `${ORIGIN}${cardImgSrc}`)
+                : pageImage;
+
             results.push({
                 name:           title,
                 date:           startDate.toISOString().substring(0, 10),
@@ -150,6 +157,7 @@ export async function scrapeTriathlonBharath(): Promise<ScrapedEvent[]> {
                 registrationUrl,
                 scrapedFromUrl: url,
                 organizerName:  'Triathlon Bharath',
+                coverImage,
             });
         });
 
@@ -166,9 +174,10 @@ export async function scrapeTriathlonBharath(): Promise<ScrapedEvent[]> {
 // ─── Helpers ─────────────────────────────────────────────────────────────────
 
 function extractJsonLdEvents(
-    $:     ReturnType<typeof cheerio.load>,
-    url:   string,
-    today: Date,
+    $:          ReturnType<typeof cheerio.load>,
+    url:        string,
+    today:      Date,
+    pageImage?: string,
 ): ScrapedEvent[] {
     const results: ScrapedEvent[] = [];
 
@@ -195,6 +204,12 @@ function extractJsonLdEvents(
                     ? (schema.offers as Record<string, unknown>).url as string
                     : url;
 
+                // Extract image from JSON-LD or fall back to page og:image
+                const schemaImage = typeof schema.image === 'string'
+                    ? schema.image
+                    : Array.isArray(schema.image) ? schema.image[0] : undefined;
+                const coverImage = schemaImage ?? pageImage;
+
                 results.push({
                     name,
                     date:           startDate.toISOString().substring(0, 10),
@@ -203,6 +218,7 @@ function extractJsonLdEvents(
                     registrationUrl: regUrl,
                     scrapedFromUrl: url,
                     organizerName:  'Triathlon Bharath',
+                    coverImage,
                 });
             }
         } catch {

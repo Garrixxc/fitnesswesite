@@ -45,6 +45,10 @@ interface IREvent {
     sportsType: string;  // "running" | "cycling" | "other" …
     location:  string;
     slug?:     string;
+    image?:    string;
+    coverImage?: string;
+    thumbnail?:  string;
+    bannerImage?: string;
 }
 
 interface IRApiResponse {
@@ -146,6 +150,8 @@ export async function scrapeIndiaRunning(): Promise<ScrapedEvent[]> {
                 ? `${ORIGIN}/event/${ev.slug}`
                 : `${ORIGIN}/events`;
 
+            const coverImage = ev.bannerImage ?? ev.coverImage ?? ev.image ?? ev.thumbnail;
+
             results.push({
                 name:            ev.title,
                 date:            startDate.toISOString().substring(0, 10),
@@ -155,6 +161,7 @@ export async function scrapeIndiaRunning(): Promise<ScrapedEvent[]> {
                 registrationUrl,
                 scrapedFromUrl:  url,
                 organizerName:   'IndiaRunning',
+                coverImage:      coverImage || undefined,
             });
         }
 

@@ -113,7 +113,7 @@ async function upsertEvent(
         where: {
             startDate: { gte: startOfDay, lte: endOfDay },
         },
-        select: { id: true, title: true, source: true, slug: true },
+        select: { id: true, title: true, source: true, slug: true, coverImage: true },
     });
 
     if (existing) {
@@ -137,6 +137,10 @@ async function upsertEvent(
                         scrapedFromUrl:          ev.scrapedFromUrl,
                         lastScrapedAt:           new Date(),
                         organizerName:           ev.organizerName ?? existing.title,
+                        // Only set coverImage if not already populated
+                        ...(ev.coverImage && !existing.coverImage
+                            ? { coverImage: ev.coverImage }
+                            : {}),
                     },
                 });
             }
@@ -164,6 +168,7 @@ async function upsertEvent(
         organizerName:          ev.organizerName,
         scrapedFromUrl:         ev.scrapedFromUrl,
         lastScrapedAt:          new Date(),
+        ...(ev.coverImage ? { coverImage: ev.coverImage } : {}),
     };
 
     log.info('Inserting new event', { title: ev.name, date: ev.date, city: ev.city });

@@ -24,6 +24,46 @@ export interface ScrapedEvent {
     /** Source page URL this event was parsed from */
     scrapedFromUrl: string;
     organizerName?: string;
+    /** Cover image URL scraped from the event page (og:image or card img) */
+    coverImage?: string;
+}
+
+/** Extracts og:image or first usable img from a Cheerio document. */
+export function extractImage(
+    $: ReturnType<typeof import('cheerio').load>,
+    origin: string,
+): string | undefined {
+    // Prefer og:image meta tag
+    const ogImage = $('meta[property="og:image"]').attr('content')
+                 ?? $('meta[name="twitter:image"]').attr('content');
+    if (ogImage) {
+        const resolved = resolveUrl(ogImage, origin);
+        if (resolved) return resolved;
+    }
+
+    // Fall back to first prominent img (skip tiny icons/logos)
+    let found: string | undefined;
+    $('img').each((_i, el) => {
+        if (found) return;
+        const src = $(el).attr('src') ?? '';
+        if (!src || src.startsWith('data:')) return;
+        // Skip very small images (likely icons) if width/height attrs present
+        const w = parseInt($(el).attr('width') ?? '9999', 10);
+        const h = parseInt($(el).attr('height') ?? '9999', 10);
+        if (w < 100 || h < 80) return;
+        found = resolveUrl(src, origin);
+    });
+    return found;
+}
+
+function resolveUrl(src: string, origin: string): string | undefined {
+    if (!src) return undefined;
+    if (src.startsWith('http://') || src.startsWith('https://')) return src;
+    if (src.startsWith('//')) return `https:${src}`;
+    if (src.startsWith('/') && origin && origin !== 'null') return `${origin}${src}`;
+    // Can't resolve relative URLs without a valid origin — skip
+    if (!src.startsWith('http')) return undefined;
+    return src;
 }
 
 // ─── Logger ──────────────────────────────────────────────────────────────────

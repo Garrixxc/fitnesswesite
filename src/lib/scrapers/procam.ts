@@ -29,6 +29,7 @@ import {
     isAllowedByRobots,
     log,
     makeRateLimiter,
+    extractImage,
 } from './base';
 
 // ─── Known Procam event subdomains ────────────────────────────────────────────
@@ -133,10 +134,13 @@ export async function scrapeProcam(): Promise<ScrapedEvent[]> {
             ? regHref
             : event.url;
 
+        const coverImage = extractImage($, new URL(event.url).origin);
+
         log.info('Procam: found event', {
             name,
             date: startDate.toISOString().substring(0, 10),
             city: event.city,
+            coverImage: coverImage ?? '(none)',
         });
 
         results.push({
@@ -148,6 +152,7 @@ export async function scrapeProcam(): Promise<ScrapedEvent[]> {
             registrationUrl,
             scrapedFromUrl: event.url,
             organizerName:  'Procam International',
+            coverImage,
         });
     }
 
