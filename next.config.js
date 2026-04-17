@@ -22,19 +22,52 @@ const nextConfig = {
       },
       {
         protocol: "https",
-        hostname: "lh3.googleusercontent.com", // Google OAuth avatars
+        hostname: "lh3.googleusercontent.com",
       },
       {
         protocol: "https",
-        hostname: "avatars.githubusercontent.com", // (Optional: GitHub avatars)
+        hostname: "avatars.githubusercontent.com",
       },
       {
         protocol: "https",
-        hostname: "images.unsplash.com", // Unsplash images
+        hostname: "images.unsplash.com",
       },
       {
         protocol: "https",
-        hostname: "fitnesshub-uploads.s3.us-west-2.amazonaws.com", // S3 uploaded images
+        hostname: "fitnesshub-uploads.s3.us-west-2.amazonaws.com",
+      },
+      // Scraped event image sources
+      {
+        protocol: "https",
+        hostname: "**.procam.in",
+      },
+      {
+        protocol: "https",
+        hostname: "**.amazonaws.com",
+      },
+      {
+        protocol: "https",
+        hostname: "runizen.com",
+      },
+      {
+        protocol: "https",
+        hostname: "**.runizen.com",
+      },
+      {
+        protocol: "https",
+        hostname: "www.bookmymarathon.com",
+      },
+      {
+        protocol: "https",
+        hostname: "www.bsfindia.com",
+      },
+      {
+        protocol: "https",
+        hostname: "www.triathlonbharath.com",
+      },
+      {
+        protocol: "https",
+        hostname: "indiarunning.com",
       },
     ],
   },
