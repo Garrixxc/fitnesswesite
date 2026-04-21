@@ -185,6 +185,7 @@ async function upsertEvent(info: IREventInfo, organizerId: string) {
     tags,
     source: 'scraped',
     registrationMode: 'EXTERNAL' as RegistrationType,
+    externalRegistrationUrl: registrationUrl,
     organizerUrl: registrationUrl,
     scrapedFromUrl: registrationUrl,
     organizerId,
