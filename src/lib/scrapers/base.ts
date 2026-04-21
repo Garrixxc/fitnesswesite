@@ -211,6 +211,89 @@ export async function fetchJson<T = unknown>(url: string): Promise<T> {
     return res.json() as Promise<T>;
 }
 
+// ─── Image mirroring ──────────────────────────────────────────────────────────
+
+/**
+ * Downloads an external event image and uploads it to our S3 bucket.
+ * Returns the S3 URL on success, or undefined if anything fails.
+ *
+ * Handles the IndiaRunning S3 quirk: their objects have `Content-Encoding: base64`
+ * set as a metadata mistake — the body bytes ARE the raw image, not base64 text.
+ * We validate the JPEG/PNG magic bytes before uploading.
+ */
+export async function mirrorImageToS3(
+    sourceUrl: string | undefined,
+    slug: string,
+): Promise<string | undefined> {
+    if (!sourceUrl) return undefined;
+
+    // Only mirror from external CDNs — skip URLs already on our own bucket
+    const ownBucket = process.env.AWS_S3_BUCKET_NAME;
+    const ownRegion = process.env.AWS_REGION;
+    if (ownBucket && sourceUrl.includes(`${ownBucket}.s3`)) return sourceUrl;
+
+    try {
+        const res = await fetch(sourceUrl, {
+            headers: { 'User-Agent': SCRAPER_UA, 'Accept': 'image/*,*/*' },
+            signal: AbortSignal.timeout(20_000),
+        });
+        if (!res.ok) {
+            log.warn('mirrorImageToS3: fetch failed', { sourceUrl, status: res.status });
+            return undefined;
+        }
+
+        const contentType = res.headers.get('content-type') ?? 'image/jpeg';
+        // Note: IndiaRunning CDN sets Content-Encoding: base64 incorrectly —
+        // the body is the raw image. Do NOT base64-decode.
+        const bytes = Buffer.from(await res.arrayBuffer());
+
+        // Validate magic bytes: JPEG = ffd8, PNG = 8950
+        const magic = bytes.slice(0, 2).toString('hex');
+        if (magic !== 'ffd8' && magic !== '8950') {
+            log.warn('mirrorImageToS3: invalid image magic bytes', { sourceUrl, magic });
+            return undefined;
+        }
+
+        const { S3Client, PutObjectCommand } = await import('@aws-sdk/client-s3');
+        const { default: sharp } = await import('sharp');
+
+        const s3 = new S3Client({
+            region: ownRegion,
+            credentials: {
+                accessKeyId: process.env.AWS_ACCESS_KEY_ID!,
+                secretAccessKey: process.env.AWS_SECRET_ACCESS_KEY!,
+            },
+        });
+
+        const ext = contentType.includes('png') ? 'png' : 'jpg';
+        const key = `events/${slug.substring(0, 60)}-${Date.now()}.${ext}`;
+
+        let uploadBytes: Buffer;
+        try {
+            uploadBytes = await sharp(bytes)
+                .resize(1200, 900, { fit: 'inside', withoutEnlargement: true })
+                .jpeg({ quality: 85 })
+                .toBuffer();
+        } catch {
+            uploadBytes = bytes;
+        }
+
+        await s3.send(new PutObjectCommand({
+            Bucket: ownBucket,
+            Key: key,
+            Body: uploadBytes,
+            ContentType: 'image/jpeg',
+        }));
+
+        const url = `https://${ownBucket}.s3.${ownRegion}.amazonaws.com/${key}`;
+        log.info('mirrorImageToS3: uploaded', { slug, url });
+        return url;
+    } catch (err) {
+        log.warn('mirrorImageToS3: error', { sourceUrl, err: String(err) });
+        return undefined;
+    }
+}
+
 // ─── Utilities ────────────────────────────────────────────────────────────────
 
 export function sleep(ms: number): Promise<void> {

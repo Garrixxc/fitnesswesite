@@ -17,7 +17,7 @@
 
 import { NextRequest, NextResponse } from 'next/server';
 import { PrismaClient, EventSource } from '@/generated/client';
-import { ScrapedEvent, log, makeSlug } from '@/lib/scrapers/base';
+import { ScrapedEvent, log, makeSlug, mirrorImageToS3 } from '@/lib/scrapers/base';
 import { scrapeIndiaRunning }     from '@/lib/scrapers/india-running';
 import { scrapeProcam }           from '@/lib/scrapers/procam';
 import { scrapeRunizen }          from '@/lib/scrapers/runizen';
@@ -137,6 +137,9 @@ async function upsertEvent(
 
     const slug = await uniqueSlug(db, makeSlug(ev.name, ev.date));
     if (!dryRun) {
+        // Mirror the image to our own S3 so we're not dependent on external CDNs
+        const coverImage = await mirrorImageToS3(ev.coverImage, slug);
+
         await db.event.create({
             data: {
                 slug,
@@ -154,6 +157,8 @@ async function upsertEvent(
                 organizerName:           ev.organizerName,
                 scrapedFromUrl:          ev.scrapedFromUrl,
                 lastScrapedAt:           new Date(),
+                coverImage:              coverImage ?? null,
+                images:                  coverImage ? [coverImage] : [],
             },
         });
     }
