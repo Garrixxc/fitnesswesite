@@ -69,6 +69,14 @@ const nextConfig = {
         protocol: "https",
         hostname: "indiarunning.com",
       },
+      {
+        protocol: "https",
+        hostname: "race-registration-cdn.indiarunning.com",
+      },
+      {
+        protocol: "https",
+        hostname: "**.tinglabs.in",
+      },
     ],
   },
 };
