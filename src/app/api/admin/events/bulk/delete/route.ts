@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { requireAuth, requireAdmin, AuthError, errorResponse } from '@/lib/rbac';
-import { logAdminAction } from '@/lib/audit';
+import { logBulkAdminAction } from '@/lib/audit';
 
 export const dynamic = 'force-dynamic';
 
@@ -48,11 +48,21 @@ export async function POST(req: NextRequest) {
                 violations.push({ id, title: event.title, reason: `Status is ${event.status}, must be DRAFT` });
             }
             if (event.source !== 'scraped') {
-                violations.push({ id, title: event.title, reason: `Source is ${event.source}, must be scraped` });
+                violations.push({ id, title: event.title, reason: `Source is "${event.source ?? 'manual'}", only scraped events can be bulk-deleted` });
             }
         }
 
         if (violations.length > 0) {
+            // Audit the rejected attempt too
+            void logBulkAdminAction({
+                adminUserId: user.id,
+                action: 'event.bulk_delete_rejected',
+                entityType: 'Event',
+                targetIds: eventIds,
+                metadata: { violations, reason: 'Safety gate failed' },
+                req,
+            });
+
             return NextResponse.json(
                 {
                     error: {
@@ -72,18 +82,20 @@ export async function POST(req: NextRequest) {
             )
         );
 
-        // Audit log each deletion
-        for (const id of eventIds) {
-            const event = found.get(id)!;
-            void logAdminAction({
-                adminUserId: user.id,
-                action: 'event.bulk_hard_delete',
-                entityType: 'Event',
-                entityId: id,
-                before: { title: event.title, status: event.status, source: event.source },
-                req,
-            });
-        }
+        // Audit the successful deletion
+        void logBulkAdminAction({
+            adminUserId: user.id,
+            action: 'event.bulk_hard_delete',
+            entityType: 'Event',
+            targetIds: eventIds,
+            metadata: {
+                deletedEvents: eventIds.map(id => {
+                    const e = found.get(id);
+                    return { id, title: e?.title, source: e?.source };
+                }),
+            },
+            req,
+        });
 
         return NextResponse.json({
             succeeded: eventIds,

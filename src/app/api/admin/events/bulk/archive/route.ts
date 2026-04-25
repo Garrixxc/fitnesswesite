@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { requireAuth, requireAdmin, AuthError, errorResponse } from '@/lib/rbac';
-import { logAdminAction } from '@/lib/audit';
+import { logBulkAdminAction } from '@/lib/audit';
 
 export const dynamic = 'force-dynamic';
 
@@ -57,20 +57,16 @@ export async function POST(req: NextRequest) {
                     })
                 )
             );
-
-            for (const id of succeeded) {
-                const event = found.get(id)!;
-                void logAdminAction({
-                    adminUserId: user.id,
-                    action: 'event.bulk_archive',
-                    entityType: 'Event',
-                    entityId: id,
-                    before: { status: event.status },
-                    after: { status: 'ARCHIVED' },
-                    req,
-                });
-            }
         }
+
+        void logBulkAdminAction({
+            adminUserId: user.id,
+            action: 'event.bulk_archive',
+            entityType: 'Event',
+            targetIds: succeeded,
+            metadata: { skipped, requestedCount: eventIds.length },
+            req,
+        });
 
         return NextResponse.json({ succeeded, skipped });
     } catch (e: unknown) {
