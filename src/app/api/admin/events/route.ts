@@ -67,6 +67,7 @@ export async function GET(req: NextRequest) {
                     createdAt: true,
                     deletedAt: true,
                     organizerId: true,
+                    source: true,
                     organizer: { select: { name: true, email: true } },
                     _count: { select: { registrations: true } },
                     registrationMode: true,
