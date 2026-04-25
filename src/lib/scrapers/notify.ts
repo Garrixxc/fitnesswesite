@@ -118,3 +118,96 @@ function logAlertToConsole(source: string, result: ReconcileResult): void {
         `missed=${result.missedCount} runId=${result.runId}` +
         (result.abortReason ? ` reason=${result.abortReason}` : ''));
 }
+
+// ─── Lifecycle cron alerting ──────────────────────────────────────────────────
+
+/** Minimum total transitions to trigger an info-level Slack notification. */
+const LIFECYCLE_HIGH_VOLUME_THRESHOLD = 50;
+
+export interface LifecycleRunSummary {
+    runId:                string;
+    status:               'SUCCESS' | 'FAILED';
+    dryRun:               boolean;
+    publishedToPastCount: number;
+    draftToArchivedCount: number;
+    pastToArchivedCount:  number;
+    capHit:               boolean;
+    errorMessage?:        string | null;
+    durationMs:           number;
+}
+
+/**
+ * Posts a Slack message after the lifecycle cron finishes.
+ *
+ * Triggers when:
+ *   - status === "FAILED"
+ *   - capHit === true (any transition hit the 1000 cap — likely backlog)
+ *   - total transitions >= LIFECYCLE_HIGH_VOLUME_THRESHOLD (info)
+ *
+ * No-ops when SLACK_WEBHOOK_URL is not configured (logs to console).
+ * Never throws.
+ */
+export async function notifyLifecycleRun(run: LifecycleRunSummary): Promise<void> {
+    const total = run.publishedToPastCount + run.draftToArchivedCount + run.pastToArchivedCount;
+    const shouldAlert =
+        run.status === 'FAILED' ||
+        run.capHit ||
+        total >= LIFECYCLE_HIGH_VOLUME_THRESHOLD;
+
+    if (!shouldAlert) return;
+
+    const webhookUrl = process.env.SLACK_WEBHOOK_URL;
+    if (!webhookUrl) {
+        log.warn('notifyLifecycleRun: SLACK_WEBHOOK_URL not configured, logging alert to console', {
+            runId:  run.runId,
+            status: run.status,
+            capHit: run.capHit,
+        });
+        log.warn(`[ALERT] Lifecycle run: status=${run.status} ` +
+            `pub→past=${run.publishedToPastCount} draft→arch=${run.draftToArchivedCount} ` +
+            `past→arch=${run.pastToArchivedCount} capHit=${run.capHit} ` +
+            `dryRun=${run.dryRun} runId=${run.runId}` +
+            (run.errorMessage ? ` err=${run.errorMessage}` : ''));
+        return;
+    }
+
+    const emoji = run.status === 'FAILED' ? '🔴'
+                : run.capHit              ? '⚠️'
+                : '🔄';
+
+    const statusLabel = run.status === 'FAILED' ? 'FAILED (error)'
+                      : run.capHit              ? 'CAP HIT (backlog)'
+                      : `SUCCESS (${total} transitions)`;
+
+    const message = {
+        text: [
+            `${emoji} *Lifecycle Cron Alert*${run.dryRun ? ' [DRY RUN]' : ''}`,
+            `Status: \`${statusLabel}\``,
+            `Run ID: \`${run.runId}\``,
+            '',
+            '*Transitions:*',
+            `• PUBLISHED → PAST:     ${run.publishedToPastCount}`,
+            `• DRAFT → ARCHIVED:     ${run.draftToArchivedCount}`,
+            `• PAST → ARCHIVED:      ${run.pastToArchivedCount}`,
+            `• Cap hit: ${run.capHit ? 'YES (likely backlog — re-run)' : 'no'}`,
+            `• Duration: ${run.durationMs}ms`,
+            ...(run.errorMessage ? [`\n*Error:* \`${run.errorMessage}\``] : []),
+        ].join('\n'),
+    };
+
+    try {
+        const res = await fetch(webhookUrl, {
+            method:  'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body:    JSON.stringify(message),
+            signal:  AbortSignal.timeout(10_000),
+        });
+        if (!res.ok) {
+            log.warn('notifyLifecycleRun: Slack webhook returned non-OK', { status: res.status });
+        } else {
+            log.info('notifyLifecycleRun: Slack alert sent', { runId: run.runId, status: run.status });
+        }
+    } catch (err) {
+        log.warn('notifyLifecycleRun: failed to send Slack alert', { err: String(err) });
+    }
+}
