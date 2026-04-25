@@ -3,9 +3,9 @@
 This document describes the reconciliation-based content ingestion pipeline
 that keeps the AthleteCult event catalogue in sync with upstream sources.
 
-**Status (Milestone 2):** all 6 scrapers wired through the reconcile pipeline.
-Legacy `upsertEvent` path has been removed. Per-scraper config, Slack alerting,
-and backfill scripts are in place.
+**Status (Milestone 3):** all 6 scrapers wired through the reconcile pipeline.
+Admin dashboard for scrape run monitoring and pending change approval is live.
+Legacy `upsertEvent` path removed. Per-scraper config, Slack alerting, and backfill scripts in place.
 
 ## Goals
 

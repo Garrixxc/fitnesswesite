@@ -14,11 +14,13 @@ import {
     Settings,
     LogOut,
     Home,
+    Activity,
 } from 'lucide-react';
 
 const navigation = [
     { name: 'Dashboard', href: '/admin', icon: LayoutDashboard },
     { name: 'Events', href: '/admin/events', icon: Calendar },
+    { name: 'Scrape Runs', href: '/admin/scrape-runs', icon: Activity },
     { name: 'Experts', href: '/admin/experts', icon: Award },
     { name: 'Clubs', href: '/admin/clubs', icon: Building2 },
     { name: 'Settings', href: '/admin/settings', icon: Settings },

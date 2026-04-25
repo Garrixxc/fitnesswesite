@@ -10,11 +10,13 @@ import {
   Award,
   Settings,
   ChevronRight,
+  Activity,
 } from 'lucide-react';
 
 const navigation = [
   { name: 'Dashboard', href: '/admin', icon: LayoutDashboard },
   { name: 'Events', href: '/admin/events', icon: Calendar },
+  { name: 'Scrape Runs', href: '/admin/scrape-runs', icon: Activity },
   { name: 'Registrations', href: '/admin/registrations', icon: Users },
   { name: 'Experts', href: '/admin/experts', icon: Award },
   { name: 'Clubs', href: '/admin/clubs', icon: Building2 },
