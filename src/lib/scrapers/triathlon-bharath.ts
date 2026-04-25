@@ -11,6 +11,13 @@
  * Sport:   All events from Triathlon Bharath are TRIATHLON (or SWIM for
  *          open-water swim events which this org also hosts).
  *
+ * sourceLocalId: event slug from the card’s link href (CSS path) or from
+ *   schema.url / schema.offers.url (JSON-LD path).
+ *   e.g. "/events/ironman-goa-2026" → "ironman-goa-2026"
+ *   → reconciler builds sourceId = "triathlonbharath:ironman-goa-2026"
+ *   Events without a usable slug are emitted without sourceLocalId
+ *   and will be skipped by reconcile (logged as warning).
+ *
  * SELECTOR TUNING:
  *   Run locally with:  npx tsx scripts/scrape-events.ts --dry-run
  *   The log prints a body HTML snippet. Inspect triathlonbharath.com/events
@@ -149,6 +156,11 @@ export async function scrapeTriathlonBharath(): Promise<ScrapedEvent[]> {
                 ? (cardImgSrc.startsWith('http') ? cardImgSrc : `${ORIGIN}${cardImgSrc}`)
                 : pageImage;
 
+            const sourceLocalId = extractSlugFromHref(href);
+            if (!sourceLocalId) {
+                log.warn('TriathlonBharath: could not derive sourceLocalId from href, event will be skipped by reconcile', { title, href });
+            }
+
             results.push({
                 name:           title,
                 date:           startDate.toISOString().substring(0, 10),
@@ -158,6 +170,7 @@ export async function scrapeTriathlonBharath(): Promise<ScrapedEvent[]> {
                 scrapedFromUrl: url,
                 organizerName:  'Triathlon Bharath',
                 coverImage,
+                sourceLocalId,
             });
         });
 
@@ -210,6 +223,16 @@ function extractJsonLdEvents(
                     : Array.isArray(schema.image) ? schema.image[0] : undefined;
                 const coverImage = schemaImage ?? pageImage;
 
+                // Derive sourceLocalId from schema.url or offers.url
+                const schemaUrl = typeof schema.url === 'string' ? schema.url : '';
+                const offersUrl = typeof (schema.offers as Record<string, unknown>)?.url === 'string'
+                    ? (schema.offers as Record<string, unknown>).url as string
+                    : '';
+                const sourceLocalId = extractSlugFromHref(schemaUrl) ?? extractSlugFromHref(offersUrl);
+                if (!sourceLocalId) {
+                    log.warn('TriathlonBharath: could not derive sourceLocalId from JSON-LD URLs, event will be skipped by reconcile', { name });
+                }
+
                 results.push({
                     name,
                     date:           startDate.toISOString().substring(0, 10),
@@ -219,6 +242,7 @@ function extractJsonLdEvents(
                     scrapedFromUrl: url,
                     organizerName:  'Triathlon Bharath',
                     coverImage,
+                    sourceLocalId,
                 });
             }
         } catch {
@@ -261,4 +285,20 @@ function parseDate(raw: string): Date | null {
     }
 
     return null;
+}
+
+/**
+ * Extracts the last meaningful path segment from a URL or href.
+ * Returns undefined if no usable slug can be extracted.
+ */
+function extractSlugFromHref(href: string): string | undefined {
+    if (!href) return undefined;
+    try {
+        const path = href.startsWith('http') ? new URL(href).pathname : href;
+        const segments = path.split('/').filter(Boolean);
+        const slug = segments[segments.length - 1];
+        return slug && slug.length > 2 ? slug : undefined;
+    } catch {
+        return undefined;
+    }
 }
