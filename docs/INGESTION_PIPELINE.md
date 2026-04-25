@@ -3,9 +3,9 @@
 This document describes the reconciliation-based content ingestion pipeline
 that keeps the AthleteCult event catalogue in sync with upstream sources.
 
-**Status (Milestone 1):** wired end-to-end for IndiaRunning only. The other
-five scrapers (Procam, Runizen, BookMyMarathon, BSFIndia, TriathlonBharath)
-still use the legacy naive upsert path until they're individually migrated.
+**Status (Milestone 2):** all 6 scrapers wired through the reconcile pipeline.
+Legacy `upsertEvent` path has been removed. Per-scraper config, Slack alerting,
+and backfill scripts are in place.
 
 ## Goals
 

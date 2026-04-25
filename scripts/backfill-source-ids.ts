@@ -1,23 +1,23 @@
 /**
- * Backfill `sourceId`, `lastSeenAt`, and `contentHash` for IndiaRunning events
- * inserted before the reconciliation pipeline existed.
+ * Backfill `sourceId`, `lastSeenAt`, `contentHash`, and `missedRunCount`
+ * for scraped events that predate the reconciliation pipeline.
  *
- * How it identifies which rows to backfill:
- *   - source = 'scraped'
- *   - sourceId IS NULL
- *   - scrapedFromUrl matches https://indiarunning.com/events/<slug>
+ * Supports all 6 scrapers. Run with --scraper=<key> to target one source,
+ * or --scraper=all to backfill all sources sequentially.
  *
- * Sets:
- *   sourceId       = "indiarunning:<slug>"
- *   lastSeenAt     = now (so the grace-period archiver doesn't immediately mark
- *                    them stale on the first run)
- *   contentHash    = computed from current row fields, so the next reconcile
- *                    treats it as unchanged unless the source actually changed
- *   missedRunCount = 0
+ * How it works:
+ *   1. Finds events where source='scraped', sourceId IS NULL, and
+ *      scrapedFromUrl / externalRegistrationUrl matches the source's domain.
+ *   2. Extracts a slug from the URL using source-specific logic.
+ *   3. Sets sourceId, contentHash, lastSeenAt, missedRunCount=0.
  *
  * Safe to re-run: only touches rows where sourceId IS NULL.
  *
- * Usage: npx tsx scripts/backfill-source-ids.ts [--dry]
+ * Usage:
+ *   npx tsx scripts/backfill-source-ids.ts --scraper=procam --dry     # preview
+ *   npx tsx scripts/backfill-source-ids.ts --scraper=procam           # apply
+ *   npx tsx scripts/backfill-source-ids.ts --scraper=all              # all sources
+ *   npx tsx scripts/backfill-source-ids.ts --scraper=all --dry        # preview all
  */
 
 import * as dotenv from 'dotenv';
@@ -26,40 +26,150 @@ dotenv.config({ path: '.env.local' });
 import { PrismaClient } from '../src/generated/client';
 import { computeContentHash } from '../src/lib/scrapers/reconcile';
 import type { ScrapedEvent } from '../src/lib/scrapers/base';
+import type { ScraperKey } from '../src/lib/scrapers/config';
 
 const prisma = new PrismaClient();
 const DRY = process.argv.includes('--dry');
 
-const IR_SLUG_RE = /https?:\/\/(?:www\.)?indiarunning\.com\/events\/([a-zA-Z0-9_-]+)/;
+const scraperArg = process.argv.find(a => a.startsWith('--scraper='));
+if (!scraperArg) {
+    console.error('Usage: npx tsx scripts/backfill-source-ids.ts --scraper=<key|all> [--dry]');
+    console.error('Keys: indiarunning, procam, runizen, bookmymarathon, bsfindia, triathlonbharath, all');
+    process.exit(1);
+}
+const scraperValue = scraperArg.split('=')[1];
 
-async function main() {
-    console.log(`Backfill sourceId for IndiaRunning events${DRY ? ' (DRY RUN)' : ''}\n`);
+// ─── Per-source configuration ─────────────────────────────────────────────────
+
+interface SourceBackfill {
+    key:          ScraperKey;
+    /** Prisma OR conditions to find candidate events by URL. */
+    urlFilters:   Array<{ scrapedFromUrl?: { contains: string }; externalRegistrationUrl?: { contains: string }; organizerUrl?: { contains: string } }>;
+    /** Extract a local slug from an event's URLs. Returns null if no slug found. */
+    extractSlug:  (urls: { scrapedFromUrl: string; externalRegistrationUrl: string; organizerUrl: string }) => string | null;
+}
+
+const IR_SLUG_RE = /https?:\/\/(?:www\.)?indiarunning\.com\/events\/([a-zA-Z0-9_-]+)/;
+const PROCAM_SUBDOMAIN_RE = /https?:\/\/([a-z0-9-]+)\.procam\.in/i;
+
+/** Extract the last meaningful path segment from a URL. */
+function extractPathSlug(url: string): string | null {
+    if (!url) return null;
+    try {
+        const pathname = new URL(url).pathname;
+        const segments = pathname.split('/').filter(Boolean);
+        const slug = segments[segments.length - 1];
+        return slug && slug.length > 2 ? slug : null;
+    } catch {
+        return null;
+    }
+}
+
+const SOURCES: SourceBackfill[] = [
+    {
+        key: 'indiarunning',
+        urlFilters: [
+            { scrapedFromUrl: { contains: 'indiarunning.com/events/' } },
+            { externalRegistrationUrl: { contains: 'indiarunning.com/events/' } },
+            { organizerUrl: { contains: 'indiarunning.com/events/' } },
+        ],
+        extractSlug: (urls) => {
+            const url = urls.scrapedFromUrl || urls.externalRegistrationUrl || urls.organizerUrl;
+            const match = url.match(IR_SLUG_RE);
+            return match?.[1] ?? null;
+        },
+    },
+    {
+        key: 'procam',
+        urlFilters: [
+            { scrapedFromUrl: { contains: '.procam.in' } },
+            { externalRegistrationUrl: { contains: '.procam.in' } },
+        ],
+        extractSlug: (urls) => {
+            const url = urls.scrapedFromUrl || urls.externalRegistrationUrl;
+            const match = url.match(PROCAM_SUBDOMAIN_RE);
+            return match?.[1] ?? null;
+        },
+    },
+    {
+        key: 'runizen',
+        urlFilters: [
+            { scrapedFromUrl: { contains: 'runizen.com' } },
+            { externalRegistrationUrl: { contains: 'runizen.com' } },
+        ],
+        extractSlug: (urls) => {
+            const url = urls.externalRegistrationUrl || urls.scrapedFromUrl;
+            return extractPathSlug(url);
+        },
+    },
+    {
+        key: 'bookmymarathon',
+        urlFilters: [
+            { scrapedFromUrl: { contains: 'bookmymarathon.com' } },
+            { externalRegistrationUrl: { contains: 'bookmymarathon.com' } },
+        ],
+        extractSlug: (urls) => {
+            const url = urls.externalRegistrationUrl || urls.scrapedFromUrl;
+            return extractPathSlug(url);
+        },
+    },
+    {
+        key: 'bsfindia',
+        urlFilters: [
+            { scrapedFromUrl: { contains: 'bsfindia.com' } },
+            { externalRegistrationUrl: { contains: 'bsfindia.com' } },
+        ],
+        extractSlug: (urls) => {
+            const url = urls.externalRegistrationUrl || urls.scrapedFromUrl;
+            return extractPathSlug(url);
+        },
+    },
+    {
+        key: 'triathlonbharath',
+        urlFilters: [
+            { scrapedFromUrl: { contains: 'triathlonbharath.com' } },
+            { externalRegistrationUrl: { contains: 'triathlonbharath.com' } },
+        ],
+        extractSlug: (urls) => {
+            const url = urls.externalRegistrationUrl || urls.scrapedFromUrl;
+            return extractPathSlug(url);
+        },
+    },
+];
+
+// ─── Main ─────────────────────────────────────────────────────────────────────
+
+async function backfillSource(src: SourceBackfill): Promise<{ backfilled: number; skipped: number; conflict: number }> {
+    console.log(`\n${'─'.repeat(60)}`);
+    console.log(`Backfilling sourceId for ${src.key}${DRY ? ' (DRY RUN)' : ''}`);
+    console.log('─'.repeat(60));
 
     const candidates = await prisma.event.findMany({
         where: {
             source:   'scraped',
             sourceId: null,
-            OR: [
-                { scrapedFromUrl: { contains: 'indiarunning.com/events/' } },
-                { externalRegistrationUrl: { contains: 'indiarunning.com/events/' } },
-                { organizerUrl: { contains: 'indiarunning.com/events/' } },
-            ],
+            OR: src.urlFilters,
         },
     });
 
     console.log(`Found ${candidates.length} candidate events\n`);
 
     let backfilled = 0, skipped = 0, conflict = 0;
+
     for (const e of candidates) {
-        const url   = e.scrapedFromUrl ?? e.externalRegistrationUrl ?? e.organizerUrl ?? '';
-        const match = url.match(IR_SLUG_RE);
-        const slug  = match?.[1];
+        const urls = {
+            scrapedFromUrl:          e.scrapedFromUrl ?? '',
+            externalRegistrationUrl: e.externalRegistrationUrl ?? '',
+            organizerUrl:            e.organizerUrl ?? '',
+        };
+        const slug = src.extractSlug(urls);
         if (!slug) {
             console.log(`[SKIP] ${e.title}: could not extract slug from URLs`);
             skipped++;
             continue;
         }
-        const sourceId = `indiarunning:${slug}`;
+
+        const sourceId = `${src.key}:${slug}`;
 
         // Avoid clobbering an already-claimed sourceId
         const existing = await prisma.event.findUnique({ where: { sourceId } });
@@ -76,9 +186,9 @@ async function main() {
             city:            e.city ?? 'India',
             state:           e.state ?? undefined,
             sportType:       e.sport,
-            registrationUrl: e.externalRegistrationUrl ?? url,
-            scrapedFromUrl:  e.scrapedFromUrl ?? url,
-            organizerName:   e.organizerName ?? 'IndiaRunning',
+            registrationUrl: e.externalRegistrationUrl ?? urls.scrapedFromUrl,
+            scrapedFromUrl:  e.scrapedFromUrl ?? urls.externalRegistrationUrl,
+            organizerName:   e.organizerName ?? undefined,
         };
         const contentHash = computeContentHash(synthetic);
 
@@ -87,7 +197,7 @@ async function main() {
         } else {
             await prisma.event.update({
                 where: { id: e.id },
-                data:  {
+                data: {
                     sourceId,
                     contentHash,
                     lastSeenAt:     new Date(),
@@ -99,7 +209,32 @@ async function main() {
         backfilled++;
     }
 
-    console.log(`\nDone. backfilled=${backfilled} skipped=${skipped} conflict=${conflict}`);
+    return { backfilled, skipped, conflict };
+}
+
+async function main() {
+    const targets = scraperValue === 'all'
+        ? SOURCES
+        : SOURCES.filter(s => s.key === scraperValue);
+
+    if (targets.length === 0) {
+        console.error(`Unknown scraper: ${scraperValue}`);
+        console.error('Valid keys: indiarunning, procam, runizen, bookmymarathon, bsfindia, triathlonbharath, all');
+        process.exit(1);
+    }
+
+    const totals = { backfilled: 0, skipped: 0, conflict: 0 };
+
+    for (const src of targets) {
+        const result = await backfillSource(src);
+        totals.backfilled += result.backfilled;
+        totals.skipped    += result.skipped;
+        totals.conflict   += result.conflict;
+    }
+
+    console.log(`\n${'═'.repeat(60)}`);
+    console.log(`TOTAL: backfilled=${totals.backfilled} skipped=${totals.skipped} conflict=${totals.conflict}`);
+    console.log('═'.repeat(60));
 }
 
 main()
