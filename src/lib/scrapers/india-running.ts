@@ -57,8 +57,18 @@ const ORIGIN          = 'https://indiarunning.com';
 const SITEMAP_URLS    = [`${ORIGIN}/sitemap.xml`, `${ORIGIN}/sitemap`];
 const EVENT_PATH_RE   = /\/events\/([a-zA-Z0-9_-]+)/g;
 const RATE_LIMIT_MS   = 1500;
-/** Hard cap to avoid runaway runs if sitemap explodes. Tune as needed. */
-const MAX_EVENT_PAGES = 200;
+/**
+ * Hard cap to avoid runaway runs if sitemap explodes or year-token filter
+ * leaves too many candidates. Sized for the Vercel 5-min function limit:
+ * 80 × 1.5s = 120s scrape + image mirroring headroom.
+ */
+const MAX_EVENT_PAGES = 80;
+/**
+ * Year token regex — catches `_2024_`, `-2025-`, `2026-`, `_2027` etc.
+ * Anchored to non-alphanumeric boundaries so it doesn't false-match digits
+ * embedded in other tokens.
+ */
+const YEAR_TOKEN_RE = /(?:^|[_-])(20\d{2})(?:[_-]|$)/g;
 
 // ─── Public entry ─────────────────────────────────────────────────────────────
 
@@ -70,18 +80,35 @@ export async function scrapeIndiaRunning(): Promise<ScrapedEvent[]> {
         return [];
     }
 
-    const slugs = await discoverEventSlugs();
-    if (slugs.length === 0) {
+    const allSlugs = await discoverEventSlugs();
+    if (allSlugs.length === 0) {
         log.warn('IndiaRunning: no event slugs discovered from sitemap');
         return [];
     }
-    log.info('IndiaRunning: discovered slugs', { count: slugs.length });
+
+    // Slug-level pre-filter: drop slugs whose year token is in the past,
+    // before we incur the cost of fetching each event page.
+    const today       = new Date(); today.setHours(0, 0, 0, 0);
+    const currentYear = today.getFullYear();
+    const filtered    = allSlugs.filter(slug => isSlugPlausiblyFuture(slug, currentYear));
+
+    log.info('IndiaRunning: slug filter', {
+        total:    allSlugs.length,
+        kept:     filtered.length,
+        dropped:  allSlugs.length - filtered.length,
+    });
+
+    if (filtered.length > MAX_EVENT_PAGES) {
+        log.warn('IndiaRunning: too many candidate slugs, capping', {
+            candidates: filtered.length,
+            cap:        MAX_EVENT_PAGES,
+        });
+    }
 
     const throttle = makeRateLimiter(RATE_LIMIT_MS);
     const results: ScrapedEvent[] = [];
-    const today = new Date(); today.setHours(0, 0, 0, 0);
 
-    const capped = slugs.slice(0, MAX_EVENT_PAGES);
+    const capped = filtered.slice(0, MAX_EVENT_PAGES);
     for (const slug of capped) {
         await throttle();
         const info = await fetchEventInfo(slug);
@@ -184,6 +211,35 @@ function toScrapedEvent(slug: string, info: IRBuildEventInfo): ScrapedEvent | nu
         coverImage:      coverImage || undefined,
         sourceLocalId:   slug,    // ← becomes "indiarunning:<slug>" via reconciler
     };
+}
+
+/**
+ * Cheap pre-filter for sitemap slugs.
+ *
+ * Many IndiaRunning slugs encode the event year, e.g.
+ *   `7th_edition_gurugram_grand_half_marathon_2026_36780`
+ *   `shimlamashobramarathon2026-43698`
+ *   `chase10knoida2ndedition-24440`        ← no year token, kept
+ *
+ * Logic:
+ *   - Find every 4-digit 20xx year token bordered by `_` or `-`.
+ *   - If at least one of them is >= currentYear, keep (future or current).
+ *   - If all of them are < currentYear, drop (event already happened).
+ *   - If no year tokens at all, keep (can't tell from slug; fetch will decide).
+ *
+ * False positives are fine — the per-page eventDate check still filters them.
+ * False negatives (dropping a future event) are the failure mode to avoid;
+ * the regex is intentionally permissive.
+ */
+export function isSlugPlausiblyFuture(slug: string, currentYear: number): boolean {
+    YEAR_TOKEN_RE.lastIndex = 0; // global regex needs reset between calls
+    const years: number[] = [];
+    let match: RegExpExecArray | null;
+    while ((match = YEAR_TOKEN_RE.exec(slug)) !== null) {
+        years.push(parseInt(match[1], 10));
+    }
+    if (years.length === 0) return true;          // no signal → keep
+    return years.some(y => y >= currentYear);
 }
 
 function mapSport(raw: string | undefined): ScrapedEvent['sportType'] {
