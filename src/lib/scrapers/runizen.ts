@@ -9,6 +9,12 @@
  *          §2.3.1.4 this is treated as "permitted". We still call
  *          isAllowedByRobots() so that a future allow/disallow is honoured.
  *
+ * sourceLocalId: event slug from the card’s link href.
+ *   e.g. "/events/mumbai-marathon-2026" → "mumbai-marathon-2026"
+ *   → reconciler builds sourceId = "runizen:mumbai-marathon-2026"
+ *   Events without a usable href slug are emitted without sourceLocalId
+ *   and will be skipped by reconcile (logged as warning).
+ *
  * SELECTOR TUNING:
  *   If this scraper returns 0 events, run locally and check the log line:
  *   "Runizen: no event cards found — tried selector: ..."
@@ -144,6 +150,11 @@ export async function scrapeRunizen(): Promise<ScrapedEvent[]> {
             ? (cardImgSrc.startsWith('http') ? cardImgSrc : `${ORIGIN}${cardImgSrc}`)
             : pageImage;
 
+        const sourceLocalId = extractSlugFromHref(href);
+        if (!sourceLocalId) {
+            log.warn('Runizen: could not derive sourceLocalId from href, event will be skipped by reconcile', { title, href });
+        }
+
         results.push({
             name:           title,
             date:           startDate.toISOString().substring(0, 10),
@@ -154,6 +165,7 @@ export async function scrapeRunizen(): Promise<ScrapedEvent[]> {
             scrapedFromUrl: LISTING_URL,
             organizerName:  'Runizen',
             coverImage,
+            sourceLocalId,
         });
     });
 
@@ -209,4 +221,23 @@ function parseDate(raw: string): Date | null {
     }
 
     return null;
+}
+
+/**
+ * Extracts the last meaningful path segment from a link href.
+ * e.g. "/events/mumbai-marathon-2026" → "mumbai-marathon-2026"
+ *      "https://runizen.com/events/xyz" → "xyz"
+ * Returns undefined if no usable slug can be extracted.
+ */
+function extractSlugFromHref(href: string): string | undefined {
+    if (!href) return undefined;
+    try {
+        const path = href.startsWith('http') ? new URL(href).pathname : href;
+        const segments = path.split('/').filter(Boolean);
+        const slug = segments[segments.length - 1];
+        // Reject very short slugs (likely just path tokens like "events")
+        return slug && slug.length > 2 ? slug : undefined;
+    } catch {
+        return undefined;
+    }
 }

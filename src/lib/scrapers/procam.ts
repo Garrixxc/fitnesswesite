@@ -18,6 +18,11 @@
  * Robots:  procam.in/robots.txt → "User-agent: * / Allow: /" — permitted.
  *          Each subdomain also allows all bots (same robots.txt).
  *
+ * sourceLocalId: subdomain name extracted from event URL hostname.
+ *   e.g. "tatamumbaimarathon" from tatamumbaimarathon.procam.in
+ *   → reconciler builds sourceId = "procam:tatamumbaimarathon"
+ *   Maximally stable since subdomains are hardcoded in KNOWN_EVENTS.
+ *
  * Add new events to KNOWN_EVENTS when Procam announces a new race
  * (check procam.in homepage for new subdomain links).
  */
@@ -143,6 +148,9 @@ export async function scrapeProcam(): Promise<ScrapedEvent[]> {
             coverImage: coverImage ?? '(none)',
         });
 
+        // sourceLocalId = subdomain name (e.g. "tatamumbaimarathon")
+        const sourceLocalId = new URL(event.url).hostname.split('.')[0];
+
         results.push({
             name,
             date:           startDate.toISOString().substring(0, 10),
@@ -153,6 +161,7 @@ export async function scrapeProcam(): Promise<ScrapedEvent[]> {
             scrapedFromUrl: event.url,
             organizerName:  'Procam International',
             coverImage,
+            sourceLocalId,
         });
     }
 
