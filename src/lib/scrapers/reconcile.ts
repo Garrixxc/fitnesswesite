@@ -70,6 +70,24 @@ export interface ReconcileResult {
 }
 
 /**
+ * Fields that are gated behind PendingChange approval.
+ * When these differ between the scraped event and the existing DB row,
+ * a PendingChange row is created instead of auto-applying the update.
+ * Other fields still auto-apply immediately.
+ */
+const GATED_FIELDS = ['startDate', 'externalRegistrationUrl'] as const;
+
+/** Structured audit log persisted to ScrapeRun.log */
+interface RunLogEntry { sourceId: string; title: string }
+interface RunLogPendingEntry { id: string; sourceId: string; field: string }
+interface RunLog {
+    inserted:       RunLogEntry[];
+    updated:        Array<RunLogEntry & { fields: string[] }>;
+    archived:       RunLogEntry[];
+    pendingChanges: RunLogPendingEntry[];
+}
+
+/**
  * Reconcile a batch of scraped events for one source.
  *
  * @param db       Prisma client (caller owns lifecycle)
@@ -172,12 +190,16 @@ export async function reconcile(
         }
 
         // 4. Apply changes
+        const runLog: RunLog = { inserted: [], updated: [], archived: [], pendingChanges: [] };
         const seenSourceIds = new Set<string>();
         for (const s of batch) {
             seenSourceIds.add(s.sourceId);
             const existing = await db.event.findUnique({
                 where:  { sourceId: s.sourceId },
-                select: { id: true, source: true, contentHash: true, status: true, slug: true },
+                select: {
+                    id: true, source: true, contentHash: true, status: true, slug: true,
+                    startDate: true, externalRegistrationUrl: true,
+                },
             });
 
             if (existing) {
@@ -200,12 +222,64 @@ export async function reconcile(
                     continue;
                 }
                 // Content changed OR re-surfaced after archive: update fields
-                if (!dryRun) {
-                    await db.event.update({
-                        where: { id: existing.id },
-                        data:  buildUpdatePayload(s.ev, s.contentHash, existing.status === 'ARCHIVED'),
+                // Detect gated field diffs → create PendingChange rows
+                const proposedStartDate = new Date(s.ev.date + 'T04:00:00.000Z');
+                const proposedRegUrl    = s.ev.registrationUrl;
+                const gatedDiffs: Array<{ field: string; oldValue: Prisma.InputJsonValue; newValue: Prisma.InputJsonValue }> = [];
+
+                if (existing.startDate.getTime() !== proposedStartDate.getTime()) {
+                    gatedDiffs.push({
+                        field:    'startDate',
+                        oldValue: existing.startDate.toISOString() as Prisma.InputJsonValue,
+                        newValue: proposedStartDate.toISOString() as Prisma.InputJsonValue,
                     });
                 }
+                if ((existing.externalRegistrationUrl ?? '') !== proposedRegUrl) {
+                    gatedDiffs.push({
+                        field:    'externalRegistrationUrl',
+                        oldValue: (existing.externalRegistrationUrl ?? null) as Prisma.InputJsonValue,
+                        newValue: proposedRegUrl as Prisma.InputJsonValue,
+                    });
+                }
+
+                // Write PendingChange rows for gated diffs
+                if (!dryRun && gatedDiffs.length > 0) {
+                    for (const diff of gatedDiffs) {
+                        const pc = await db.pendingChange.create({
+                            data: {
+                                eventId:  existing.id,
+                                scraper:  source,
+                                runId:    run.id,
+                                field:    diff.field,
+                                oldValue: diff.oldValue,
+                                newValue: diff.newValue,
+                            },
+                        });
+                        runLog.pendingChanges.push({
+                            id: pc.id, sourceId: s.sourceId, field: diff.field,
+                        });
+                        log.info('reconcile: created PendingChange', {
+                            source, sourceId: s.sourceId, field: diff.field, pendingChangeId: pc.id,
+                        });
+                    }
+                }
+
+                // Build update payload but EXCLUDE gated fields that have diffs
+                if (!dryRun) {
+                    const payload = buildUpdatePayload(s.ev, s.contentHash, existing.status === 'ARCHIVED');
+                    // Remove gated fields from auto-apply if they have pending changes
+                    const gatedFieldNames = new Set(gatedDiffs.map(d => d.field));
+                    for (const f of gatedFieldNames) {
+                        delete payload[f];
+                    }
+                    await db.event.update({
+                        where: { id: existing.id },
+                        data:  payload,
+                    });
+                }
+                const updatedFields = Object.keys(buildUpdatePayload(s.ev, s.contentHash, false))
+                    .filter(f => !['contentHash', 'lastScrapedAt', 'lastSeenAt', 'missedRunCount'].includes(f));
+                runLog.updated.push({ sourceId: s.sourceId, title: s.ev.name, fields: updatedFields });
                 result.updatedCount++;
             } else {
                 // New event — insert as DRAFT (admin reviews before publish)
@@ -216,6 +290,7 @@ export async function reconcile(
                         data: buildInsertPayload(s.ev, s.sourceId, s.contentHash, slug, cover),
                     });
                 }
+                runLog.inserted.push({ sourceId: s.sourceId, title: s.ev.name });
                 result.insertedCount++;
             }
         }
@@ -244,6 +319,7 @@ export async function reconcile(
             }
             if (shouldArchive) {
                 result.archivedCount++;
+                runLog.archived.push({ sourceId: ev.sourceId ?? '', title: ev.title });
                 log.info('reconcile: archived stale event', {
                     source, sourceId: ev.sourceId, title: ev.title,
                 });
@@ -262,6 +338,7 @@ export async function reconcile(
                 unchangedCount: result.unchangedCount,
                 archivedCount:  result.archivedCount,
                 missedCount:    result.missedCount,
+                log:            runLog as unknown as Prisma.InputJsonValue,
             },
         });
         return result;
