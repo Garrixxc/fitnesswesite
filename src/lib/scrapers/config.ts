@@ -31,45 +31,57 @@ export interface ScraperConfig {
     sourcePriority: number;
     /** Set to false to skip this scraper in the cron run without deploying. */
     enabled: boolean;
+    /**
+     * If true, events from this scraper are eligible for the "Smart Publish"
+     * flow — auto-selected for bulk publish when they pass all validation gates
+     * plus additional trust criteria (date range, S3 cover image).
+     */
+    autoPublishEligible: boolean;
 }
 
 // ─── Config map ───────────────────────────────────────────────────────────────
 
 export const SCRAPER_CONFIG: Record<ScraperKey, ScraperConfig> = {
     indiarunning: {
-        graceRuns:      2,
-        sanityMinRatio: 0.5,
-        sourcePriority: 20,
-        enabled:        true,
+        graceRuns:            2,
+        sanityMinRatio:       0.5,
+        sourcePriority:       20,
+        enabled:              true,
+        autoPublishEligible:  false,
     },
     procam: {
-        graceRuns:      2,
-        sanityMinRatio: 0.4,
-        sourcePriority: 10,   // organizer-direct → wins in future dedup
-        enabled:        true,
+        graceRuns:            2,
+        sanityMinRatio:       0.4,
+        sourcePriority:       10,   // organizer-direct → wins in future dedup
+        enabled:              true,
+        autoPublishEligible:  true,  // high-trust organizer-direct source
     },
     runizen: {
-        graceRuns:      3,
-        sanityMinRatio: 0.5,
-        sourcePriority: 25,
-        enabled:        true,
+        graceRuns:            3,
+        sanityMinRatio:       0.5,
+        sourcePriority:       25,
+        enabled:              true,
+        autoPublishEligible:  false,
     },
     bookmymarathon: {
-        graceRuns:      3,
-        sanityMinRatio: 0.5,
-        sourcePriority: 30,
-        enabled:        true,
+        graceRuns:            3,
+        sanityMinRatio:       0.5,
+        sourcePriority:       30,
+        enabled:              true,
+        autoPublishEligible:  false,
     },
     bsfindia: {
-        graceRuns:      3,
-        sanityMinRatio: 0.4,
-        sourcePriority: 15,
-        enabled:        true,
+        graceRuns:            3,
+        sanityMinRatio:       0.4,
+        sourcePriority:       15,
+        enabled:              true,
+        autoPublishEligible:  false,
     },
     triathlonbharath: {
-        graceRuns:      3,
-        sanityMinRatio: 0.4,
-        sourcePriority: 25,
-        enabled:        true,
+        graceRuns:            3,
+        sanityMinRatio:       0.4,
+        sourcePriority:       25,
+        enabled:              true,
+        autoPublishEligible:  false,
     },
 };

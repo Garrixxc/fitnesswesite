@@ -70,3 +70,45 @@ export async function logAdminAction(opts: AuditLogOptions): Promise<void> {
         logger.error('[audit] Failed to write audit log', { action, entityType, entityId, err });
     }
 }
+
+// ─── Bulk audit logging ───────────────────────────────────────────────────────
+
+export interface BulkAuditLogOptions {
+    adminUserId: string;
+    action: string;        // e.g. "event.bulk_publish", "event.bulk_delete"
+    entityType: string;    // "Event"
+    targetIds: string[];
+    metadata?: Record<string, unknown>;  // skipped reasons, request body, etc.
+    req?: Request | { headers: Headers };
+}
+
+/**
+ * Write a single audit log row for a bulk admin action.
+ * Stores all targetIds and metadata in the afterJson field.
+ * Fire-and-forget: failures are logged but never propagate.
+ */
+export async function logBulkAdminAction(opts: BulkAuditLogOptions): Promise<void> {
+    const { adminUserId, action, entityType, targetIds, metadata, req } = opts;
+
+    const ip = req
+        ? (req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ?? '127.0.0.1')
+        : undefined;
+    const userAgent = req ? (req.headers.get('user-agent') ?? undefined) : undefined;
+
+    try {
+        await prisma.adminAuditLog.create({
+            data: {
+                adminUserId,
+                action,
+                entityType,
+                entityId: 'bulk',
+                afterJson: { targetIds, ...metadata } as any,
+                ip,
+                userAgent,
+            },
+        });
+    } catch (err) {
+        logger.error('[audit] Failed to write bulk audit log', { action, entityType, targetIds: targetIds.length, err });
+    }
+}
+
