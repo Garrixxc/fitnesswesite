@@ -226,7 +226,22 @@ exports.Prisma.ScrapeRunScalarFieldEnum = {
   archivedCount: 'archivedCount',
   missedCount: 'missedCount',
   abortReason: 'abortReason',
-  dryRun: 'dryRun'
+  dryRun: 'dryRun',
+  log: 'log'
+};
+
+exports.Prisma.PendingChangeScalarFieldEnum = {
+  id: 'id',
+  eventId: 'eventId',
+  scraper: 'scraper',
+  runId: 'runId',
+  field: 'field',
+  oldValue: 'oldValue',
+  newValue: 'newValue',
+  detectedAt: 'detectedAt',
+  status: 'status',
+  reviewedAt: 'reviewedAt',
+  reviewedBy: 'reviewedBy'
 };
 
 exports.Prisma.RegistrationTypeOptionScalarFieldEnum = {
@@ -584,6 +599,12 @@ exports.ScrapeRunStatus = exports.$Enums.ScrapeRunStatus = {
   FAILED: 'FAILED'
 };
 
+exports.PendingChangeStatus = exports.$Enums.PendingChangeStatus = {
+  PENDING: 'PENDING',
+  APPROVED: 'APPROVED',
+  REJECTED: 'REJECTED'
+};
+
 exports.RegStatus = exports.$Enums.RegStatus = {
   PENDING: 'PENDING',
   CONFIRMED: 'CONFIRMED',
@@ -668,6 +689,7 @@ exports.Prisma.ModelName = {
   Event: 'Event',
   ScrapedEventStaging: 'ScrapedEventStaging',
   ScrapeRun: 'ScrapeRun',
+  PendingChange: 'PendingChange',
   RegistrationTypeOption: 'RegistrationTypeOption',
   Registration: 'Registration',
   Payment: 'Payment',

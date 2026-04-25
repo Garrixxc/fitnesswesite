@@ -34,6 +34,11 @@ export type ScrapedEventStaging = $Result.DefaultSelection<Prisma.$ScrapedEventS
  */
 export type ScrapeRun = $Result.DefaultSelection<Prisma.$ScrapeRunPayload>
 /**
+ * Model PendingChange
+ * 
+ */
+export type PendingChange = $Result.DefaultSelection<Prisma.$PendingChangePayload>
+/**
  * Model RegistrationTypeOption
  * 
  */
@@ -269,6 +274,15 @@ export const ScrapeRunStatus: {
 export type ScrapeRunStatus = (typeof ScrapeRunStatus)[keyof typeof ScrapeRunStatus]
 
 
+export const PendingChangeStatus: {
+  PENDING: 'PENDING',
+  APPROVED: 'APPROVED',
+  REJECTED: 'REJECTED'
+};
+
+export type PendingChangeStatus = (typeof PendingChangeStatus)[keyof typeof PendingChangeStatus]
+
+
 export const DiscountType: {
   PERCENTAGE: 'PERCENTAGE',
   FIXED_AMOUNT: 'FIXED_AMOUNT'
@@ -359,6 +373,10 @@ export const EventSource: typeof $Enums.EventSource
 export type ScrapeRunStatus = $Enums.ScrapeRunStatus
 
 export const ScrapeRunStatus: typeof $Enums.ScrapeRunStatus
+
+export type PendingChangeStatus = $Enums.PendingChangeStatus
+
+export const PendingChangeStatus: typeof $Enums.PendingChangeStatus
 
 export type DiscountType = $Enums.DiscountType
 
@@ -533,6 +551,16 @@ export class PrismaClient<
     * ```
     */
   get scrapeRun(): Prisma.ScrapeRunDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.pendingChange`: Exposes CRUD operations for the **PendingChange** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more PendingChanges
+    * const pendingChanges = await prisma.pendingChange.findMany()
+    * ```
+    */
+  get pendingChange(): Prisma.PendingChangeDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.registrationTypeOption`: Exposes CRUD operations for the **RegistrationTypeOption** model.
@@ -1177,6 +1205,7 @@ export namespace Prisma {
     Event: 'Event',
     ScrapedEventStaging: 'ScrapedEventStaging',
     ScrapeRun: 'ScrapeRun',
+    PendingChange: 'PendingChange',
     RegistrationTypeOption: 'RegistrationTypeOption',
     Registration: 'Registration',
     Payment: 'Payment',
@@ -1215,7 +1244,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "user" | "event" | "scrapedEventStaging" | "scrapeRun" | "registrationTypeOption" | "registration" | "payment" | "club" | "adminAuditLog" | "expert" | "discountCode" | "userPreferences" | "savedEvent" | "trainingPlan" | "trainingWeek" | "trainingWorkout" | "userSavedPlan" | "workoutProgram" | "workoutStep" | "fitnessProfile" | "workoutCompletion" | "phoneVerification" | "eventReview" | "rateLimit"
+      modelProps: "user" | "event" | "scrapedEventStaging" | "scrapeRun" | "pendingChange" | "registrationTypeOption" | "registration" | "payment" | "club" | "adminAuditLog" | "expert" | "discountCode" | "userPreferences" | "savedEvent" | "trainingPlan" | "trainingWeek" | "trainingWorkout" | "userSavedPlan" | "workoutProgram" | "workoutStep" | "fitnessProfile" | "workoutCompletion" | "phoneVerification" | "eventReview" | "rateLimit"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -1512,6 +1541,80 @@ export namespace Prisma {
           count: {
             args: Prisma.ScrapeRunCountArgs<ExtArgs>
             result: $Utils.Optional<ScrapeRunCountAggregateOutputType> | number
+          }
+        }
+      }
+      PendingChange: {
+        payload: Prisma.$PendingChangePayload<ExtArgs>
+        fields: Prisma.PendingChangeFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.PendingChangeFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PendingChangePayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.PendingChangeFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PendingChangePayload>
+          }
+          findFirst: {
+            args: Prisma.PendingChangeFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PendingChangePayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.PendingChangeFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PendingChangePayload>
+          }
+          findMany: {
+            args: Prisma.PendingChangeFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PendingChangePayload>[]
+          }
+          create: {
+            args: Prisma.PendingChangeCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PendingChangePayload>
+          }
+          createMany: {
+            args: Prisma.PendingChangeCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.PendingChangeCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PendingChangePayload>[]
+          }
+          delete: {
+            args: Prisma.PendingChangeDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PendingChangePayload>
+          }
+          update: {
+            args: Prisma.PendingChangeUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PendingChangePayload>
+          }
+          deleteMany: {
+            args: Prisma.PendingChangeDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.PendingChangeUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.PendingChangeUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PendingChangePayload>[]
+          }
+          upsert: {
+            args: Prisma.PendingChangeUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PendingChangePayload>
+          }
+          aggregate: {
+            args: Prisma.PendingChangeAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregatePendingChange>
+          }
+          groupBy: {
+            args: Prisma.PendingChangeGroupByArgs<ExtArgs>
+            result: $Utils.Optional<PendingChangeGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.PendingChangeCountArgs<ExtArgs>
+            result: $Utils.Optional<PendingChangeCountAggregateOutputType> | number
           }
         }
       }
@@ -3091,6 +3194,7 @@ export namespace Prisma {
     event?: EventOmit
     scrapedEventStaging?: ScrapedEventStagingOmit
     scrapeRun?: ScrapeRunOmit
+    pendingChange?: PendingChangeOmit
     registrationTypeOption?: RegistrationTypeOptionOmit
     registration?: RegistrationOmit
     payment?: PaymentOmit
@@ -3272,6 +3376,7 @@ export namespace Prisma {
     savedBy: number
     discountCodes: number
     reviews: number
+    pendingChanges: number
   }
 
   export type EventCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -3280,6 +3385,7 @@ export namespace Prisma {
     savedBy?: boolean | EventCountOutputTypeCountSavedByArgs
     discountCodes?: boolean | EventCountOutputTypeCountDiscountCodesArgs
     reviews?: boolean | EventCountOutputTypeCountReviewsArgs
+    pendingChanges?: boolean | EventCountOutputTypeCountPendingChangesArgs
   }
 
   // Custom InputTypes
@@ -3328,6 +3434,13 @@ export namespace Prisma {
     where?: EventReviewWhereInput
   }
 
+  /**
+   * EventCountOutputType without action
+   */
+  export type EventCountOutputTypeCountPendingChangesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PendingChangeWhereInput
+  }
+
 
   /**
    * Count Type ScrapeRunCountOutputType
@@ -3335,10 +3448,12 @@ export namespace Prisma {
 
   export type ScrapeRunCountOutputType = {
     staging: number
+    pendingChanges: number
   }
 
   export type ScrapeRunCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     staging?: boolean | ScrapeRunCountOutputTypeCountStagingArgs
+    pendingChanges?: boolean | ScrapeRunCountOutputTypeCountPendingChangesArgs
   }
 
   // Custom InputTypes
@@ -3357,6 +3472,13 @@ export namespace Prisma {
    */
   export type ScrapeRunCountOutputTypeCountStagingArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: ScrapedEventStagingWhereInput
+  }
+
+  /**
+   * ScrapeRunCountOutputType without action
+   */
+  export type ScrapeRunCountOutputTypeCountPendingChangesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PendingChangeWhereInput
   }
 
 
@@ -5748,6 +5870,7 @@ export namespace Prisma {
     savedBy?: boolean | Event$savedByArgs<ExtArgs>
     discountCodes?: boolean | Event$discountCodesArgs<ExtArgs>
     reviews?: boolean | Event$reviewsArgs<ExtArgs>
+    pendingChanges?: boolean | Event$pendingChangesArgs<ExtArgs>
     _count?: boolean | EventCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["event"]>
 
@@ -5884,6 +6007,7 @@ export namespace Prisma {
     savedBy?: boolean | Event$savedByArgs<ExtArgs>
     discountCodes?: boolean | Event$discountCodesArgs<ExtArgs>
     reviews?: boolean | Event$reviewsArgs<ExtArgs>
+    pendingChanges?: boolean | Event$pendingChangesArgs<ExtArgs>
     _count?: boolean | EventCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type EventIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -5902,6 +6026,7 @@ export namespace Prisma {
       savedBy: Prisma.$SavedEventPayload<ExtArgs>[]
       discountCodes: Prisma.$DiscountCodePayload<ExtArgs>[]
       reviews: Prisma.$EventReviewPayload<ExtArgs>[]
+      pendingChanges: Prisma.$PendingChangePayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -6342,6 +6467,7 @@ export namespace Prisma {
     savedBy<T extends Event$savedByArgs<ExtArgs> = {}>(args?: Subset<T, Event$savedByArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SavedEventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     discountCodes<T extends Event$discountCodesArgs<ExtArgs> = {}>(args?: Subset<T, Event$discountCodesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DiscountCodePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     reviews<T extends Event$reviewsArgs<ExtArgs> = {}>(args?: Subset<T, Event$reviewsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EventReviewPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    pendingChanges<T extends Event$pendingChangesArgs<ExtArgs> = {}>(args?: Subset<T, Event$pendingChangesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PendingChangePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -6941,6 +7067,30 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: EventReviewScalarFieldEnum | EventReviewScalarFieldEnum[]
+  }
+
+  /**
+   * Event.pendingChanges
+   */
+  export type Event$pendingChangesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PendingChange
+     */
+    select?: PendingChangeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PendingChange
+     */
+    omit?: PendingChangeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PendingChangeInclude<ExtArgs> | null
+    where?: PendingChangeWhereInput
+    orderBy?: PendingChangeOrderByWithRelationInput | PendingChangeOrderByWithRelationInput[]
+    cursor?: PendingChangeWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: PendingChangeScalarFieldEnum | PendingChangeScalarFieldEnum[]
   }
 
   /**
@@ -8118,6 +8268,7 @@ export namespace Prisma {
     missedCount: number
     abortReason: number
     dryRun: number
+    log: number
     _all: number
   }
 
@@ -8186,6 +8337,7 @@ export namespace Prisma {
     missedCount?: true
     abortReason?: true
     dryRun?: true
+    log?: true
     _all?: true
   }
 
@@ -8289,6 +8441,7 @@ export namespace Prisma {
     missedCount: number
     abortReason: string | null
     dryRun: boolean
+    log: JsonValue | null
     _count: ScrapeRunCountAggregateOutputType | null
     _avg: ScrapeRunAvgAggregateOutputType | null
     _sum: ScrapeRunSumAggregateOutputType | null
@@ -8324,7 +8477,9 @@ export namespace Prisma {
     missedCount?: boolean
     abortReason?: boolean
     dryRun?: boolean
+    log?: boolean
     staging?: boolean | ScrapeRun$stagingArgs<ExtArgs>
+    pendingChanges?: boolean | ScrapeRun$pendingChangesArgs<ExtArgs>
     _count?: boolean | ScrapeRunCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["scrapeRun"]>
 
@@ -8342,6 +8497,7 @@ export namespace Prisma {
     missedCount?: boolean
     abortReason?: boolean
     dryRun?: boolean
+    log?: boolean
   }, ExtArgs["result"]["scrapeRun"]>
 
   export type ScrapeRunSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -8358,6 +8514,7 @@ export namespace Prisma {
     missedCount?: boolean
     abortReason?: boolean
     dryRun?: boolean
+    log?: boolean
   }, ExtArgs["result"]["scrapeRun"]>
 
   export type ScrapeRunSelectScalar = {
@@ -8374,11 +8531,13 @@ export namespace Prisma {
     missedCount?: boolean
     abortReason?: boolean
     dryRun?: boolean
+    log?: boolean
   }
 
-  export type ScrapeRunOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "source" | "startedAt" | "finishedAt" | "status" | "scrapedCount" | "insertedCount" | "updatedCount" | "unchangedCount" | "archivedCount" | "missedCount" | "abortReason" | "dryRun", ExtArgs["result"]["scrapeRun"]>
+  export type ScrapeRunOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "source" | "startedAt" | "finishedAt" | "status" | "scrapedCount" | "insertedCount" | "updatedCount" | "unchangedCount" | "archivedCount" | "missedCount" | "abortReason" | "dryRun" | "log", ExtArgs["result"]["scrapeRun"]>
   export type ScrapeRunInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     staging?: boolean | ScrapeRun$stagingArgs<ExtArgs>
+    pendingChanges?: boolean | ScrapeRun$pendingChangesArgs<ExtArgs>
     _count?: boolean | ScrapeRunCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type ScrapeRunIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
@@ -8388,6 +8547,7 @@ export namespace Prisma {
     name: "ScrapeRun"
     objects: {
       staging: Prisma.$ScrapedEventStagingPayload<ExtArgs>[]
+      pendingChanges: Prisma.$PendingChangePayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -8403,6 +8563,7 @@ export namespace Prisma {
       missedCount: number
       abortReason: string | null
       dryRun: boolean
+      log: Prisma.JsonValue | null
     }, ExtArgs["result"]["scrapeRun"]>
     composites: {}
   }
@@ -8798,6 +8959,7 @@ export namespace Prisma {
   export interface Prisma__ScrapeRunClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     staging<T extends ScrapeRun$stagingArgs<ExtArgs> = {}>(args?: Subset<T, ScrapeRun$stagingArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ScrapedEventStagingPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    pendingChanges<T extends ScrapeRun$pendingChangesArgs<ExtArgs> = {}>(args?: Subset<T, ScrapeRun$pendingChangesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PendingChangePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -8840,6 +9002,7 @@ export namespace Prisma {
     readonly missedCount: FieldRef<"ScrapeRun", 'Int'>
     readonly abortReason: FieldRef<"ScrapeRun", 'String'>
     readonly dryRun: FieldRef<"ScrapeRun", 'Boolean'>
+    readonly log: FieldRef<"ScrapeRun", 'Json'>
   }
     
 
@@ -9252,6 +9415,30 @@ export namespace Prisma {
   }
 
   /**
+   * ScrapeRun.pendingChanges
+   */
+  export type ScrapeRun$pendingChangesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PendingChange
+     */
+    select?: PendingChangeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PendingChange
+     */
+    omit?: PendingChangeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PendingChangeInclude<ExtArgs> | null
+    where?: PendingChangeWhereInput
+    orderBy?: PendingChangeOrderByWithRelationInput | PendingChangeOrderByWithRelationInput[]
+    cursor?: PendingChangeWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: PendingChangeScalarFieldEnum | PendingChangeScalarFieldEnum[]
+  }
+
+  /**
    * ScrapeRun without action
    */
   export type ScrapeRunDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -9267,6 +9454,1142 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: ScrapeRunInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model PendingChange
+   */
+
+  export type AggregatePendingChange = {
+    _count: PendingChangeCountAggregateOutputType | null
+    _min: PendingChangeMinAggregateOutputType | null
+    _max: PendingChangeMaxAggregateOutputType | null
+  }
+
+  export type PendingChangeMinAggregateOutputType = {
+    id: string | null
+    eventId: string | null
+    scraper: string | null
+    runId: string | null
+    field: string | null
+    detectedAt: Date | null
+    status: $Enums.PendingChangeStatus | null
+    reviewedAt: Date | null
+    reviewedBy: string | null
+  }
+
+  export type PendingChangeMaxAggregateOutputType = {
+    id: string | null
+    eventId: string | null
+    scraper: string | null
+    runId: string | null
+    field: string | null
+    detectedAt: Date | null
+    status: $Enums.PendingChangeStatus | null
+    reviewedAt: Date | null
+    reviewedBy: string | null
+  }
+
+  export type PendingChangeCountAggregateOutputType = {
+    id: number
+    eventId: number
+    scraper: number
+    runId: number
+    field: number
+    oldValue: number
+    newValue: number
+    detectedAt: number
+    status: number
+    reviewedAt: number
+    reviewedBy: number
+    _all: number
+  }
+
+
+  export type PendingChangeMinAggregateInputType = {
+    id?: true
+    eventId?: true
+    scraper?: true
+    runId?: true
+    field?: true
+    detectedAt?: true
+    status?: true
+    reviewedAt?: true
+    reviewedBy?: true
+  }
+
+  export type PendingChangeMaxAggregateInputType = {
+    id?: true
+    eventId?: true
+    scraper?: true
+    runId?: true
+    field?: true
+    detectedAt?: true
+    status?: true
+    reviewedAt?: true
+    reviewedBy?: true
+  }
+
+  export type PendingChangeCountAggregateInputType = {
+    id?: true
+    eventId?: true
+    scraper?: true
+    runId?: true
+    field?: true
+    oldValue?: true
+    newValue?: true
+    detectedAt?: true
+    status?: true
+    reviewedAt?: true
+    reviewedBy?: true
+    _all?: true
+  }
+
+  export type PendingChangeAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which PendingChange to aggregate.
+     */
+    where?: PendingChangeWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PendingChanges to fetch.
+     */
+    orderBy?: PendingChangeOrderByWithRelationInput | PendingChangeOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: PendingChangeWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PendingChanges from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PendingChanges.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned PendingChanges
+    **/
+    _count?: true | PendingChangeCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: PendingChangeMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: PendingChangeMaxAggregateInputType
+  }
+
+  export type GetPendingChangeAggregateType<T extends PendingChangeAggregateArgs> = {
+        [P in keyof T & keyof AggregatePendingChange]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregatePendingChange[P]>
+      : GetScalarType<T[P], AggregatePendingChange[P]>
+  }
+
+
+
+
+  export type PendingChangeGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PendingChangeWhereInput
+    orderBy?: PendingChangeOrderByWithAggregationInput | PendingChangeOrderByWithAggregationInput[]
+    by: PendingChangeScalarFieldEnum[] | PendingChangeScalarFieldEnum
+    having?: PendingChangeScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: PendingChangeCountAggregateInputType | true
+    _min?: PendingChangeMinAggregateInputType
+    _max?: PendingChangeMaxAggregateInputType
+  }
+
+  export type PendingChangeGroupByOutputType = {
+    id: string
+    eventId: string
+    scraper: string
+    runId: string
+    field: string
+    oldValue: JsonValue
+    newValue: JsonValue
+    detectedAt: Date
+    status: $Enums.PendingChangeStatus
+    reviewedAt: Date | null
+    reviewedBy: string | null
+    _count: PendingChangeCountAggregateOutputType | null
+    _min: PendingChangeMinAggregateOutputType | null
+    _max: PendingChangeMaxAggregateOutputType | null
+  }
+
+  type GetPendingChangeGroupByPayload<T extends PendingChangeGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<PendingChangeGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof PendingChangeGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], PendingChangeGroupByOutputType[P]>
+            : GetScalarType<T[P], PendingChangeGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type PendingChangeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    eventId?: boolean
+    scraper?: boolean
+    runId?: boolean
+    field?: boolean
+    oldValue?: boolean
+    newValue?: boolean
+    detectedAt?: boolean
+    status?: boolean
+    reviewedAt?: boolean
+    reviewedBy?: boolean
+    event?: boolean | EventDefaultArgs<ExtArgs>
+    run?: boolean | ScrapeRunDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["pendingChange"]>
+
+  export type PendingChangeSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    eventId?: boolean
+    scraper?: boolean
+    runId?: boolean
+    field?: boolean
+    oldValue?: boolean
+    newValue?: boolean
+    detectedAt?: boolean
+    status?: boolean
+    reviewedAt?: boolean
+    reviewedBy?: boolean
+    event?: boolean | EventDefaultArgs<ExtArgs>
+    run?: boolean | ScrapeRunDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["pendingChange"]>
+
+  export type PendingChangeSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    eventId?: boolean
+    scraper?: boolean
+    runId?: boolean
+    field?: boolean
+    oldValue?: boolean
+    newValue?: boolean
+    detectedAt?: boolean
+    status?: boolean
+    reviewedAt?: boolean
+    reviewedBy?: boolean
+    event?: boolean | EventDefaultArgs<ExtArgs>
+    run?: boolean | ScrapeRunDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["pendingChange"]>
+
+  export type PendingChangeSelectScalar = {
+    id?: boolean
+    eventId?: boolean
+    scraper?: boolean
+    runId?: boolean
+    field?: boolean
+    oldValue?: boolean
+    newValue?: boolean
+    detectedAt?: boolean
+    status?: boolean
+    reviewedAt?: boolean
+    reviewedBy?: boolean
+  }
+
+  export type PendingChangeOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "eventId" | "scraper" | "runId" | "field" | "oldValue" | "newValue" | "detectedAt" | "status" | "reviewedAt" | "reviewedBy", ExtArgs["result"]["pendingChange"]>
+  export type PendingChangeInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    event?: boolean | EventDefaultArgs<ExtArgs>
+    run?: boolean | ScrapeRunDefaultArgs<ExtArgs>
+  }
+  export type PendingChangeIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    event?: boolean | EventDefaultArgs<ExtArgs>
+    run?: boolean | ScrapeRunDefaultArgs<ExtArgs>
+  }
+  export type PendingChangeIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    event?: boolean | EventDefaultArgs<ExtArgs>
+    run?: boolean | ScrapeRunDefaultArgs<ExtArgs>
+  }
+
+  export type $PendingChangePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "PendingChange"
+    objects: {
+      event: Prisma.$EventPayload<ExtArgs>
+      run: Prisma.$ScrapeRunPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      eventId: string
+      scraper: string
+      runId: string
+      field: string
+      oldValue: Prisma.JsonValue
+      newValue: Prisma.JsonValue
+      detectedAt: Date
+      status: $Enums.PendingChangeStatus
+      reviewedAt: Date | null
+      reviewedBy: string | null
+    }, ExtArgs["result"]["pendingChange"]>
+    composites: {}
+  }
+
+  type PendingChangeGetPayload<S extends boolean | null | undefined | PendingChangeDefaultArgs> = $Result.GetResult<Prisma.$PendingChangePayload, S>
+
+  type PendingChangeCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<PendingChangeFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: PendingChangeCountAggregateInputType | true
+    }
+
+  export interface PendingChangeDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['PendingChange'], meta: { name: 'PendingChange' } }
+    /**
+     * Find zero or one PendingChange that matches the filter.
+     * @param {PendingChangeFindUniqueArgs} args - Arguments to find a PendingChange
+     * @example
+     * // Get one PendingChange
+     * const pendingChange = await prisma.pendingChange.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends PendingChangeFindUniqueArgs>(args: SelectSubset<T, PendingChangeFindUniqueArgs<ExtArgs>>): Prisma__PendingChangeClient<$Result.GetResult<Prisma.$PendingChangePayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one PendingChange that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {PendingChangeFindUniqueOrThrowArgs} args - Arguments to find a PendingChange
+     * @example
+     * // Get one PendingChange
+     * const pendingChange = await prisma.pendingChange.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends PendingChangeFindUniqueOrThrowArgs>(args: SelectSubset<T, PendingChangeFindUniqueOrThrowArgs<ExtArgs>>): Prisma__PendingChangeClient<$Result.GetResult<Prisma.$PendingChangePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first PendingChange that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PendingChangeFindFirstArgs} args - Arguments to find a PendingChange
+     * @example
+     * // Get one PendingChange
+     * const pendingChange = await prisma.pendingChange.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends PendingChangeFindFirstArgs>(args?: SelectSubset<T, PendingChangeFindFirstArgs<ExtArgs>>): Prisma__PendingChangeClient<$Result.GetResult<Prisma.$PendingChangePayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first PendingChange that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PendingChangeFindFirstOrThrowArgs} args - Arguments to find a PendingChange
+     * @example
+     * // Get one PendingChange
+     * const pendingChange = await prisma.pendingChange.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends PendingChangeFindFirstOrThrowArgs>(args?: SelectSubset<T, PendingChangeFindFirstOrThrowArgs<ExtArgs>>): Prisma__PendingChangeClient<$Result.GetResult<Prisma.$PendingChangePayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more PendingChanges that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PendingChangeFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all PendingChanges
+     * const pendingChanges = await prisma.pendingChange.findMany()
+     * 
+     * // Get first 10 PendingChanges
+     * const pendingChanges = await prisma.pendingChange.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const pendingChangeWithIdOnly = await prisma.pendingChange.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends PendingChangeFindManyArgs>(args?: SelectSubset<T, PendingChangeFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PendingChangePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a PendingChange.
+     * @param {PendingChangeCreateArgs} args - Arguments to create a PendingChange.
+     * @example
+     * // Create one PendingChange
+     * const PendingChange = await prisma.pendingChange.create({
+     *   data: {
+     *     // ... data to create a PendingChange
+     *   }
+     * })
+     * 
+     */
+    create<T extends PendingChangeCreateArgs>(args: SelectSubset<T, PendingChangeCreateArgs<ExtArgs>>): Prisma__PendingChangeClient<$Result.GetResult<Prisma.$PendingChangePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many PendingChanges.
+     * @param {PendingChangeCreateManyArgs} args - Arguments to create many PendingChanges.
+     * @example
+     * // Create many PendingChanges
+     * const pendingChange = await prisma.pendingChange.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends PendingChangeCreateManyArgs>(args?: SelectSubset<T, PendingChangeCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many PendingChanges and returns the data saved in the database.
+     * @param {PendingChangeCreateManyAndReturnArgs} args - Arguments to create many PendingChanges.
+     * @example
+     * // Create many PendingChanges
+     * const pendingChange = await prisma.pendingChange.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many PendingChanges and only return the `id`
+     * const pendingChangeWithIdOnly = await prisma.pendingChange.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends PendingChangeCreateManyAndReturnArgs>(args?: SelectSubset<T, PendingChangeCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PendingChangePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a PendingChange.
+     * @param {PendingChangeDeleteArgs} args - Arguments to delete one PendingChange.
+     * @example
+     * // Delete one PendingChange
+     * const PendingChange = await prisma.pendingChange.delete({
+     *   where: {
+     *     // ... filter to delete one PendingChange
+     *   }
+     * })
+     * 
+     */
+    delete<T extends PendingChangeDeleteArgs>(args: SelectSubset<T, PendingChangeDeleteArgs<ExtArgs>>): Prisma__PendingChangeClient<$Result.GetResult<Prisma.$PendingChangePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one PendingChange.
+     * @param {PendingChangeUpdateArgs} args - Arguments to update one PendingChange.
+     * @example
+     * // Update one PendingChange
+     * const pendingChange = await prisma.pendingChange.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends PendingChangeUpdateArgs>(args: SelectSubset<T, PendingChangeUpdateArgs<ExtArgs>>): Prisma__PendingChangeClient<$Result.GetResult<Prisma.$PendingChangePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more PendingChanges.
+     * @param {PendingChangeDeleteManyArgs} args - Arguments to filter PendingChanges to delete.
+     * @example
+     * // Delete a few PendingChanges
+     * const { count } = await prisma.pendingChange.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends PendingChangeDeleteManyArgs>(args?: SelectSubset<T, PendingChangeDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more PendingChanges.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PendingChangeUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many PendingChanges
+     * const pendingChange = await prisma.pendingChange.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends PendingChangeUpdateManyArgs>(args: SelectSubset<T, PendingChangeUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more PendingChanges and returns the data updated in the database.
+     * @param {PendingChangeUpdateManyAndReturnArgs} args - Arguments to update many PendingChanges.
+     * @example
+     * // Update many PendingChanges
+     * const pendingChange = await prisma.pendingChange.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more PendingChanges and only return the `id`
+     * const pendingChangeWithIdOnly = await prisma.pendingChange.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends PendingChangeUpdateManyAndReturnArgs>(args: SelectSubset<T, PendingChangeUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PendingChangePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one PendingChange.
+     * @param {PendingChangeUpsertArgs} args - Arguments to update or create a PendingChange.
+     * @example
+     * // Update or create a PendingChange
+     * const pendingChange = await prisma.pendingChange.upsert({
+     *   create: {
+     *     // ... data to create a PendingChange
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the PendingChange we want to update
+     *   }
+     * })
+     */
+    upsert<T extends PendingChangeUpsertArgs>(args: SelectSubset<T, PendingChangeUpsertArgs<ExtArgs>>): Prisma__PendingChangeClient<$Result.GetResult<Prisma.$PendingChangePayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of PendingChanges.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PendingChangeCountArgs} args - Arguments to filter PendingChanges to count.
+     * @example
+     * // Count the number of PendingChanges
+     * const count = await prisma.pendingChange.count({
+     *   where: {
+     *     // ... the filter for the PendingChanges we want to count
+     *   }
+     * })
+    **/
+    count<T extends PendingChangeCountArgs>(
+      args?: Subset<T, PendingChangeCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], PendingChangeCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a PendingChange.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PendingChangeAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends PendingChangeAggregateArgs>(args: Subset<T, PendingChangeAggregateArgs>): Prisma.PrismaPromise<GetPendingChangeAggregateType<T>>
+
+    /**
+     * Group by PendingChange.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PendingChangeGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends PendingChangeGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: PendingChangeGroupByArgs['orderBy'] }
+        : { orderBy?: PendingChangeGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, PendingChangeGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetPendingChangeGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the PendingChange model
+   */
+  readonly fields: PendingChangeFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for PendingChange.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__PendingChangeClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    event<T extends EventDefaultArgs<ExtArgs> = {}>(args?: Subset<T, EventDefaultArgs<ExtArgs>>): Prisma__EventClient<$Result.GetResult<Prisma.$EventPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    run<T extends ScrapeRunDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ScrapeRunDefaultArgs<ExtArgs>>): Prisma__ScrapeRunClient<$Result.GetResult<Prisma.$ScrapeRunPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the PendingChange model
+   */
+  interface PendingChangeFieldRefs {
+    readonly id: FieldRef<"PendingChange", 'String'>
+    readonly eventId: FieldRef<"PendingChange", 'String'>
+    readonly scraper: FieldRef<"PendingChange", 'String'>
+    readonly runId: FieldRef<"PendingChange", 'String'>
+    readonly field: FieldRef<"PendingChange", 'String'>
+    readonly oldValue: FieldRef<"PendingChange", 'Json'>
+    readonly newValue: FieldRef<"PendingChange", 'Json'>
+    readonly detectedAt: FieldRef<"PendingChange", 'DateTime'>
+    readonly status: FieldRef<"PendingChange", 'PendingChangeStatus'>
+    readonly reviewedAt: FieldRef<"PendingChange", 'DateTime'>
+    readonly reviewedBy: FieldRef<"PendingChange", 'String'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * PendingChange findUnique
+   */
+  export type PendingChangeFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PendingChange
+     */
+    select?: PendingChangeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PendingChange
+     */
+    omit?: PendingChangeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PendingChangeInclude<ExtArgs> | null
+    /**
+     * Filter, which PendingChange to fetch.
+     */
+    where: PendingChangeWhereUniqueInput
+  }
+
+  /**
+   * PendingChange findUniqueOrThrow
+   */
+  export type PendingChangeFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PendingChange
+     */
+    select?: PendingChangeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PendingChange
+     */
+    omit?: PendingChangeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PendingChangeInclude<ExtArgs> | null
+    /**
+     * Filter, which PendingChange to fetch.
+     */
+    where: PendingChangeWhereUniqueInput
+  }
+
+  /**
+   * PendingChange findFirst
+   */
+  export type PendingChangeFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PendingChange
+     */
+    select?: PendingChangeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PendingChange
+     */
+    omit?: PendingChangeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PendingChangeInclude<ExtArgs> | null
+    /**
+     * Filter, which PendingChange to fetch.
+     */
+    where?: PendingChangeWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PendingChanges to fetch.
+     */
+    orderBy?: PendingChangeOrderByWithRelationInput | PendingChangeOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for PendingChanges.
+     */
+    cursor?: PendingChangeWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PendingChanges from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PendingChanges.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of PendingChanges.
+     */
+    distinct?: PendingChangeScalarFieldEnum | PendingChangeScalarFieldEnum[]
+  }
+
+  /**
+   * PendingChange findFirstOrThrow
+   */
+  export type PendingChangeFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PendingChange
+     */
+    select?: PendingChangeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PendingChange
+     */
+    omit?: PendingChangeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PendingChangeInclude<ExtArgs> | null
+    /**
+     * Filter, which PendingChange to fetch.
+     */
+    where?: PendingChangeWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PendingChanges to fetch.
+     */
+    orderBy?: PendingChangeOrderByWithRelationInput | PendingChangeOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for PendingChanges.
+     */
+    cursor?: PendingChangeWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PendingChanges from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PendingChanges.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of PendingChanges.
+     */
+    distinct?: PendingChangeScalarFieldEnum | PendingChangeScalarFieldEnum[]
+  }
+
+  /**
+   * PendingChange findMany
+   */
+  export type PendingChangeFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PendingChange
+     */
+    select?: PendingChangeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PendingChange
+     */
+    omit?: PendingChangeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PendingChangeInclude<ExtArgs> | null
+    /**
+     * Filter, which PendingChanges to fetch.
+     */
+    where?: PendingChangeWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PendingChanges to fetch.
+     */
+    orderBy?: PendingChangeOrderByWithRelationInput | PendingChangeOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing PendingChanges.
+     */
+    cursor?: PendingChangeWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PendingChanges from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PendingChanges.
+     */
+    skip?: number
+    distinct?: PendingChangeScalarFieldEnum | PendingChangeScalarFieldEnum[]
+  }
+
+  /**
+   * PendingChange create
+   */
+  export type PendingChangeCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PendingChange
+     */
+    select?: PendingChangeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PendingChange
+     */
+    omit?: PendingChangeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PendingChangeInclude<ExtArgs> | null
+    /**
+     * The data needed to create a PendingChange.
+     */
+    data: XOR<PendingChangeCreateInput, PendingChangeUncheckedCreateInput>
+  }
+
+  /**
+   * PendingChange createMany
+   */
+  export type PendingChangeCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many PendingChanges.
+     */
+    data: PendingChangeCreateManyInput | PendingChangeCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * PendingChange createManyAndReturn
+   */
+  export type PendingChangeCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PendingChange
+     */
+    select?: PendingChangeSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the PendingChange
+     */
+    omit?: PendingChangeOmit<ExtArgs> | null
+    /**
+     * The data used to create many PendingChanges.
+     */
+    data: PendingChangeCreateManyInput | PendingChangeCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PendingChangeIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * PendingChange update
+   */
+  export type PendingChangeUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PendingChange
+     */
+    select?: PendingChangeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PendingChange
+     */
+    omit?: PendingChangeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PendingChangeInclude<ExtArgs> | null
+    /**
+     * The data needed to update a PendingChange.
+     */
+    data: XOR<PendingChangeUpdateInput, PendingChangeUncheckedUpdateInput>
+    /**
+     * Choose, which PendingChange to update.
+     */
+    where: PendingChangeWhereUniqueInput
+  }
+
+  /**
+   * PendingChange updateMany
+   */
+  export type PendingChangeUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update PendingChanges.
+     */
+    data: XOR<PendingChangeUpdateManyMutationInput, PendingChangeUncheckedUpdateManyInput>
+    /**
+     * Filter which PendingChanges to update
+     */
+    where?: PendingChangeWhereInput
+    /**
+     * Limit how many PendingChanges to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * PendingChange updateManyAndReturn
+   */
+  export type PendingChangeUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PendingChange
+     */
+    select?: PendingChangeSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the PendingChange
+     */
+    omit?: PendingChangeOmit<ExtArgs> | null
+    /**
+     * The data used to update PendingChanges.
+     */
+    data: XOR<PendingChangeUpdateManyMutationInput, PendingChangeUncheckedUpdateManyInput>
+    /**
+     * Filter which PendingChanges to update
+     */
+    where?: PendingChangeWhereInput
+    /**
+     * Limit how many PendingChanges to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PendingChangeIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * PendingChange upsert
+   */
+  export type PendingChangeUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PendingChange
+     */
+    select?: PendingChangeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PendingChange
+     */
+    omit?: PendingChangeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PendingChangeInclude<ExtArgs> | null
+    /**
+     * The filter to search for the PendingChange to update in case it exists.
+     */
+    where: PendingChangeWhereUniqueInput
+    /**
+     * In case the PendingChange found by the `where` argument doesn't exist, create a new PendingChange with this data.
+     */
+    create: XOR<PendingChangeCreateInput, PendingChangeUncheckedCreateInput>
+    /**
+     * In case the PendingChange was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<PendingChangeUpdateInput, PendingChangeUncheckedUpdateInput>
+  }
+
+  /**
+   * PendingChange delete
+   */
+  export type PendingChangeDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PendingChange
+     */
+    select?: PendingChangeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PendingChange
+     */
+    omit?: PendingChangeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PendingChangeInclude<ExtArgs> | null
+    /**
+     * Filter which PendingChange to delete.
+     */
+    where: PendingChangeWhereUniqueInput
+  }
+
+  /**
+   * PendingChange deleteMany
+   */
+  export type PendingChangeDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which PendingChanges to delete
+     */
+    where?: PendingChangeWhereInput
+    /**
+     * Limit how many PendingChanges to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * PendingChange without action
+   */
+  export type PendingChangeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PendingChange
+     */
+    select?: PendingChangeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PendingChange
+     */
+    omit?: PendingChangeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PendingChangeInclude<ExtArgs> | null
   }
 
 
@@ -32848,10 +34171,28 @@ export namespace Prisma {
     archivedCount: 'archivedCount',
     missedCount: 'missedCount',
     abortReason: 'abortReason',
-    dryRun: 'dryRun'
+    dryRun: 'dryRun',
+    log: 'log'
   };
 
   export type ScrapeRunScalarFieldEnum = (typeof ScrapeRunScalarFieldEnum)[keyof typeof ScrapeRunScalarFieldEnum]
+
+
+  export const PendingChangeScalarFieldEnum: {
+    id: 'id',
+    eventId: 'eventId',
+    scraper: 'scraper',
+    runId: 'runId',
+    field: 'field',
+    oldValue: 'oldValue',
+    newValue: 'newValue',
+    detectedAt: 'detectedAt',
+    status: 'status',
+    reviewedAt: 'reviewedAt',
+    reviewedBy: 'reviewedBy'
+  };
+
+  export type PendingChangeScalarFieldEnum = (typeof PendingChangeScalarFieldEnum)[keyof typeof PendingChangeScalarFieldEnum]
 
 
   export const RegistrationTypeOptionScalarFieldEnum: {
@@ -33416,6 +34757,20 @@ export namespace Prisma {
 
 
   /**
+   * Reference to a field of type 'PendingChangeStatus'
+   */
+  export type EnumPendingChangeStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PendingChangeStatus'>
+    
+
+
+  /**
+   * Reference to a field of type 'PendingChangeStatus[]'
+   */
+  export type ListEnumPendingChangeStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PendingChangeStatus[]'>
+    
+
+
+  /**
    * Reference to a field of type 'RegStatus'
    */
   export type EnumRegStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'RegStatus'>
@@ -33869,6 +35224,7 @@ export namespace Prisma {
     savedBy?: SavedEventListRelationFilter
     discountCodes?: DiscountCodeListRelationFilter
     reviews?: EventReviewListRelationFilter
+    pendingChanges?: PendingChangeListRelationFilter
   }
 
   export type EventOrderByWithRelationInput = {
@@ -33916,6 +35272,7 @@ export namespace Prisma {
     savedBy?: SavedEventOrderByRelationAggregateInput
     discountCodes?: DiscountCodeOrderByRelationAggregateInput
     reviews?: EventReviewOrderByRelationAggregateInput
+    pendingChanges?: PendingChangeOrderByRelationAggregateInput
   }
 
   export type EventWhereUniqueInput = Prisma.AtLeast<{
@@ -33966,6 +35323,7 @@ export namespace Prisma {
     savedBy?: SavedEventListRelationFilter
     discountCodes?: DiscountCodeListRelationFilter
     reviews?: EventReviewListRelationFilter
+    pendingChanges?: PendingChangeListRelationFilter
   }, "id" | "slug" | "sourceId">
 
   export type EventOrderByWithAggregationInput = {
@@ -34141,7 +35499,9 @@ export namespace Prisma {
     missedCount?: IntFilter<"ScrapeRun"> | number
     abortReason?: StringNullableFilter<"ScrapeRun"> | string | null
     dryRun?: BoolFilter<"ScrapeRun"> | boolean
+    log?: JsonNullableFilter<"ScrapeRun">
     staging?: ScrapedEventStagingListRelationFilter
+    pendingChanges?: PendingChangeListRelationFilter
   }
 
   export type ScrapeRunOrderByWithRelationInput = {
@@ -34158,7 +35518,9 @@ export namespace Prisma {
     missedCount?: SortOrder
     abortReason?: SortOrderInput | SortOrder
     dryRun?: SortOrder
+    log?: SortOrderInput | SortOrder
     staging?: ScrapedEventStagingOrderByRelationAggregateInput
+    pendingChanges?: PendingChangeOrderByRelationAggregateInput
   }
 
   export type ScrapeRunWhereUniqueInput = Prisma.AtLeast<{
@@ -34178,7 +35540,9 @@ export namespace Prisma {
     missedCount?: IntFilter<"ScrapeRun"> | number
     abortReason?: StringNullableFilter<"ScrapeRun"> | string | null
     dryRun?: BoolFilter<"ScrapeRun"> | boolean
+    log?: JsonNullableFilter<"ScrapeRun">
     staging?: ScrapedEventStagingListRelationFilter
+    pendingChanges?: PendingChangeListRelationFilter
   }, "id">
 
   export type ScrapeRunOrderByWithAggregationInput = {
@@ -34195,6 +35559,7 @@ export namespace Prisma {
     missedCount?: SortOrder
     abortReason?: SortOrderInput | SortOrder
     dryRun?: SortOrder
+    log?: SortOrderInput | SortOrder
     _count?: ScrapeRunCountOrderByAggregateInput
     _avg?: ScrapeRunAvgOrderByAggregateInput
     _max?: ScrapeRunMaxOrderByAggregateInput
@@ -34219,6 +35584,95 @@ export namespace Prisma {
     missedCount?: IntWithAggregatesFilter<"ScrapeRun"> | number
     abortReason?: StringNullableWithAggregatesFilter<"ScrapeRun"> | string | null
     dryRun?: BoolWithAggregatesFilter<"ScrapeRun"> | boolean
+    log?: JsonNullableWithAggregatesFilter<"ScrapeRun">
+  }
+
+  export type PendingChangeWhereInput = {
+    AND?: PendingChangeWhereInput | PendingChangeWhereInput[]
+    OR?: PendingChangeWhereInput[]
+    NOT?: PendingChangeWhereInput | PendingChangeWhereInput[]
+    id?: StringFilter<"PendingChange"> | string
+    eventId?: StringFilter<"PendingChange"> | string
+    scraper?: StringFilter<"PendingChange"> | string
+    runId?: StringFilter<"PendingChange"> | string
+    field?: StringFilter<"PendingChange"> | string
+    oldValue?: JsonFilter<"PendingChange">
+    newValue?: JsonFilter<"PendingChange">
+    detectedAt?: DateTimeFilter<"PendingChange"> | Date | string
+    status?: EnumPendingChangeStatusFilter<"PendingChange"> | $Enums.PendingChangeStatus
+    reviewedAt?: DateTimeNullableFilter<"PendingChange"> | Date | string | null
+    reviewedBy?: StringNullableFilter<"PendingChange"> | string | null
+    event?: XOR<EventScalarRelationFilter, EventWhereInput>
+    run?: XOR<ScrapeRunScalarRelationFilter, ScrapeRunWhereInput>
+  }
+
+  export type PendingChangeOrderByWithRelationInput = {
+    id?: SortOrder
+    eventId?: SortOrder
+    scraper?: SortOrder
+    runId?: SortOrder
+    field?: SortOrder
+    oldValue?: SortOrder
+    newValue?: SortOrder
+    detectedAt?: SortOrder
+    status?: SortOrder
+    reviewedAt?: SortOrderInput | SortOrder
+    reviewedBy?: SortOrderInput | SortOrder
+    event?: EventOrderByWithRelationInput
+    run?: ScrapeRunOrderByWithRelationInput
+  }
+
+  export type PendingChangeWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: PendingChangeWhereInput | PendingChangeWhereInput[]
+    OR?: PendingChangeWhereInput[]
+    NOT?: PendingChangeWhereInput | PendingChangeWhereInput[]
+    eventId?: StringFilter<"PendingChange"> | string
+    scraper?: StringFilter<"PendingChange"> | string
+    runId?: StringFilter<"PendingChange"> | string
+    field?: StringFilter<"PendingChange"> | string
+    oldValue?: JsonFilter<"PendingChange">
+    newValue?: JsonFilter<"PendingChange">
+    detectedAt?: DateTimeFilter<"PendingChange"> | Date | string
+    status?: EnumPendingChangeStatusFilter<"PendingChange"> | $Enums.PendingChangeStatus
+    reviewedAt?: DateTimeNullableFilter<"PendingChange"> | Date | string | null
+    reviewedBy?: StringNullableFilter<"PendingChange"> | string | null
+    event?: XOR<EventScalarRelationFilter, EventWhereInput>
+    run?: XOR<ScrapeRunScalarRelationFilter, ScrapeRunWhereInput>
+  }, "id">
+
+  export type PendingChangeOrderByWithAggregationInput = {
+    id?: SortOrder
+    eventId?: SortOrder
+    scraper?: SortOrder
+    runId?: SortOrder
+    field?: SortOrder
+    oldValue?: SortOrder
+    newValue?: SortOrder
+    detectedAt?: SortOrder
+    status?: SortOrder
+    reviewedAt?: SortOrderInput | SortOrder
+    reviewedBy?: SortOrderInput | SortOrder
+    _count?: PendingChangeCountOrderByAggregateInput
+    _max?: PendingChangeMaxOrderByAggregateInput
+    _min?: PendingChangeMinOrderByAggregateInput
+  }
+
+  export type PendingChangeScalarWhereWithAggregatesInput = {
+    AND?: PendingChangeScalarWhereWithAggregatesInput | PendingChangeScalarWhereWithAggregatesInput[]
+    OR?: PendingChangeScalarWhereWithAggregatesInput[]
+    NOT?: PendingChangeScalarWhereWithAggregatesInput | PendingChangeScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"PendingChange"> | string
+    eventId?: StringWithAggregatesFilter<"PendingChange"> | string
+    scraper?: StringWithAggregatesFilter<"PendingChange"> | string
+    runId?: StringWithAggregatesFilter<"PendingChange"> | string
+    field?: StringWithAggregatesFilter<"PendingChange"> | string
+    oldValue?: JsonWithAggregatesFilter<"PendingChange">
+    newValue?: JsonWithAggregatesFilter<"PendingChange">
+    detectedAt?: DateTimeWithAggregatesFilter<"PendingChange"> | Date | string
+    status?: EnumPendingChangeStatusWithAggregatesFilter<"PendingChange"> | $Enums.PendingChangeStatus
+    reviewedAt?: DateTimeNullableWithAggregatesFilter<"PendingChange"> | Date | string | null
+    reviewedBy?: StringNullableWithAggregatesFilter<"PendingChange"> | string | null
   }
 
   export type RegistrationTypeOptionWhereInput = {
@@ -36398,6 +37852,7 @@ export namespace Prisma {
     savedBy?: SavedEventCreateNestedManyWithoutEventInput
     discountCodes?: DiscountCodeCreateNestedManyWithoutApplicableEventsInput
     reviews?: EventReviewCreateNestedManyWithoutEventInput
+    pendingChanges?: PendingChangeCreateNestedManyWithoutEventInput
   }
 
   export type EventUncheckedCreateInput = {
@@ -36444,6 +37899,7 @@ export namespace Prisma {
     savedBy?: SavedEventUncheckedCreateNestedManyWithoutEventInput
     discountCodes?: DiscountCodeUncheckedCreateNestedManyWithoutApplicableEventsInput
     reviews?: EventReviewUncheckedCreateNestedManyWithoutEventInput
+    pendingChanges?: PendingChangeUncheckedCreateNestedManyWithoutEventInput
   }
 
   export type EventUpdateInput = {
@@ -36490,6 +37946,7 @@ export namespace Prisma {
     savedBy?: SavedEventUpdateManyWithoutEventNestedInput
     discountCodes?: DiscountCodeUpdateManyWithoutApplicableEventsNestedInput
     reviews?: EventReviewUpdateManyWithoutEventNestedInput
+    pendingChanges?: PendingChangeUpdateManyWithoutEventNestedInput
   }
 
   export type EventUncheckedUpdateInput = {
@@ -36536,6 +37993,7 @@ export namespace Prisma {
     savedBy?: SavedEventUncheckedUpdateManyWithoutEventNestedInput
     discountCodes?: DiscountCodeUncheckedUpdateManyWithoutApplicableEventsNestedInput
     reviews?: EventReviewUncheckedUpdateManyWithoutEventNestedInput
+    pendingChanges?: PendingChangeUncheckedUpdateManyWithoutEventNestedInput
   }
 
   export type EventCreateManyInput = {
@@ -36743,7 +38201,9 @@ export namespace Prisma {
     missedCount?: number
     abortReason?: string | null
     dryRun?: boolean
+    log?: NullableJsonNullValueInput | InputJsonValue
     staging?: ScrapedEventStagingCreateNestedManyWithoutRunInput
+    pendingChanges?: PendingChangeCreateNestedManyWithoutRunInput
   }
 
   export type ScrapeRunUncheckedCreateInput = {
@@ -36760,7 +38220,9 @@ export namespace Prisma {
     missedCount?: number
     abortReason?: string | null
     dryRun?: boolean
+    log?: NullableJsonNullValueInput | InputJsonValue
     staging?: ScrapedEventStagingUncheckedCreateNestedManyWithoutRunInput
+    pendingChanges?: PendingChangeUncheckedCreateNestedManyWithoutRunInput
   }
 
   export type ScrapeRunUpdateInput = {
@@ -36777,7 +38239,9 @@ export namespace Prisma {
     missedCount?: IntFieldUpdateOperationsInput | number
     abortReason?: NullableStringFieldUpdateOperationsInput | string | null
     dryRun?: BoolFieldUpdateOperationsInput | boolean
+    log?: NullableJsonNullValueInput | InputJsonValue
     staging?: ScrapedEventStagingUpdateManyWithoutRunNestedInput
+    pendingChanges?: PendingChangeUpdateManyWithoutRunNestedInput
   }
 
   export type ScrapeRunUncheckedUpdateInput = {
@@ -36794,7 +38258,9 @@ export namespace Prisma {
     missedCount?: IntFieldUpdateOperationsInput | number
     abortReason?: NullableStringFieldUpdateOperationsInput | string | null
     dryRun?: BoolFieldUpdateOperationsInput | boolean
+    log?: NullableJsonNullValueInput | InputJsonValue
     staging?: ScrapedEventStagingUncheckedUpdateManyWithoutRunNestedInput
+    pendingChanges?: PendingChangeUncheckedUpdateManyWithoutRunNestedInput
   }
 
   export type ScrapeRunCreateManyInput = {
@@ -36811,6 +38277,7 @@ export namespace Prisma {
     missedCount?: number
     abortReason?: string | null
     dryRun?: boolean
+    log?: NullableJsonNullValueInput | InputJsonValue
   }
 
   export type ScrapeRunUpdateManyMutationInput = {
@@ -36827,6 +38294,7 @@ export namespace Prisma {
     missedCount?: IntFieldUpdateOperationsInput | number
     abortReason?: NullableStringFieldUpdateOperationsInput | string | null
     dryRun?: BoolFieldUpdateOperationsInput | boolean
+    log?: NullableJsonNullValueInput | InputJsonValue
   }
 
   export type ScrapeRunUncheckedUpdateManyInput = {
@@ -36843,6 +38311,103 @@ export namespace Prisma {
     missedCount?: IntFieldUpdateOperationsInput | number
     abortReason?: NullableStringFieldUpdateOperationsInput | string | null
     dryRun?: BoolFieldUpdateOperationsInput | boolean
+    log?: NullableJsonNullValueInput | InputJsonValue
+  }
+
+  export type PendingChangeCreateInput = {
+    id?: string
+    scraper: string
+    field: string
+    oldValue: JsonNullValueInput | InputJsonValue
+    newValue: JsonNullValueInput | InputJsonValue
+    detectedAt?: Date | string
+    status?: $Enums.PendingChangeStatus
+    reviewedAt?: Date | string | null
+    reviewedBy?: string | null
+    event: EventCreateNestedOneWithoutPendingChangesInput
+    run: ScrapeRunCreateNestedOneWithoutPendingChangesInput
+  }
+
+  export type PendingChangeUncheckedCreateInput = {
+    id?: string
+    eventId: string
+    scraper: string
+    runId: string
+    field: string
+    oldValue: JsonNullValueInput | InputJsonValue
+    newValue: JsonNullValueInput | InputJsonValue
+    detectedAt?: Date | string
+    status?: $Enums.PendingChangeStatus
+    reviewedAt?: Date | string | null
+    reviewedBy?: string | null
+  }
+
+  export type PendingChangeUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    scraper?: StringFieldUpdateOperationsInput | string
+    field?: StringFieldUpdateOperationsInput | string
+    oldValue?: JsonNullValueInput | InputJsonValue
+    newValue?: JsonNullValueInput | InputJsonValue
+    detectedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    status?: EnumPendingChangeStatusFieldUpdateOperationsInput | $Enums.PendingChangeStatus
+    reviewedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reviewedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    event?: EventUpdateOneRequiredWithoutPendingChangesNestedInput
+    run?: ScrapeRunUpdateOneRequiredWithoutPendingChangesNestedInput
+  }
+
+  export type PendingChangeUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    eventId?: StringFieldUpdateOperationsInput | string
+    scraper?: StringFieldUpdateOperationsInput | string
+    runId?: StringFieldUpdateOperationsInput | string
+    field?: StringFieldUpdateOperationsInput | string
+    oldValue?: JsonNullValueInput | InputJsonValue
+    newValue?: JsonNullValueInput | InputJsonValue
+    detectedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    status?: EnumPendingChangeStatusFieldUpdateOperationsInput | $Enums.PendingChangeStatus
+    reviewedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reviewedBy?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type PendingChangeCreateManyInput = {
+    id?: string
+    eventId: string
+    scraper: string
+    runId: string
+    field: string
+    oldValue: JsonNullValueInput | InputJsonValue
+    newValue: JsonNullValueInput | InputJsonValue
+    detectedAt?: Date | string
+    status?: $Enums.PendingChangeStatus
+    reviewedAt?: Date | string | null
+    reviewedBy?: string | null
+  }
+
+  export type PendingChangeUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    scraper?: StringFieldUpdateOperationsInput | string
+    field?: StringFieldUpdateOperationsInput | string
+    oldValue?: JsonNullValueInput | InputJsonValue
+    newValue?: JsonNullValueInput | InputJsonValue
+    detectedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    status?: EnumPendingChangeStatusFieldUpdateOperationsInput | $Enums.PendingChangeStatus
+    reviewedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reviewedBy?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type PendingChangeUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    eventId?: StringFieldUpdateOperationsInput | string
+    scraper?: StringFieldUpdateOperationsInput | string
+    runId?: StringFieldUpdateOperationsInput | string
+    field?: StringFieldUpdateOperationsInput | string
+    oldValue?: JsonNullValueInput | InputJsonValue
+    newValue?: JsonNullValueInput | InputJsonValue
+    detectedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    status?: EnumPendingChangeStatusFieldUpdateOperationsInput | $Enums.PendingChangeStatus
+    reviewedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reviewedBy?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type RegistrationTypeOptionCreateInput = {
@@ -39311,11 +40876,21 @@ export namespace Prisma {
     none?: DiscountCodeWhereInput
   }
 
+  export type PendingChangeListRelationFilter = {
+    every?: PendingChangeWhereInput
+    some?: PendingChangeWhereInput
+    none?: PendingChangeWhereInput
+  }
+
   export type RegistrationTypeOptionOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
   export type DiscountCodeOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type PendingChangeOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -39633,6 +41208,29 @@ export namespace Prisma {
     notIn?: $Enums.ScrapeRunStatus[] | ListEnumScrapeRunStatusFieldRefInput<$PrismaModel>
     not?: NestedEnumScrapeRunStatusFilter<$PrismaModel> | $Enums.ScrapeRunStatus
   }
+  export type JsonNullableFilter<$PrismaModel = never> =
+    | PatchUndefined<
+        Either<Required<JsonNullableFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonNullableFilterBase<$PrismaModel>>, 'path'>>,
+        Required<JsonNullableFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<JsonNullableFilterBase<$PrismaModel>>, 'path'>>
+
+  export type JsonNullableFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string[]
+    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+  }
 
   export type ScrapedEventStagingListRelationFilter = {
     every?: ScrapedEventStagingWhereInput
@@ -39658,6 +41256,7 @@ export namespace Prisma {
     missedCount?: SortOrder
     abortReason?: SortOrder
     dryRun?: SortOrder
+    log?: SortOrder
   }
 
   export type ScrapeRunAvgOrderByAggregateInput = {
@@ -39719,10 +41318,91 @@ export namespace Prisma {
     _min?: NestedEnumScrapeRunStatusFilter<$PrismaModel>
     _max?: NestedEnumScrapeRunStatusFilter<$PrismaModel>
   }
+  export type JsonNullableWithAggregatesFilter<$PrismaModel = never> =
+    | PatchUndefined<
+        Either<Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>, 'path'>>,
+        Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>, 'path'>>
+
+  export type JsonNullableWithAggregatesFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string[]
+    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedJsonNullableFilter<$PrismaModel>
+    _max?: NestedJsonNullableFilter<$PrismaModel>
+  }
+
+  export type EnumPendingChangeStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.PendingChangeStatus | EnumPendingChangeStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.PendingChangeStatus[] | ListEnumPendingChangeStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.PendingChangeStatus[] | ListEnumPendingChangeStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumPendingChangeStatusFilter<$PrismaModel> | $Enums.PendingChangeStatus
+  }
 
   export type EventScalarRelationFilter = {
     is?: EventWhereInput
     isNot?: EventWhereInput
+  }
+
+  export type PendingChangeCountOrderByAggregateInput = {
+    id?: SortOrder
+    eventId?: SortOrder
+    scraper?: SortOrder
+    runId?: SortOrder
+    field?: SortOrder
+    oldValue?: SortOrder
+    newValue?: SortOrder
+    detectedAt?: SortOrder
+    status?: SortOrder
+    reviewedAt?: SortOrder
+    reviewedBy?: SortOrder
+  }
+
+  export type PendingChangeMaxOrderByAggregateInput = {
+    id?: SortOrder
+    eventId?: SortOrder
+    scraper?: SortOrder
+    runId?: SortOrder
+    field?: SortOrder
+    detectedAt?: SortOrder
+    status?: SortOrder
+    reviewedAt?: SortOrder
+    reviewedBy?: SortOrder
+  }
+
+  export type PendingChangeMinOrderByAggregateInput = {
+    id?: SortOrder
+    eventId?: SortOrder
+    scraper?: SortOrder
+    runId?: SortOrder
+    field?: SortOrder
+    detectedAt?: SortOrder
+    status?: SortOrder
+    reviewedAt?: SortOrder
+    reviewedBy?: SortOrder
+  }
+
+  export type EnumPendingChangeStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.PendingChangeStatus | EnumPendingChangeStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.PendingChangeStatus[] | ListEnumPendingChangeStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.PendingChangeStatus[] | ListEnumPendingChangeStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumPendingChangeStatusWithAggregatesFilter<$PrismaModel> | $Enums.PendingChangeStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumPendingChangeStatusFilter<$PrismaModel>
+    _max?: NestedEnumPendingChangeStatusFilter<$PrismaModel>
   }
 
   export type RegistrationTypeOptionCountOrderByAggregateInput = {
@@ -39965,29 +41645,6 @@ export namespace Prisma {
     notIn?: $Enums.DataQualityStatus[] | ListEnumDataQualityStatusFieldRefInput<$PrismaModel>
     not?: NestedEnumDataQualityStatusFilter<$PrismaModel> | $Enums.DataQualityStatus
   }
-  export type JsonNullableFilter<$PrismaModel = never> =
-    | PatchUndefined<
-        Either<Required<JsonNullableFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonNullableFilterBase<$PrismaModel>>, 'path'>>,
-        Required<JsonNullableFilterBase<$PrismaModel>>
-      >
-    | OptionalFlat<Omit<Required<JsonNullableFilterBase<$PrismaModel>>, 'path'>>
-
-  export type JsonNullableFilterBase<$PrismaModel = never> = {
-    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
-    path?: string[]
-    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
-    string_contains?: string | StringFieldRefInput<$PrismaModel>
-    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
-    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
-    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
-  }
 
   export type ClubCountOrderByAggregateInput = {
     id?: SortOrder
@@ -40098,32 +41755,6 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumDataQualityStatusFilter<$PrismaModel>
     _max?: NestedEnumDataQualityStatusFilter<$PrismaModel>
-  }
-  export type JsonNullableWithAggregatesFilter<$PrismaModel = never> =
-    | PatchUndefined<
-        Either<Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>, 'path'>>,
-        Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>
-      >
-    | OptionalFlat<Omit<Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>, 'path'>>
-
-  export type JsonNullableWithAggregatesFilterBase<$PrismaModel = never> = {
-    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
-    path?: string[]
-    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
-    string_contains?: string | StringFieldRefInput<$PrismaModel>
-    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
-    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
-    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
-    _count?: NestedIntNullableFilter<$PrismaModel>
-    _min?: NestedJsonNullableFilter<$PrismaModel>
-    _max?: NestedJsonNullableFilter<$PrismaModel>
   }
 
   export type AdminAuditLogCountOrderByAggregateInput = {
@@ -41498,6 +43129,13 @@ export namespace Prisma {
     connect?: EventReviewWhereUniqueInput | EventReviewWhereUniqueInput[]
   }
 
+  export type PendingChangeCreateNestedManyWithoutEventInput = {
+    create?: XOR<PendingChangeCreateWithoutEventInput, PendingChangeUncheckedCreateWithoutEventInput> | PendingChangeCreateWithoutEventInput[] | PendingChangeUncheckedCreateWithoutEventInput[]
+    connectOrCreate?: PendingChangeCreateOrConnectWithoutEventInput | PendingChangeCreateOrConnectWithoutEventInput[]
+    createMany?: PendingChangeCreateManyEventInputEnvelope
+    connect?: PendingChangeWhereUniqueInput | PendingChangeWhereUniqueInput[]
+  }
+
   export type RegistrationUncheckedCreateNestedManyWithoutEventInput = {
     create?: XOR<RegistrationCreateWithoutEventInput, RegistrationUncheckedCreateWithoutEventInput> | RegistrationCreateWithoutEventInput[] | RegistrationUncheckedCreateWithoutEventInput[]
     connectOrCreate?: RegistrationCreateOrConnectWithoutEventInput | RegistrationCreateOrConnectWithoutEventInput[]
@@ -41530,6 +43168,13 @@ export namespace Prisma {
     connectOrCreate?: EventReviewCreateOrConnectWithoutEventInput | EventReviewCreateOrConnectWithoutEventInput[]
     createMany?: EventReviewCreateManyEventInputEnvelope
     connect?: EventReviewWhereUniqueInput | EventReviewWhereUniqueInput[]
+  }
+
+  export type PendingChangeUncheckedCreateNestedManyWithoutEventInput = {
+    create?: XOR<PendingChangeCreateWithoutEventInput, PendingChangeUncheckedCreateWithoutEventInput> | PendingChangeCreateWithoutEventInput[] | PendingChangeUncheckedCreateWithoutEventInput[]
+    connectOrCreate?: PendingChangeCreateOrConnectWithoutEventInput | PendingChangeCreateOrConnectWithoutEventInput[]
+    createMany?: PendingChangeCreateManyEventInputEnvelope
+    connect?: PendingChangeWhereUniqueInput | PendingChangeWhereUniqueInput[]
   }
 
   export type EnumSportFieldUpdateOperationsInput = {
@@ -41661,6 +43306,20 @@ export namespace Prisma {
     deleteMany?: EventReviewScalarWhereInput | EventReviewScalarWhereInput[]
   }
 
+  export type PendingChangeUpdateManyWithoutEventNestedInput = {
+    create?: XOR<PendingChangeCreateWithoutEventInput, PendingChangeUncheckedCreateWithoutEventInput> | PendingChangeCreateWithoutEventInput[] | PendingChangeUncheckedCreateWithoutEventInput[]
+    connectOrCreate?: PendingChangeCreateOrConnectWithoutEventInput | PendingChangeCreateOrConnectWithoutEventInput[]
+    upsert?: PendingChangeUpsertWithWhereUniqueWithoutEventInput | PendingChangeUpsertWithWhereUniqueWithoutEventInput[]
+    createMany?: PendingChangeCreateManyEventInputEnvelope
+    set?: PendingChangeWhereUniqueInput | PendingChangeWhereUniqueInput[]
+    disconnect?: PendingChangeWhereUniqueInput | PendingChangeWhereUniqueInput[]
+    delete?: PendingChangeWhereUniqueInput | PendingChangeWhereUniqueInput[]
+    connect?: PendingChangeWhereUniqueInput | PendingChangeWhereUniqueInput[]
+    update?: PendingChangeUpdateWithWhereUniqueWithoutEventInput | PendingChangeUpdateWithWhereUniqueWithoutEventInput[]
+    updateMany?: PendingChangeUpdateManyWithWhereWithoutEventInput | PendingChangeUpdateManyWithWhereWithoutEventInput[]
+    deleteMany?: PendingChangeScalarWhereInput | PendingChangeScalarWhereInput[]
+  }
+
   export type RegistrationUncheckedUpdateManyWithoutEventNestedInput = {
     create?: XOR<RegistrationCreateWithoutEventInput, RegistrationUncheckedCreateWithoutEventInput> | RegistrationCreateWithoutEventInput[] | RegistrationUncheckedCreateWithoutEventInput[]
     connectOrCreate?: RegistrationCreateOrConnectWithoutEventInput | RegistrationCreateOrConnectWithoutEventInput[]
@@ -41730,6 +43389,20 @@ export namespace Prisma {
     deleteMany?: EventReviewScalarWhereInput | EventReviewScalarWhereInput[]
   }
 
+  export type PendingChangeUncheckedUpdateManyWithoutEventNestedInput = {
+    create?: XOR<PendingChangeCreateWithoutEventInput, PendingChangeUncheckedCreateWithoutEventInput> | PendingChangeCreateWithoutEventInput[] | PendingChangeUncheckedCreateWithoutEventInput[]
+    connectOrCreate?: PendingChangeCreateOrConnectWithoutEventInput | PendingChangeCreateOrConnectWithoutEventInput[]
+    upsert?: PendingChangeUpsertWithWhereUniqueWithoutEventInput | PendingChangeUpsertWithWhereUniqueWithoutEventInput[]
+    createMany?: PendingChangeCreateManyEventInputEnvelope
+    set?: PendingChangeWhereUniqueInput | PendingChangeWhereUniqueInput[]
+    disconnect?: PendingChangeWhereUniqueInput | PendingChangeWhereUniqueInput[]
+    delete?: PendingChangeWhereUniqueInput | PendingChangeWhereUniqueInput[]
+    connect?: PendingChangeWhereUniqueInput | PendingChangeWhereUniqueInput[]
+    update?: PendingChangeUpdateWithWhereUniqueWithoutEventInput | PendingChangeUpdateWithWhereUniqueWithoutEventInput[]
+    updateMany?: PendingChangeUpdateManyWithWhereWithoutEventInput | PendingChangeUpdateManyWithWhereWithoutEventInput[]
+    deleteMany?: PendingChangeScalarWhereInput | PendingChangeScalarWhereInput[]
+  }
+
   export type ScrapeRunCreateNestedOneWithoutStagingInput = {
     create?: XOR<ScrapeRunCreateWithoutStagingInput, ScrapeRunUncheckedCreateWithoutStagingInput>
     connectOrCreate?: ScrapeRunCreateOrConnectWithoutStagingInput
@@ -41751,11 +43424,25 @@ export namespace Prisma {
     connect?: ScrapedEventStagingWhereUniqueInput | ScrapedEventStagingWhereUniqueInput[]
   }
 
+  export type PendingChangeCreateNestedManyWithoutRunInput = {
+    create?: XOR<PendingChangeCreateWithoutRunInput, PendingChangeUncheckedCreateWithoutRunInput> | PendingChangeCreateWithoutRunInput[] | PendingChangeUncheckedCreateWithoutRunInput[]
+    connectOrCreate?: PendingChangeCreateOrConnectWithoutRunInput | PendingChangeCreateOrConnectWithoutRunInput[]
+    createMany?: PendingChangeCreateManyRunInputEnvelope
+    connect?: PendingChangeWhereUniqueInput | PendingChangeWhereUniqueInput[]
+  }
+
   export type ScrapedEventStagingUncheckedCreateNestedManyWithoutRunInput = {
     create?: XOR<ScrapedEventStagingCreateWithoutRunInput, ScrapedEventStagingUncheckedCreateWithoutRunInput> | ScrapedEventStagingCreateWithoutRunInput[] | ScrapedEventStagingUncheckedCreateWithoutRunInput[]
     connectOrCreate?: ScrapedEventStagingCreateOrConnectWithoutRunInput | ScrapedEventStagingCreateOrConnectWithoutRunInput[]
     createMany?: ScrapedEventStagingCreateManyRunInputEnvelope
     connect?: ScrapedEventStagingWhereUniqueInput | ScrapedEventStagingWhereUniqueInput[]
+  }
+
+  export type PendingChangeUncheckedCreateNestedManyWithoutRunInput = {
+    create?: XOR<PendingChangeCreateWithoutRunInput, PendingChangeUncheckedCreateWithoutRunInput> | PendingChangeCreateWithoutRunInput[] | PendingChangeUncheckedCreateWithoutRunInput[]
+    connectOrCreate?: PendingChangeCreateOrConnectWithoutRunInput | PendingChangeCreateOrConnectWithoutRunInput[]
+    createMany?: PendingChangeCreateManyRunInputEnvelope
+    connect?: PendingChangeWhereUniqueInput | PendingChangeWhereUniqueInput[]
   }
 
   export type EnumScrapeRunStatusFieldUpdateOperationsInput = {
@@ -41776,6 +43463,20 @@ export namespace Prisma {
     deleteMany?: ScrapedEventStagingScalarWhereInput | ScrapedEventStagingScalarWhereInput[]
   }
 
+  export type PendingChangeUpdateManyWithoutRunNestedInput = {
+    create?: XOR<PendingChangeCreateWithoutRunInput, PendingChangeUncheckedCreateWithoutRunInput> | PendingChangeCreateWithoutRunInput[] | PendingChangeUncheckedCreateWithoutRunInput[]
+    connectOrCreate?: PendingChangeCreateOrConnectWithoutRunInput | PendingChangeCreateOrConnectWithoutRunInput[]
+    upsert?: PendingChangeUpsertWithWhereUniqueWithoutRunInput | PendingChangeUpsertWithWhereUniqueWithoutRunInput[]
+    createMany?: PendingChangeCreateManyRunInputEnvelope
+    set?: PendingChangeWhereUniqueInput | PendingChangeWhereUniqueInput[]
+    disconnect?: PendingChangeWhereUniqueInput | PendingChangeWhereUniqueInput[]
+    delete?: PendingChangeWhereUniqueInput | PendingChangeWhereUniqueInput[]
+    connect?: PendingChangeWhereUniqueInput | PendingChangeWhereUniqueInput[]
+    update?: PendingChangeUpdateWithWhereUniqueWithoutRunInput | PendingChangeUpdateWithWhereUniqueWithoutRunInput[]
+    updateMany?: PendingChangeUpdateManyWithWhereWithoutRunInput | PendingChangeUpdateManyWithWhereWithoutRunInput[]
+    deleteMany?: PendingChangeScalarWhereInput | PendingChangeScalarWhereInput[]
+  }
+
   export type ScrapedEventStagingUncheckedUpdateManyWithoutRunNestedInput = {
     create?: XOR<ScrapedEventStagingCreateWithoutRunInput, ScrapedEventStagingUncheckedCreateWithoutRunInput> | ScrapedEventStagingCreateWithoutRunInput[] | ScrapedEventStagingUncheckedCreateWithoutRunInput[]
     connectOrCreate?: ScrapedEventStagingCreateOrConnectWithoutRunInput | ScrapedEventStagingCreateOrConnectWithoutRunInput[]
@@ -41788,6 +43489,52 @@ export namespace Prisma {
     update?: ScrapedEventStagingUpdateWithWhereUniqueWithoutRunInput | ScrapedEventStagingUpdateWithWhereUniqueWithoutRunInput[]
     updateMany?: ScrapedEventStagingUpdateManyWithWhereWithoutRunInput | ScrapedEventStagingUpdateManyWithWhereWithoutRunInput[]
     deleteMany?: ScrapedEventStagingScalarWhereInput | ScrapedEventStagingScalarWhereInput[]
+  }
+
+  export type PendingChangeUncheckedUpdateManyWithoutRunNestedInput = {
+    create?: XOR<PendingChangeCreateWithoutRunInput, PendingChangeUncheckedCreateWithoutRunInput> | PendingChangeCreateWithoutRunInput[] | PendingChangeUncheckedCreateWithoutRunInput[]
+    connectOrCreate?: PendingChangeCreateOrConnectWithoutRunInput | PendingChangeCreateOrConnectWithoutRunInput[]
+    upsert?: PendingChangeUpsertWithWhereUniqueWithoutRunInput | PendingChangeUpsertWithWhereUniqueWithoutRunInput[]
+    createMany?: PendingChangeCreateManyRunInputEnvelope
+    set?: PendingChangeWhereUniqueInput | PendingChangeWhereUniqueInput[]
+    disconnect?: PendingChangeWhereUniqueInput | PendingChangeWhereUniqueInput[]
+    delete?: PendingChangeWhereUniqueInput | PendingChangeWhereUniqueInput[]
+    connect?: PendingChangeWhereUniqueInput | PendingChangeWhereUniqueInput[]
+    update?: PendingChangeUpdateWithWhereUniqueWithoutRunInput | PendingChangeUpdateWithWhereUniqueWithoutRunInput[]
+    updateMany?: PendingChangeUpdateManyWithWhereWithoutRunInput | PendingChangeUpdateManyWithWhereWithoutRunInput[]
+    deleteMany?: PendingChangeScalarWhereInput | PendingChangeScalarWhereInput[]
+  }
+
+  export type EventCreateNestedOneWithoutPendingChangesInput = {
+    create?: XOR<EventCreateWithoutPendingChangesInput, EventUncheckedCreateWithoutPendingChangesInput>
+    connectOrCreate?: EventCreateOrConnectWithoutPendingChangesInput
+    connect?: EventWhereUniqueInput
+  }
+
+  export type ScrapeRunCreateNestedOneWithoutPendingChangesInput = {
+    create?: XOR<ScrapeRunCreateWithoutPendingChangesInput, ScrapeRunUncheckedCreateWithoutPendingChangesInput>
+    connectOrCreate?: ScrapeRunCreateOrConnectWithoutPendingChangesInput
+    connect?: ScrapeRunWhereUniqueInput
+  }
+
+  export type EnumPendingChangeStatusFieldUpdateOperationsInput = {
+    set?: $Enums.PendingChangeStatus
+  }
+
+  export type EventUpdateOneRequiredWithoutPendingChangesNestedInput = {
+    create?: XOR<EventCreateWithoutPendingChangesInput, EventUncheckedCreateWithoutPendingChangesInput>
+    connectOrCreate?: EventCreateOrConnectWithoutPendingChangesInput
+    upsert?: EventUpsertWithoutPendingChangesInput
+    connect?: EventWhereUniqueInput
+    update?: XOR<XOR<EventUpdateToOneWithWhereWithoutPendingChangesInput, EventUpdateWithoutPendingChangesInput>, EventUncheckedUpdateWithoutPendingChangesInput>
+  }
+
+  export type ScrapeRunUpdateOneRequiredWithoutPendingChangesNestedInput = {
+    create?: XOR<ScrapeRunCreateWithoutPendingChangesInput, ScrapeRunUncheckedCreateWithoutPendingChangesInput>
+    connectOrCreate?: ScrapeRunCreateOrConnectWithoutPendingChangesInput
+    upsert?: ScrapeRunUpsertWithoutPendingChangesInput
+    connect?: ScrapeRunWhereUniqueInput
+    update?: XOR<XOR<ScrapeRunUpdateToOneWithWhereWithoutPendingChangesInput, ScrapeRunUpdateWithoutPendingChangesInput>, ScrapeRunUncheckedUpdateWithoutPendingChangesInput>
   }
 
   export type RegistrationCreateNestedManyWithoutRegistrationOptionInput = {
@@ -42943,6 +44690,46 @@ export namespace Prisma {
     _min?: NestedEnumScrapeRunStatusFilter<$PrismaModel>
     _max?: NestedEnumScrapeRunStatusFilter<$PrismaModel>
   }
+  export type NestedJsonNullableFilter<$PrismaModel = never> =
+    | PatchUndefined<
+        Either<Required<NestedJsonNullableFilterBase<$PrismaModel>>, Exclude<keyof Required<NestedJsonNullableFilterBase<$PrismaModel>>, 'path'>>,
+        Required<NestedJsonNullableFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<NestedJsonNullableFilterBase<$PrismaModel>>, 'path'>>
+
+  export type NestedJsonNullableFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string[]
+    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+  }
+
+  export type NestedEnumPendingChangeStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.PendingChangeStatus | EnumPendingChangeStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.PendingChangeStatus[] | ListEnumPendingChangeStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.PendingChangeStatus[] | ListEnumPendingChangeStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumPendingChangeStatusFilter<$PrismaModel> | $Enums.PendingChangeStatus
+  }
+
+  export type NestedEnumPendingChangeStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.PendingChangeStatus | EnumPendingChangeStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.PendingChangeStatus[] | ListEnumPendingChangeStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.PendingChangeStatus[] | ListEnumPendingChangeStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumPendingChangeStatusWithAggregatesFilter<$PrismaModel> | $Enums.PendingChangeStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumPendingChangeStatusFilter<$PrismaModel>
+    _max?: NestedEnumPendingChangeStatusFilter<$PrismaModel>
+  }
 
   export type NestedEnumRegStatusFilter<$PrismaModel = never> = {
     equals?: $Enums.RegStatus | EnumRegStatusFieldRefInput<$PrismaModel>
@@ -43010,29 +44797,6 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumDataQualityStatusFilter<$PrismaModel>
     _max?: NestedEnumDataQualityStatusFilter<$PrismaModel>
-  }
-  export type NestedJsonNullableFilter<$PrismaModel = never> =
-    | PatchUndefined<
-        Either<Required<NestedJsonNullableFilterBase<$PrismaModel>>, Exclude<keyof Required<NestedJsonNullableFilterBase<$PrismaModel>>, 'path'>>,
-        Required<NestedJsonNullableFilterBase<$PrismaModel>>
-      >
-    | OptionalFlat<Omit<Required<NestedJsonNullableFilterBase<$PrismaModel>>, 'path'>>
-
-  export type NestedJsonNullableFilterBase<$PrismaModel = never> = {
-    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
-    path?: string[]
-    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
-    string_contains?: string | StringFieldRefInput<$PrismaModel>
-    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
-    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
-    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
   }
 
   export type NestedEnumDiscountTypeFilter<$PrismaModel = never> = {
@@ -43213,6 +44977,7 @@ export namespace Prisma {
     savedBy?: SavedEventCreateNestedManyWithoutEventInput
     discountCodes?: DiscountCodeCreateNestedManyWithoutApplicableEventsInput
     reviews?: EventReviewCreateNestedManyWithoutEventInput
+    pendingChanges?: PendingChangeCreateNestedManyWithoutEventInput
   }
 
   export type EventUncheckedCreateWithoutOrganizerInput = {
@@ -43258,6 +45023,7 @@ export namespace Prisma {
     savedBy?: SavedEventUncheckedCreateNestedManyWithoutEventInput
     discountCodes?: DiscountCodeUncheckedCreateNestedManyWithoutApplicableEventsInput
     reviews?: EventReviewUncheckedCreateNestedManyWithoutEventInput
+    pendingChanges?: PendingChangeUncheckedCreateNestedManyWithoutEventInput
   }
 
   export type EventCreateOrConnectWithoutOrganizerInput = {
@@ -44149,6 +45915,42 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type PendingChangeCreateWithoutEventInput = {
+    id?: string
+    scraper: string
+    field: string
+    oldValue: JsonNullValueInput | InputJsonValue
+    newValue: JsonNullValueInput | InputJsonValue
+    detectedAt?: Date | string
+    status?: $Enums.PendingChangeStatus
+    reviewedAt?: Date | string | null
+    reviewedBy?: string | null
+    run: ScrapeRunCreateNestedOneWithoutPendingChangesInput
+  }
+
+  export type PendingChangeUncheckedCreateWithoutEventInput = {
+    id?: string
+    scraper: string
+    runId: string
+    field: string
+    oldValue: JsonNullValueInput | InputJsonValue
+    newValue: JsonNullValueInput | InputJsonValue
+    detectedAt?: Date | string
+    status?: $Enums.PendingChangeStatus
+    reviewedAt?: Date | string | null
+    reviewedBy?: string | null
+  }
+
+  export type PendingChangeCreateOrConnectWithoutEventInput = {
+    where: PendingChangeWhereUniqueInput
+    create: XOR<PendingChangeCreateWithoutEventInput, PendingChangeUncheckedCreateWithoutEventInput>
+  }
+
+  export type PendingChangeCreateManyEventInputEnvelope = {
+    data: PendingChangeCreateManyEventInput | PendingChangeCreateManyEventInput[]
+    skipDuplicates?: boolean
+  }
+
   export type UserUpsertWithoutOrganizedInput = {
     update: XOR<UserUpdateWithoutOrganizedInput, UserUncheckedUpdateWithoutOrganizedInput>
     create: XOR<UserCreateWithoutOrganizedInput, UserUncheckedCreateWithoutOrganizedInput>
@@ -44377,6 +46179,39 @@ export namespace Prisma {
     data: XOR<EventReviewUpdateManyMutationInput, EventReviewUncheckedUpdateManyWithoutEventInput>
   }
 
+  export type PendingChangeUpsertWithWhereUniqueWithoutEventInput = {
+    where: PendingChangeWhereUniqueInput
+    update: XOR<PendingChangeUpdateWithoutEventInput, PendingChangeUncheckedUpdateWithoutEventInput>
+    create: XOR<PendingChangeCreateWithoutEventInput, PendingChangeUncheckedCreateWithoutEventInput>
+  }
+
+  export type PendingChangeUpdateWithWhereUniqueWithoutEventInput = {
+    where: PendingChangeWhereUniqueInput
+    data: XOR<PendingChangeUpdateWithoutEventInput, PendingChangeUncheckedUpdateWithoutEventInput>
+  }
+
+  export type PendingChangeUpdateManyWithWhereWithoutEventInput = {
+    where: PendingChangeScalarWhereInput
+    data: XOR<PendingChangeUpdateManyMutationInput, PendingChangeUncheckedUpdateManyWithoutEventInput>
+  }
+
+  export type PendingChangeScalarWhereInput = {
+    AND?: PendingChangeScalarWhereInput | PendingChangeScalarWhereInput[]
+    OR?: PendingChangeScalarWhereInput[]
+    NOT?: PendingChangeScalarWhereInput | PendingChangeScalarWhereInput[]
+    id?: StringFilter<"PendingChange"> | string
+    eventId?: StringFilter<"PendingChange"> | string
+    scraper?: StringFilter<"PendingChange"> | string
+    runId?: StringFilter<"PendingChange"> | string
+    field?: StringFilter<"PendingChange"> | string
+    oldValue?: JsonFilter<"PendingChange">
+    newValue?: JsonFilter<"PendingChange">
+    detectedAt?: DateTimeFilter<"PendingChange"> | Date | string
+    status?: EnumPendingChangeStatusFilter<"PendingChange"> | $Enums.PendingChangeStatus
+    reviewedAt?: DateTimeNullableFilter<"PendingChange"> | Date | string | null
+    reviewedBy?: StringNullableFilter<"PendingChange"> | string | null
+  }
+
   export type ScrapeRunCreateWithoutStagingInput = {
     id?: string
     source: string
@@ -44391,6 +46226,8 @@ export namespace Prisma {
     missedCount?: number
     abortReason?: string | null
     dryRun?: boolean
+    log?: NullableJsonNullValueInput | InputJsonValue
+    pendingChanges?: PendingChangeCreateNestedManyWithoutRunInput
   }
 
   export type ScrapeRunUncheckedCreateWithoutStagingInput = {
@@ -44407,6 +46244,8 @@ export namespace Prisma {
     missedCount?: number
     abortReason?: string | null
     dryRun?: boolean
+    log?: NullableJsonNullValueInput | InputJsonValue
+    pendingChanges?: PendingChangeUncheckedCreateNestedManyWithoutRunInput
   }
 
   export type ScrapeRunCreateOrConnectWithoutStagingInput = {
@@ -44439,6 +46278,8 @@ export namespace Prisma {
     missedCount?: IntFieldUpdateOperationsInput | number
     abortReason?: NullableStringFieldUpdateOperationsInput | string | null
     dryRun?: BoolFieldUpdateOperationsInput | boolean
+    log?: NullableJsonNullValueInput | InputJsonValue
+    pendingChanges?: PendingChangeUpdateManyWithoutRunNestedInput
   }
 
   export type ScrapeRunUncheckedUpdateWithoutStagingInput = {
@@ -44455,6 +46296,8 @@ export namespace Prisma {
     missedCount?: IntFieldUpdateOperationsInput | number
     abortReason?: NullableStringFieldUpdateOperationsInput | string | null
     dryRun?: BoolFieldUpdateOperationsInput | boolean
+    log?: NullableJsonNullValueInput | InputJsonValue
+    pendingChanges?: PendingChangeUncheckedUpdateManyWithoutRunNestedInput
   }
 
   export type ScrapedEventStagingCreateWithoutRunInput = {
@@ -44485,6 +46328,42 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type PendingChangeCreateWithoutRunInput = {
+    id?: string
+    scraper: string
+    field: string
+    oldValue: JsonNullValueInput | InputJsonValue
+    newValue: JsonNullValueInput | InputJsonValue
+    detectedAt?: Date | string
+    status?: $Enums.PendingChangeStatus
+    reviewedAt?: Date | string | null
+    reviewedBy?: string | null
+    event: EventCreateNestedOneWithoutPendingChangesInput
+  }
+
+  export type PendingChangeUncheckedCreateWithoutRunInput = {
+    id?: string
+    eventId: string
+    scraper: string
+    field: string
+    oldValue: JsonNullValueInput | InputJsonValue
+    newValue: JsonNullValueInput | InputJsonValue
+    detectedAt?: Date | string
+    status?: $Enums.PendingChangeStatus
+    reviewedAt?: Date | string | null
+    reviewedBy?: string | null
+  }
+
+  export type PendingChangeCreateOrConnectWithoutRunInput = {
+    where: PendingChangeWhereUniqueInput
+    create: XOR<PendingChangeCreateWithoutRunInput, PendingChangeUncheckedCreateWithoutRunInput>
+  }
+
+  export type PendingChangeCreateManyRunInputEnvelope = {
+    data: PendingChangeCreateManyRunInput | PendingChangeCreateManyRunInput[]
+    skipDuplicates?: boolean
+  }
+
   export type ScrapedEventStagingUpsertWithWhereUniqueWithoutRunInput = {
     where: ScrapedEventStagingWhereUniqueInput
     update: XOR<ScrapedEventStagingUpdateWithoutRunInput, ScrapedEventStagingUncheckedUpdateWithoutRunInput>
@@ -44512,6 +46391,310 @@ export namespace Prisma {
     payload?: JsonFilter<"ScrapedEventStaging">
     contentHash?: StringFilter<"ScrapedEventStaging"> | string
     createdAt?: DateTimeFilter<"ScrapedEventStaging"> | Date | string
+  }
+
+  export type PendingChangeUpsertWithWhereUniqueWithoutRunInput = {
+    where: PendingChangeWhereUniqueInput
+    update: XOR<PendingChangeUpdateWithoutRunInput, PendingChangeUncheckedUpdateWithoutRunInput>
+    create: XOR<PendingChangeCreateWithoutRunInput, PendingChangeUncheckedCreateWithoutRunInput>
+  }
+
+  export type PendingChangeUpdateWithWhereUniqueWithoutRunInput = {
+    where: PendingChangeWhereUniqueInput
+    data: XOR<PendingChangeUpdateWithoutRunInput, PendingChangeUncheckedUpdateWithoutRunInput>
+  }
+
+  export type PendingChangeUpdateManyWithWhereWithoutRunInput = {
+    where: PendingChangeScalarWhereInput
+    data: XOR<PendingChangeUpdateManyMutationInput, PendingChangeUncheckedUpdateManyWithoutRunInput>
+  }
+
+  export type EventCreateWithoutPendingChangesInput = {
+    id?: string
+    slug: string
+    title: string
+    description: string
+    sport: $Enums.Sport
+    startDate: Date | string
+    endDate?: Date | string | null
+    registrationDeadline?: Date | string | null
+    location: string
+    city?: string | null
+    state?: string | null
+    venue?: string | null
+    mapUrl?: string | null
+    coverImage?: string | null
+    images?: EventCreateimagesInput | string[]
+    currency?: string
+    capacity?: number | null
+    featured?: boolean
+    status?: $Enums.EventStatus
+    tags?: EventCreatetagsInput | string[]
+    rating?: number | null
+    reviewCount?: number
+    deletedAt?: Date | string | null
+    updatedById?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    externalRegistrationUrl?: string | null
+    registrationMode?: $Enums.RegistrationType
+    organizerName?: string | null
+    organizerUrl?: string | null
+    source?: $Enums.EventSource
+    scrapedFromUrl?: string | null
+    lastScrapedAt?: Date | string | null
+    sourceId?: string | null
+    contentHash?: string | null
+    missedRunCount?: number
+    lastSeenAt?: Date | string | null
+    organizer?: UserCreateNestedOneWithoutOrganizedInput
+    registrations?: RegistrationCreateNestedManyWithoutEventInput
+    registrationTypes?: RegistrationTypeOptionCreateNestedManyWithoutEventInput
+    savedBy?: SavedEventCreateNestedManyWithoutEventInput
+    discountCodes?: DiscountCodeCreateNestedManyWithoutApplicableEventsInput
+    reviews?: EventReviewCreateNestedManyWithoutEventInput
+  }
+
+  export type EventUncheckedCreateWithoutPendingChangesInput = {
+    id?: string
+    slug: string
+    title: string
+    description: string
+    sport: $Enums.Sport
+    startDate: Date | string
+    endDate?: Date | string | null
+    registrationDeadline?: Date | string | null
+    location: string
+    city?: string | null
+    state?: string | null
+    venue?: string | null
+    mapUrl?: string | null
+    coverImage?: string | null
+    images?: EventCreateimagesInput | string[]
+    currency?: string
+    capacity?: number | null
+    featured?: boolean
+    status?: $Enums.EventStatus
+    tags?: EventCreatetagsInput | string[]
+    rating?: number | null
+    reviewCount?: number
+    organizerId?: string | null
+    deletedAt?: Date | string | null
+    updatedById?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    externalRegistrationUrl?: string | null
+    registrationMode?: $Enums.RegistrationType
+    organizerName?: string | null
+    organizerUrl?: string | null
+    source?: $Enums.EventSource
+    scrapedFromUrl?: string | null
+    lastScrapedAt?: Date | string | null
+    sourceId?: string | null
+    contentHash?: string | null
+    missedRunCount?: number
+    lastSeenAt?: Date | string | null
+    registrations?: RegistrationUncheckedCreateNestedManyWithoutEventInput
+    registrationTypes?: RegistrationTypeOptionUncheckedCreateNestedManyWithoutEventInput
+    savedBy?: SavedEventUncheckedCreateNestedManyWithoutEventInput
+    discountCodes?: DiscountCodeUncheckedCreateNestedManyWithoutApplicableEventsInput
+    reviews?: EventReviewUncheckedCreateNestedManyWithoutEventInput
+  }
+
+  export type EventCreateOrConnectWithoutPendingChangesInput = {
+    where: EventWhereUniqueInput
+    create: XOR<EventCreateWithoutPendingChangesInput, EventUncheckedCreateWithoutPendingChangesInput>
+  }
+
+  export type ScrapeRunCreateWithoutPendingChangesInput = {
+    id?: string
+    source: string
+    startedAt?: Date | string
+    finishedAt?: Date | string | null
+    status?: $Enums.ScrapeRunStatus
+    scrapedCount?: number
+    insertedCount?: number
+    updatedCount?: number
+    unchangedCount?: number
+    archivedCount?: number
+    missedCount?: number
+    abortReason?: string | null
+    dryRun?: boolean
+    log?: NullableJsonNullValueInput | InputJsonValue
+    staging?: ScrapedEventStagingCreateNestedManyWithoutRunInput
+  }
+
+  export type ScrapeRunUncheckedCreateWithoutPendingChangesInput = {
+    id?: string
+    source: string
+    startedAt?: Date | string
+    finishedAt?: Date | string | null
+    status?: $Enums.ScrapeRunStatus
+    scrapedCount?: number
+    insertedCount?: number
+    updatedCount?: number
+    unchangedCount?: number
+    archivedCount?: number
+    missedCount?: number
+    abortReason?: string | null
+    dryRun?: boolean
+    log?: NullableJsonNullValueInput | InputJsonValue
+    staging?: ScrapedEventStagingUncheckedCreateNestedManyWithoutRunInput
+  }
+
+  export type ScrapeRunCreateOrConnectWithoutPendingChangesInput = {
+    where: ScrapeRunWhereUniqueInput
+    create: XOR<ScrapeRunCreateWithoutPendingChangesInput, ScrapeRunUncheckedCreateWithoutPendingChangesInput>
+  }
+
+  export type EventUpsertWithoutPendingChangesInput = {
+    update: XOR<EventUpdateWithoutPendingChangesInput, EventUncheckedUpdateWithoutPendingChangesInput>
+    create: XOR<EventCreateWithoutPendingChangesInput, EventUncheckedCreateWithoutPendingChangesInput>
+    where?: EventWhereInput
+  }
+
+  export type EventUpdateToOneWithWhereWithoutPendingChangesInput = {
+    where?: EventWhereInput
+    data: XOR<EventUpdateWithoutPendingChangesInput, EventUncheckedUpdateWithoutPendingChangesInput>
+  }
+
+  export type EventUpdateWithoutPendingChangesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    sport?: EnumSportFieldUpdateOperationsInput | $Enums.Sport
+    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    registrationDeadline?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    location?: StringFieldUpdateOperationsInput | string
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    state?: NullableStringFieldUpdateOperationsInput | string | null
+    venue?: NullableStringFieldUpdateOperationsInput | string | null
+    mapUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    coverImage?: NullableStringFieldUpdateOperationsInput | string | null
+    images?: EventUpdateimagesInput | string[]
+    currency?: StringFieldUpdateOperationsInput | string
+    capacity?: NullableIntFieldUpdateOperationsInput | number | null
+    featured?: BoolFieldUpdateOperationsInput | boolean
+    status?: EnumEventStatusFieldUpdateOperationsInput | $Enums.EventStatus
+    tags?: EventUpdatetagsInput | string[]
+    rating?: NullableFloatFieldUpdateOperationsInput | number | null
+    reviewCount?: IntFieldUpdateOperationsInput | number
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updatedById?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    externalRegistrationUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    registrationMode?: EnumRegistrationTypeFieldUpdateOperationsInput | $Enums.RegistrationType
+    organizerName?: NullableStringFieldUpdateOperationsInput | string | null
+    organizerUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    source?: EnumEventSourceFieldUpdateOperationsInput | $Enums.EventSource
+    scrapedFromUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    lastScrapedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    sourceId?: NullableStringFieldUpdateOperationsInput | string | null
+    contentHash?: NullableStringFieldUpdateOperationsInput | string | null
+    missedRunCount?: IntFieldUpdateOperationsInput | number
+    lastSeenAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    organizer?: UserUpdateOneWithoutOrganizedNestedInput
+    registrations?: RegistrationUpdateManyWithoutEventNestedInput
+    registrationTypes?: RegistrationTypeOptionUpdateManyWithoutEventNestedInput
+    savedBy?: SavedEventUpdateManyWithoutEventNestedInput
+    discountCodes?: DiscountCodeUpdateManyWithoutApplicableEventsNestedInput
+    reviews?: EventReviewUpdateManyWithoutEventNestedInput
+  }
+
+  export type EventUncheckedUpdateWithoutPendingChangesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    sport?: EnumSportFieldUpdateOperationsInput | $Enums.Sport
+    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    registrationDeadline?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    location?: StringFieldUpdateOperationsInput | string
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    state?: NullableStringFieldUpdateOperationsInput | string | null
+    venue?: NullableStringFieldUpdateOperationsInput | string | null
+    mapUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    coverImage?: NullableStringFieldUpdateOperationsInput | string | null
+    images?: EventUpdateimagesInput | string[]
+    currency?: StringFieldUpdateOperationsInput | string
+    capacity?: NullableIntFieldUpdateOperationsInput | number | null
+    featured?: BoolFieldUpdateOperationsInput | boolean
+    status?: EnumEventStatusFieldUpdateOperationsInput | $Enums.EventStatus
+    tags?: EventUpdatetagsInput | string[]
+    rating?: NullableFloatFieldUpdateOperationsInput | number | null
+    reviewCount?: IntFieldUpdateOperationsInput | number
+    organizerId?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updatedById?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    externalRegistrationUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    registrationMode?: EnumRegistrationTypeFieldUpdateOperationsInput | $Enums.RegistrationType
+    organizerName?: NullableStringFieldUpdateOperationsInput | string | null
+    organizerUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    source?: EnumEventSourceFieldUpdateOperationsInput | $Enums.EventSource
+    scrapedFromUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    lastScrapedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    sourceId?: NullableStringFieldUpdateOperationsInput | string | null
+    contentHash?: NullableStringFieldUpdateOperationsInput | string | null
+    missedRunCount?: IntFieldUpdateOperationsInput | number
+    lastSeenAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    registrations?: RegistrationUncheckedUpdateManyWithoutEventNestedInput
+    registrationTypes?: RegistrationTypeOptionUncheckedUpdateManyWithoutEventNestedInput
+    savedBy?: SavedEventUncheckedUpdateManyWithoutEventNestedInput
+    discountCodes?: DiscountCodeUncheckedUpdateManyWithoutApplicableEventsNestedInput
+    reviews?: EventReviewUncheckedUpdateManyWithoutEventNestedInput
+  }
+
+  export type ScrapeRunUpsertWithoutPendingChangesInput = {
+    update: XOR<ScrapeRunUpdateWithoutPendingChangesInput, ScrapeRunUncheckedUpdateWithoutPendingChangesInput>
+    create: XOR<ScrapeRunCreateWithoutPendingChangesInput, ScrapeRunUncheckedCreateWithoutPendingChangesInput>
+    where?: ScrapeRunWhereInput
+  }
+
+  export type ScrapeRunUpdateToOneWithWhereWithoutPendingChangesInput = {
+    where?: ScrapeRunWhereInput
+    data: XOR<ScrapeRunUpdateWithoutPendingChangesInput, ScrapeRunUncheckedUpdateWithoutPendingChangesInput>
+  }
+
+  export type ScrapeRunUpdateWithoutPendingChangesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    source?: StringFieldUpdateOperationsInput | string
+    startedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    finishedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    status?: EnumScrapeRunStatusFieldUpdateOperationsInput | $Enums.ScrapeRunStatus
+    scrapedCount?: IntFieldUpdateOperationsInput | number
+    insertedCount?: IntFieldUpdateOperationsInput | number
+    updatedCount?: IntFieldUpdateOperationsInput | number
+    unchangedCount?: IntFieldUpdateOperationsInput | number
+    archivedCount?: IntFieldUpdateOperationsInput | number
+    missedCount?: IntFieldUpdateOperationsInput | number
+    abortReason?: NullableStringFieldUpdateOperationsInput | string | null
+    dryRun?: BoolFieldUpdateOperationsInput | boolean
+    log?: NullableJsonNullValueInput | InputJsonValue
+    staging?: ScrapedEventStagingUpdateManyWithoutRunNestedInput
+  }
+
+  export type ScrapeRunUncheckedUpdateWithoutPendingChangesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    source?: StringFieldUpdateOperationsInput | string
+    startedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    finishedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    status?: EnumScrapeRunStatusFieldUpdateOperationsInput | $Enums.ScrapeRunStatus
+    scrapedCount?: IntFieldUpdateOperationsInput | number
+    insertedCount?: IntFieldUpdateOperationsInput | number
+    updatedCount?: IntFieldUpdateOperationsInput | number
+    unchangedCount?: IntFieldUpdateOperationsInput | number
+    archivedCount?: IntFieldUpdateOperationsInput | number
+    missedCount?: IntFieldUpdateOperationsInput | number
+    abortReason?: NullableStringFieldUpdateOperationsInput | string | null
+    dryRun?: BoolFieldUpdateOperationsInput | boolean
+    log?: NullableJsonNullValueInput | InputJsonValue
+    staging?: ScrapedEventStagingUncheckedUpdateManyWithoutRunNestedInput
   }
 
   export type RegistrationCreateWithoutRegistrationOptionInput = {
@@ -44607,6 +46790,7 @@ export namespace Prisma {
     savedBy?: SavedEventCreateNestedManyWithoutEventInput
     discountCodes?: DiscountCodeCreateNestedManyWithoutApplicableEventsInput
     reviews?: EventReviewCreateNestedManyWithoutEventInput
+    pendingChanges?: PendingChangeCreateNestedManyWithoutEventInput
   }
 
   export type EventUncheckedCreateWithoutRegistrationTypesInput = {
@@ -44652,6 +46836,7 @@ export namespace Prisma {
     savedBy?: SavedEventUncheckedCreateNestedManyWithoutEventInput
     discountCodes?: DiscountCodeUncheckedCreateNestedManyWithoutApplicableEventsInput
     reviews?: EventReviewUncheckedCreateNestedManyWithoutEventInput
+    pendingChanges?: PendingChangeUncheckedCreateNestedManyWithoutEventInput
   }
 
   export type EventCreateOrConnectWithoutRegistrationTypesInput = {
@@ -44729,6 +46914,7 @@ export namespace Prisma {
     savedBy?: SavedEventUpdateManyWithoutEventNestedInput
     discountCodes?: DiscountCodeUpdateManyWithoutApplicableEventsNestedInput
     reviews?: EventReviewUpdateManyWithoutEventNestedInput
+    pendingChanges?: PendingChangeUpdateManyWithoutEventNestedInput
   }
 
   export type EventUncheckedUpdateWithoutRegistrationTypesInput = {
@@ -44774,6 +46960,7 @@ export namespace Prisma {
     savedBy?: SavedEventUncheckedUpdateManyWithoutEventNestedInput
     discountCodes?: DiscountCodeUncheckedUpdateManyWithoutApplicableEventsNestedInput
     reviews?: EventReviewUncheckedUpdateManyWithoutEventNestedInput
+    pendingChanges?: PendingChangeUncheckedUpdateManyWithoutEventNestedInput
   }
 
   export type PaymentCreateWithoutRegistrationInput = {
@@ -44899,6 +47086,7 @@ export namespace Prisma {
     savedBy?: SavedEventCreateNestedManyWithoutEventInput
     discountCodes?: DiscountCodeCreateNestedManyWithoutApplicableEventsInput
     reviews?: EventReviewCreateNestedManyWithoutEventInput
+    pendingChanges?: PendingChangeCreateNestedManyWithoutEventInput
   }
 
   export type EventUncheckedCreateWithoutRegistrationsInput = {
@@ -44944,6 +47132,7 @@ export namespace Prisma {
     savedBy?: SavedEventUncheckedCreateNestedManyWithoutEventInput
     discountCodes?: DiscountCodeUncheckedCreateNestedManyWithoutApplicableEventsInput
     reviews?: EventReviewUncheckedCreateNestedManyWithoutEventInput
+    pendingChanges?: PendingChangeUncheckedCreateNestedManyWithoutEventInput
   }
 
   export type EventCreateOrConnectWithoutRegistrationsInput = {
@@ -45229,6 +47418,7 @@ export namespace Prisma {
     savedBy?: SavedEventUpdateManyWithoutEventNestedInput
     discountCodes?: DiscountCodeUpdateManyWithoutApplicableEventsNestedInput
     reviews?: EventReviewUpdateManyWithoutEventNestedInput
+    pendingChanges?: PendingChangeUpdateManyWithoutEventNestedInput
   }
 
   export type EventUncheckedUpdateWithoutRegistrationsInput = {
@@ -45274,6 +47464,7 @@ export namespace Prisma {
     savedBy?: SavedEventUncheckedUpdateManyWithoutEventNestedInput
     discountCodes?: DiscountCodeUncheckedUpdateManyWithoutApplicableEventsNestedInput
     reviews?: EventReviewUncheckedUpdateManyWithoutEventNestedInput
+    pendingChanges?: PendingChangeUncheckedUpdateManyWithoutEventNestedInput
   }
 
   export type RegistrationTypeOptionUpsertWithoutRegistrationsInput = {
@@ -45609,6 +47800,7 @@ export namespace Prisma {
     registrationTypes?: RegistrationTypeOptionCreateNestedManyWithoutEventInput
     savedBy?: SavedEventCreateNestedManyWithoutEventInput
     reviews?: EventReviewCreateNestedManyWithoutEventInput
+    pendingChanges?: PendingChangeCreateNestedManyWithoutEventInput
   }
 
   export type EventUncheckedCreateWithoutDiscountCodesInput = {
@@ -45654,6 +47846,7 @@ export namespace Prisma {
     registrationTypes?: RegistrationTypeOptionUncheckedCreateNestedManyWithoutEventInput
     savedBy?: SavedEventUncheckedCreateNestedManyWithoutEventInput
     reviews?: EventReviewUncheckedCreateNestedManyWithoutEventInput
+    pendingChanges?: PendingChangeUncheckedCreateNestedManyWithoutEventInput
   }
 
   export type EventCreateOrConnectWithoutDiscountCodesInput = {
@@ -45952,6 +48145,7 @@ export namespace Prisma {
     registrationTypes?: RegistrationTypeOptionCreateNestedManyWithoutEventInput
     discountCodes?: DiscountCodeCreateNestedManyWithoutApplicableEventsInput
     reviews?: EventReviewCreateNestedManyWithoutEventInput
+    pendingChanges?: PendingChangeCreateNestedManyWithoutEventInput
   }
 
   export type EventUncheckedCreateWithoutSavedByInput = {
@@ -45997,6 +48191,7 @@ export namespace Prisma {
     registrationTypes?: RegistrationTypeOptionUncheckedCreateNestedManyWithoutEventInput
     discountCodes?: DiscountCodeUncheckedCreateNestedManyWithoutApplicableEventsInput
     reviews?: EventReviewUncheckedCreateNestedManyWithoutEventInput
+    pendingChanges?: PendingChangeUncheckedCreateNestedManyWithoutEventInput
   }
 
   export type EventCreateOrConnectWithoutSavedByInput = {
@@ -46163,6 +48358,7 @@ export namespace Prisma {
     registrationTypes?: RegistrationTypeOptionUpdateManyWithoutEventNestedInput
     discountCodes?: DiscountCodeUpdateManyWithoutApplicableEventsNestedInput
     reviews?: EventReviewUpdateManyWithoutEventNestedInput
+    pendingChanges?: PendingChangeUpdateManyWithoutEventNestedInput
   }
 
   export type EventUncheckedUpdateWithoutSavedByInput = {
@@ -46208,6 +48404,7 @@ export namespace Prisma {
     registrationTypes?: RegistrationTypeOptionUncheckedUpdateManyWithoutEventNestedInput
     discountCodes?: DiscountCodeUncheckedUpdateManyWithoutApplicableEventsNestedInput
     reviews?: EventReviewUncheckedUpdateManyWithoutEventNestedInput
+    pendingChanges?: PendingChangeUncheckedUpdateManyWithoutEventNestedInput
   }
 
   export type UserUpsertWithoutSavedEventsInput = {
@@ -48048,6 +50245,7 @@ export namespace Prisma {
     registrationTypes?: RegistrationTypeOptionCreateNestedManyWithoutEventInput
     savedBy?: SavedEventCreateNestedManyWithoutEventInput
     discountCodes?: DiscountCodeCreateNestedManyWithoutApplicableEventsInput
+    pendingChanges?: PendingChangeCreateNestedManyWithoutEventInput
   }
 
   export type EventUncheckedCreateWithoutReviewsInput = {
@@ -48093,6 +50291,7 @@ export namespace Prisma {
     registrationTypes?: RegistrationTypeOptionUncheckedCreateNestedManyWithoutEventInput
     savedBy?: SavedEventUncheckedCreateNestedManyWithoutEventInput
     discountCodes?: DiscountCodeUncheckedCreateNestedManyWithoutApplicableEventsInput
+    pendingChanges?: PendingChangeUncheckedCreateNestedManyWithoutEventInput
   }
 
   export type EventCreateOrConnectWithoutReviewsInput = {
@@ -48259,6 +50458,7 @@ export namespace Prisma {
     registrationTypes?: RegistrationTypeOptionUpdateManyWithoutEventNestedInput
     savedBy?: SavedEventUpdateManyWithoutEventNestedInput
     discountCodes?: DiscountCodeUpdateManyWithoutApplicableEventsNestedInput
+    pendingChanges?: PendingChangeUpdateManyWithoutEventNestedInput
   }
 
   export type EventUncheckedUpdateWithoutReviewsInput = {
@@ -48304,6 +50504,7 @@ export namespace Prisma {
     registrationTypes?: RegistrationTypeOptionUncheckedUpdateManyWithoutEventNestedInput
     savedBy?: SavedEventUncheckedUpdateManyWithoutEventNestedInput
     discountCodes?: DiscountCodeUncheckedUpdateManyWithoutApplicableEventsNestedInput
+    pendingChanges?: PendingChangeUncheckedUpdateManyWithoutEventNestedInput
   }
 
   export type UserUpsertWithoutEventReviewsInput = {
@@ -48555,6 +50756,7 @@ export namespace Prisma {
     savedBy?: SavedEventUpdateManyWithoutEventNestedInput
     discountCodes?: DiscountCodeUpdateManyWithoutApplicableEventsNestedInput
     reviews?: EventReviewUpdateManyWithoutEventNestedInput
+    pendingChanges?: PendingChangeUpdateManyWithoutEventNestedInput
   }
 
   export type EventUncheckedUpdateWithoutOrganizerInput = {
@@ -48600,6 +50802,7 @@ export namespace Prisma {
     savedBy?: SavedEventUncheckedUpdateManyWithoutEventNestedInput
     discountCodes?: DiscountCodeUncheckedUpdateManyWithoutApplicableEventsNestedInput
     reviews?: EventReviewUncheckedUpdateManyWithoutEventNestedInput
+    pendingChanges?: PendingChangeUncheckedUpdateManyWithoutEventNestedInput
   }
 
   export type EventUncheckedUpdateManyWithoutOrganizerInput = {
@@ -48856,6 +51059,19 @@ export namespace Prisma {
     updatedAt?: Date | string
   }
 
+  export type PendingChangeCreateManyEventInput = {
+    id?: string
+    scraper: string
+    runId: string
+    field: string
+    oldValue: JsonNullValueInput | InputJsonValue
+    newValue: JsonNullValueInput | InputJsonValue
+    detectedAt?: Date | string
+    status?: $Enums.PendingChangeStatus
+    reviewedAt?: Date | string | null
+    reviewedBy?: string | null
+  }
+
   export type RegistrationUpdateWithoutEventInput = {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
@@ -49063,6 +51279,45 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type PendingChangeUpdateWithoutEventInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    scraper?: StringFieldUpdateOperationsInput | string
+    field?: StringFieldUpdateOperationsInput | string
+    oldValue?: JsonNullValueInput | InputJsonValue
+    newValue?: JsonNullValueInput | InputJsonValue
+    detectedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    status?: EnumPendingChangeStatusFieldUpdateOperationsInput | $Enums.PendingChangeStatus
+    reviewedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reviewedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    run?: ScrapeRunUpdateOneRequiredWithoutPendingChangesNestedInput
+  }
+
+  export type PendingChangeUncheckedUpdateWithoutEventInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    scraper?: StringFieldUpdateOperationsInput | string
+    runId?: StringFieldUpdateOperationsInput | string
+    field?: StringFieldUpdateOperationsInput | string
+    oldValue?: JsonNullValueInput | InputJsonValue
+    newValue?: JsonNullValueInput | InputJsonValue
+    detectedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    status?: EnumPendingChangeStatusFieldUpdateOperationsInput | $Enums.PendingChangeStatus
+    reviewedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reviewedBy?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type PendingChangeUncheckedUpdateManyWithoutEventInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    scraper?: StringFieldUpdateOperationsInput | string
+    runId?: StringFieldUpdateOperationsInput | string
+    field?: StringFieldUpdateOperationsInput | string
+    oldValue?: JsonNullValueInput | InputJsonValue
+    newValue?: JsonNullValueInput | InputJsonValue
+    detectedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    status?: EnumPendingChangeStatusFieldUpdateOperationsInput | $Enums.PendingChangeStatus
+    reviewedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reviewedBy?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
   export type ScrapedEventStagingCreateManyRunInput = {
     id?: string
     sourceId: string
@@ -49070,6 +51325,19 @@ export namespace Prisma {
     payload: JsonNullValueInput | InputJsonValue
     contentHash: string
     createdAt?: Date | string
+  }
+
+  export type PendingChangeCreateManyRunInput = {
+    id?: string
+    eventId: string
+    scraper: string
+    field: string
+    oldValue: JsonNullValueInput | InputJsonValue
+    newValue: JsonNullValueInput | InputJsonValue
+    detectedAt?: Date | string
+    status?: $Enums.PendingChangeStatus
+    reviewedAt?: Date | string | null
+    reviewedBy?: string | null
   }
 
   export type ScrapedEventStagingUpdateWithoutRunInput = {
@@ -49097,6 +51365,45 @@ export namespace Prisma {
     payload?: JsonNullValueInput | InputJsonValue
     contentHash?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PendingChangeUpdateWithoutRunInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    scraper?: StringFieldUpdateOperationsInput | string
+    field?: StringFieldUpdateOperationsInput | string
+    oldValue?: JsonNullValueInput | InputJsonValue
+    newValue?: JsonNullValueInput | InputJsonValue
+    detectedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    status?: EnumPendingChangeStatusFieldUpdateOperationsInput | $Enums.PendingChangeStatus
+    reviewedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reviewedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    event?: EventUpdateOneRequiredWithoutPendingChangesNestedInput
+  }
+
+  export type PendingChangeUncheckedUpdateWithoutRunInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    eventId?: StringFieldUpdateOperationsInput | string
+    scraper?: StringFieldUpdateOperationsInput | string
+    field?: StringFieldUpdateOperationsInput | string
+    oldValue?: JsonNullValueInput | InputJsonValue
+    newValue?: JsonNullValueInput | InputJsonValue
+    detectedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    status?: EnumPendingChangeStatusFieldUpdateOperationsInput | $Enums.PendingChangeStatus
+    reviewedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reviewedBy?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type PendingChangeUncheckedUpdateManyWithoutRunInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    eventId?: StringFieldUpdateOperationsInput | string
+    scraper?: StringFieldUpdateOperationsInput | string
+    field?: StringFieldUpdateOperationsInput | string
+    oldValue?: JsonNullValueInput | InputJsonValue
+    newValue?: JsonNullValueInput | InputJsonValue
+    detectedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    status?: EnumPendingChangeStatusFieldUpdateOperationsInput | $Enums.PendingChangeStatus
+    reviewedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reviewedBy?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type RegistrationCreateManyRegistrationOptionInput = {
@@ -49298,6 +51605,7 @@ export namespace Prisma {
     registrationTypes?: RegistrationTypeOptionUpdateManyWithoutEventNestedInput
     savedBy?: SavedEventUpdateManyWithoutEventNestedInput
     reviews?: EventReviewUpdateManyWithoutEventNestedInput
+    pendingChanges?: PendingChangeUpdateManyWithoutEventNestedInput
   }
 
   export type EventUncheckedUpdateWithoutDiscountCodesInput = {
@@ -49343,6 +51651,7 @@ export namespace Prisma {
     registrationTypes?: RegistrationTypeOptionUncheckedUpdateManyWithoutEventNestedInput
     savedBy?: SavedEventUncheckedUpdateManyWithoutEventNestedInput
     reviews?: EventReviewUncheckedUpdateManyWithoutEventNestedInput
+    pendingChanges?: PendingChangeUncheckedUpdateManyWithoutEventNestedInput
   }
 
   export type EventUncheckedUpdateManyWithoutDiscountCodesInput = {

@@ -108,6 +108,7 @@ model Event {
   savedBy                 SavedEvent[]
   discountCodes           DiscountCode[]           @relation("EventDiscounts")
   reviews                 EventReview[]
+  pendingChanges          PendingChange[]
 
   @@index([organizerId])
   @@index([status, deletedAt])
@@ -147,10 +148,32 @@ model ScrapeRun {
   missedCount    Int                   @default(0)   // sourceIds absent this run
   abortReason    String?                             // sanity-check failure msg
   dryRun         Boolean               @default(false)
+  log            Json?                               // structured audit log: {inserted, updated, archived, pendingChanges}
   staging        ScrapedEventStaging[]
+  pendingChanges PendingChange[]
 
   @@index([source, startedAt])
   @@index([source, status])
+}
+
+model PendingChange {
+  id          String              @id @default(cuid())
+  eventId     String
+  scraper     String              // e.g. "indiarunning", "procam"
+  runId       String
+  field       String              // "startDate" | "externalRegistrationUrl" | "price"
+  oldValue    Json                // previous value (or null)
+  newValue    Json                // proposed new value
+  detectedAt  DateTime            @default(now())
+  status      PendingChangeStatus @default(PENDING)
+  reviewedAt  DateTime?
+  reviewedBy  String?             // admin user ID who approved/rejected
+  event       Event               @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  run         ScrapeRun           @relation(fields: [runId], references: [id], onDelete: Cascade)
+
+  @@index([status])
+  @@index([eventId])
+  @@index([runId])
 }
 
 model RegistrationTypeOption {
@@ -624,6 +647,12 @@ enum ScrapeRunStatus {
   SUCCESS
   ABORTED   // sanity check failed; no DB writes performed
   FAILED    // unhandled error
+}
+
+enum PendingChangeStatus {
+  PENDING
+  APPROVED
+  REJECTED
 }
 
 enum DiscountType {
