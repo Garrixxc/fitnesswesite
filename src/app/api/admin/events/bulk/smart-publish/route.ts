@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { requireAuth, requireAdmin, AuthError, errorResponse } from '@/lib/rbac';
 import { logBulkAdminAction } from '@/lib/audit';
-import { SCRAPER_CONFIG, ScraperKey } from '@/lib/scrapers/config';
+import { SCRAPER_CONFIG } from '@/lib/scrapers/config';
 import { validateBulkPublishable } from '@/lib/validators/event';
 
 export const dynamic = 'force-dynamic';
@@ -14,6 +14,13 @@ const AUTO_PUBLISH_SCRAPERS = Object.entries(SCRAPER_CONFIG)
     .filter(([, cfg]) => cfg.autoPublishEligible)
     .map(([key]) => key);
 
+/** Extract scraper name from sourceId like "indiarunning:some-slug" */
+function scraperFromSourceId(sourceId: string | null): string | null {
+    if (!sourceId) return null;
+    const colonIdx = sourceId.indexOf(':');
+    return colonIdx > 0 ? sourceId.substring(0, colonIdx) : null;
+}
+
 /**
  * Smart publish criteria (on top of the standard validation gate):
  * - source = 'scraped' AND scraper is in the autoPublishEligible list
@@ -21,8 +28,8 @@ const AUTO_PUBLISH_SCRAPERS = Object.entries(SCRAPER_CONFIG)
  * - coverImage hosted on our S3 (URL contains 'fitnesshub-uploads')
  */
 function isSmartPublishEligible(event: {
-    source: string | null;
-    scraperSource: string | null;
+    source: string;
+    sourceId: string | null;
     startDate: Date | string;
     coverImage: string | null;
 }): { ok: true } | { ok: false; reason: string } {
@@ -30,7 +37,7 @@ function isSmartPublishEligible(event: {
         return { ok: false, reason: 'Not a scraped event' };
     }
 
-    const scraper = event.scraperSource;
+    const scraper = scraperFromSourceId(event.sourceId);
     if (!scraper || !AUTO_PUBLISH_SCRAPERS.includes(scraper)) {
         return { ok: false, reason: `Scraper "${scraper ?? 'unknown'}" is not auto-publish eligible` };
     }
@@ -73,7 +80,7 @@ export async function GET(req: NextRequest) {
                 title: true,
                 status: true,
                 source: true,
-                scraperSource: true,
+                sourceId: true,
                 coverImage: true,
                 startDate: true,
                 city: true,
@@ -86,11 +93,9 @@ export async function GET(req: NextRequest) {
         const eligible: Array<{ id: string; title: string; startDate: Date }> = [];
 
         for (const event of candidates) {
-            // First check smart publish criteria
             const smartResult = isSmartPublishEligible(event);
             if (!smartResult.ok) continue;
 
-            // Then check standard validation gate
             const publishResult = validateBulkPublishable(event);
             if (!publishResult.ok) continue;
 
@@ -114,7 +119,6 @@ export async function POST(req: NextRequest) {
         const user = await requireAuth();
         requireAdmin(user);
 
-        // Fetch all DRAFT scraped events
         const candidates = await prisma.event.findMany({
             where: {
                 status: 'DRAFT',
@@ -126,7 +130,7 @@ export async function POST(req: NextRequest) {
                 title: true,
                 status: true,
                 source: true,
-                scraperSource: true,
+                sourceId: true,
                 coverImage: true,
                 startDate: true,
                 city: true,
@@ -155,7 +159,6 @@ export async function POST(req: NextRequest) {
             succeeded.push(event.id);
         }
 
-        // Cap at 100
         if (succeeded.length > MAX_BATCH_SIZE) {
             return errorResponse(
                 400,
@@ -164,7 +167,6 @@ export async function POST(req: NextRequest) {
             );
         }
 
-        // Apply in a single transaction
         if (succeeded.length > 0) {
             await prisma.$transaction(
                 succeeded.map(id =>

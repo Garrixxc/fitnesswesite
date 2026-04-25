@@ -4,7 +4,7 @@ import { useState, useRef, useCallback } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import {
-    Calendar, Plus, Pencil, Search, Trash2,
+    Calendar, Plus, Pencil, Search, Trash2, Zap, Loader2,
     CheckSquare, Square, MinusSquare, Send, Archive, FileText, X, AlertTriangle,
 } from 'lucide-react';
 import { AdminHeader } from '@/components/admin/AdminHeader';
@@ -62,6 +62,8 @@ export default function AdminEventsList({ events }: { events: EventRow[] }) {
     const [actionLoading, setActionLoading] = useState(false);
     const [toast, setToast] = useState<ToastState | null>(null);
     const [skippedDetails, setSkippedDetails] = useState<SkippedEvent[] | null>(null);
+    const [smartPublishPreview, setSmartPublishPreview] = useState<{ eligible: Array<{ id: string; title: string }>; count: number } | null>(null);
+    const [smartLoading, setSmartLoading] = useState(false);
     const router = useRouter();
     const { requirePhone, PhoneVerificationUI } = useRequirePhoneVerified();
 
@@ -119,12 +121,63 @@ export default function AdminEventsList({ events }: { events: EventRow[] }) {
         delete: 'Delete',
     };
 
+    // Count manual events in current selection (for delete warning)
+    const manualEventsInSelection = [...selectedIds].filter(id => {
+        const ev = events.find(e => e.id === id);
+        return ev && ev.source !== 'scraped';
+    }).length;
+
     const triggerAction = (action: BulkAction) => {
         // Delete always requires confirmation
         if (action === 'delete' || !skipConfirmRef.current.has(action)) {
             setPendingAction(action);
         } else {
             executeAction(action);
+        }
+    };
+
+    // ── Smart Publish ──────────────────────────────────────────────────────
+
+    const handleSmartPublishPreview = async () => {
+        setSmartLoading(true);
+        try {
+            const res = await fetch('/api/admin/events/bulk/smart-publish');
+            const data = await res.json();
+            if (res.ok) {
+                setSmartPublishPreview(data);
+            } else {
+                setToast({ message: data.error?.message || 'Failed to preview', variant: 'error' });
+            }
+        } catch {
+            setToast({ message: 'Failed to preview smart publish', variant: 'error' });
+        } finally {
+            setSmartLoading(false);
+        }
+    };
+
+    const executeSmartPublish = async () => {
+        setSmartPublishPreview(null);
+        setActionLoading(true);
+        try {
+            const res = await fetch('/api/admin/events/bulk/smart-publish', { method: 'POST' });
+            const data = await res.json();
+            if (res.ok) {
+                const msg = `Smart-published ${data.count} event${data.count !== 1 ? 's' : ''}`;
+                setToast({
+                    message: msg,
+                    variant: data.skipped?.length > 0 ? 'warning' : 'success',
+                    action: data.skipped?.length > 0
+                        ? { label: 'See details', onClick: () => setSkippedDetails(data.skipped) }
+                        : undefined,
+                });
+                router.refresh();
+            } else {
+                setToast({ message: data.error?.message || 'Smart publish failed', variant: 'error' });
+            }
+        } catch {
+            setToast({ message: 'Smart publish failed', variant: 'error' });
+        } finally {
+            setActionLoading(false);
         }
     };
 
@@ -267,6 +320,18 @@ export default function AdminEventsList({ events }: { events: EventRow[] }) {
                         </div>
                     )}
                 </div>
+
+                {/* Smart publish button (only when no selection) */}
+                {selectedIds.size === 0 && (
+                    <button
+                        onClick={handleSmartPublishPreview}
+                        disabled={smartLoading || actionLoading}
+                        className="inline-flex items-center gap-2 rounded-xl border border-amber-200 bg-amber-50 px-4 py-2.5 text-sm font-semibold text-amber-800 transition-colors hover:bg-amber-100 disabled:opacity-50"
+                    >
+                        {smartLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Zap className="h-4 w-4" />}
+                        Smart Publish
+                    </button>
+                )}
 
                 {/* Bulk action bar */}
                 {selectedIds.size > 0 && (
@@ -448,7 +513,7 @@ export default function AdminEventsList({ events }: { events: EventRow[] }) {
                     title={`${actionLabels[pendingAction]} ${selectedIds.size} event${selectedIds.size !== 1 ? 's' : ''}?`}
                     message={
                         pendingAction === 'delete'
-                            ? `This will permanently delete ${selectedIds.size} event(s). Only DRAFT scraped events can be deleted. This cannot be undone.`
+                            ? `This will permanently delete ${selectedIds.size} event(s). Only DRAFT scraped events can be deleted. This cannot be undone.${manualEventsInSelection > 0 ? `\n\n⚠️ ${manualEventsInSelection} manual event(s) in selection will cause the entire batch to be rejected.` : ''}`
                             : pendingAction === 'publish'
                                 ? `${selectedIds.size} event(s) will be validated and published. Events missing required fields will be skipped.`
                                 : `${selectedIds.size} event(s) will be ${pendingAction === 'archive' ? 'archived' : 'moved to draft'}.`
@@ -465,6 +530,22 @@ export default function AdminEventsList({ events }: { events: EventRow[] }) {
                             else skipConfirmRef.current.delete(pendingAction);
                         }
                     }}
+                />
+            )}
+
+            {/* Smart publish preview modal */}
+            {smartPublishPreview && (
+                <ConfirmModal
+                    title={`Smart Publish ${smartPublishPreview.count} event${smartPublishPreview.count !== 1 ? 's' : ''}?`}
+                    message={smartPublishPreview.count === 0
+                        ? 'No events are eligible for smart publish right now. Events must be from a trusted scraper, have S3 cover images, and start dates 14-365 days out.'
+                        : `This will publish ${smartPublishPreview.count} event(s) from trusted scrapers that pass all validation checks. This is a single transaction.`
+                    }
+                    confirmLabel={smartPublishPreview.count > 0 ? `Publish ${smartPublishPreview.count}` : 'OK'}
+                    confirmVariant="primary"
+                    loading={actionLoading}
+                    onConfirm={smartPublishPreview.count > 0 ? executeSmartPublish : () => setSmartPublishPreview(null)}
+                    onCancel={() => setSmartPublishPreview(null)}
                 />
             )}
 
