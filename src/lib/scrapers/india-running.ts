@@ -19,9 +19,9 @@ import {
     fetchHtml,
     isAllowedByRobots,
     log,
-    makeRateLimiter,
     parseDistanceKm,
     SCRAPER_UA,
+    sleep,
 } from './base';
 
 // ─── Types from __NEXT_DATA__ ─────────────────────────────────────────────────
@@ -56,13 +56,23 @@ interface IRBuildEventInfo {
 const ORIGIN          = 'https://indiarunning.com';
 const SITEMAP_URLS    = [`${ORIGIN}/sitemap.xml`, `${ORIGIN}/sitemap`];
 const EVENT_PATH_RE   = /\/events\/([a-zA-Z0-9_-]+)/g;
-const RATE_LIMIT_MS   = 1500;
 /**
- * Hard cap to avoid runaway runs if sitemap explodes or year-token filter
- * leaves too many candidates. Sized for the Vercel 5-min function limit:
- * 80 × 1.5s = 120s scrape + image mirroring headroom.
+ * Concurrency tuning — politeness budget per host.
+ *
+ * Batches of CONCURRENT_FETCHES fire in parallel, then we sleep BATCH_DELAY_MS
+ * before the next batch. Effective request rate from origin's POV:
+ *   4 reqs / 500ms = 8 req/sec peak, ~3 req/sec sustained including parse.
+ * Comparable to a single user actively browsing the site, well within
+ * non-abusive territory and dramatically faster than strict 1.5s sequential.
  */
-const MAX_EVENT_PAGES = 80;
+const CONCURRENT_FETCHES = 4;
+const BATCH_DELAY_MS     = 500;
+/**
+ * Hard cap on event pages. Sized for the Vercel 5-min function limit:
+ * 200 / 4 × 0.5s ≈ 25s scrape, leaves comfortable headroom for image
+ * mirroring + the other 5 scrapers.
+ */
+const MAX_EVENT_PAGES = 200;
 /**
  * Year token regex — catches `_2024_`, `-2025-`, `2026-`, `_2027` etc.
  * Anchored to non-alphanumeric boundaries so it doesn't false-match digits
@@ -105,21 +115,28 @@ export async function scrapeIndiaRunning(): Promise<ScrapedEvent[]> {
         });
     }
 
-    const throttle = makeRateLimiter(RATE_LIMIT_MS);
     const results: ScrapedEvent[] = [];
+    const capped  = filtered.slice(0, MAX_EVENT_PAGES);
 
-    const capped = filtered.slice(0, MAX_EVENT_PAGES);
-    for (const slug of capped) {
-        await throttle();
-        const info = await fetchEventInfo(slug);
-        if (!info) continue;
+    // Parallel batched fetch — see CONCURRENT_FETCHES / BATCH_DELAY_MS comments.
+    for (let i = 0; i < capped.length; i += CONCURRENT_FETCHES) {
+        const batch = capped.slice(i, i + CONCURRENT_FETCHES);
+        const infos = await Promise.all(batch.map(slug => fetchEventInfo(slug)));
 
-        const startDate = new Date(info.eventDate);
-        if (isNaN(startDate.getTime())) continue;
-        if (startDate < today) continue;          // skip past events
+        for (let j = 0; j < batch.length; j++) {
+            const slug = batch[j];
+            const info = infos[j];
+            if (!info) continue;
 
-        const ev = toScrapedEvent(slug, info);
-        if (ev) results.push(ev);
+            const startDate = new Date(info.eventDate);
+            if (isNaN(startDate.getTime())) continue;
+            if (startDate < today) continue;       // skip past events
+
+            const ev = toScrapedEvent(slug, info);
+            if (ev) results.push(ev);
+        }
+
+        if (i + CONCURRENT_FETCHES < capped.length) await sleep(BATCH_DELAY_MS);
     }
 
     log.info('IndiaRunning scraper complete', { eventsFound: results.length });
