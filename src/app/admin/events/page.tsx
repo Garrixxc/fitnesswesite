@@ -15,7 +15,11 @@ export default async function AdminEventsPage() {
       deletedAt: true,
       featured: true,
       description: true,
-      _count: { select: { registrations: true } },
+      source: true,
+      coverImage: true,
+      registrationMode: true,
+      externalRegistrationUrl: true,
+      _count: { select: { registrations: true, registrationTypes: true } },
     } as any,
     orderBy: { createdAt: 'desc' },
   }) as any;
