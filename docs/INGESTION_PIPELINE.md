@@ -215,3 +215,45 @@ link for the admin dashboard (Milestone 3).
 - **Per-scraper:** disable the scraper (`enabled: false` in config.ts).
 - **Adjust thresholds:** edit `ARCHIVE_ALERT_THRESHOLD` in `notify.ts` (default: 3).
 
+---
+
+## Admin Dashboard (Milestone 3)
+
+Three admin pages for monitoring and managing the ingestion pipeline:
+
+### `/admin/scrape-runs` — Run index
+- Summary cards: total runs (24h), aborted (red), archived (yellow), pending changes
+- Stale scraper warnings (no success in >36h)
+- Table: started at, scraper, status badge, counts, duration, detail link
+- Filters: scraper multi-select, status multi-select
+
+### `/admin/scrape-runs/[id]` — Run detail
+- Full metadata: timing, status, counts, abort reason
+- Collapsible log sections: inserted, updated, archived
+- Pending changes with approve/reject buttons and old→new diffs
+- Raw JSON toggle for power users
+
+### `/admin/scrape-runs/pending` — Pending changes ⭐
+**Bookmark this page.** Aggregated view of all PENDING field changes across all runs.
+Each row shows: event title, scraper, field, old→new, detected timestamp, approve/reject.
+
+### PendingChange model
+Gated fields (`startDate`, `externalRegistrationUrl`) create `PendingChange` rows
+instead of auto-applying. Other fields (title, city, organizerName) still auto-apply.
+
+| Status | Meaning |
+|---|---|
+| `PENDING` | Detected by scraper, awaiting admin review |
+| `APPROVED` | Applied to Event by admin |
+| `REJECTED` | Discarded by admin, Event unchanged |
+
+### API routes
+| Route | Method | Purpose |
+|---|---|---|
+| `/api/admin/scrape-runs` | GET | List runs with filters |
+| `/api/admin/scrape-runs/[id]` | GET | Single run detail |
+| `/api/admin/pending-changes` | GET | List pending changes |
+| `/api/admin/pending-changes/[id]/approve` | POST | Apply change to Event |
+| `/api/admin/pending-changes/[id]/reject` | POST | Discard change |
+
+All routes protected by `requireAuth()` + `requireAdmin()` from `src/lib/rbac.ts`.
