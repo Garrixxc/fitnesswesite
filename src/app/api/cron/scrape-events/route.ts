@@ -18,6 +18,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { PrismaClient, EventSource } from '@/generated/client';
 import { ScrapedEvent, log, makeSlug, mirrorImageToS3 } from '@/lib/scrapers/base';
+import { reconcile }               from '@/lib/scrapers/reconcile';
 import { scrapeIndiaRunning }     from '@/lib/scrapers/india-running';
 import { scrapeProcam }           from '@/lib/scrapers/procam';
 import { scrapeRunizen }          from '@/lib/scrapers/runizen';
@@ -52,10 +53,31 @@ export async function GET(req: NextRequest) {
 
     const db = new PrismaClient();
     const stats = { inserted: 0, updated: 0, skipped: 0, errors: 0 };
+    /** Per-source reconcile summaries (IndiaRunning today; expand as scrapers migrate). */
+    const reconcileStats: Record<string, unknown> = {};
 
     try {
-        const scrapers: Array<{ name: string; run: () => Promise<ScrapedEvent[]> }> = [
-            { name: 'IndiaRunning',     run: scrapeIndiaRunning     },
+        // ─── IndiaRunning: reconcile pipeline (insert / update / archive by sourceId) ─
+        try {
+            const events = await scrapeIndiaRunning();
+            log.info(`IndiaRunning: ${events.length} events to reconcile`);
+            const result = await reconcile(db, 'indiarunning', events, {
+                dryRun,
+                deriveSourceId: (ev) => ev.sourceLocalId ?? null,
+            });
+            reconcileStats.indiarunning = result;
+            stats.inserted += result.insertedCount;
+            stats.updated  += result.updatedCount + result.unchangedCount;
+            stats.skipped  += result.archivedCount;     // archived counts as a soft-removal action
+            if (result.status === 'FAILED') stats.errors++;
+        } catch (err) {
+            log.error('IndiaRunning: reconcile threw', { err: String(err) });
+            stats.errors++;
+        }
+
+        // ─── Legacy path: other 5 scrapers still use naive upsertEvent ─────────────
+        // (Migration to reconcile is incremental — see docs/INGESTION_PIPELINE.md)
+        const legacyScrapers: Array<{ name: string; run: () => Promise<ScrapedEvent[]> }> = [
             { name: 'Procam',           run: scrapeProcam           },
             { name: 'Runizen',          run: scrapeRunizen          },
             { name: 'BookMyMarathon',   run: scrapeBookMyMarathon   },
@@ -63,7 +85,7 @@ export async function GET(req: NextRequest) {
             { name: 'TriathlonBharath', run: scrapeTriathlonBharath },
         ];
 
-        for (const scraper of scrapers) {
+        for (const scraper of legacyScrapers) {
             let events: ScrapedEvent[];
             try {
                 events = await scraper.run();
@@ -96,6 +118,7 @@ export async function GET(req: NextRequest) {
         success:  true,
         dryRun,
         stats,
+        reconcile: reconcileStats,
         durationMs,
         finishedAt: new Date().toISOString(),
     });

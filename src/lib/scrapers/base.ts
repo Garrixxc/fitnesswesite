@@ -26,6 +26,13 @@ export interface ScrapedEvent {
     organizerName?: string;
     /** Cover image URL scraped from the event page (og:image or card img) */
     coverImage?: string;
+    /**
+     * Stable per-source identifier for this event (NOT prefixed).
+     * The reconciler namespaces it: final sourceId = `${source}:${sourceLocalId}`.
+     * Required for any scraper that wants reconcile-tracking; if absent the
+     * event is skipped during reconcile.
+     */
+    sourceLocalId?: string;
 }
 
 /** Extracts og:image or first usable img from a Cheerio document. */

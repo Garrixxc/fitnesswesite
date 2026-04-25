@@ -196,7 +196,37 @@ exports.Prisma.EventScalarFieldEnum = {
   organizerUrl: 'organizerUrl',
   source: 'source',
   scrapedFromUrl: 'scrapedFromUrl',
-  lastScrapedAt: 'lastScrapedAt'
+  lastScrapedAt: 'lastScrapedAt',
+  sourceId: 'sourceId',
+  contentHash: 'contentHash',
+  missedRunCount: 'missedRunCount',
+  lastSeenAt: 'lastSeenAt'
+};
+
+exports.Prisma.ScrapedEventStagingScalarFieldEnum = {
+  id: 'id',
+  runId: 'runId',
+  sourceId: 'sourceId',
+  source: 'source',
+  payload: 'payload',
+  contentHash: 'contentHash',
+  createdAt: 'createdAt'
+};
+
+exports.Prisma.ScrapeRunScalarFieldEnum = {
+  id: 'id',
+  source: 'source',
+  startedAt: 'startedAt',
+  finishedAt: 'finishedAt',
+  status: 'status',
+  scrapedCount: 'scrapedCount',
+  insertedCount: 'insertedCount',
+  updatedCount: 'updatedCount',
+  unchangedCount: 'unchangedCount',
+  archivedCount: 'archivedCount',
+  missedCount: 'missedCount',
+  abortReason: 'abortReason',
+  dryRun: 'dryRun'
 };
 
 exports.Prisma.RegistrationTypeOptionScalarFieldEnum = {
@@ -491,6 +521,10 @@ exports.Prisma.SortOrder = {
   desc: 'desc'
 };
 
+exports.Prisma.JsonNullValueInput = {
+  JsonNull: Prisma.JsonNull
+};
+
 exports.Prisma.NullableJsonNullValueInput = {
   DbNull: Prisma.DbNull,
   JsonNull: Prisma.JsonNull
@@ -541,6 +575,13 @@ exports.EventSource = exports.$Enums.EventSource = {
   manual: 'manual',
   scraped: 'scraped',
   submitted: 'submitted'
+};
+
+exports.ScrapeRunStatus = exports.$Enums.ScrapeRunStatus = {
+  RUNNING: 'RUNNING',
+  SUCCESS: 'SUCCESS',
+  ABORTED: 'ABORTED',
+  FAILED: 'FAILED'
 };
 
 exports.RegStatus = exports.$Enums.RegStatus = {
@@ -625,6 +666,8 @@ exports.Sex = exports.$Enums.Sex = {
 exports.Prisma.ModelName = {
   User: 'User',
   Event: 'Event',
+  ScrapedEventStaging: 'ScrapedEventStaging',
+  ScrapeRun: 'ScrapeRun',
   RegistrationTypeOption: 'RegistrationTypeOption',
   Registration: 'Registration',
   Payment: 'Payment',

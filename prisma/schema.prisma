@@ -98,6 +98,10 @@ model Event {
   source                  EventSource @default(manual)
   scrapedFromUrl          String?
   lastScrapedAt           DateTime?
+  sourceId                String?                  @unique  // e.g. "indiarunning:<slug>" — namespaced, globally unique
+  contentHash             String?                           // sha256 of normalized scrape payload; skip no-op updates
+  missedRunCount          Int                      @default(0)  // consecutive runs this sourceId was absent
+  lastSeenAt              DateTime?                         // last cron run that observed this event
   organizer               User?                    @relation("OrganizerEvents", fields: [organizerId], references: [id])
   registrations           Registration[]
   registrationTypes       RegistrationTypeOption[]
@@ -111,6 +115,42 @@ model Event {
   @@index([city, sport])
   @@index([featured, status])
   @@index([slug])
+  @@index([source, sourceId])
+  @@index([source, lastSeenAt])
+}
+
+model ScrapedEventStaging {
+  id          String    @id @default(cuid())
+  runId       String
+  sourceId    String              // e.g. "indiarunning:<slug>"
+  source      String              // "indiarunning" | "procam" | ...
+  payload     Json                // canonical ScrapedEvent JSON (debug + replay)
+  contentHash String              // sha256 of normalized payload
+  createdAt   DateTime  @default(now())
+  run         ScrapeRun @relation(fields: [runId], references: [id], onDelete: Cascade)
+
+  @@unique([runId, sourceId])     // prevent accidental dupes within a single run
+  @@index([source, sourceId])
+}
+
+model ScrapeRun {
+  id             String                @id @default(cuid())
+  source         String                // one row per source per run; String (not enum) so adding sources needs no migration
+  startedAt      DateTime              @default(now())
+  finishedAt     DateTime?
+  status         ScrapeRunStatus       @default(RUNNING)
+  scrapedCount   Int                   @default(0)   // rows pushed to staging
+  insertedCount  Int                   @default(0)
+  updatedCount   Int                   @default(0)
+  unchangedCount Int                   @default(0)   // sourceId matched but contentHash unchanged
+  archivedCount  Int                   @default(0)
+  missedCount    Int                   @default(0)   // sourceIds absent this run
+  abortReason    String?                             // sanity-check failure msg
+  dryRun         Boolean               @default(false)
+  staging        ScrapedEventStaging[]
+
+  @@index([source, startedAt])
+  @@index([source, status])
 }
 
 model RegistrationTypeOption {
@@ -577,6 +617,13 @@ enum EventSource {
   manual
   scraped
   submitted
+}
+
+enum ScrapeRunStatus {
+  RUNNING
+  SUCCESS
+  ABORTED   // sanity check failed; no DB writes performed
+  FAILED    // unhandled error
 }
 
 enum DiscountType {

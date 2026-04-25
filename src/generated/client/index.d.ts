@@ -24,6 +24,16 @@ export type User = $Result.DefaultSelection<Prisma.$UserPayload>
  */
 export type Event = $Result.DefaultSelection<Prisma.$EventPayload>
 /**
+ * Model ScrapedEventStaging
+ * 
+ */
+export type ScrapedEventStaging = $Result.DefaultSelection<Prisma.$ScrapedEventStagingPayload>
+/**
+ * Model ScrapeRun
+ * 
+ */
+export type ScrapeRun = $Result.DefaultSelection<Prisma.$ScrapeRunPayload>
+/**
  * Model RegistrationTypeOption
  * 
  */
@@ -249,6 +259,16 @@ export const EventSource: {
 export type EventSource = (typeof EventSource)[keyof typeof EventSource]
 
 
+export const ScrapeRunStatus: {
+  RUNNING: 'RUNNING',
+  SUCCESS: 'SUCCESS',
+  ABORTED: 'ABORTED',
+  FAILED: 'FAILED'
+};
+
+export type ScrapeRunStatus = (typeof ScrapeRunStatus)[keyof typeof ScrapeRunStatus]
+
+
 export const DiscountType: {
   PERCENTAGE: 'PERCENTAGE',
   FIXED_AMOUNT: 'FIXED_AMOUNT'
@@ -335,6 +355,10 @@ export const EventStatus: typeof $Enums.EventStatus
 export type EventSource = $Enums.EventSource
 
 export const EventSource: typeof $Enums.EventSource
+
+export type ScrapeRunStatus = $Enums.ScrapeRunStatus
+
+export const ScrapeRunStatus: typeof $Enums.ScrapeRunStatus
 
 export type DiscountType = $Enums.DiscountType
 
@@ -489,6 +513,26 @@ export class PrismaClient<
     * ```
     */
   get event(): Prisma.EventDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.scrapedEventStaging`: Exposes CRUD operations for the **ScrapedEventStaging** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more ScrapedEventStagings
+    * const scrapedEventStagings = await prisma.scrapedEventStaging.findMany()
+    * ```
+    */
+  get scrapedEventStaging(): Prisma.ScrapedEventStagingDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.scrapeRun`: Exposes CRUD operations for the **ScrapeRun** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more ScrapeRuns
+    * const scrapeRuns = await prisma.scrapeRun.findMany()
+    * ```
+    */
+  get scrapeRun(): Prisma.ScrapeRunDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.registrationTypeOption`: Exposes CRUD operations for the **RegistrationTypeOption** model.
@@ -1131,6 +1175,8 @@ export namespace Prisma {
   export const ModelName: {
     User: 'User',
     Event: 'Event',
+    ScrapedEventStaging: 'ScrapedEventStaging',
+    ScrapeRun: 'ScrapeRun',
     RegistrationTypeOption: 'RegistrationTypeOption',
     Registration: 'Registration',
     Payment: 'Payment',
@@ -1169,7 +1215,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "user" | "event" | "registrationTypeOption" | "registration" | "payment" | "club" | "adminAuditLog" | "expert" | "discountCode" | "userPreferences" | "savedEvent" | "trainingPlan" | "trainingWeek" | "trainingWorkout" | "userSavedPlan" | "workoutProgram" | "workoutStep" | "fitnessProfile" | "workoutCompletion" | "phoneVerification" | "eventReview" | "rateLimit"
+      modelProps: "user" | "event" | "scrapedEventStaging" | "scrapeRun" | "registrationTypeOption" | "registration" | "payment" | "club" | "adminAuditLog" | "expert" | "discountCode" | "userPreferences" | "savedEvent" | "trainingPlan" | "trainingWeek" | "trainingWorkout" | "userSavedPlan" | "workoutProgram" | "workoutStep" | "fitnessProfile" | "workoutCompletion" | "phoneVerification" | "eventReview" | "rateLimit"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -1318,6 +1364,154 @@ export namespace Prisma {
           count: {
             args: Prisma.EventCountArgs<ExtArgs>
             result: $Utils.Optional<EventCountAggregateOutputType> | number
+          }
+        }
+      }
+      ScrapedEventStaging: {
+        payload: Prisma.$ScrapedEventStagingPayload<ExtArgs>
+        fields: Prisma.ScrapedEventStagingFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.ScrapedEventStagingFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ScrapedEventStagingPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.ScrapedEventStagingFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ScrapedEventStagingPayload>
+          }
+          findFirst: {
+            args: Prisma.ScrapedEventStagingFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ScrapedEventStagingPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.ScrapedEventStagingFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ScrapedEventStagingPayload>
+          }
+          findMany: {
+            args: Prisma.ScrapedEventStagingFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ScrapedEventStagingPayload>[]
+          }
+          create: {
+            args: Prisma.ScrapedEventStagingCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ScrapedEventStagingPayload>
+          }
+          createMany: {
+            args: Prisma.ScrapedEventStagingCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.ScrapedEventStagingCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ScrapedEventStagingPayload>[]
+          }
+          delete: {
+            args: Prisma.ScrapedEventStagingDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ScrapedEventStagingPayload>
+          }
+          update: {
+            args: Prisma.ScrapedEventStagingUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ScrapedEventStagingPayload>
+          }
+          deleteMany: {
+            args: Prisma.ScrapedEventStagingDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.ScrapedEventStagingUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.ScrapedEventStagingUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ScrapedEventStagingPayload>[]
+          }
+          upsert: {
+            args: Prisma.ScrapedEventStagingUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ScrapedEventStagingPayload>
+          }
+          aggregate: {
+            args: Prisma.ScrapedEventStagingAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateScrapedEventStaging>
+          }
+          groupBy: {
+            args: Prisma.ScrapedEventStagingGroupByArgs<ExtArgs>
+            result: $Utils.Optional<ScrapedEventStagingGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.ScrapedEventStagingCountArgs<ExtArgs>
+            result: $Utils.Optional<ScrapedEventStagingCountAggregateOutputType> | number
+          }
+        }
+      }
+      ScrapeRun: {
+        payload: Prisma.$ScrapeRunPayload<ExtArgs>
+        fields: Prisma.ScrapeRunFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.ScrapeRunFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ScrapeRunPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.ScrapeRunFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ScrapeRunPayload>
+          }
+          findFirst: {
+            args: Prisma.ScrapeRunFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ScrapeRunPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.ScrapeRunFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ScrapeRunPayload>
+          }
+          findMany: {
+            args: Prisma.ScrapeRunFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ScrapeRunPayload>[]
+          }
+          create: {
+            args: Prisma.ScrapeRunCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ScrapeRunPayload>
+          }
+          createMany: {
+            args: Prisma.ScrapeRunCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.ScrapeRunCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ScrapeRunPayload>[]
+          }
+          delete: {
+            args: Prisma.ScrapeRunDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ScrapeRunPayload>
+          }
+          update: {
+            args: Prisma.ScrapeRunUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ScrapeRunPayload>
+          }
+          deleteMany: {
+            args: Prisma.ScrapeRunDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.ScrapeRunUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.ScrapeRunUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ScrapeRunPayload>[]
+          }
+          upsert: {
+            args: Prisma.ScrapeRunUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ScrapeRunPayload>
+          }
+          aggregate: {
+            args: Prisma.ScrapeRunAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateScrapeRun>
+          }
+          groupBy: {
+            args: Prisma.ScrapeRunGroupByArgs<ExtArgs>
+            result: $Utils.Optional<ScrapeRunGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.ScrapeRunCountArgs<ExtArgs>
+            result: $Utils.Optional<ScrapeRunCountAggregateOutputType> | number
           }
         }
       }
@@ -2895,6 +3089,8 @@ export namespace Prisma {
   export type GlobalOmitConfig = {
     user?: UserOmit
     event?: EventOmit
+    scrapedEventStaging?: ScrapedEventStagingOmit
+    scrapeRun?: ScrapeRunOmit
     registrationTypeOption?: RegistrationTypeOptionOmit
     registration?: RegistrationOmit
     payment?: PaymentOmit
@@ -3130,6 +3326,37 @@ export namespace Prisma {
    */
   export type EventCountOutputTypeCountReviewsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: EventReviewWhereInput
+  }
+
+
+  /**
+   * Count Type ScrapeRunCountOutputType
+   */
+
+  export type ScrapeRunCountOutputType = {
+    staging: number
+  }
+
+  export type ScrapeRunCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    staging?: boolean | ScrapeRunCountOutputTypeCountStagingArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * ScrapeRunCountOutputType without action
+   */
+  export type ScrapeRunCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ScrapeRunCountOutputType
+     */
+    select?: ScrapeRunCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * ScrapeRunCountOutputType without action
+   */
+  export type ScrapeRunCountOutputTypeCountStagingArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ScrapedEventStagingWhereInput
   }
 
 
@@ -5065,12 +5292,14 @@ export namespace Prisma {
     capacity: number | null
     rating: number | null
     reviewCount: number | null
+    missedRunCount: number | null
   }
 
   export type EventSumAggregateOutputType = {
     capacity: number | null
     rating: number | null
     reviewCount: number | null
+    missedRunCount: number | null
   }
 
   export type EventMinAggregateOutputType = {
@@ -5106,6 +5335,10 @@ export namespace Prisma {
     source: $Enums.EventSource | null
     scrapedFromUrl: string | null
     lastScrapedAt: Date | null
+    sourceId: string | null
+    contentHash: string | null
+    missedRunCount: number | null
+    lastSeenAt: Date | null
   }
 
   export type EventMaxAggregateOutputType = {
@@ -5141,6 +5374,10 @@ export namespace Prisma {
     source: $Enums.EventSource | null
     scrapedFromUrl: string | null
     lastScrapedAt: Date | null
+    sourceId: string | null
+    contentHash: string | null
+    missedRunCount: number | null
+    lastSeenAt: Date | null
   }
 
   export type EventCountAggregateOutputType = {
@@ -5178,6 +5415,10 @@ export namespace Prisma {
     source: number
     scrapedFromUrl: number
     lastScrapedAt: number
+    sourceId: number
+    contentHash: number
+    missedRunCount: number
+    lastSeenAt: number
     _all: number
   }
 
@@ -5186,12 +5427,14 @@ export namespace Prisma {
     capacity?: true
     rating?: true
     reviewCount?: true
+    missedRunCount?: true
   }
 
   export type EventSumAggregateInputType = {
     capacity?: true
     rating?: true
     reviewCount?: true
+    missedRunCount?: true
   }
 
   export type EventMinAggregateInputType = {
@@ -5227,6 +5470,10 @@ export namespace Prisma {
     source?: true
     scrapedFromUrl?: true
     lastScrapedAt?: true
+    sourceId?: true
+    contentHash?: true
+    missedRunCount?: true
+    lastSeenAt?: true
   }
 
   export type EventMaxAggregateInputType = {
@@ -5262,6 +5509,10 @@ export namespace Prisma {
     source?: true
     scrapedFromUrl?: true
     lastScrapedAt?: true
+    sourceId?: true
+    contentHash?: true
+    missedRunCount?: true
+    lastSeenAt?: true
   }
 
   export type EventCountAggregateInputType = {
@@ -5299,6 +5550,10 @@ export namespace Prisma {
     source?: true
     scrapedFromUrl?: true
     lastScrapedAt?: true
+    sourceId?: true
+    contentHash?: true
+    missedRunCount?: true
+    lastSeenAt?: true
     _all?: true
   }
 
@@ -5423,6 +5678,10 @@ export namespace Prisma {
     source: $Enums.EventSource
     scrapedFromUrl: string | null
     lastScrapedAt: Date | null
+    sourceId: string | null
+    contentHash: string | null
+    missedRunCount: number
+    lastSeenAt: Date | null
     _count: EventCountAggregateOutputType | null
     _avg: EventAvgAggregateOutputType | null
     _sum: EventSumAggregateOutputType | null
@@ -5479,6 +5738,10 @@ export namespace Prisma {
     source?: boolean
     scrapedFromUrl?: boolean
     lastScrapedAt?: boolean
+    sourceId?: boolean
+    contentHash?: boolean
+    missedRunCount?: boolean
+    lastSeenAt?: boolean
     organizer?: boolean | Event$organizerArgs<ExtArgs>
     registrations?: boolean | Event$registrationsArgs<ExtArgs>
     registrationTypes?: boolean | Event$registrationTypesArgs<ExtArgs>
@@ -5523,6 +5786,10 @@ export namespace Prisma {
     source?: boolean
     scrapedFromUrl?: boolean
     lastScrapedAt?: boolean
+    sourceId?: boolean
+    contentHash?: boolean
+    missedRunCount?: boolean
+    lastSeenAt?: boolean
     organizer?: boolean | Event$organizerArgs<ExtArgs>
   }, ExtArgs["result"]["event"]>
 
@@ -5561,6 +5828,10 @@ export namespace Prisma {
     source?: boolean
     scrapedFromUrl?: boolean
     lastScrapedAt?: boolean
+    sourceId?: boolean
+    contentHash?: boolean
+    missedRunCount?: boolean
+    lastSeenAt?: boolean
     organizer?: boolean | Event$organizerArgs<ExtArgs>
   }, ExtArgs["result"]["event"]>
 
@@ -5599,9 +5870,13 @@ export namespace Prisma {
     source?: boolean
     scrapedFromUrl?: boolean
     lastScrapedAt?: boolean
+    sourceId?: boolean
+    contentHash?: boolean
+    missedRunCount?: boolean
+    lastSeenAt?: boolean
   }
 
-  export type EventOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "slug" | "title" | "description" | "sport" | "startDate" | "endDate" | "registrationDeadline" | "location" | "city" | "state" | "venue" | "mapUrl" | "coverImage" | "images" | "currency" | "capacity" | "featured" | "status" | "tags" | "rating" | "reviewCount" | "organizerId" | "deletedAt" | "updatedById" | "createdAt" | "updatedAt" | "externalRegistrationUrl" | "registrationMode" | "organizerName" | "organizerUrl" | "source" | "scrapedFromUrl" | "lastScrapedAt", ExtArgs["result"]["event"]>
+  export type EventOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "slug" | "title" | "description" | "sport" | "startDate" | "endDate" | "registrationDeadline" | "location" | "city" | "state" | "venue" | "mapUrl" | "coverImage" | "images" | "currency" | "capacity" | "featured" | "status" | "tags" | "rating" | "reviewCount" | "organizerId" | "deletedAt" | "updatedById" | "createdAt" | "updatedAt" | "externalRegistrationUrl" | "registrationMode" | "organizerName" | "organizerUrl" | "source" | "scrapedFromUrl" | "lastScrapedAt" | "sourceId" | "contentHash" | "missedRunCount" | "lastSeenAt", ExtArgs["result"]["event"]>
   export type EventInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     organizer?: boolean | Event$organizerArgs<ExtArgs>
     registrations?: boolean | Event$registrationsArgs<ExtArgs>
@@ -5663,6 +5938,10 @@ export namespace Prisma {
       source: $Enums.EventSource
       scrapedFromUrl: string | null
       lastScrapedAt: Date | null
+      sourceId: string | null
+      contentHash: string | null
+      missedRunCount: number
+      lastSeenAt: Date | null
     }, ExtArgs["result"]["event"]>
     composites: {}
   }
@@ -6126,6 +6405,10 @@ export namespace Prisma {
     readonly source: FieldRef<"Event", 'EventSource'>
     readonly scrapedFromUrl: FieldRef<"Event", 'String'>
     readonly lastScrapedAt: FieldRef<"Event", 'DateTime'>
+    readonly sourceId: FieldRef<"Event", 'String'>
+    readonly contentHash: FieldRef<"Event", 'String'>
+    readonly missedRunCount: FieldRef<"Event", 'Int'>
+    readonly lastSeenAt: FieldRef<"Event", 'DateTime'>
   }
     
 
@@ -6676,6 +6959,2314 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: EventInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model ScrapedEventStaging
+   */
+
+  export type AggregateScrapedEventStaging = {
+    _count: ScrapedEventStagingCountAggregateOutputType | null
+    _min: ScrapedEventStagingMinAggregateOutputType | null
+    _max: ScrapedEventStagingMaxAggregateOutputType | null
+  }
+
+  export type ScrapedEventStagingMinAggregateOutputType = {
+    id: string | null
+    runId: string | null
+    sourceId: string | null
+    source: string | null
+    contentHash: string | null
+    createdAt: Date | null
+  }
+
+  export type ScrapedEventStagingMaxAggregateOutputType = {
+    id: string | null
+    runId: string | null
+    sourceId: string | null
+    source: string | null
+    contentHash: string | null
+    createdAt: Date | null
+  }
+
+  export type ScrapedEventStagingCountAggregateOutputType = {
+    id: number
+    runId: number
+    sourceId: number
+    source: number
+    payload: number
+    contentHash: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type ScrapedEventStagingMinAggregateInputType = {
+    id?: true
+    runId?: true
+    sourceId?: true
+    source?: true
+    contentHash?: true
+    createdAt?: true
+  }
+
+  export type ScrapedEventStagingMaxAggregateInputType = {
+    id?: true
+    runId?: true
+    sourceId?: true
+    source?: true
+    contentHash?: true
+    createdAt?: true
+  }
+
+  export type ScrapedEventStagingCountAggregateInputType = {
+    id?: true
+    runId?: true
+    sourceId?: true
+    source?: true
+    payload?: true
+    contentHash?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type ScrapedEventStagingAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ScrapedEventStaging to aggregate.
+     */
+    where?: ScrapedEventStagingWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ScrapedEventStagings to fetch.
+     */
+    orderBy?: ScrapedEventStagingOrderByWithRelationInput | ScrapedEventStagingOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: ScrapedEventStagingWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ScrapedEventStagings from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ScrapedEventStagings.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned ScrapedEventStagings
+    **/
+    _count?: true | ScrapedEventStagingCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: ScrapedEventStagingMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: ScrapedEventStagingMaxAggregateInputType
+  }
+
+  export type GetScrapedEventStagingAggregateType<T extends ScrapedEventStagingAggregateArgs> = {
+        [P in keyof T & keyof AggregateScrapedEventStaging]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateScrapedEventStaging[P]>
+      : GetScalarType<T[P], AggregateScrapedEventStaging[P]>
+  }
+
+
+
+
+  export type ScrapedEventStagingGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ScrapedEventStagingWhereInput
+    orderBy?: ScrapedEventStagingOrderByWithAggregationInput | ScrapedEventStagingOrderByWithAggregationInput[]
+    by: ScrapedEventStagingScalarFieldEnum[] | ScrapedEventStagingScalarFieldEnum
+    having?: ScrapedEventStagingScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: ScrapedEventStagingCountAggregateInputType | true
+    _min?: ScrapedEventStagingMinAggregateInputType
+    _max?: ScrapedEventStagingMaxAggregateInputType
+  }
+
+  export type ScrapedEventStagingGroupByOutputType = {
+    id: string
+    runId: string
+    sourceId: string
+    source: string
+    payload: JsonValue
+    contentHash: string
+    createdAt: Date
+    _count: ScrapedEventStagingCountAggregateOutputType | null
+    _min: ScrapedEventStagingMinAggregateOutputType | null
+    _max: ScrapedEventStagingMaxAggregateOutputType | null
+  }
+
+  type GetScrapedEventStagingGroupByPayload<T extends ScrapedEventStagingGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<ScrapedEventStagingGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof ScrapedEventStagingGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], ScrapedEventStagingGroupByOutputType[P]>
+            : GetScalarType<T[P], ScrapedEventStagingGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type ScrapedEventStagingSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    runId?: boolean
+    sourceId?: boolean
+    source?: boolean
+    payload?: boolean
+    contentHash?: boolean
+    createdAt?: boolean
+    run?: boolean | ScrapeRunDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["scrapedEventStaging"]>
+
+  export type ScrapedEventStagingSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    runId?: boolean
+    sourceId?: boolean
+    source?: boolean
+    payload?: boolean
+    contentHash?: boolean
+    createdAt?: boolean
+    run?: boolean | ScrapeRunDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["scrapedEventStaging"]>
+
+  export type ScrapedEventStagingSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    runId?: boolean
+    sourceId?: boolean
+    source?: boolean
+    payload?: boolean
+    contentHash?: boolean
+    createdAt?: boolean
+    run?: boolean | ScrapeRunDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["scrapedEventStaging"]>
+
+  export type ScrapedEventStagingSelectScalar = {
+    id?: boolean
+    runId?: boolean
+    sourceId?: boolean
+    source?: boolean
+    payload?: boolean
+    contentHash?: boolean
+    createdAt?: boolean
+  }
+
+  export type ScrapedEventStagingOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "runId" | "sourceId" | "source" | "payload" | "contentHash" | "createdAt", ExtArgs["result"]["scrapedEventStaging"]>
+  export type ScrapedEventStagingInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    run?: boolean | ScrapeRunDefaultArgs<ExtArgs>
+  }
+  export type ScrapedEventStagingIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    run?: boolean | ScrapeRunDefaultArgs<ExtArgs>
+  }
+  export type ScrapedEventStagingIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    run?: boolean | ScrapeRunDefaultArgs<ExtArgs>
+  }
+
+  export type $ScrapedEventStagingPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "ScrapedEventStaging"
+    objects: {
+      run: Prisma.$ScrapeRunPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      runId: string
+      sourceId: string
+      source: string
+      payload: Prisma.JsonValue
+      contentHash: string
+      createdAt: Date
+    }, ExtArgs["result"]["scrapedEventStaging"]>
+    composites: {}
+  }
+
+  type ScrapedEventStagingGetPayload<S extends boolean | null | undefined | ScrapedEventStagingDefaultArgs> = $Result.GetResult<Prisma.$ScrapedEventStagingPayload, S>
+
+  type ScrapedEventStagingCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<ScrapedEventStagingFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: ScrapedEventStagingCountAggregateInputType | true
+    }
+
+  export interface ScrapedEventStagingDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['ScrapedEventStaging'], meta: { name: 'ScrapedEventStaging' } }
+    /**
+     * Find zero or one ScrapedEventStaging that matches the filter.
+     * @param {ScrapedEventStagingFindUniqueArgs} args - Arguments to find a ScrapedEventStaging
+     * @example
+     * // Get one ScrapedEventStaging
+     * const scrapedEventStaging = await prisma.scrapedEventStaging.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends ScrapedEventStagingFindUniqueArgs>(args: SelectSubset<T, ScrapedEventStagingFindUniqueArgs<ExtArgs>>): Prisma__ScrapedEventStagingClient<$Result.GetResult<Prisma.$ScrapedEventStagingPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one ScrapedEventStaging that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {ScrapedEventStagingFindUniqueOrThrowArgs} args - Arguments to find a ScrapedEventStaging
+     * @example
+     * // Get one ScrapedEventStaging
+     * const scrapedEventStaging = await prisma.scrapedEventStaging.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends ScrapedEventStagingFindUniqueOrThrowArgs>(args: SelectSubset<T, ScrapedEventStagingFindUniqueOrThrowArgs<ExtArgs>>): Prisma__ScrapedEventStagingClient<$Result.GetResult<Prisma.$ScrapedEventStagingPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ScrapedEventStaging that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ScrapedEventStagingFindFirstArgs} args - Arguments to find a ScrapedEventStaging
+     * @example
+     * // Get one ScrapedEventStaging
+     * const scrapedEventStaging = await prisma.scrapedEventStaging.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends ScrapedEventStagingFindFirstArgs>(args?: SelectSubset<T, ScrapedEventStagingFindFirstArgs<ExtArgs>>): Prisma__ScrapedEventStagingClient<$Result.GetResult<Prisma.$ScrapedEventStagingPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ScrapedEventStaging that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ScrapedEventStagingFindFirstOrThrowArgs} args - Arguments to find a ScrapedEventStaging
+     * @example
+     * // Get one ScrapedEventStaging
+     * const scrapedEventStaging = await prisma.scrapedEventStaging.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends ScrapedEventStagingFindFirstOrThrowArgs>(args?: SelectSubset<T, ScrapedEventStagingFindFirstOrThrowArgs<ExtArgs>>): Prisma__ScrapedEventStagingClient<$Result.GetResult<Prisma.$ScrapedEventStagingPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more ScrapedEventStagings that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ScrapedEventStagingFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all ScrapedEventStagings
+     * const scrapedEventStagings = await prisma.scrapedEventStaging.findMany()
+     * 
+     * // Get first 10 ScrapedEventStagings
+     * const scrapedEventStagings = await prisma.scrapedEventStaging.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const scrapedEventStagingWithIdOnly = await prisma.scrapedEventStaging.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends ScrapedEventStagingFindManyArgs>(args?: SelectSubset<T, ScrapedEventStagingFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ScrapedEventStagingPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a ScrapedEventStaging.
+     * @param {ScrapedEventStagingCreateArgs} args - Arguments to create a ScrapedEventStaging.
+     * @example
+     * // Create one ScrapedEventStaging
+     * const ScrapedEventStaging = await prisma.scrapedEventStaging.create({
+     *   data: {
+     *     // ... data to create a ScrapedEventStaging
+     *   }
+     * })
+     * 
+     */
+    create<T extends ScrapedEventStagingCreateArgs>(args: SelectSubset<T, ScrapedEventStagingCreateArgs<ExtArgs>>): Prisma__ScrapedEventStagingClient<$Result.GetResult<Prisma.$ScrapedEventStagingPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many ScrapedEventStagings.
+     * @param {ScrapedEventStagingCreateManyArgs} args - Arguments to create many ScrapedEventStagings.
+     * @example
+     * // Create many ScrapedEventStagings
+     * const scrapedEventStaging = await prisma.scrapedEventStaging.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends ScrapedEventStagingCreateManyArgs>(args?: SelectSubset<T, ScrapedEventStagingCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many ScrapedEventStagings and returns the data saved in the database.
+     * @param {ScrapedEventStagingCreateManyAndReturnArgs} args - Arguments to create many ScrapedEventStagings.
+     * @example
+     * // Create many ScrapedEventStagings
+     * const scrapedEventStaging = await prisma.scrapedEventStaging.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many ScrapedEventStagings and only return the `id`
+     * const scrapedEventStagingWithIdOnly = await prisma.scrapedEventStaging.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends ScrapedEventStagingCreateManyAndReturnArgs>(args?: SelectSubset<T, ScrapedEventStagingCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ScrapedEventStagingPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a ScrapedEventStaging.
+     * @param {ScrapedEventStagingDeleteArgs} args - Arguments to delete one ScrapedEventStaging.
+     * @example
+     * // Delete one ScrapedEventStaging
+     * const ScrapedEventStaging = await prisma.scrapedEventStaging.delete({
+     *   where: {
+     *     // ... filter to delete one ScrapedEventStaging
+     *   }
+     * })
+     * 
+     */
+    delete<T extends ScrapedEventStagingDeleteArgs>(args: SelectSubset<T, ScrapedEventStagingDeleteArgs<ExtArgs>>): Prisma__ScrapedEventStagingClient<$Result.GetResult<Prisma.$ScrapedEventStagingPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one ScrapedEventStaging.
+     * @param {ScrapedEventStagingUpdateArgs} args - Arguments to update one ScrapedEventStaging.
+     * @example
+     * // Update one ScrapedEventStaging
+     * const scrapedEventStaging = await prisma.scrapedEventStaging.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends ScrapedEventStagingUpdateArgs>(args: SelectSubset<T, ScrapedEventStagingUpdateArgs<ExtArgs>>): Prisma__ScrapedEventStagingClient<$Result.GetResult<Prisma.$ScrapedEventStagingPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more ScrapedEventStagings.
+     * @param {ScrapedEventStagingDeleteManyArgs} args - Arguments to filter ScrapedEventStagings to delete.
+     * @example
+     * // Delete a few ScrapedEventStagings
+     * const { count } = await prisma.scrapedEventStaging.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends ScrapedEventStagingDeleteManyArgs>(args?: SelectSubset<T, ScrapedEventStagingDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ScrapedEventStagings.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ScrapedEventStagingUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many ScrapedEventStagings
+     * const scrapedEventStaging = await prisma.scrapedEventStaging.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends ScrapedEventStagingUpdateManyArgs>(args: SelectSubset<T, ScrapedEventStagingUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ScrapedEventStagings and returns the data updated in the database.
+     * @param {ScrapedEventStagingUpdateManyAndReturnArgs} args - Arguments to update many ScrapedEventStagings.
+     * @example
+     * // Update many ScrapedEventStagings
+     * const scrapedEventStaging = await prisma.scrapedEventStaging.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more ScrapedEventStagings and only return the `id`
+     * const scrapedEventStagingWithIdOnly = await prisma.scrapedEventStaging.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends ScrapedEventStagingUpdateManyAndReturnArgs>(args: SelectSubset<T, ScrapedEventStagingUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ScrapedEventStagingPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one ScrapedEventStaging.
+     * @param {ScrapedEventStagingUpsertArgs} args - Arguments to update or create a ScrapedEventStaging.
+     * @example
+     * // Update or create a ScrapedEventStaging
+     * const scrapedEventStaging = await prisma.scrapedEventStaging.upsert({
+     *   create: {
+     *     // ... data to create a ScrapedEventStaging
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the ScrapedEventStaging we want to update
+     *   }
+     * })
+     */
+    upsert<T extends ScrapedEventStagingUpsertArgs>(args: SelectSubset<T, ScrapedEventStagingUpsertArgs<ExtArgs>>): Prisma__ScrapedEventStagingClient<$Result.GetResult<Prisma.$ScrapedEventStagingPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of ScrapedEventStagings.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ScrapedEventStagingCountArgs} args - Arguments to filter ScrapedEventStagings to count.
+     * @example
+     * // Count the number of ScrapedEventStagings
+     * const count = await prisma.scrapedEventStaging.count({
+     *   where: {
+     *     // ... the filter for the ScrapedEventStagings we want to count
+     *   }
+     * })
+    **/
+    count<T extends ScrapedEventStagingCountArgs>(
+      args?: Subset<T, ScrapedEventStagingCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], ScrapedEventStagingCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a ScrapedEventStaging.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ScrapedEventStagingAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends ScrapedEventStagingAggregateArgs>(args: Subset<T, ScrapedEventStagingAggregateArgs>): Prisma.PrismaPromise<GetScrapedEventStagingAggregateType<T>>
+
+    /**
+     * Group by ScrapedEventStaging.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ScrapedEventStagingGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends ScrapedEventStagingGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: ScrapedEventStagingGroupByArgs['orderBy'] }
+        : { orderBy?: ScrapedEventStagingGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, ScrapedEventStagingGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetScrapedEventStagingGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the ScrapedEventStaging model
+   */
+  readonly fields: ScrapedEventStagingFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for ScrapedEventStaging.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__ScrapedEventStagingClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    run<T extends ScrapeRunDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ScrapeRunDefaultArgs<ExtArgs>>): Prisma__ScrapeRunClient<$Result.GetResult<Prisma.$ScrapeRunPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the ScrapedEventStaging model
+   */
+  interface ScrapedEventStagingFieldRefs {
+    readonly id: FieldRef<"ScrapedEventStaging", 'String'>
+    readonly runId: FieldRef<"ScrapedEventStaging", 'String'>
+    readonly sourceId: FieldRef<"ScrapedEventStaging", 'String'>
+    readonly source: FieldRef<"ScrapedEventStaging", 'String'>
+    readonly payload: FieldRef<"ScrapedEventStaging", 'Json'>
+    readonly contentHash: FieldRef<"ScrapedEventStaging", 'String'>
+    readonly createdAt: FieldRef<"ScrapedEventStaging", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * ScrapedEventStaging findUnique
+   */
+  export type ScrapedEventStagingFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ScrapedEventStaging
+     */
+    select?: ScrapedEventStagingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ScrapedEventStaging
+     */
+    omit?: ScrapedEventStagingOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ScrapedEventStagingInclude<ExtArgs> | null
+    /**
+     * Filter, which ScrapedEventStaging to fetch.
+     */
+    where: ScrapedEventStagingWhereUniqueInput
+  }
+
+  /**
+   * ScrapedEventStaging findUniqueOrThrow
+   */
+  export type ScrapedEventStagingFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ScrapedEventStaging
+     */
+    select?: ScrapedEventStagingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ScrapedEventStaging
+     */
+    omit?: ScrapedEventStagingOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ScrapedEventStagingInclude<ExtArgs> | null
+    /**
+     * Filter, which ScrapedEventStaging to fetch.
+     */
+    where: ScrapedEventStagingWhereUniqueInput
+  }
+
+  /**
+   * ScrapedEventStaging findFirst
+   */
+  export type ScrapedEventStagingFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ScrapedEventStaging
+     */
+    select?: ScrapedEventStagingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ScrapedEventStaging
+     */
+    omit?: ScrapedEventStagingOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ScrapedEventStagingInclude<ExtArgs> | null
+    /**
+     * Filter, which ScrapedEventStaging to fetch.
+     */
+    where?: ScrapedEventStagingWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ScrapedEventStagings to fetch.
+     */
+    orderBy?: ScrapedEventStagingOrderByWithRelationInput | ScrapedEventStagingOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ScrapedEventStagings.
+     */
+    cursor?: ScrapedEventStagingWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ScrapedEventStagings from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ScrapedEventStagings.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ScrapedEventStagings.
+     */
+    distinct?: ScrapedEventStagingScalarFieldEnum | ScrapedEventStagingScalarFieldEnum[]
+  }
+
+  /**
+   * ScrapedEventStaging findFirstOrThrow
+   */
+  export type ScrapedEventStagingFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ScrapedEventStaging
+     */
+    select?: ScrapedEventStagingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ScrapedEventStaging
+     */
+    omit?: ScrapedEventStagingOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ScrapedEventStagingInclude<ExtArgs> | null
+    /**
+     * Filter, which ScrapedEventStaging to fetch.
+     */
+    where?: ScrapedEventStagingWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ScrapedEventStagings to fetch.
+     */
+    orderBy?: ScrapedEventStagingOrderByWithRelationInput | ScrapedEventStagingOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ScrapedEventStagings.
+     */
+    cursor?: ScrapedEventStagingWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ScrapedEventStagings from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ScrapedEventStagings.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ScrapedEventStagings.
+     */
+    distinct?: ScrapedEventStagingScalarFieldEnum | ScrapedEventStagingScalarFieldEnum[]
+  }
+
+  /**
+   * ScrapedEventStaging findMany
+   */
+  export type ScrapedEventStagingFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ScrapedEventStaging
+     */
+    select?: ScrapedEventStagingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ScrapedEventStaging
+     */
+    omit?: ScrapedEventStagingOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ScrapedEventStagingInclude<ExtArgs> | null
+    /**
+     * Filter, which ScrapedEventStagings to fetch.
+     */
+    where?: ScrapedEventStagingWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ScrapedEventStagings to fetch.
+     */
+    orderBy?: ScrapedEventStagingOrderByWithRelationInput | ScrapedEventStagingOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing ScrapedEventStagings.
+     */
+    cursor?: ScrapedEventStagingWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ScrapedEventStagings from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ScrapedEventStagings.
+     */
+    skip?: number
+    distinct?: ScrapedEventStagingScalarFieldEnum | ScrapedEventStagingScalarFieldEnum[]
+  }
+
+  /**
+   * ScrapedEventStaging create
+   */
+  export type ScrapedEventStagingCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ScrapedEventStaging
+     */
+    select?: ScrapedEventStagingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ScrapedEventStaging
+     */
+    omit?: ScrapedEventStagingOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ScrapedEventStagingInclude<ExtArgs> | null
+    /**
+     * The data needed to create a ScrapedEventStaging.
+     */
+    data: XOR<ScrapedEventStagingCreateInput, ScrapedEventStagingUncheckedCreateInput>
+  }
+
+  /**
+   * ScrapedEventStaging createMany
+   */
+  export type ScrapedEventStagingCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many ScrapedEventStagings.
+     */
+    data: ScrapedEventStagingCreateManyInput | ScrapedEventStagingCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * ScrapedEventStaging createManyAndReturn
+   */
+  export type ScrapedEventStagingCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ScrapedEventStaging
+     */
+    select?: ScrapedEventStagingSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ScrapedEventStaging
+     */
+    omit?: ScrapedEventStagingOmit<ExtArgs> | null
+    /**
+     * The data used to create many ScrapedEventStagings.
+     */
+    data: ScrapedEventStagingCreateManyInput | ScrapedEventStagingCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ScrapedEventStagingIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * ScrapedEventStaging update
+   */
+  export type ScrapedEventStagingUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ScrapedEventStaging
+     */
+    select?: ScrapedEventStagingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ScrapedEventStaging
+     */
+    omit?: ScrapedEventStagingOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ScrapedEventStagingInclude<ExtArgs> | null
+    /**
+     * The data needed to update a ScrapedEventStaging.
+     */
+    data: XOR<ScrapedEventStagingUpdateInput, ScrapedEventStagingUncheckedUpdateInput>
+    /**
+     * Choose, which ScrapedEventStaging to update.
+     */
+    where: ScrapedEventStagingWhereUniqueInput
+  }
+
+  /**
+   * ScrapedEventStaging updateMany
+   */
+  export type ScrapedEventStagingUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update ScrapedEventStagings.
+     */
+    data: XOR<ScrapedEventStagingUpdateManyMutationInput, ScrapedEventStagingUncheckedUpdateManyInput>
+    /**
+     * Filter which ScrapedEventStagings to update
+     */
+    where?: ScrapedEventStagingWhereInput
+    /**
+     * Limit how many ScrapedEventStagings to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * ScrapedEventStaging updateManyAndReturn
+   */
+  export type ScrapedEventStagingUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ScrapedEventStaging
+     */
+    select?: ScrapedEventStagingSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ScrapedEventStaging
+     */
+    omit?: ScrapedEventStagingOmit<ExtArgs> | null
+    /**
+     * The data used to update ScrapedEventStagings.
+     */
+    data: XOR<ScrapedEventStagingUpdateManyMutationInput, ScrapedEventStagingUncheckedUpdateManyInput>
+    /**
+     * Filter which ScrapedEventStagings to update
+     */
+    where?: ScrapedEventStagingWhereInput
+    /**
+     * Limit how many ScrapedEventStagings to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ScrapedEventStagingIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * ScrapedEventStaging upsert
+   */
+  export type ScrapedEventStagingUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ScrapedEventStaging
+     */
+    select?: ScrapedEventStagingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ScrapedEventStaging
+     */
+    omit?: ScrapedEventStagingOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ScrapedEventStagingInclude<ExtArgs> | null
+    /**
+     * The filter to search for the ScrapedEventStaging to update in case it exists.
+     */
+    where: ScrapedEventStagingWhereUniqueInput
+    /**
+     * In case the ScrapedEventStaging found by the `where` argument doesn't exist, create a new ScrapedEventStaging with this data.
+     */
+    create: XOR<ScrapedEventStagingCreateInput, ScrapedEventStagingUncheckedCreateInput>
+    /**
+     * In case the ScrapedEventStaging was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<ScrapedEventStagingUpdateInput, ScrapedEventStagingUncheckedUpdateInput>
+  }
+
+  /**
+   * ScrapedEventStaging delete
+   */
+  export type ScrapedEventStagingDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ScrapedEventStaging
+     */
+    select?: ScrapedEventStagingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ScrapedEventStaging
+     */
+    omit?: ScrapedEventStagingOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ScrapedEventStagingInclude<ExtArgs> | null
+    /**
+     * Filter which ScrapedEventStaging to delete.
+     */
+    where: ScrapedEventStagingWhereUniqueInput
+  }
+
+  /**
+   * ScrapedEventStaging deleteMany
+   */
+  export type ScrapedEventStagingDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ScrapedEventStagings to delete
+     */
+    where?: ScrapedEventStagingWhereInput
+    /**
+     * Limit how many ScrapedEventStagings to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * ScrapedEventStaging without action
+   */
+  export type ScrapedEventStagingDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ScrapedEventStaging
+     */
+    select?: ScrapedEventStagingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ScrapedEventStaging
+     */
+    omit?: ScrapedEventStagingOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ScrapedEventStagingInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model ScrapeRun
+   */
+
+  export type AggregateScrapeRun = {
+    _count: ScrapeRunCountAggregateOutputType | null
+    _avg: ScrapeRunAvgAggregateOutputType | null
+    _sum: ScrapeRunSumAggregateOutputType | null
+    _min: ScrapeRunMinAggregateOutputType | null
+    _max: ScrapeRunMaxAggregateOutputType | null
+  }
+
+  export type ScrapeRunAvgAggregateOutputType = {
+    scrapedCount: number | null
+    insertedCount: number | null
+    updatedCount: number | null
+    unchangedCount: number | null
+    archivedCount: number | null
+    missedCount: number | null
+  }
+
+  export type ScrapeRunSumAggregateOutputType = {
+    scrapedCount: number | null
+    insertedCount: number | null
+    updatedCount: number | null
+    unchangedCount: number | null
+    archivedCount: number | null
+    missedCount: number | null
+  }
+
+  export type ScrapeRunMinAggregateOutputType = {
+    id: string | null
+    source: string | null
+    startedAt: Date | null
+    finishedAt: Date | null
+    status: $Enums.ScrapeRunStatus | null
+    scrapedCount: number | null
+    insertedCount: number | null
+    updatedCount: number | null
+    unchangedCount: number | null
+    archivedCount: number | null
+    missedCount: number | null
+    abortReason: string | null
+    dryRun: boolean | null
+  }
+
+  export type ScrapeRunMaxAggregateOutputType = {
+    id: string | null
+    source: string | null
+    startedAt: Date | null
+    finishedAt: Date | null
+    status: $Enums.ScrapeRunStatus | null
+    scrapedCount: number | null
+    insertedCount: number | null
+    updatedCount: number | null
+    unchangedCount: number | null
+    archivedCount: number | null
+    missedCount: number | null
+    abortReason: string | null
+    dryRun: boolean | null
+  }
+
+  export type ScrapeRunCountAggregateOutputType = {
+    id: number
+    source: number
+    startedAt: number
+    finishedAt: number
+    status: number
+    scrapedCount: number
+    insertedCount: number
+    updatedCount: number
+    unchangedCount: number
+    archivedCount: number
+    missedCount: number
+    abortReason: number
+    dryRun: number
+    _all: number
+  }
+
+
+  export type ScrapeRunAvgAggregateInputType = {
+    scrapedCount?: true
+    insertedCount?: true
+    updatedCount?: true
+    unchangedCount?: true
+    archivedCount?: true
+    missedCount?: true
+  }
+
+  export type ScrapeRunSumAggregateInputType = {
+    scrapedCount?: true
+    insertedCount?: true
+    updatedCount?: true
+    unchangedCount?: true
+    archivedCount?: true
+    missedCount?: true
+  }
+
+  export type ScrapeRunMinAggregateInputType = {
+    id?: true
+    source?: true
+    startedAt?: true
+    finishedAt?: true
+    status?: true
+    scrapedCount?: true
+    insertedCount?: true
+    updatedCount?: true
+    unchangedCount?: true
+    archivedCount?: true
+    missedCount?: true
+    abortReason?: true
+    dryRun?: true
+  }
+
+  export type ScrapeRunMaxAggregateInputType = {
+    id?: true
+    source?: true
+    startedAt?: true
+    finishedAt?: true
+    status?: true
+    scrapedCount?: true
+    insertedCount?: true
+    updatedCount?: true
+    unchangedCount?: true
+    archivedCount?: true
+    missedCount?: true
+    abortReason?: true
+    dryRun?: true
+  }
+
+  export type ScrapeRunCountAggregateInputType = {
+    id?: true
+    source?: true
+    startedAt?: true
+    finishedAt?: true
+    status?: true
+    scrapedCount?: true
+    insertedCount?: true
+    updatedCount?: true
+    unchangedCount?: true
+    archivedCount?: true
+    missedCount?: true
+    abortReason?: true
+    dryRun?: true
+    _all?: true
+  }
+
+  export type ScrapeRunAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ScrapeRun to aggregate.
+     */
+    where?: ScrapeRunWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ScrapeRuns to fetch.
+     */
+    orderBy?: ScrapeRunOrderByWithRelationInput | ScrapeRunOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: ScrapeRunWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ScrapeRuns from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ScrapeRuns.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned ScrapeRuns
+    **/
+    _count?: true | ScrapeRunCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: ScrapeRunAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: ScrapeRunSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: ScrapeRunMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: ScrapeRunMaxAggregateInputType
+  }
+
+  export type GetScrapeRunAggregateType<T extends ScrapeRunAggregateArgs> = {
+        [P in keyof T & keyof AggregateScrapeRun]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateScrapeRun[P]>
+      : GetScalarType<T[P], AggregateScrapeRun[P]>
+  }
+
+
+
+
+  export type ScrapeRunGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ScrapeRunWhereInput
+    orderBy?: ScrapeRunOrderByWithAggregationInput | ScrapeRunOrderByWithAggregationInput[]
+    by: ScrapeRunScalarFieldEnum[] | ScrapeRunScalarFieldEnum
+    having?: ScrapeRunScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: ScrapeRunCountAggregateInputType | true
+    _avg?: ScrapeRunAvgAggregateInputType
+    _sum?: ScrapeRunSumAggregateInputType
+    _min?: ScrapeRunMinAggregateInputType
+    _max?: ScrapeRunMaxAggregateInputType
+  }
+
+  export type ScrapeRunGroupByOutputType = {
+    id: string
+    source: string
+    startedAt: Date
+    finishedAt: Date | null
+    status: $Enums.ScrapeRunStatus
+    scrapedCount: number
+    insertedCount: number
+    updatedCount: number
+    unchangedCount: number
+    archivedCount: number
+    missedCount: number
+    abortReason: string | null
+    dryRun: boolean
+    _count: ScrapeRunCountAggregateOutputType | null
+    _avg: ScrapeRunAvgAggregateOutputType | null
+    _sum: ScrapeRunSumAggregateOutputType | null
+    _min: ScrapeRunMinAggregateOutputType | null
+    _max: ScrapeRunMaxAggregateOutputType | null
+  }
+
+  type GetScrapeRunGroupByPayload<T extends ScrapeRunGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<ScrapeRunGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof ScrapeRunGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], ScrapeRunGroupByOutputType[P]>
+            : GetScalarType<T[P], ScrapeRunGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type ScrapeRunSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    source?: boolean
+    startedAt?: boolean
+    finishedAt?: boolean
+    status?: boolean
+    scrapedCount?: boolean
+    insertedCount?: boolean
+    updatedCount?: boolean
+    unchangedCount?: boolean
+    archivedCount?: boolean
+    missedCount?: boolean
+    abortReason?: boolean
+    dryRun?: boolean
+    staging?: boolean | ScrapeRun$stagingArgs<ExtArgs>
+    _count?: boolean | ScrapeRunCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["scrapeRun"]>
+
+  export type ScrapeRunSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    source?: boolean
+    startedAt?: boolean
+    finishedAt?: boolean
+    status?: boolean
+    scrapedCount?: boolean
+    insertedCount?: boolean
+    updatedCount?: boolean
+    unchangedCount?: boolean
+    archivedCount?: boolean
+    missedCount?: boolean
+    abortReason?: boolean
+    dryRun?: boolean
+  }, ExtArgs["result"]["scrapeRun"]>
+
+  export type ScrapeRunSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    source?: boolean
+    startedAt?: boolean
+    finishedAt?: boolean
+    status?: boolean
+    scrapedCount?: boolean
+    insertedCount?: boolean
+    updatedCount?: boolean
+    unchangedCount?: boolean
+    archivedCount?: boolean
+    missedCount?: boolean
+    abortReason?: boolean
+    dryRun?: boolean
+  }, ExtArgs["result"]["scrapeRun"]>
+
+  export type ScrapeRunSelectScalar = {
+    id?: boolean
+    source?: boolean
+    startedAt?: boolean
+    finishedAt?: boolean
+    status?: boolean
+    scrapedCount?: boolean
+    insertedCount?: boolean
+    updatedCount?: boolean
+    unchangedCount?: boolean
+    archivedCount?: boolean
+    missedCount?: boolean
+    abortReason?: boolean
+    dryRun?: boolean
+  }
+
+  export type ScrapeRunOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "source" | "startedAt" | "finishedAt" | "status" | "scrapedCount" | "insertedCount" | "updatedCount" | "unchangedCount" | "archivedCount" | "missedCount" | "abortReason" | "dryRun", ExtArgs["result"]["scrapeRun"]>
+  export type ScrapeRunInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    staging?: boolean | ScrapeRun$stagingArgs<ExtArgs>
+    _count?: boolean | ScrapeRunCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type ScrapeRunIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
+  export type ScrapeRunIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
+
+  export type $ScrapeRunPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "ScrapeRun"
+    objects: {
+      staging: Prisma.$ScrapedEventStagingPayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      source: string
+      startedAt: Date
+      finishedAt: Date | null
+      status: $Enums.ScrapeRunStatus
+      scrapedCount: number
+      insertedCount: number
+      updatedCount: number
+      unchangedCount: number
+      archivedCount: number
+      missedCount: number
+      abortReason: string | null
+      dryRun: boolean
+    }, ExtArgs["result"]["scrapeRun"]>
+    composites: {}
+  }
+
+  type ScrapeRunGetPayload<S extends boolean | null | undefined | ScrapeRunDefaultArgs> = $Result.GetResult<Prisma.$ScrapeRunPayload, S>
+
+  type ScrapeRunCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<ScrapeRunFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: ScrapeRunCountAggregateInputType | true
+    }
+
+  export interface ScrapeRunDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['ScrapeRun'], meta: { name: 'ScrapeRun' } }
+    /**
+     * Find zero or one ScrapeRun that matches the filter.
+     * @param {ScrapeRunFindUniqueArgs} args - Arguments to find a ScrapeRun
+     * @example
+     * // Get one ScrapeRun
+     * const scrapeRun = await prisma.scrapeRun.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends ScrapeRunFindUniqueArgs>(args: SelectSubset<T, ScrapeRunFindUniqueArgs<ExtArgs>>): Prisma__ScrapeRunClient<$Result.GetResult<Prisma.$ScrapeRunPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one ScrapeRun that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {ScrapeRunFindUniqueOrThrowArgs} args - Arguments to find a ScrapeRun
+     * @example
+     * // Get one ScrapeRun
+     * const scrapeRun = await prisma.scrapeRun.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends ScrapeRunFindUniqueOrThrowArgs>(args: SelectSubset<T, ScrapeRunFindUniqueOrThrowArgs<ExtArgs>>): Prisma__ScrapeRunClient<$Result.GetResult<Prisma.$ScrapeRunPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ScrapeRun that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ScrapeRunFindFirstArgs} args - Arguments to find a ScrapeRun
+     * @example
+     * // Get one ScrapeRun
+     * const scrapeRun = await prisma.scrapeRun.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends ScrapeRunFindFirstArgs>(args?: SelectSubset<T, ScrapeRunFindFirstArgs<ExtArgs>>): Prisma__ScrapeRunClient<$Result.GetResult<Prisma.$ScrapeRunPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ScrapeRun that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ScrapeRunFindFirstOrThrowArgs} args - Arguments to find a ScrapeRun
+     * @example
+     * // Get one ScrapeRun
+     * const scrapeRun = await prisma.scrapeRun.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends ScrapeRunFindFirstOrThrowArgs>(args?: SelectSubset<T, ScrapeRunFindFirstOrThrowArgs<ExtArgs>>): Prisma__ScrapeRunClient<$Result.GetResult<Prisma.$ScrapeRunPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more ScrapeRuns that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ScrapeRunFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all ScrapeRuns
+     * const scrapeRuns = await prisma.scrapeRun.findMany()
+     * 
+     * // Get first 10 ScrapeRuns
+     * const scrapeRuns = await prisma.scrapeRun.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const scrapeRunWithIdOnly = await prisma.scrapeRun.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends ScrapeRunFindManyArgs>(args?: SelectSubset<T, ScrapeRunFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ScrapeRunPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a ScrapeRun.
+     * @param {ScrapeRunCreateArgs} args - Arguments to create a ScrapeRun.
+     * @example
+     * // Create one ScrapeRun
+     * const ScrapeRun = await prisma.scrapeRun.create({
+     *   data: {
+     *     // ... data to create a ScrapeRun
+     *   }
+     * })
+     * 
+     */
+    create<T extends ScrapeRunCreateArgs>(args: SelectSubset<T, ScrapeRunCreateArgs<ExtArgs>>): Prisma__ScrapeRunClient<$Result.GetResult<Prisma.$ScrapeRunPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many ScrapeRuns.
+     * @param {ScrapeRunCreateManyArgs} args - Arguments to create many ScrapeRuns.
+     * @example
+     * // Create many ScrapeRuns
+     * const scrapeRun = await prisma.scrapeRun.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends ScrapeRunCreateManyArgs>(args?: SelectSubset<T, ScrapeRunCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many ScrapeRuns and returns the data saved in the database.
+     * @param {ScrapeRunCreateManyAndReturnArgs} args - Arguments to create many ScrapeRuns.
+     * @example
+     * // Create many ScrapeRuns
+     * const scrapeRun = await prisma.scrapeRun.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many ScrapeRuns and only return the `id`
+     * const scrapeRunWithIdOnly = await prisma.scrapeRun.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends ScrapeRunCreateManyAndReturnArgs>(args?: SelectSubset<T, ScrapeRunCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ScrapeRunPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a ScrapeRun.
+     * @param {ScrapeRunDeleteArgs} args - Arguments to delete one ScrapeRun.
+     * @example
+     * // Delete one ScrapeRun
+     * const ScrapeRun = await prisma.scrapeRun.delete({
+     *   where: {
+     *     // ... filter to delete one ScrapeRun
+     *   }
+     * })
+     * 
+     */
+    delete<T extends ScrapeRunDeleteArgs>(args: SelectSubset<T, ScrapeRunDeleteArgs<ExtArgs>>): Prisma__ScrapeRunClient<$Result.GetResult<Prisma.$ScrapeRunPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one ScrapeRun.
+     * @param {ScrapeRunUpdateArgs} args - Arguments to update one ScrapeRun.
+     * @example
+     * // Update one ScrapeRun
+     * const scrapeRun = await prisma.scrapeRun.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends ScrapeRunUpdateArgs>(args: SelectSubset<T, ScrapeRunUpdateArgs<ExtArgs>>): Prisma__ScrapeRunClient<$Result.GetResult<Prisma.$ScrapeRunPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more ScrapeRuns.
+     * @param {ScrapeRunDeleteManyArgs} args - Arguments to filter ScrapeRuns to delete.
+     * @example
+     * // Delete a few ScrapeRuns
+     * const { count } = await prisma.scrapeRun.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends ScrapeRunDeleteManyArgs>(args?: SelectSubset<T, ScrapeRunDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ScrapeRuns.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ScrapeRunUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many ScrapeRuns
+     * const scrapeRun = await prisma.scrapeRun.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends ScrapeRunUpdateManyArgs>(args: SelectSubset<T, ScrapeRunUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ScrapeRuns and returns the data updated in the database.
+     * @param {ScrapeRunUpdateManyAndReturnArgs} args - Arguments to update many ScrapeRuns.
+     * @example
+     * // Update many ScrapeRuns
+     * const scrapeRun = await prisma.scrapeRun.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more ScrapeRuns and only return the `id`
+     * const scrapeRunWithIdOnly = await prisma.scrapeRun.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends ScrapeRunUpdateManyAndReturnArgs>(args: SelectSubset<T, ScrapeRunUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ScrapeRunPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one ScrapeRun.
+     * @param {ScrapeRunUpsertArgs} args - Arguments to update or create a ScrapeRun.
+     * @example
+     * // Update or create a ScrapeRun
+     * const scrapeRun = await prisma.scrapeRun.upsert({
+     *   create: {
+     *     // ... data to create a ScrapeRun
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the ScrapeRun we want to update
+     *   }
+     * })
+     */
+    upsert<T extends ScrapeRunUpsertArgs>(args: SelectSubset<T, ScrapeRunUpsertArgs<ExtArgs>>): Prisma__ScrapeRunClient<$Result.GetResult<Prisma.$ScrapeRunPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of ScrapeRuns.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ScrapeRunCountArgs} args - Arguments to filter ScrapeRuns to count.
+     * @example
+     * // Count the number of ScrapeRuns
+     * const count = await prisma.scrapeRun.count({
+     *   where: {
+     *     // ... the filter for the ScrapeRuns we want to count
+     *   }
+     * })
+    **/
+    count<T extends ScrapeRunCountArgs>(
+      args?: Subset<T, ScrapeRunCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], ScrapeRunCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a ScrapeRun.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ScrapeRunAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends ScrapeRunAggregateArgs>(args: Subset<T, ScrapeRunAggregateArgs>): Prisma.PrismaPromise<GetScrapeRunAggregateType<T>>
+
+    /**
+     * Group by ScrapeRun.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ScrapeRunGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends ScrapeRunGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: ScrapeRunGroupByArgs['orderBy'] }
+        : { orderBy?: ScrapeRunGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, ScrapeRunGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetScrapeRunGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the ScrapeRun model
+   */
+  readonly fields: ScrapeRunFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for ScrapeRun.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__ScrapeRunClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    staging<T extends ScrapeRun$stagingArgs<ExtArgs> = {}>(args?: Subset<T, ScrapeRun$stagingArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ScrapedEventStagingPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the ScrapeRun model
+   */
+  interface ScrapeRunFieldRefs {
+    readonly id: FieldRef<"ScrapeRun", 'String'>
+    readonly source: FieldRef<"ScrapeRun", 'String'>
+    readonly startedAt: FieldRef<"ScrapeRun", 'DateTime'>
+    readonly finishedAt: FieldRef<"ScrapeRun", 'DateTime'>
+    readonly status: FieldRef<"ScrapeRun", 'ScrapeRunStatus'>
+    readonly scrapedCount: FieldRef<"ScrapeRun", 'Int'>
+    readonly insertedCount: FieldRef<"ScrapeRun", 'Int'>
+    readonly updatedCount: FieldRef<"ScrapeRun", 'Int'>
+    readonly unchangedCount: FieldRef<"ScrapeRun", 'Int'>
+    readonly archivedCount: FieldRef<"ScrapeRun", 'Int'>
+    readonly missedCount: FieldRef<"ScrapeRun", 'Int'>
+    readonly abortReason: FieldRef<"ScrapeRun", 'String'>
+    readonly dryRun: FieldRef<"ScrapeRun", 'Boolean'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * ScrapeRun findUnique
+   */
+  export type ScrapeRunFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ScrapeRun
+     */
+    select?: ScrapeRunSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ScrapeRun
+     */
+    omit?: ScrapeRunOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ScrapeRunInclude<ExtArgs> | null
+    /**
+     * Filter, which ScrapeRun to fetch.
+     */
+    where: ScrapeRunWhereUniqueInput
+  }
+
+  /**
+   * ScrapeRun findUniqueOrThrow
+   */
+  export type ScrapeRunFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ScrapeRun
+     */
+    select?: ScrapeRunSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ScrapeRun
+     */
+    omit?: ScrapeRunOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ScrapeRunInclude<ExtArgs> | null
+    /**
+     * Filter, which ScrapeRun to fetch.
+     */
+    where: ScrapeRunWhereUniqueInput
+  }
+
+  /**
+   * ScrapeRun findFirst
+   */
+  export type ScrapeRunFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ScrapeRun
+     */
+    select?: ScrapeRunSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ScrapeRun
+     */
+    omit?: ScrapeRunOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ScrapeRunInclude<ExtArgs> | null
+    /**
+     * Filter, which ScrapeRun to fetch.
+     */
+    where?: ScrapeRunWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ScrapeRuns to fetch.
+     */
+    orderBy?: ScrapeRunOrderByWithRelationInput | ScrapeRunOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ScrapeRuns.
+     */
+    cursor?: ScrapeRunWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ScrapeRuns from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ScrapeRuns.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ScrapeRuns.
+     */
+    distinct?: ScrapeRunScalarFieldEnum | ScrapeRunScalarFieldEnum[]
+  }
+
+  /**
+   * ScrapeRun findFirstOrThrow
+   */
+  export type ScrapeRunFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ScrapeRun
+     */
+    select?: ScrapeRunSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ScrapeRun
+     */
+    omit?: ScrapeRunOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ScrapeRunInclude<ExtArgs> | null
+    /**
+     * Filter, which ScrapeRun to fetch.
+     */
+    where?: ScrapeRunWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ScrapeRuns to fetch.
+     */
+    orderBy?: ScrapeRunOrderByWithRelationInput | ScrapeRunOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ScrapeRuns.
+     */
+    cursor?: ScrapeRunWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ScrapeRuns from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ScrapeRuns.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ScrapeRuns.
+     */
+    distinct?: ScrapeRunScalarFieldEnum | ScrapeRunScalarFieldEnum[]
+  }
+
+  /**
+   * ScrapeRun findMany
+   */
+  export type ScrapeRunFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ScrapeRun
+     */
+    select?: ScrapeRunSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ScrapeRun
+     */
+    omit?: ScrapeRunOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ScrapeRunInclude<ExtArgs> | null
+    /**
+     * Filter, which ScrapeRuns to fetch.
+     */
+    where?: ScrapeRunWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ScrapeRuns to fetch.
+     */
+    orderBy?: ScrapeRunOrderByWithRelationInput | ScrapeRunOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing ScrapeRuns.
+     */
+    cursor?: ScrapeRunWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ScrapeRuns from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ScrapeRuns.
+     */
+    skip?: number
+    distinct?: ScrapeRunScalarFieldEnum | ScrapeRunScalarFieldEnum[]
+  }
+
+  /**
+   * ScrapeRun create
+   */
+  export type ScrapeRunCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ScrapeRun
+     */
+    select?: ScrapeRunSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ScrapeRun
+     */
+    omit?: ScrapeRunOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ScrapeRunInclude<ExtArgs> | null
+    /**
+     * The data needed to create a ScrapeRun.
+     */
+    data: XOR<ScrapeRunCreateInput, ScrapeRunUncheckedCreateInput>
+  }
+
+  /**
+   * ScrapeRun createMany
+   */
+  export type ScrapeRunCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many ScrapeRuns.
+     */
+    data: ScrapeRunCreateManyInput | ScrapeRunCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * ScrapeRun createManyAndReturn
+   */
+  export type ScrapeRunCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ScrapeRun
+     */
+    select?: ScrapeRunSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ScrapeRun
+     */
+    omit?: ScrapeRunOmit<ExtArgs> | null
+    /**
+     * The data used to create many ScrapeRuns.
+     */
+    data: ScrapeRunCreateManyInput | ScrapeRunCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * ScrapeRun update
+   */
+  export type ScrapeRunUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ScrapeRun
+     */
+    select?: ScrapeRunSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ScrapeRun
+     */
+    omit?: ScrapeRunOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ScrapeRunInclude<ExtArgs> | null
+    /**
+     * The data needed to update a ScrapeRun.
+     */
+    data: XOR<ScrapeRunUpdateInput, ScrapeRunUncheckedUpdateInput>
+    /**
+     * Choose, which ScrapeRun to update.
+     */
+    where: ScrapeRunWhereUniqueInput
+  }
+
+  /**
+   * ScrapeRun updateMany
+   */
+  export type ScrapeRunUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update ScrapeRuns.
+     */
+    data: XOR<ScrapeRunUpdateManyMutationInput, ScrapeRunUncheckedUpdateManyInput>
+    /**
+     * Filter which ScrapeRuns to update
+     */
+    where?: ScrapeRunWhereInput
+    /**
+     * Limit how many ScrapeRuns to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * ScrapeRun updateManyAndReturn
+   */
+  export type ScrapeRunUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ScrapeRun
+     */
+    select?: ScrapeRunSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ScrapeRun
+     */
+    omit?: ScrapeRunOmit<ExtArgs> | null
+    /**
+     * The data used to update ScrapeRuns.
+     */
+    data: XOR<ScrapeRunUpdateManyMutationInput, ScrapeRunUncheckedUpdateManyInput>
+    /**
+     * Filter which ScrapeRuns to update
+     */
+    where?: ScrapeRunWhereInput
+    /**
+     * Limit how many ScrapeRuns to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * ScrapeRun upsert
+   */
+  export type ScrapeRunUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ScrapeRun
+     */
+    select?: ScrapeRunSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ScrapeRun
+     */
+    omit?: ScrapeRunOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ScrapeRunInclude<ExtArgs> | null
+    /**
+     * The filter to search for the ScrapeRun to update in case it exists.
+     */
+    where: ScrapeRunWhereUniqueInput
+    /**
+     * In case the ScrapeRun found by the `where` argument doesn't exist, create a new ScrapeRun with this data.
+     */
+    create: XOR<ScrapeRunCreateInput, ScrapeRunUncheckedCreateInput>
+    /**
+     * In case the ScrapeRun was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<ScrapeRunUpdateInput, ScrapeRunUncheckedUpdateInput>
+  }
+
+  /**
+   * ScrapeRun delete
+   */
+  export type ScrapeRunDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ScrapeRun
+     */
+    select?: ScrapeRunSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ScrapeRun
+     */
+    omit?: ScrapeRunOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ScrapeRunInclude<ExtArgs> | null
+    /**
+     * Filter which ScrapeRun to delete.
+     */
+    where: ScrapeRunWhereUniqueInput
+  }
+
+  /**
+   * ScrapeRun deleteMany
+   */
+  export type ScrapeRunDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ScrapeRuns to delete
+     */
+    where?: ScrapeRunWhereInput
+    /**
+     * Limit how many ScrapeRuns to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * ScrapeRun.staging
+   */
+  export type ScrapeRun$stagingArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ScrapedEventStaging
+     */
+    select?: ScrapedEventStagingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ScrapedEventStaging
+     */
+    omit?: ScrapedEventStagingOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ScrapedEventStagingInclude<ExtArgs> | null
+    where?: ScrapedEventStagingWhereInput
+    orderBy?: ScrapedEventStagingOrderByWithRelationInput | ScrapedEventStagingOrderByWithRelationInput[]
+    cursor?: ScrapedEventStagingWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ScrapedEventStagingScalarFieldEnum | ScrapedEventStagingScalarFieldEnum[]
+  }
+
+  /**
+   * ScrapeRun without action
+   */
+  export type ScrapeRunDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ScrapeRun
+     */
+    select?: ScrapeRunSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ScrapeRun
+     */
+    omit?: ScrapeRunOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ScrapeRunInclude<ExtArgs> | null
   }
 
 
@@ -30221,10 +32812,46 @@ export namespace Prisma {
     organizerUrl: 'organizerUrl',
     source: 'source',
     scrapedFromUrl: 'scrapedFromUrl',
-    lastScrapedAt: 'lastScrapedAt'
+    lastScrapedAt: 'lastScrapedAt',
+    sourceId: 'sourceId',
+    contentHash: 'contentHash',
+    missedRunCount: 'missedRunCount',
+    lastSeenAt: 'lastSeenAt'
   };
 
   export type EventScalarFieldEnum = (typeof EventScalarFieldEnum)[keyof typeof EventScalarFieldEnum]
+
+
+  export const ScrapedEventStagingScalarFieldEnum: {
+    id: 'id',
+    runId: 'runId',
+    sourceId: 'sourceId',
+    source: 'source',
+    payload: 'payload',
+    contentHash: 'contentHash',
+    createdAt: 'createdAt'
+  };
+
+  export type ScrapedEventStagingScalarFieldEnum = (typeof ScrapedEventStagingScalarFieldEnum)[keyof typeof ScrapedEventStagingScalarFieldEnum]
+
+
+  export const ScrapeRunScalarFieldEnum: {
+    id: 'id',
+    source: 'source',
+    startedAt: 'startedAt',
+    finishedAt: 'finishedAt',
+    status: 'status',
+    scrapedCount: 'scrapedCount',
+    insertedCount: 'insertedCount',
+    updatedCount: 'updatedCount',
+    unchangedCount: 'unchangedCount',
+    archivedCount: 'archivedCount',
+    missedCount: 'missedCount',
+    abortReason: 'abortReason',
+    dryRun: 'dryRun'
+  };
+
+  export type ScrapeRunScalarFieldEnum = (typeof ScrapeRunScalarFieldEnum)[keyof typeof ScrapeRunScalarFieldEnum]
 
 
   export const RegistrationTypeOptionScalarFieldEnum: {
@@ -30582,6 +33209,13 @@ export namespace Prisma {
   export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
 
 
+  export const JsonNullValueInput: {
+    JsonNull: typeof JsonNull
+  };
+
+  export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
+
+
   export const NullableJsonNullValueInput: {
     DbNull: typeof DbNull,
     JsonNull: typeof JsonNull
@@ -30754,6 +33388,34 @@ export namespace Prisma {
 
 
   /**
+   * Reference to a field of type 'Json'
+   */
+  export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
+    
+
+
+  /**
+   * Reference to a field of type 'QueryMode'
+   */
+  export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QueryMode'>
+    
+
+
+  /**
+   * Reference to a field of type 'ScrapeRunStatus'
+   */
+  export type EnumScrapeRunStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ScrapeRunStatus'>
+    
+
+
+  /**
+   * Reference to a field of type 'ScrapeRunStatus[]'
+   */
+  export type ListEnumScrapeRunStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ScrapeRunStatus[]'>
+    
+
+
+  /**
    * Reference to a field of type 'RegStatus'
    */
   export type EnumRegStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'RegStatus'>
@@ -30806,20 +33468,6 @@ export namespace Prisma {
    * Reference to a field of type 'DataQualityStatus[]'
    */
   export type ListEnumDataQualityStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DataQualityStatus[]'>
-    
-
-
-  /**
-   * Reference to a field of type 'Json'
-   */
-  export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
-    
-
-
-  /**
-   * Reference to a field of type 'QueryMode'
-   */
-  export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QueryMode'>
     
 
 
@@ -31211,6 +33859,10 @@ export namespace Prisma {
     source?: EnumEventSourceFilter<"Event"> | $Enums.EventSource
     scrapedFromUrl?: StringNullableFilter<"Event"> | string | null
     lastScrapedAt?: DateTimeNullableFilter<"Event"> | Date | string | null
+    sourceId?: StringNullableFilter<"Event"> | string | null
+    contentHash?: StringNullableFilter<"Event"> | string | null
+    missedRunCount?: IntFilter<"Event"> | number
+    lastSeenAt?: DateTimeNullableFilter<"Event"> | Date | string | null
     organizer?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
     registrations?: RegistrationListRelationFilter
     registrationTypes?: RegistrationTypeOptionListRelationFilter
@@ -31254,6 +33906,10 @@ export namespace Prisma {
     source?: SortOrder
     scrapedFromUrl?: SortOrderInput | SortOrder
     lastScrapedAt?: SortOrderInput | SortOrder
+    sourceId?: SortOrderInput | SortOrder
+    contentHash?: SortOrderInput | SortOrder
+    missedRunCount?: SortOrder
+    lastSeenAt?: SortOrderInput | SortOrder
     organizer?: UserOrderByWithRelationInput
     registrations?: RegistrationOrderByRelationAggregateInput
     registrationTypes?: RegistrationTypeOptionOrderByRelationAggregateInput
@@ -31265,6 +33921,7 @@ export namespace Prisma {
   export type EventWhereUniqueInput = Prisma.AtLeast<{
     id?: string
     slug?: string
+    sourceId?: string
     AND?: EventWhereInput | EventWhereInput[]
     OR?: EventWhereInput[]
     NOT?: EventWhereInput | EventWhereInput[]
@@ -31300,13 +33957,16 @@ export namespace Prisma {
     source?: EnumEventSourceFilter<"Event"> | $Enums.EventSource
     scrapedFromUrl?: StringNullableFilter<"Event"> | string | null
     lastScrapedAt?: DateTimeNullableFilter<"Event"> | Date | string | null
+    contentHash?: StringNullableFilter<"Event"> | string | null
+    missedRunCount?: IntFilter<"Event"> | number
+    lastSeenAt?: DateTimeNullableFilter<"Event"> | Date | string | null
     organizer?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
     registrations?: RegistrationListRelationFilter
     registrationTypes?: RegistrationTypeOptionListRelationFilter
     savedBy?: SavedEventListRelationFilter
     discountCodes?: DiscountCodeListRelationFilter
     reviews?: EventReviewListRelationFilter
-  }, "id" | "slug">
+  }, "id" | "slug" | "sourceId">
 
   export type EventOrderByWithAggregationInput = {
     id?: SortOrder
@@ -31343,6 +34003,10 @@ export namespace Prisma {
     source?: SortOrder
     scrapedFromUrl?: SortOrderInput | SortOrder
     lastScrapedAt?: SortOrderInput | SortOrder
+    sourceId?: SortOrderInput | SortOrder
+    contentHash?: SortOrderInput | SortOrder
+    missedRunCount?: SortOrder
+    lastSeenAt?: SortOrderInput | SortOrder
     _count?: EventCountOrderByAggregateInput
     _avg?: EventAvgOrderByAggregateInput
     _max?: EventMaxOrderByAggregateInput
@@ -31388,6 +34052,173 @@ export namespace Prisma {
     source?: EnumEventSourceWithAggregatesFilter<"Event"> | $Enums.EventSource
     scrapedFromUrl?: StringNullableWithAggregatesFilter<"Event"> | string | null
     lastScrapedAt?: DateTimeNullableWithAggregatesFilter<"Event"> | Date | string | null
+    sourceId?: StringNullableWithAggregatesFilter<"Event"> | string | null
+    contentHash?: StringNullableWithAggregatesFilter<"Event"> | string | null
+    missedRunCount?: IntWithAggregatesFilter<"Event"> | number
+    lastSeenAt?: DateTimeNullableWithAggregatesFilter<"Event"> | Date | string | null
+  }
+
+  export type ScrapedEventStagingWhereInput = {
+    AND?: ScrapedEventStagingWhereInput | ScrapedEventStagingWhereInput[]
+    OR?: ScrapedEventStagingWhereInput[]
+    NOT?: ScrapedEventStagingWhereInput | ScrapedEventStagingWhereInput[]
+    id?: StringFilter<"ScrapedEventStaging"> | string
+    runId?: StringFilter<"ScrapedEventStaging"> | string
+    sourceId?: StringFilter<"ScrapedEventStaging"> | string
+    source?: StringFilter<"ScrapedEventStaging"> | string
+    payload?: JsonFilter<"ScrapedEventStaging">
+    contentHash?: StringFilter<"ScrapedEventStaging"> | string
+    createdAt?: DateTimeFilter<"ScrapedEventStaging"> | Date | string
+    run?: XOR<ScrapeRunScalarRelationFilter, ScrapeRunWhereInput>
+  }
+
+  export type ScrapedEventStagingOrderByWithRelationInput = {
+    id?: SortOrder
+    runId?: SortOrder
+    sourceId?: SortOrder
+    source?: SortOrder
+    payload?: SortOrder
+    contentHash?: SortOrder
+    createdAt?: SortOrder
+    run?: ScrapeRunOrderByWithRelationInput
+  }
+
+  export type ScrapedEventStagingWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    runId_sourceId?: ScrapedEventStagingRunIdSourceIdCompoundUniqueInput
+    AND?: ScrapedEventStagingWhereInput | ScrapedEventStagingWhereInput[]
+    OR?: ScrapedEventStagingWhereInput[]
+    NOT?: ScrapedEventStagingWhereInput | ScrapedEventStagingWhereInput[]
+    runId?: StringFilter<"ScrapedEventStaging"> | string
+    sourceId?: StringFilter<"ScrapedEventStaging"> | string
+    source?: StringFilter<"ScrapedEventStaging"> | string
+    payload?: JsonFilter<"ScrapedEventStaging">
+    contentHash?: StringFilter<"ScrapedEventStaging"> | string
+    createdAt?: DateTimeFilter<"ScrapedEventStaging"> | Date | string
+    run?: XOR<ScrapeRunScalarRelationFilter, ScrapeRunWhereInput>
+  }, "id" | "runId_sourceId">
+
+  export type ScrapedEventStagingOrderByWithAggregationInput = {
+    id?: SortOrder
+    runId?: SortOrder
+    sourceId?: SortOrder
+    source?: SortOrder
+    payload?: SortOrder
+    contentHash?: SortOrder
+    createdAt?: SortOrder
+    _count?: ScrapedEventStagingCountOrderByAggregateInput
+    _max?: ScrapedEventStagingMaxOrderByAggregateInput
+    _min?: ScrapedEventStagingMinOrderByAggregateInput
+  }
+
+  export type ScrapedEventStagingScalarWhereWithAggregatesInput = {
+    AND?: ScrapedEventStagingScalarWhereWithAggregatesInput | ScrapedEventStagingScalarWhereWithAggregatesInput[]
+    OR?: ScrapedEventStagingScalarWhereWithAggregatesInput[]
+    NOT?: ScrapedEventStagingScalarWhereWithAggregatesInput | ScrapedEventStagingScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"ScrapedEventStaging"> | string
+    runId?: StringWithAggregatesFilter<"ScrapedEventStaging"> | string
+    sourceId?: StringWithAggregatesFilter<"ScrapedEventStaging"> | string
+    source?: StringWithAggregatesFilter<"ScrapedEventStaging"> | string
+    payload?: JsonWithAggregatesFilter<"ScrapedEventStaging">
+    contentHash?: StringWithAggregatesFilter<"ScrapedEventStaging"> | string
+    createdAt?: DateTimeWithAggregatesFilter<"ScrapedEventStaging"> | Date | string
+  }
+
+  export type ScrapeRunWhereInput = {
+    AND?: ScrapeRunWhereInput | ScrapeRunWhereInput[]
+    OR?: ScrapeRunWhereInput[]
+    NOT?: ScrapeRunWhereInput | ScrapeRunWhereInput[]
+    id?: StringFilter<"ScrapeRun"> | string
+    source?: StringFilter<"ScrapeRun"> | string
+    startedAt?: DateTimeFilter<"ScrapeRun"> | Date | string
+    finishedAt?: DateTimeNullableFilter<"ScrapeRun"> | Date | string | null
+    status?: EnumScrapeRunStatusFilter<"ScrapeRun"> | $Enums.ScrapeRunStatus
+    scrapedCount?: IntFilter<"ScrapeRun"> | number
+    insertedCount?: IntFilter<"ScrapeRun"> | number
+    updatedCount?: IntFilter<"ScrapeRun"> | number
+    unchangedCount?: IntFilter<"ScrapeRun"> | number
+    archivedCount?: IntFilter<"ScrapeRun"> | number
+    missedCount?: IntFilter<"ScrapeRun"> | number
+    abortReason?: StringNullableFilter<"ScrapeRun"> | string | null
+    dryRun?: BoolFilter<"ScrapeRun"> | boolean
+    staging?: ScrapedEventStagingListRelationFilter
+  }
+
+  export type ScrapeRunOrderByWithRelationInput = {
+    id?: SortOrder
+    source?: SortOrder
+    startedAt?: SortOrder
+    finishedAt?: SortOrderInput | SortOrder
+    status?: SortOrder
+    scrapedCount?: SortOrder
+    insertedCount?: SortOrder
+    updatedCount?: SortOrder
+    unchangedCount?: SortOrder
+    archivedCount?: SortOrder
+    missedCount?: SortOrder
+    abortReason?: SortOrderInput | SortOrder
+    dryRun?: SortOrder
+    staging?: ScrapedEventStagingOrderByRelationAggregateInput
+  }
+
+  export type ScrapeRunWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: ScrapeRunWhereInput | ScrapeRunWhereInput[]
+    OR?: ScrapeRunWhereInput[]
+    NOT?: ScrapeRunWhereInput | ScrapeRunWhereInput[]
+    source?: StringFilter<"ScrapeRun"> | string
+    startedAt?: DateTimeFilter<"ScrapeRun"> | Date | string
+    finishedAt?: DateTimeNullableFilter<"ScrapeRun"> | Date | string | null
+    status?: EnumScrapeRunStatusFilter<"ScrapeRun"> | $Enums.ScrapeRunStatus
+    scrapedCount?: IntFilter<"ScrapeRun"> | number
+    insertedCount?: IntFilter<"ScrapeRun"> | number
+    updatedCount?: IntFilter<"ScrapeRun"> | number
+    unchangedCount?: IntFilter<"ScrapeRun"> | number
+    archivedCount?: IntFilter<"ScrapeRun"> | number
+    missedCount?: IntFilter<"ScrapeRun"> | number
+    abortReason?: StringNullableFilter<"ScrapeRun"> | string | null
+    dryRun?: BoolFilter<"ScrapeRun"> | boolean
+    staging?: ScrapedEventStagingListRelationFilter
+  }, "id">
+
+  export type ScrapeRunOrderByWithAggregationInput = {
+    id?: SortOrder
+    source?: SortOrder
+    startedAt?: SortOrder
+    finishedAt?: SortOrderInput | SortOrder
+    status?: SortOrder
+    scrapedCount?: SortOrder
+    insertedCount?: SortOrder
+    updatedCount?: SortOrder
+    unchangedCount?: SortOrder
+    archivedCount?: SortOrder
+    missedCount?: SortOrder
+    abortReason?: SortOrderInput | SortOrder
+    dryRun?: SortOrder
+    _count?: ScrapeRunCountOrderByAggregateInput
+    _avg?: ScrapeRunAvgOrderByAggregateInput
+    _max?: ScrapeRunMaxOrderByAggregateInput
+    _min?: ScrapeRunMinOrderByAggregateInput
+    _sum?: ScrapeRunSumOrderByAggregateInput
+  }
+
+  export type ScrapeRunScalarWhereWithAggregatesInput = {
+    AND?: ScrapeRunScalarWhereWithAggregatesInput | ScrapeRunScalarWhereWithAggregatesInput[]
+    OR?: ScrapeRunScalarWhereWithAggregatesInput[]
+    NOT?: ScrapeRunScalarWhereWithAggregatesInput | ScrapeRunScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"ScrapeRun"> | string
+    source?: StringWithAggregatesFilter<"ScrapeRun"> | string
+    startedAt?: DateTimeWithAggregatesFilter<"ScrapeRun"> | Date | string
+    finishedAt?: DateTimeNullableWithAggregatesFilter<"ScrapeRun"> | Date | string | null
+    status?: EnumScrapeRunStatusWithAggregatesFilter<"ScrapeRun"> | $Enums.ScrapeRunStatus
+    scrapedCount?: IntWithAggregatesFilter<"ScrapeRun"> | number
+    insertedCount?: IntWithAggregatesFilter<"ScrapeRun"> | number
+    updatedCount?: IntWithAggregatesFilter<"ScrapeRun"> | number
+    unchangedCount?: IntWithAggregatesFilter<"ScrapeRun"> | number
+    archivedCount?: IntWithAggregatesFilter<"ScrapeRun"> | number
+    missedCount?: IntWithAggregatesFilter<"ScrapeRun"> | number
+    abortReason?: StringNullableWithAggregatesFilter<"ScrapeRun"> | string | null
+    dryRun?: BoolWithAggregatesFilter<"ScrapeRun"> | boolean
   }
 
   export type RegistrationTypeOptionWhereInput = {
@@ -33557,6 +36388,10 @@ export namespace Prisma {
     source?: $Enums.EventSource
     scrapedFromUrl?: string | null
     lastScrapedAt?: Date | string | null
+    sourceId?: string | null
+    contentHash?: string | null
+    missedRunCount?: number
+    lastSeenAt?: Date | string | null
     organizer?: UserCreateNestedOneWithoutOrganizedInput
     registrations?: RegistrationCreateNestedManyWithoutEventInput
     registrationTypes?: RegistrationTypeOptionCreateNestedManyWithoutEventInput
@@ -33600,6 +36435,10 @@ export namespace Prisma {
     source?: $Enums.EventSource
     scrapedFromUrl?: string | null
     lastScrapedAt?: Date | string | null
+    sourceId?: string | null
+    contentHash?: string | null
+    missedRunCount?: number
+    lastSeenAt?: Date | string | null
     registrations?: RegistrationUncheckedCreateNestedManyWithoutEventInput
     registrationTypes?: RegistrationTypeOptionUncheckedCreateNestedManyWithoutEventInput
     savedBy?: SavedEventUncheckedCreateNestedManyWithoutEventInput
@@ -33641,6 +36480,10 @@ export namespace Prisma {
     source?: EnumEventSourceFieldUpdateOperationsInput | $Enums.EventSource
     scrapedFromUrl?: NullableStringFieldUpdateOperationsInput | string | null
     lastScrapedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    sourceId?: NullableStringFieldUpdateOperationsInput | string | null
+    contentHash?: NullableStringFieldUpdateOperationsInput | string | null
+    missedRunCount?: IntFieldUpdateOperationsInput | number
+    lastSeenAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     organizer?: UserUpdateOneWithoutOrganizedNestedInput
     registrations?: RegistrationUpdateManyWithoutEventNestedInput
     registrationTypes?: RegistrationTypeOptionUpdateManyWithoutEventNestedInput
@@ -33684,6 +36527,10 @@ export namespace Prisma {
     source?: EnumEventSourceFieldUpdateOperationsInput | $Enums.EventSource
     scrapedFromUrl?: NullableStringFieldUpdateOperationsInput | string | null
     lastScrapedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    sourceId?: NullableStringFieldUpdateOperationsInput | string | null
+    contentHash?: NullableStringFieldUpdateOperationsInput | string | null
+    missedRunCount?: IntFieldUpdateOperationsInput | number
+    lastSeenAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     registrations?: RegistrationUncheckedUpdateManyWithoutEventNestedInput
     registrationTypes?: RegistrationTypeOptionUncheckedUpdateManyWithoutEventNestedInput
     savedBy?: SavedEventUncheckedUpdateManyWithoutEventNestedInput
@@ -33726,6 +36573,10 @@ export namespace Prisma {
     source?: $Enums.EventSource
     scrapedFromUrl?: string | null
     lastScrapedAt?: Date | string | null
+    sourceId?: string | null
+    contentHash?: string | null
+    missedRunCount?: number
+    lastSeenAt?: Date | string | null
   }
 
   export type EventUpdateManyMutationInput = {
@@ -33762,6 +36613,10 @@ export namespace Prisma {
     source?: EnumEventSourceFieldUpdateOperationsInput | $Enums.EventSource
     scrapedFromUrl?: NullableStringFieldUpdateOperationsInput | string | null
     lastScrapedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    sourceId?: NullableStringFieldUpdateOperationsInput | string | null
+    contentHash?: NullableStringFieldUpdateOperationsInput | string | null
+    missedRunCount?: IntFieldUpdateOperationsInput | number
+    lastSeenAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type EventUncheckedUpdateManyInput = {
@@ -33799,6 +36654,195 @@ export namespace Prisma {
     source?: EnumEventSourceFieldUpdateOperationsInput | $Enums.EventSource
     scrapedFromUrl?: NullableStringFieldUpdateOperationsInput | string | null
     lastScrapedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    sourceId?: NullableStringFieldUpdateOperationsInput | string | null
+    contentHash?: NullableStringFieldUpdateOperationsInput | string | null
+    missedRunCount?: IntFieldUpdateOperationsInput | number
+    lastSeenAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type ScrapedEventStagingCreateInput = {
+    id?: string
+    sourceId: string
+    source: string
+    payload: JsonNullValueInput | InputJsonValue
+    contentHash: string
+    createdAt?: Date | string
+    run: ScrapeRunCreateNestedOneWithoutStagingInput
+  }
+
+  export type ScrapedEventStagingUncheckedCreateInput = {
+    id?: string
+    runId: string
+    sourceId: string
+    source: string
+    payload: JsonNullValueInput | InputJsonValue
+    contentHash: string
+    createdAt?: Date | string
+  }
+
+  export type ScrapedEventStagingUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    sourceId?: StringFieldUpdateOperationsInput | string
+    source?: StringFieldUpdateOperationsInput | string
+    payload?: JsonNullValueInput | InputJsonValue
+    contentHash?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    run?: ScrapeRunUpdateOneRequiredWithoutStagingNestedInput
+  }
+
+  export type ScrapedEventStagingUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    runId?: StringFieldUpdateOperationsInput | string
+    sourceId?: StringFieldUpdateOperationsInput | string
+    source?: StringFieldUpdateOperationsInput | string
+    payload?: JsonNullValueInput | InputJsonValue
+    contentHash?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ScrapedEventStagingCreateManyInput = {
+    id?: string
+    runId: string
+    sourceId: string
+    source: string
+    payload: JsonNullValueInput | InputJsonValue
+    contentHash: string
+    createdAt?: Date | string
+  }
+
+  export type ScrapedEventStagingUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    sourceId?: StringFieldUpdateOperationsInput | string
+    source?: StringFieldUpdateOperationsInput | string
+    payload?: JsonNullValueInput | InputJsonValue
+    contentHash?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ScrapedEventStagingUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    runId?: StringFieldUpdateOperationsInput | string
+    sourceId?: StringFieldUpdateOperationsInput | string
+    source?: StringFieldUpdateOperationsInput | string
+    payload?: JsonNullValueInput | InputJsonValue
+    contentHash?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ScrapeRunCreateInput = {
+    id?: string
+    source: string
+    startedAt?: Date | string
+    finishedAt?: Date | string | null
+    status?: $Enums.ScrapeRunStatus
+    scrapedCount?: number
+    insertedCount?: number
+    updatedCount?: number
+    unchangedCount?: number
+    archivedCount?: number
+    missedCount?: number
+    abortReason?: string | null
+    dryRun?: boolean
+    staging?: ScrapedEventStagingCreateNestedManyWithoutRunInput
+  }
+
+  export type ScrapeRunUncheckedCreateInput = {
+    id?: string
+    source: string
+    startedAt?: Date | string
+    finishedAt?: Date | string | null
+    status?: $Enums.ScrapeRunStatus
+    scrapedCount?: number
+    insertedCount?: number
+    updatedCount?: number
+    unchangedCount?: number
+    archivedCount?: number
+    missedCount?: number
+    abortReason?: string | null
+    dryRun?: boolean
+    staging?: ScrapedEventStagingUncheckedCreateNestedManyWithoutRunInput
+  }
+
+  export type ScrapeRunUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    source?: StringFieldUpdateOperationsInput | string
+    startedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    finishedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    status?: EnumScrapeRunStatusFieldUpdateOperationsInput | $Enums.ScrapeRunStatus
+    scrapedCount?: IntFieldUpdateOperationsInput | number
+    insertedCount?: IntFieldUpdateOperationsInput | number
+    updatedCount?: IntFieldUpdateOperationsInput | number
+    unchangedCount?: IntFieldUpdateOperationsInput | number
+    archivedCount?: IntFieldUpdateOperationsInput | number
+    missedCount?: IntFieldUpdateOperationsInput | number
+    abortReason?: NullableStringFieldUpdateOperationsInput | string | null
+    dryRun?: BoolFieldUpdateOperationsInput | boolean
+    staging?: ScrapedEventStagingUpdateManyWithoutRunNestedInput
+  }
+
+  export type ScrapeRunUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    source?: StringFieldUpdateOperationsInput | string
+    startedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    finishedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    status?: EnumScrapeRunStatusFieldUpdateOperationsInput | $Enums.ScrapeRunStatus
+    scrapedCount?: IntFieldUpdateOperationsInput | number
+    insertedCount?: IntFieldUpdateOperationsInput | number
+    updatedCount?: IntFieldUpdateOperationsInput | number
+    unchangedCount?: IntFieldUpdateOperationsInput | number
+    archivedCount?: IntFieldUpdateOperationsInput | number
+    missedCount?: IntFieldUpdateOperationsInput | number
+    abortReason?: NullableStringFieldUpdateOperationsInput | string | null
+    dryRun?: BoolFieldUpdateOperationsInput | boolean
+    staging?: ScrapedEventStagingUncheckedUpdateManyWithoutRunNestedInput
+  }
+
+  export type ScrapeRunCreateManyInput = {
+    id?: string
+    source: string
+    startedAt?: Date | string
+    finishedAt?: Date | string | null
+    status?: $Enums.ScrapeRunStatus
+    scrapedCount?: number
+    insertedCount?: number
+    updatedCount?: number
+    unchangedCount?: number
+    archivedCount?: number
+    missedCount?: number
+    abortReason?: string | null
+    dryRun?: boolean
+  }
+
+  export type ScrapeRunUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    source?: StringFieldUpdateOperationsInput | string
+    startedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    finishedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    status?: EnumScrapeRunStatusFieldUpdateOperationsInput | $Enums.ScrapeRunStatus
+    scrapedCount?: IntFieldUpdateOperationsInput | number
+    insertedCount?: IntFieldUpdateOperationsInput | number
+    updatedCount?: IntFieldUpdateOperationsInput | number
+    unchangedCount?: IntFieldUpdateOperationsInput | number
+    archivedCount?: IntFieldUpdateOperationsInput | number
+    missedCount?: IntFieldUpdateOperationsInput | number
+    abortReason?: NullableStringFieldUpdateOperationsInput | string | null
+    dryRun?: BoolFieldUpdateOperationsInput | boolean
+  }
+
+  export type ScrapeRunUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    source?: StringFieldUpdateOperationsInput | string
+    startedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    finishedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    status?: EnumScrapeRunStatusFieldUpdateOperationsInput | $Enums.ScrapeRunStatus
+    scrapedCount?: IntFieldUpdateOperationsInput | number
+    insertedCount?: IntFieldUpdateOperationsInput | number
+    updatedCount?: IntFieldUpdateOperationsInput | number
+    unchangedCount?: IntFieldUpdateOperationsInput | number
+    archivedCount?: IntFieldUpdateOperationsInput | number
+    missedCount?: IntFieldUpdateOperationsInput | number
+    abortReason?: NullableStringFieldUpdateOperationsInput | string | null
+    dryRun?: BoolFieldUpdateOperationsInput | boolean
   }
 
   export type RegistrationTypeOptionCreateInput = {
@@ -36310,12 +39354,17 @@ export namespace Prisma {
     source?: SortOrder
     scrapedFromUrl?: SortOrder
     lastScrapedAt?: SortOrder
+    sourceId?: SortOrder
+    contentHash?: SortOrder
+    missedRunCount?: SortOrder
+    lastSeenAt?: SortOrder
   }
 
   export type EventAvgOrderByAggregateInput = {
     capacity?: SortOrder
     rating?: SortOrder
     reviewCount?: SortOrder
+    missedRunCount?: SortOrder
   }
 
   export type EventMaxOrderByAggregateInput = {
@@ -36351,6 +39400,10 @@ export namespace Prisma {
     source?: SortOrder
     scrapedFromUrl?: SortOrder
     lastScrapedAt?: SortOrder
+    sourceId?: SortOrder
+    contentHash?: SortOrder
+    missedRunCount?: SortOrder
+    lastSeenAt?: SortOrder
   }
 
   export type EventMinOrderByAggregateInput = {
@@ -36386,12 +39439,17 @@ export namespace Prisma {
     source?: SortOrder
     scrapedFromUrl?: SortOrder
     lastScrapedAt?: SortOrder
+    sourceId?: SortOrder
+    contentHash?: SortOrder
+    missedRunCount?: SortOrder
+    lastSeenAt?: SortOrder
   }
 
   export type EventSumOrderByAggregateInput = {
     capacity?: SortOrder
     rating?: SortOrder
     reviewCount?: SortOrder
+    missedRunCount?: SortOrder
   }
 
   export type EnumSportWithAggregatesFilter<$PrismaModel = never> = {
@@ -36480,6 +39538,186 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumEventSourceFilter<$PrismaModel>
     _max?: NestedEnumEventSourceFilter<$PrismaModel>
+  }
+  export type JsonFilter<$PrismaModel = never> =
+    | PatchUndefined<
+        Either<Required<JsonFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonFilterBase<$PrismaModel>>, 'path'>>,
+        Required<JsonFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<JsonFilterBase<$PrismaModel>>, 'path'>>
+
+  export type JsonFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string[]
+    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+  }
+
+  export type ScrapeRunScalarRelationFilter = {
+    is?: ScrapeRunWhereInput
+    isNot?: ScrapeRunWhereInput
+  }
+
+  export type ScrapedEventStagingRunIdSourceIdCompoundUniqueInput = {
+    runId: string
+    sourceId: string
+  }
+
+  export type ScrapedEventStagingCountOrderByAggregateInput = {
+    id?: SortOrder
+    runId?: SortOrder
+    sourceId?: SortOrder
+    source?: SortOrder
+    payload?: SortOrder
+    contentHash?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type ScrapedEventStagingMaxOrderByAggregateInput = {
+    id?: SortOrder
+    runId?: SortOrder
+    sourceId?: SortOrder
+    source?: SortOrder
+    contentHash?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type ScrapedEventStagingMinOrderByAggregateInput = {
+    id?: SortOrder
+    runId?: SortOrder
+    sourceId?: SortOrder
+    source?: SortOrder
+    contentHash?: SortOrder
+    createdAt?: SortOrder
+  }
+  export type JsonWithAggregatesFilter<$PrismaModel = never> =
+    | PatchUndefined<
+        Either<Required<JsonWithAggregatesFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonWithAggregatesFilterBase<$PrismaModel>>, 'path'>>,
+        Required<JsonWithAggregatesFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<JsonWithAggregatesFilterBase<$PrismaModel>>, 'path'>>
+
+  export type JsonWithAggregatesFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string[]
+    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedJsonFilter<$PrismaModel>
+    _max?: NestedJsonFilter<$PrismaModel>
+  }
+
+  export type EnumScrapeRunStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.ScrapeRunStatus | EnumScrapeRunStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.ScrapeRunStatus[] | ListEnumScrapeRunStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.ScrapeRunStatus[] | ListEnumScrapeRunStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumScrapeRunStatusFilter<$PrismaModel> | $Enums.ScrapeRunStatus
+  }
+
+  export type ScrapedEventStagingListRelationFilter = {
+    every?: ScrapedEventStagingWhereInput
+    some?: ScrapedEventStagingWhereInput
+    none?: ScrapedEventStagingWhereInput
+  }
+
+  export type ScrapedEventStagingOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type ScrapeRunCountOrderByAggregateInput = {
+    id?: SortOrder
+    source?: SortOrder
+    startedAt?: SortOrder
+    finishedAt?: SortOrder
+    status?: SortOrder
+    scrapedCount?: SortOrder
+    insertedCount?: SortOrder
+    updatedCount?: SortOrder
+    unchangedCount?: SortOrder
+    archivedCount?: SortOrder
+    missedCount?: SortOrder
+    abortReason?: SortOrder
+    dryRun?: SortOrder
+  }
+
+  export type ScrapeRunAvgOrderByAggregateInput = {
+    scrapedCount?: SortOrder
+    insertedCount?: SortOrder
+    updatedCount?: SortOrder
+    unchangedCount?: SortOrder
+    archivedCount?: SortOrder
+    missedCount?: SortOrder
+  }
+
+  export type ScrapeRunMaxOrderByAggregateInput = {
+    id?: SortOrder
+    source?: SortOrder
+    startedAt?: SortOrder
+    finishedAt?: SortOrder
+    status?: SortOrder
+    scrapedCount?: SortOrder
+    insertedCount?: SortOrder
+    updatedCount?: SortOrder
+    unchangedCount?: SortOrder
+    archivedCount?: SortOrder
+    missedCount?: SortOrder
+    abortReason?: SortOrder
+    dryRun?: SortOrder
+  }
+
+  export type ScrapeRunMinOrderByAggregateInput = {
+    id?: SortOrder
+    source?: SortOrder
+    startedAt?: SortOrder
+    finishedAt?: SortOrder
+    status?: SortOrder
+    scrapedCount?: SortOrder
+    insertedCount?: SortOrder
+    updatedCount?: SortOrder
+    unchangedCount?: SortOrder
+    archivedCount?: SortOrder
+    missedCount?: SortOrder
+    abortReason?: SortOrder
+    dryRun?: SortOrder
+  }
+
+  export type ScrapeRunSumOrderByAggregateInput = {
+    scrapedCount?: SortOrder
+    insertedCount?: SortOrder
+    updatedCount?: SortOrder
+    unchangedCount?: SortOrder
+    archivedCount?: SortOrder
+    missedCount?: SortOrder
+  }
+
+  export type EnumScrapeRunStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.ScrapeRunStatus | EnumScrapeRunStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.ScrapeRunStatus[] | ListEnumScrapeRunStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.ScrapeRunStatus[] | ListEnumScrapeRunStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumScrapeRunStatusWithAggregatesFilter<$PrismaModel> | $Enums.ScrapeRunStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumScrapeRunStatusFilter<$PrismaModel>
+    _max?: NestedEnumScrapeRunStatusFilter<$PrismaModel>
   }
 
   export type EventScalarRelationFilter = {
@@ -38492,6 +41730,66 @@ export namespace Prisma {
     deleteMany?: EventReviewScalarWhereInput | EventReviewScalarWhereInput[]
   }
 
+  export type ScrapeRunCreateNestedOneWithoutStagingInput = {
+    create?: XOR<ScrapeRunCreateWithoutStagingInput, ScrapeRunUncheckedCreateWithoutStagingInput>
+    connectOrCreate?: ScrapeRunCreateOrConnectWithoutStagingInput
+    connect?: ScrapeRunWhereUniqueInput
+  }
+
+  export type ScrapeRunUpdateOneRequiredWithoutStagingNestedInput = {
+    create?: XOR<ScrapeRunCreateWithoutStagingInput, ScrapeRunUncheckedCreateWithoutStagingInput>
+    connectOrCreate?: ScrapeRunCreateOrConnectWithoutStagingInput
+    upsert?: ScrapeRunUpsertWithoutStagingInput
+    connect?: ScrapeRunWhereUniqueInput
+    update?: XOR<XOR<ScrapeRunUpdateToOneWithWhereWithoutStagingInput, ScrapeRunUpdateWithoutStagingInput>, ScrapeRunUncheckedUpdateWithoutStagingInput>
+  }
+
+  export type ScrapedEventStagingCreateNestedManyWithoutRunInput = {
+    create?: XOR<ScrapedEventStagingCreateWithoutRunInput, ScrapedEventStagingUncheckedCreateWithoutRunInput> | ScrapedEventStagingCreateWithoutRunInput[] | ScrapedEventStagingUncheckedCreateWithoutRunInput[]
+    connectOrCreate?: ScrapedEventStagingCreateOrConnectWithoutRunInput | ScrapedEventStagingCreateOrConnectWithoutRunInput[]
+    createMany?: ScrapedEventStagingCreateManyRunInputEnvelope
+    connect?: ScrapedEventStagingWhereUniqueInput | ScrapedEventStagingWhereUniqueInput[]
+  }
+
+  export type ScrapedEventStagingUncheckedCreateNestedManyWithoutRunInput = {
+    create?: XOR<ScrapedEventStagingCreateWithoutRunInput, ScrapedEventStagingUncheckedCreateWithoutRunInput> | ScrapedEventStagingCreateWithoutRunInput[] | ScrapedEventStagingUncheckedCreateWithoutRunInput[]
+    connectOrCreate?: ScrapedEventStagingCreateOrConnectWithoutRunInput | ScrapedEventStagingCreateOrConnectWithoutRunInput[]
+    createMany?: ScrapedEventStagingCreateManyRunInputEnvelope
+    connect?: ScrapedEventStagingWhereUniqueInput | ScrapedEventStagingWhereUniqueInput[]
+  }
+
+  export type EnumScrapeRunStatusFieldUpdateOperationsInput = {
+    set?: $Enums.ScrapeRunStatus
+  }
+
+  export type ScrapedEventStagingUpdateManyWithoutRunNestedInput = {
+    create?: XOR<ScrapedEventStagingCreateWithoutRunInput, ScrapedEventStagingUncheckedCreateWithoutRunInput> | ScrapedEventStagingCreateWithoutRunInput[] | ScrapedEventStagingUncheckedCreateWithoutRunInput[]
+    connectOrCreate?: ScrapedEventStagingCreateOrConnectWithoutRunInput | ScrapedEventStagingCreateOrConnectWithoutRunInput[]
+    upsert?: ScrapedEventStagingUpsertWithWhereUniqueWithoutRunInput | ScrapedEventStagingUpsertWithWhereUniqueWithoutRunInput[]
+    createMany?: ScrapedEventStagingCreateManyRunInputEnvelope
+    set?: ScrapedEventStagingWhereUniqueInput | ScrapedEventStagingWhereUniqueInput[]
+    disconnect?: ScrapedEventStagingWhereUniqueInput | ScrapedEventStagingWhereUniqueInput[]
+    delete?: ScrapedEventStagingWhereUniqueInput | ScrapedEventStagingWhereUniqueInput[]
+    connect?: ScrapedEventStagingWhereUniqueInput | ScrapedEventStagingWhereUniqueInput[]
+    update?: ScrapedEventStagingUpdateWithWhereUniqueWithoutRunInput | ScrapedEventStagingUpdateWithWhereUniqueWithoutRunInput[]
+    updateMany?: ScrapedEventStagingUpdateManyWithWhereWithoutRunInput | ScrapedEventStagingUpdateManyWithWhereWithoutRunInput[]
+    deleteMany?: ScrapedEventStagingScalarWhereInput | ScrapedEventStagingScalarWhereInput[]
+  }
+
+  export type ScrapedEventStagingUncheckedUpdateManyWithoutRunNestedInput = {
+    create?: XOR<ScrapedEventStagingCreateWithoutRunInput, ScrapedEventStagingUncheckedCreateWithoutRunInput> | ScrapedEventStagingCreateWithoutRunInput[] | ScrapedEventStagingUncheckedCreateWithoutRunInput[]
+    connectOrCreate?: ScrapedEventStagingCreateOrConnectWithoutRunInput | ScrapedEventStagingCreateOrConnectWithoutRunInput[]
+    upsert?: ScrapedEventStagingUpsertWithWhereUniqueWithoutRunInput | ScrapedEventStagingUpsertWithWhereUniqueWithoutRunInput[]
+    createMany?: ScrapedEventStagingCreateManyRunInputEnvelope
+    set?: ScrapedEventStagingWhereUniqueInput | ScrapedEventStagingWhereUniqueInput[]
+    disconnect?: ScrapedEventStagingWhereUniqueInput | ScrapedEventStagingWhereUniqueInput[]
+    delete?: ScrapedEventStagingWhereUniqueInput | ScrapedEventStagingWhereUniqueInput[]
+    connect?: ScrapedEventStagingWhereUniqueInput | ScrapedEventStagingWhereUniqueInput[]
+    update?: ScrapedEventStagingUpdateWithWhereUniqueWithoutRunInput | ScrapedEventStagingUpdateWithWhereUniqueWithoutRunInput[]
+    updateMany?: ScrapedEventStagingUpdateManyWithWhereWithoutRunInput | ScrapedEventStagingUpdateManyWithWhereWithoutRunInput[]
+    deleteMany?: ScrapedEventStagingScalarWhereInput | ScrapedEventStagingScalarWhereInput[]
+  }
+
   export type RegistrationCreateNestedManyWithoutRegistrationOptionInput = {
     create?: XOR<RegistrationCreateWithoutRegistrationOptionInput, RegistrationUncheckedCreateWithoutRegistrationOptionInput> | RegistrationCreateWithoutRegistrationOptionInput[] | RegistrationUncheckedCreateWithoutRegistrationOptionInput[]
     connectOrCreate?: RegistrationCreateOrConnectWithoutRegistrationOptionInput | RegistrationCreateOrConnectWithoutRegistrationOptionInput[]
@@ -39605,6 +42903,46 @@ export namespace Prisma {
     _min?: NestedEnumEventSourceFilter<$PrismaModel>
     _max?: NestedEnumEventSourceFilter<$PrismaModel>
   }
+  export type NestedJsonFilter<$PrismaModel = never> =
+    | PatchUndefined<
+        Either<Required<NestedJsonFilterBase<$PrismaModel>>, Exclude<keyof Required<NestedJsonFilterBase<$PrismaModel>>, 'path'>>,
+        Required<NestedJsonFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<NestedJsonFilterBase<$PrismaModel>>, 'path'>>
+
+  export type NestedJsonFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string[]
+    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+  }
+
+  export type NestedEnumScrapeRunStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.ScrapeRunStatus | EnumScrapeRunStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.ScrapeRunStatus[] | ListEnumScrapeRunStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.ScrapeRunStatus[] | ListEnumScrapeRunStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumScrapeRunStatusFilter<$PrismaModel> | $Enums.ScrapeRunStatus
+  }
+
+  export type NestedEnumScrapeRunStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.ScrapeRunStatus | EnumScrapeRunStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.ScrapeRunStatus[] | ListEnumScrapeRunStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.ScrapeRunStatus[] | ListEnumScrapeRunStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumScrapeRunStatusWithAggregatesFilter<$PrismaModel> | $Enums.ScrapeRunStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumScrapeRunStatusFilter<$PrismaModel>
+    _max?: NestedEnumScrapeRunStatusFilter<$PrismaModel>
+  }
 
   export type NestedEnumRegStatusFilter<$PrismaModel = never> = {
     equals?: $Enums.RegStatus | EnumRegStatusFieldRefInput<$PrismaModel>
@@ -39866,6 +43204,10 @@ export namespace Prisma {
     source?: $Enums.EventSource
     scrapedFromUrl?: string | null
     lastScrapedAt?: Date | string | null
+    sourceId?: string | null
+    contentHash?: string | null
+    missedRunCount?: number
+    lastSeenAt?: Date | string | null
     registrations?: RegistrationCreateNestedManyWithoutEventInput
     registrationTypes?: RegistrationTypeOptionCreateNestedManyWithoutEventInput
     savedBy?: SavedEventCreateNestedManyWithoutEventInput
@@ -39907,6 +43249,10 @@ export namespace Prisma {
     source?: $Enums.EventSource
     scrapedFromUrl?: string | null
     lastScrapedAt?: Date | string | null
+    sourceId?: string | null
+    contentHash?: string | null
+    missedRunCount?: number
+    lastSeenAt?: Date | string | null
     registrations?: RegistrationUncheckedCreateNestedManyWithoutEventInput
     registrationTypes?: RegistrationTypeOptionUncheckedCreateNestedManyWithoutEventInput
     savedBy?: SavedEventUncheckedCreateNestedManyWithoutEventInput
@@ -40237,6 +43583,10 @@ export namespace Prisma {
     source?: EnumEventSourceFilter<"Event"> | $Enums.EventSource
     scrapedFromUrl?: StringNullableFilter<"Event"> | string | null
     lastScrapedAt?: DateTimeNullableFilter<"Event"> | Date | string | null
+    sourceId?: StringNullableFilter<"Event"> | string | null
+    contentHash?: StringNullableFilter<"Event"> | string | null
+    missedRunCount?: IntFilter<"Event"> | number
+    lastSeenAt?: DateTimeNullableFilter<"Event"> | Date | string | null
   }
 
   export type FitnessProfileUpsertWithoutUserInput = {
@@ -41027,6 +44377,143 @@ export namespace Prisma {
     data: XOR<EventReviewUpdateManyMutationInput, EventReviewUncheckedUpdateManyWithoutEventInput>
   }
 
+  export type ScrapeRunCreateWithoutStagingInput = {
+    id?: string
+    source: string
+    startedAt?: Date | string
+    finishedAt?: Date | string | null
+    status?: $Enums.ScrapeRunStatus
+    scrapedCount?: number
+    insertedCount?: number
+    updatedCount?: number
+    unchangedCount?: number
+    archivedCount?: number
+    missedCount?: number
+    abortReason?: string | null
+    dryRun?: boolean
+  }
+
+  export type ScrapeRunUncheckedCreateWithoutStagingInput = {
+    id?: string
+    source: string
+    startedAt?: Date | string
+    finishedAt?: Date | string | null
+    status?: $Enums.ScrapeRunStatus
+    scrapedCount?: number
+    insertedCount?: number
+    updatedCount?: number
+    unchangedCount?: number
+    archivedCount?: number
+    missedCount?: number
+    abortReason?: string | null
+    dryRun?: boolean
+  }
+
+  export type ScrapeRunCreateOrConnectWithoutStagingInput = {
+    where: ScrapeRunWhereUniqueInput
+    create: XOR<ScrapeRunCreateWithoutStagingInput, ScrapeRunUncheckedCreateWithoutStagingInput>
+  }
+
+  export type ScrapeRunUpsertWithoutStagingInput = {
+    update: XOR<ScrapeRunUpdateWithoutStagingInput, ScrapeRunUncheckedUpdateWithoutStagingInput>
+    create: XOR<ScrapeRunCreateWithoutStagingInput, ScrapeRunUncheckedCreateWithoutStagingInput>
+    where?: ScrapeRunWhereInput
+  }
+
+  export type ScrapeRunUpdateToOneWithWhereWithoutStagingInput = {
+    where?: ScrapeRunWhereInput
+    data: XOR<ScrapeRunUpdateWithoutStagingInput, ScrapeRunUncheckedUpdateWithoutStagingInput>
+  }
+
+  export type ScrapeRunUpdateWithoutStagingInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    source?: StringFieldUpdateOperationsInput | string
+    startedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    finishedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    status?: EnumScrapeRunStatusFieldUpdateOperationsInput | $Enums.ScrapeRunStatus
+    scrapedCount?: IntFieldUpdateOperationsInput | number
+    insertedCount?: IntFieldUpdateOperationsInput | number
+    updatedCount?: IntFieldUpdateOperationsInput | number
+    unchangedCount?: IntFieldUpdateOperationsInput | number
+    archivedCount?: IntFieldUpdateOperationsInput | number
+    missedCount?: IntFieldUpdateOperationsInput | number
+    abortReason?: NullableStringFieldUpdateOperationsInput | string | null
+    dryRun?: BoolFieldUpdateOperationsInput | boolean
+  }
+
+  export type ScrapeRunUncheckedUpdateWithoutStagingInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    source?: StringFieldUpdateOperationsInput | string
+    startedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    finishedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    status?: EnumScrapeRunStatusFieldUpdateOperationsInput | $Enums.ScrapeRunStatus
+    scrapedCount?: IntFieldUpdateOperationsInput | number
+    insertedCount?: IntFieldUpdateOperationsInput | number
+    updatedCount?: IntFieldUpdateOperationsInput | number
+    unchangedCount?: IntFieldUpdateOperationsInput | number
+    archivedCount?: IntFieldUpdateOperationsInput | number
+    missedCount?: IntFieldUpdateOperationsInput | number
+    abortReason?: NullableStringFieldUpdateOperationsInput | string | null
+    dryRun?: BoolFieldUpdateOperationsInput | boolean
+  }
+
+  export type ScrapedEventStagingCreateWithoutRunInput = {
+    id?: string
+    sourceId: string
+    source: string
+    payload: JsonNullValueInput | InputJsonValue
+    contentHash: string
+    createdAt?: Date | string
+  }
+
+  export type ScrapedEventStagingUncheckedCreateWithoutRunInput = {
+    id?: string
+    sourceId: string
+    source: string
+    payload: JsonNullValueInput | InputJsonValue
+    contentHash: string
+    createdAt?: Date | string
+  }
+
+  export type ScrapedEventStagingCreateOrConnectWithoutRunInput = {
+    where: ScrapedEventStagingWhereUniqueInput
+    create: XOR<ScrapedEventStagingCreateWithoutRunInput, ScrapedEventStagingUncheckedCreateWithoutRunInput>
+  }
+
+  export type ScrapedEventStagingCreateManyRunInputEnvelope = {
+    data: ScrapedEventStagingCreateManyRunInput | ScrapedEventStagingCreateManyRunInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type ScrapedEventStagingUpsertWithWhereUniqueWithoutRunInput = {
+    where: ScrapedEventStagingWhereUniqueInput
+    update: XOR<ScrapedEventStagingUpdateWithoutRunInput, ScrapedEventStagingUncheckedUpdateWithoutRunInput>
+    create: XOR<ScrapedEventStagingCreateWithoutRunInput, ScrapedEventStagingUncheckedCreateWithoutRunInput>
+  }
+
+  export type ScrapedEventStagingUpdateWithWhereUniqueWithoutRunInput = {
+    where: ScrapedEventStagingWhereUniqueInput
+    data: XOR<ScrapedEventStagingUpdateWithoutRunInput, ScrapedEventStagingUncheckedUpdateWithoutRunInput>
+  }
+
+  export type ScrapedEventStagingUpdateManyWithWhereWithoutRunInput = {
+    where: ScrapedEventStagingScalarWhereInput
+    data: XOR<ScrapedEventStagingUpdateManyMutationInput, ScrapedEventStagingUncheckedUpdateManyWithoutRunInput>
+  }
+
+  export type ScrapedEventStagingScalarWhereInput = {
+    AND?: ScrapedEventStagingScalarWhereInput | ScrapedEventStagingScalarWhereInput[]
+    OR?: ScrapedEventStagingScalarWhereInput[]
+    NOT?: ScrapedEventStagingScalarWhereInput | ScrapedEventStagingScalarWhereInput[]
+    id?: StringFilter<"ScrapedEventStaging"> | string
+    runId?: StringFilter<"ScrapedEventStaging"> | string
+    sourceId?: StringFilter<"ScrapedEventStaging"> | string
+    source?: StringFilter<"ScrapedEventStaging"> | string
+    payload?: JsonFilter<"ScrapedEventStaging">
+    contentHash?: StringFilter<"ScrapedEventStaging"> | string
+    createdAt?: DateTimeFilter<"ScrapedEventStaging"> | Date | string
+  }
+
   export type RegistrationCreateWithoutRegistrationOptionInput = {
     id?: string
     name: string
@@ -41111,6 +44598,10 @@ export namespace Prisma {
     source?: $Enums.EventSource
     scrapedFromUrl?: string | null
     lastScrapedAt?: Date | string | null
+    sourceId?: string | null
+    contentHash?: string | null
+    missedRunCount?: number
+    lastSeenAt?: Date | string | null
     organizer?: UserCreateNestedOneWithoutOrganizedInput
     registrations?: RegistrationCreateNestedManyWithoutEventInput
     savedBy?: SavedEventCreateNestedManyWithoutEventInput
@@ -41153,6 +44644,10 @@ export namespace Prisma {
     source?: $Enums.EventSource
     scrapedFromUrl?: string | null
     lastScrapedAt?: Date | string | null
+    sourceId?: string | null
+    contentHash?: string | null
+    missedRunCount?: number
+    lastSeenAt?: Date | string | null
     registrations?: RegistrationUncheckedCreateNestedManyWithoutEventInput
     savedBy?: SavedEventUncheckedCreateNestedManyWithoutEventInput
     discountCodes?: DiscountCodeUncheckedCreateNestedManyWithoutApplicableEventsInput
@@ -41225,6 +44720,10 @@ export namespace Prisma {
     source?: EnumEventSourceFieldUpdateOperationsInput | $Enums.EventSource
     scrapedFromUrl?: NullableStringFieldUpdateOperationsInput | string | null
     lastScrapedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    sourceId?: NullableStringFieldUpdateOperationsInput | string | null
+    contentHash?: NullableStringFieldUpdateOperationsInput | string | null
+    missedRunCount?: IntFieldUpdateOperationsInput | number
+    lastSeenAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     organizer?: UserUpdateOneWithoutOrganizedNestedInput
     registrations?: RegistrationUpdateManyWithoutEventNestedInput
     savedBy?: SavedEventUpdateManyWithoutEventNestedInput
@@ -41267,6 +44766,10 @@ export namespace Prisma {
     source?: EnumEventSourceFieldUpdateOperationsInput | $Enums.EventSource
     scrapedFromUrl?: NullableStringFieldUpdateOperationsInput | string | null
     lastScrapedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    sourceId?: NullableStringFieldUpdateOperationsInput | string | null
+    contentHash?: NullableStringFieldUpdateOperationsInput | string | null
+    missedRunCount?: IntFieldUpdateOperationsInput | number
+    lastSeenAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     registrations?: RegistrationUncheckedUpdateManyWithoutEventNestedInput
     savedBy?: SavedEventUncheckedUpdateManyWithoutEventNestedInput
     discountCodes?: DiscountCodeUncheckedUpdateManyWithoutApplicableEventsNestedInput
@@ -41387,6 +44890,10 @@ export namespace Prisma {
     source?: $Enums.EventSource
     scrapedFromUrl?: string | null
     lastScrapedAt?: Date | string | null
+    sourceId?: string | null
+    contentHash?: string | null
+    missedRunCount?: number
+    lastSeenAt?: Date | string | null
     organizer?: UserCreateNestedOneWithoutOrganizedInput
     registrationTypes?: RegistrationTypeOptionCreateNestedManyWithoutEventInput
     savedBy?: SavedEventCreateNestedManyWithoutEventInput
@@ -41429,6 +44936,10 @@ export namespace Prisma {
     source?: $Enums.EventSource
     scrapedFromUrl?: string | null
     lastScrapedAt?: Date | string | null
+    sourceId?: string | null
+    contentHash?: string | null
+    missedRunCount?: number
+    lastSeenAt?: Date | string | null
     registrationTypes?: RegistrationTypeOptionUncheckedCreateNestedManyWithoutEventInput
     savedBy?: SavedEventUncheckedCreateNestedManyWithoutEventInput
     discountCodes?: DiscountCodeUncheckedCreateNestedManyWithoutApplicableEventsInput
@@ -41709,6 +45220,10 @@ export namespace Prisma {
     source?: EnumEventSourceFieldUpdateOperationsInput | $Enums.EventSource
     scrapedFromUrl?: NullableStringFieldUpdateOperationsInput | string | null
     lastScrapedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    sourceId?: NullableStringFieldUpdateOperationsInput | string | null
+    contentHash?: NullableStringFieldUpdateOperationsInput | string | null
+    missedRunCount?: IntFieldUpdateOperationsInput | number
+    lastSeenAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     organizer?: UserUpdateOneWithoutOrganizedNestedInput
     registrationTypes?: RegistrationTypeOptionUpdateManyWithoutEventNestedInput
     savedBy?: SavedEventUpdateManyWithoutEventNestedInput
@@ -41751,6 +45266,10 @@ export namespace Prisma {
     source?: EnumEventSourceFieldUpdateOperationsInput | $Enums.EventSource
     scrapedFromUrl?: NullableStringFieldUpdateOperationsInput | string | null
     lastScrapedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    sourceId?: NullableStringFieldUpdateOperationsInput | string | null
+    contentHash?: NullableStringFieldUpdateOperationsInput | string | null
+    missedRunCount?: IntFieldUpdateOperationsInput | number
+    lastSeenAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     registrationTypes?: RegistrationTypeOptionUncheckedUpdateManyWithoutEventNestedInput
     savedBy?: SavedEventUncheckedUpdateManyWithoutEventNestedInput
     discountCodes?: DiscountCodeUncheckedUpdateManyWithoutApplicableEventsNestedInput
@@ -42081,6 +45600,10 @@ export namespace Prisma {
     source?: $Enums.EventSource
     scrapedFromUrl?: string | null
     lastScrapedAt?: Date | string | null
+    sourceId?: string | null
+    contentHash?: string | null
+    missedRunCount?: number
+    lastSeenAt?: Date | string | null
     organizer?: UserCreateNestedOneWithoutOrganizedInput
     registrations?: RegistrationCreateNestedManyWithoutEventInput
     registrationTypes?: RegistrationTypeOptionCreateNestedManyWithoutEventInput
@@ -42123,6 +45646,10 @@ export namespace Prisma {
     source?: $Enums.EventSource
     scrapedFromUrl?: string | null
     lastScrapedAt?: Date | string | null
+    sourceId?: string | null
+    contentHash?: string | null
+    missedRunCount?: number
+    lastSeenAt?: Date | string | null
     registrations?: RegistrationUncheckedCreateNestedManyWithoutEventInput
     registrationTypes?: RegistrationTypeOptionUncheckedCreateNestedManyWithoutEventInput
     savedBy?: SavedEventUncheckedCreateNestedManyWithoutEventInput
@@ -42416,6 +45943,10 @@ export namespace Prisma {
     source?: $Enums.EventSource
     scrapedFromUrl?: string | null
     lastScrapedAt?: Date | string | null
+    sourceId?: string | null
+    contentHash?: string | null
+    missedRunCount?: number
+    lastSeenAt?: Date | string | null
     organizer?: UserCreateNestedOneWithoutOrganizedInput
     registrations?: RegistrationCreateNestedManyWithoutEventInput
     registrationTypes?: RegistrationTypeOptionCreateNestedManyWithoutEventInput
@@ -42458,6 +45989,10 @@ export namespace Prisma {
     source?: $Enums.EventSource
     scrapedFromUrl?: string | null
     lastScrapedAt?: Date | string | null
+    sourceId?: string | null
+    contentHash?: string | null
+    missedRunCount?: number
+    lastSeenAt?: Date | string | null
     registrations?: RegistrationUncheckedCreateNestedManyWithoutEventInput
     registrationTypes?: RegistrationTypeOptionUncheckedCreateNestedManyWithoutEventInput
     discountCodes?: DiscountCodeUncheckedCreateNestedManyWithoutApplicableEventsInput
@@ -42619,6 +46154,10 @@ export namespace Prisma {
     source?: EnumEventSourceFieldUpdateOperationsInput | $Enums.EventSource
     scrapedFromUrl?: NullableStringFieldUpdateOperationsInput | string | null
     lastScrapedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    sourceId?: NullableStringFieldUpdateOperationsInput | string | null
+    contentHash?: NullableStringFieldUpdateOperationsInput | string | null
+    missedRunCount?: IntFieldUpdateOperationsInput | number
+    lastSeenAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     organizer?: UserUpdateOneWithoutOrganizedNestedInput
     registrations?: RegistrationUpdateManyWithoutEventNestedInput
     registrationTypes?: RegistrationTypeOptionUpdateManyWithoutEventNestedInput
@@ -42661,6 +46200,10 @@ export namespace Prisma {
     source?: EnumEventSourceFieldUpdateOperationsInput | $Enums.EventSource
     scrapedFromUrl?: NullableStringFieldUpdateOperationsInput | string | null
     lastScrapedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    sourceId?: NullableStringFieldUpdateOperationsInput | string | null
+    contentHash?: NullableStringFieldUpdateOperationsInput | string | null
+    missedRunCount?: IntFieldUpdateOperationsInput | number
+    lastSeenAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     registrations?: RegistrationUncheckedUpdateManyWithoutEventNestedInput
     registrationTypes?: RegistrationTypeOptionUncheckedUpdateManyWithoutEventNestedInput
     discountCodes?: DiscountCodeUncheckedUpdateManyWithoutApplicableEventsNestedInput
@@ -44496,6 +48039,10 @@ export namespace Prisma {
     source?: $Enums.EventSource
     scrapedFromUrl?: string | null
     lastScrapedAt?: Date | string | null
+    sourceId?: string | null
+    contentHash?: string | null
+    missedRunCount?: number
+    lastSeenAt?: Date | string | null
     organizer?: UserCreateNestedOneWithoutOrganizedInput
     registrations?: RegistrationCreateNestedManyWithoutEventInput
     registrationTypes?: RegistrationTypeOptionCreateNestedManyWithoutEventInput
@@ -44538,6 +48085,10 @@ export namespace Prisma {
     source?: $Enums.EventSource
     scrapedFromUrl?: string | null
     lastScrapedAt?: Date | string | null
+    sourceId?: string | null
+    contentHash?: string | null
+    missedRunCount?: number
+    lastSeenAt?: Date | string | null
     registrations?: RegistrationUncheckedCreateNestedManyWithoutEventInput
     registrationTypes?: RegistrationTypeOptionUncheckedCreateNestedManyWithoutEventInput
     savedBy?: SavedEventUncheckedCreateNestedManyWithoutEventInput
@@ -44699,6 +48250,10 @@ export namespace Prisma {
     source?: EnumEventSourceFieldUpdateOperationsInput | $Enums.EventSource
     scrapedFromUrl?: NullableStringFieldUpdateOperationsInput | string | null
     lastScrapedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    sourceId?: NullableStringFieldUpdateOperationsInput | string | null
+    contentHash?: NullableStringFieldUpdateOperationsInput | string | null
+    missedRunCount?: IntFieldUpdateOperationsInput | number
+    lastSeenAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     organizer?: UserUpdateOneWithoutOrganizedNestedInput
     registrations?: RegistrationUpdateManyWithoutEventNestedInput
     registrationTypes?: RegistrationTypeOptionUpdateManyWithoutEventNestedInput
@@ -44741,6 +48296,10 @@ export namespace Prisma {
     source?: EnumEventSourceFieldUpdateOperationsInput | $Enums.EventSource
     scrapedFromUrl?: NullableStringFieldUpdateOperationsInput | string | null
     lastScrapedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    sourceId?: NullableStringFieldUpdateOperationsInput | string | null
+    contentHash?: NullableStringFieldUpdateOperationsInput | string | null
+    missedRunCount?: IntFieldUpdateOperationsInput | number
+    lastSeenAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     registrations?: RegistrationUncheckedUpdateManyWithoutEventNestedInput
     registrationTypes?: RegistrationTypeOptionUncheckedUpdateManyWithoutEventNestedInput
     savedBy?: SavedEventUncheckedUpdateManyWithoutEventNestedInput
@@ -44892,6 +48451,10 @@ export namespace Prisma {
     source?: $Enums.EventSource
     scrapedFromUrl?: string | null
     lastScrapedAt?: Date | string | null
+    sourceId?: string | null
+    contentHash?: string | null
+    missedRunCount?: number
+    lastSeenAt?: Date | string | null
   }
 
   export type RegistrationCreateManyUserInput = {
@@ -44983,6 +48546,10 @@ export namespace Prisma {
     source?: EnumEventSourceFieldUpdateOperationsInput | $Enums.EventSource
     scrapedFromUrl?: NullableStringFieldUpdateOperationsInput | string | null
     lastScrapedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    sourceId?: NullableStringFieldUpdateOperationsInput | string | null
+    contentHash?: NullableStringFieldUpdateOperationsInput | string | null
+    missedRunCount?: IntFieldUpdateOperationsInput | number
+    lastSeenAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     registrations?: RegistrationUpdateManyWithoutEventNestedInput
     registrationTypes?: RegistrationTypeOptionUpdateManyWithoutEventNestedInput
     savedBy?: SavedEventUpdateManyWithoutEventNestedInput
@@ -45024,6 +48591,10 @@ export namespace Prisma {
     source?: EnumEventSourceFieldUpdateOperationsInput | $Enums.EventSource
     scrapedFromUrl?: NullableStringFieldUpdateOperationsInput | string | null
     lastScrapedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    sourceId?: NullableStringFieldUpdateOperationsInput | string | null
+    contentHash?: NullableStringFieldUpdateOperationsInput | string | null
+    missedRunCount?: IntFieldUpdateOperationsInput | number
+    lastSeenAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     registrations?: RegistrationUncheckedUpdateManyWithoutEventNestedInput
     registrationTypes?: RegistrationTypeOptionUncheckedUpdateManyWithoutEventNestedInput
     savedBy?: SavedEventUncheckedUpdateManyWithoutEventNestedInput
@@ -45065,6 +48636,10 @@ export namespace Prisma {
     source?: EnumEventSourceFieldUpdateOperationsInput | $Enums.EventSource
     scrapedFromUrl?: NullableStringFieldUpdateOperationsInput | string | null
     lastScrapedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    sourceId?: NullableStringFieldUpdateOperationsInput | string | null
+    contentHash?: NullableStringFieldUpdateOperationsInput | string | null
+    missedRunCount?: IntFieldUpdateOperationsInput | number
+    lastSeenAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type RegistrationUpdateWithoutUserInput = {
@@ -45488,6 +49063,42 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type ScrapedEventStagingCreateManyRunInput = {
+    id?: string
+    sourceId: string
+    source: string
+    payload: JsonNullValueInput | InputJsonValue
+    contentHash: string
+    createdAt?: Date | string
+  }
+
+  export type ScrapedEventStagingUpdateWithoutRunInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    sourceId?: StringFieldUpdateOperationsInput | string
+    source?: StringFieldUpdateOperationsInput | string
+    payload?: JsonNullValueInput | InputJsonValue
+    contentHash?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ScrapedEventStagingUncheckedUpdateWithoutRunInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    sourceId?: StringFieldUpdateOperationsInput | string
+    source?: StringFieldUpdateOperationsInput | string
+    payload?: JsonNullValueInput | InputJsonValue
+    contentHash?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ScrapedEventStagingUncheckedUpdateManyWithoutRunInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    sourceId?: StringFieldUpdateOperationsInput | string
+    source?: StringFieldUpdateOperationsInput | string
+    payload?: JsonNullValueInput | InputJsonValue
+    contentHash?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type RegistrationCreateManyRegistrationOptionInput = {
     id?: string
     userId?: string | null
@@ -45678,6 +49289,10 @@ export namespace Prisma {
     source?: EnumEventSourceFieldUpdateOperationsInput | $Enums.EventSource
     scrapedFromUrl?: NullableStringFieldUpdateOperationsInput | string | null
     lastScrapedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    sourceId?: NullableStringFieldUpdateOperationsInput | string | null
+    contentHash?: NullableStringFieldUpdateOperationsInput | string | null
+    missedRunCount?: IntFieldUpdateOperationsInput | number
+    lastSeenAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     organizer?: UserUpdateOneWithoutOrganizedNestedInput
     registrations?: RegistrationUpdateManyWithoutEventNestedInput
     registrationTypes?: RegistrationTypeOptionUpdateManyWithoutEventNestedInput
@@ -45720,6 +49335,10 @@ export namespace Prisma {
     source?: EnumEventSourceFieldUpdateOperationsInput | $Enums.EventSource
     scrapedFromUrl?: NullableStringFieldUpdateOperationsInput | string | null
     lastScrapedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    sourceId?: NullableStringFieldUpdateOperationsInput | string | null
+    contentHash?: NullableStringFieldUpdateOperationsInput | string | null
+    missedRunCount?: IntFieldUpdateOperationsInput | number
+    lastSeenAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     registrations?: RegistrationUncheckedUpdateManyWithoutEventNestedInput
     registrationTypes?: RegistrationTypeOptionUncheckedUpdateManyWithoutEventNestedInput
     savedBy?: SavedEventUncheckedUpdateManyWithoutEventNestedInput
@@ -45761,6 +49380,10 @@ export namespace Prisma {
     source?: EnumEventSourceFieldUpdateOperationsInput | $Enums.EventSource
     scrapedFromUrl?: NullableStringFieldUpdateOperationsInput | string | null
     lastScrapedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    sourceId?: NullableStringFieldUpdateOperationsInput | string | null
+    contentHash?: NullableStringFieldUpdateOperationsInput | string | null
+    missedRunCount?: IntFieldUpdateOperationsInput | number
+    lastSeenAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type TrainingWeekCreateManyPlanInput = {

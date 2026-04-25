@@ -1,185 +1,197 @@
 /**
  * IndiaRunning.com scraper
  *
- * Target:  https://indiarunning.com/api/events
- * Method:  JSON API (the site is a Next.js SPA — Cheerio HTML parsing of the
- *          /events page would find no event cards since content is rendered
- *          client-side; the JSON API is the correct public access point)
+ * Strategy:
+ *   1. Discover event slugs from the public sitemap (XML).
+ *   2. For each slug, fetch the SSR HTML and extract `__NEXT_DATA__` JSON —
+ *      this contains the real event data. (The /api/events JSON endpoint
+ *      returns anonymised "Event - N" placeholders for unauthenticated
+ *      requests, so we cannot use it.)
+ *   3. Emit a ScrapedEvent with `sourceLocalId = <slug>` so the reconciler
+ *      can build a stable `indiarunning:<slug>` namespaced sourceId.
  *
- * Robots:  indiarunning.com has no /robots.txt file (returns 404). By
- *          convention (RFC 9309 §2.3.1.4) this means all paths are permitted.
- *          The isAllowedByRobots() check in base.ts handles this correctly.
- *
- * NOTE:    As of April 2026, the public API endpoint returns anonymised
- *          placeholder titles ("Event - 1", "Event - 2", …) for
- *          unauthenticated requests. The response schema is correct; the
- *          scraper filters out mock records and will process real events
- *          automatically when the API exposes them. Monitor:
- *          https://indiarunning.com/api/events?page=1&pageSize=10
+ * Robots: indiarunning.com has no /robots.txt → crawling permitted by
+ *         RFC 9309 §2.3.1.4 (handled by isAllowedByRobots).
  */
 
 import {
     ScrapedEvent,
-    fetchJson,
+    fetchHtml,
     isAllowedByRobots,
     log,
     makeRateLimiter,
     parseDistanceKm,
+    SCRAPER_UA,
 } from './base';
 
-// ─── API response types ───────────────────────────────────────────────────────
+// ─── Types from __NEXT_DATA__ ─────────────────────────────────────────────────
 
-interface IRCategory {
-    category: string;   // "<5k" | "5k" | "10k" | "HM" | "M" | "U"
-    status:   string;   // "available" | "unavailable"
-}
-
-interface IREvent {
-    title:     string;
-    tagInfo:   string;
-    eventDate: { start: string; end?: string };
-    regDate:   { type: 'open' | 'close'; date: string };
-    categories: IRCategory[];
-    price:     string;
-    eventType: string;   // "ground" | "virtual" | "hybrid"
-    sportsType: string;  // "running" | "cycling" | "other" …
-    location:  string;
-    slug?:     string;
-    image?:    string;
-    coverImage?: string;
-    thumbnail?:  string;
-    bannerImage?: string;
-}
-
-interface IRApiResponse {
-    page:                 number;
-    pageSize:             number;
-    pageCount:            number;
-    totalPublishedEvents: number;
-    events:               IREvent[];
+interface IRBuildEventInfo {
+    id?:        number;
+    slug?:      string;
+    title:      string;
+    bannerImageUrl?: string[];
+    eventDate:  string;
+    location?: {
+        area?:    string;
+        city?:    string;
+        line1?:   string;
+        state?:   string;
+        country?: string;
+        pinCode?: string;
+    };
+    categories?: Array<{
+        title:     string;
+        type?:     string;
+        sportName?: string;
+        startDate?: string;
+        endDate?:   string;
+        distance?: { distance: string; description?: string };
+        price?:    { value: number; currency: string };
+    }>;
 }
 
 // ─── Constants ────────────────────────────────────────────────────────────────
 
-const ORIGIN   = 'https://indiarunning.com';
-const API_PATH = '/api/events';
-const API_BASE = `${ORIGIN}${API_PATH}`;
-const PAGE_SIZE = 20;
+const ORIGIN          = 'https://indiarunning.com';
+const SITEMAP_URLS    = [`${ORIGIN}/sitemap.xml`, `${ORIGIN}/sitemap`];
+const EVENT_PATH_RE   = /\/events\/([a-zA-Z0-9_-]+)/g;
+const RATE_LIMIT_MS   = 1500;
+/** Hard cap to avoid runaway runs if sitemap explodes. Tune as needed. */
+const MAX_EVENT_PAGES = 200;
 
-// Pattern that identifies mock/placeholder event titles the API returns
-// for unauthenticated requests.
-const MOCK_TITLE_RE = /^Event\s*-\s*\d+$/i;
-
-// ─── Scraper ─────────────────────────────────────────────────────────────────
+// ─── Public entry ─────────────────────────────────────────────────────────────
 
 export async function scrapeIndiaRunning(): Promise<ScrapedEvent[]> {
     log.info('IndiaRunning scraper starting', { origin: ORIGIN });
 
-    // 1. Robots.txt check
-    const allowed = await isAllowedByRobots(ORIGIN, API_PATH);
-    if (!allowed) {
+    if (!(await isAllowedByRobots(ORIGIN, '/events/'))) {
         log.warn('IndiaRunning: disallowed by robots.txt — aborting');
         return [];
     }
 
-    const throttle = makeRateLimiter(2500);
-    const results:  ScrapedEvent[] = [];
-    const today     = new Date();
-    today.setHours(0, 0, 0, 0);
+    const slugs = await discoverEventSlugs();
+    if (slugs.length === 0) {
+        log.warn('IndiaRunning: no event slugs discovered from sitemap');
+        return [];
+    }
+    log.info('IndiaRunning: discovered slugs', { count: slugs.length });
 
-    // 2. Paginate through all available pages
-    let page = 1;
-    let totalPages = 1;
+    const throttle = makeRateLimiter(RATE_LIMIT_MS);
+    const results: ScrapedEvent[] = [];
+    const today = new Date(); today.setHours(0, 0, 0, 0);
 
-    do {
+    const capped = slugs.slice(0, MAX_EVENT_PAGES);
+    for (const slug of capped) {
         await throttle();
-        const url = `${API_BASE}?page=${page}&pageSize=${PAGE_SIZE}`;
+        const info = await fetchEventInfo(slug);
+        if (!info) continue;
 
-        let data: IRApiResponse;
-        try {
-            data = await fetchJson<IRApiResponse>(url);
-        } catch (err) {
-            log.error('IndiaRunning: fetch failed', { page, err: String(err) });
-            break;
-        }
+        const startDate = new Date(info.eventDate);
+        if (isNaN(startDate.getTime())) continue;
+        if (startDate < today) continue;          // skip past events
 
-        totalPages = data.pageCount ?? 1;
-        log.info('IndiaRunning: page fetched', {
-            page,
-            totalPages,
-            eventsInPage: data.events?.length ?? 0,
-        });
-
-        const events = data.events ?? [];
-
-        // Detect if all events on this page are mock data
-        const allMock = events.every(e => MOCK_TITLE_RE.test(e.title));
-        if (allMock && events.length > 0) {
-            log.warn(
-                'IndiaRunning: API is returning anonymised/mock event titles. ' +
-                'Real event data may require authentication. Skipping.',
-                { page, sample: events[0]?.title },
-            );
-            break; // No point paginating — all pages will be mock
-        }
-
-        for (const ev of events) {
-            // Skip mock records mixed in with real ones
-            if (MOCK_TITLE_RE.test(ev.title)) {
-                log.warn('IndiaRunning: skipping mock event', { title: ev.title });
-                continue;
-            }
-
-            // Skip past events
-            const startDate = new Date(ev.eventDate.start);
-            if (isNaN(startDate.getTime()) || startDate < today) continue;
-
-            // Derive primary distance from categories (first available)
-            const firstCategory = ev.categories
-                .filter(c => c.status === 'available')
-                .map(c => c.category)[0];
-            const distanceKm = firstCategory
-                ? parseDistanceKm(firstCategory)
-                : undefined;
-
-            // Map sportsType → our Sport enum
-            const sportType = mapSport(ev.sportsType);
-
-            // Build registration URL
-            const registrationUrl = ev.slug
-                ? `${ORIGIN}/event/${ev.slug}`
-                : `${ORIGIN}/events`;
-
-            const coverImage = ev.bannerImage ?? ev.coverImage ?? ev.image ?? ev.thumbnail;
-
-            results.push({
-                name:            ev.title,
-                date:            startDate.toISOString().substring(0, 10),
-                city:            ev.location?.trim() || 'India',
-                sportType,
-                distanceKm,
-                registrationUrl,
-                scrapedFromUrl:  url,
-                organizerName:   'IndiaRunning',
-                coverImage:      coverImage || undefined,
-            });
-        }
-
-        page++;
-    } while (page <= totalPages);
+        const ev = toScrapedEvent(slug, info);
+        if (ev) results.push(ev);
+    }
 
     log.info('IndiaRunning scraper complete', { eventsFound: results.length });
     return results;
 }
 
-// ─── Helpers ─────────────────────────────────────────────────────────────────
+// ─── Sitemap discovery ────────────────────────────────────────────────────────
 
-function mapSport(raw: string): ScrapedEvent['sportType'] {
+async function discoverEventSlugs(): Promise<string[]> {
+    const found = new Set<string>();
+    for (const url of SITEMAP_URLS) {
+        try {
+            const res = await fetch(url, {
+                headers: { 'User-Agent': SCRAPER_UA, Accept: 'application/xml,text/html,*/*' },
+                signal:  AbortSignal.timeout(15_000),
+            });
+            log.req(url, res.status);
+            if (!res.ok) continue;
+            const text = await res.text();
+            for (const m of text.matchAll(EVENT_PATH_RE)) {
+                if (m[1]) found.add(m[1]);
+            }
+        } catch (err) {
+            log.warn('IndiaRunning: sitemap fetch failed', { url, err: String(err) });
+        }
+    }
+    return Array.from(found);
+}
+
+// ─── Per-event HTML scrape ────────────────────────────────────────────────────
+
+async function fetchEventInfo(slug: string): Promise<IRBuildEventInfo | null> {
+    const url = `${ORIGIN}/events/${slug}`;
+    let html: string;
+    try {
+        html = await fetchHtml(url);
+    } catch (err) {
+        log.warn('IndiaRunning: event page fetch failed', { slug, err: String(err) });
+        return null;
+    }
+    const match = html.match(/<script id="__NEXT_DATA__"[^>]*>([\s\S]*?)<\/script>/);
+    if (!match) {
+        log.warn('IndiaRunning: __NEXT_DATA__ not found', { slug });
+        return null;
+    }
+    let data: unknown;
+    try {
+        data = JSON.parse(match[1]);
+    } catch (err) {
+        log.warn('IndiaRunning: __NEXT_DATA__ JSON parse failed', { slug, err: String(err) });
+        return null;
+    }
+    const info = (data as { props?: { pageProps?: { eventInfo?: IRBuildEventInfo } } })
+                 ?.props?.pageProps?.eventInfo;
+    if (!info?.title || !info?.eventDate) {
+        log.warn('IndiaRunning: missing eventInfo in __NEXT_DATA__', { slug });
+        return null;
+    }
+    return info;
+}
+
+// ─── Mapping ──────────────────────────────────────────────────────────────────
+
+function toScrapedEvent(slug: string, info: IRBuildEventInfo): ScrapedEvent | null {
+    const startDate = new Date(info.eventDate);
+    const isoDate   = startDate.toISOString().substring(0, 10);
+    const city      = info.location?.city?.trim() || 'India';
+    const state     = info.location?.state?.trim();
+
+    const firstCat   = info.categories?.[0];
+    const sportType  = mapSport(firstCat?.sportName);
+    const distanceKm = firstCat?.distance?.distance
+        ? parseDistanceKm(firstCat.distance.distance) ?? undefined
+        : undefined;
+
+    const coverImage = info.bannerImageUrl?.[0];
+    const url = `${ORIGIN}/events/${slug}`;
+
+    return {
+        name:            info.title.trim(),
+        date:            isoDate,
+        city,
+        state,
+        sportType,
+        distanceKm,
+        registrationUrl: url,
+        scrapedFromUrl:  url,
+        organizerName:   'IndiaRunning',
+        coverImage:      coverImage || undefined,
+        sourceLocalId:   slug,    // ← becomes "indiarunning:<slug>" via reconciler
+    };
+}
+
+function mapSport(raw: string | undefined): ScrapedEvent['sportType'] {
     const s = (raw ?? '').toLowerCase();
     if (s.includes('cycling') || s.includes('cycle') || s.includes('bike')) return 'CYCLING';
     if (s.includes('triathlon') || s.includes('tri'))                        return 'TRIATHLON';
     if (s.includes('swim'))                                                   return 'SWIM';
     if (s.includes('trek') || s.includes('trail') || s.includes('hike'))     return 'TREK';
     if (s.includes('running') || s.includes('run') || s.includes('marathon')) return 'RUN';
-    return 'OTHER';
+    return 'RUN';   // safe default — IndiaRunning is overwhelmingly running events
 }
