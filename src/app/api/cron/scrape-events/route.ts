@@ -10,15 +10,21 @@
  *   curl -X GET http://localhost:3000/api/cron/scrape-events \
  *     -H "Authorization: Bearer $CRON_SECRET"
  *
+ * All 6 scrapers run through the reconcile pipeline sequentially.
+ * Each gets its own ScrapeRun row with per-scraper config (grace runs,
+ * sanity thresholds). Slack alerts fire after each run if warranted.
+ *
  * Scraped events land in the DB with:
  *   status = 'DRAFT'   ← invisible on the public site
  *   source = 'scraped' ← admin can filter and bulk-publish
  */
 
 import { NextRequest, NextResponse } from 'next/server';
-import { PrismaClient, EventSource } from '@/generated/client';
-import { ScrapedEvent, log, makeSlug, mirrorImageToS3 } from '@/lib/scrapers/base';
-import { reconcile }               from '@/lib/scrapers/reconcile';
+import { PrismaClient } from '@/generated/client';
+import { ScrapedEvent, log } from '@/lib/scrapers/base';
+import { reconcile, ReconcileResult } from '@/lib/scrapers/reconcile';
+import { SCRAPER_CONFIG, ScraperKey } from '@/lib/scrapers/config';
+import { notifyScrapeRun } from '@/lib/scrapers/notify';
 import { scrapeIndiaRunning }     from '@/lib/scrapers/india-running';
 import { scrapeProcam }           from '@/lib/scrapers/procam';
 import { scrapeRunizen }          from '@/lib/scrapers/runizen';
@@ -29,6 +35,23 @@ import { scrapeTriathlonBharath } from '@/lib/scrapers/triathlon-bharath';
 // Edge runtime not used — we need Node.js fs / DNS for cheerio + fetch
 export const runtime = 'nodejs';
 export const maxDuration = 300; // 5 min Vercel function limit
+
+// ─── Scraper registry ─────────────────────────────────────────────────────────
+
+interface ScraperEntry {
+    key:  ScraperKey;
+    name: string;
+    run:  () => Promise<ScrapedEvent[]>;
+}
+
+const SCRAPERS: ScraperEntry[] = [
+    { key: 'indiarunning',     name: 'IndiaRunning',       run: scrapeIndiaRunning     },
+    { key: 'procam',           name: 'Procam',             run: scrapeProcam           },
+    { key: 'runizen',          name: 'Runizen',            run: scrapeRunizen          },
+    { key: 'bookmymarathon',   name: 'BookMyMarathon',     run: scrapeBookMyMarathon   },
+    { key: 'bsfindia',         name: 'BSFIndia',           run: scrapeBSFIndia         },
+    { key: 'triathlonbharath', name: 'TriathlonBharath',   run: scrapeTriathlonBharath },
+];
 
 // ─── Main handler ─────────────────────────────────────────────────────────────
 
@@ -52,59 +75,55 @@ export async function GET(req: NextRequest) {
     });
 
     const db = new PrismaClient();
-    const stats = { inserted: 0, updated: 0, skipped: 0, errors: 0 };
-    /** Per-source reconcile summaries (IndiaRunning today; expand as scrapers migrate). */
-    const reconcileStats: Record<string, unknown> = {};
+    const reconcileResults: Record<string, ReconcileResult> = {};
+    const stats = { inserted: 0, updated: 0, archived: 0, errors: 0 };
 
     try {
-        // ─── IndiaRunning: reconcile pipeline (insert / update / archive by sourceId) ─
-        try {
-            const events = await scrapeIndiaRunning();
-            log.info(`IndiaRunning: ${events.length} events to reconcile`);
-            const result = await reconcile(db, 'indiarunning', events, {
-                dryRun,
-                deriveSourceId: (ev) => ev.sourceLocalId ?? null,
-            });
-            reconcileStats.indiarunning = result;
-            stats.inserted += result.insertedCount;
-            stats.updated  += result.updatedCount + result.unchangedCount;
-            stats.skipped  += result.archivedCount;     // archived counts as a soft-removal action
-            if (result.status === 'FAILED') stats.errors++;
-        } catch (err) {
-            log.error('IndiaRunning: reconcile threw', { err: String(err) });
-            stats.errors++;
-        }
+        // Run scrapers sequentially — Vercel function memory is finite
+        // and sequential execution produces clean, readable logs.
+        for (const scraper of SCRAPERS) {
+            const config = SCRAPER_CONFIG[scraper.key];
 
-        // ─── Legacy path: other 5 scrapers still use naive upsertEvent ─────────────
-        // (Migration to reconcile is incremental — see docs/INGESTION_PIPELINE.md)
-        const legacyScrapers: Array<{ name: string; run: () => Promise<ScrapedEvent[]> }> = [
-            { name: 'Procam',           run: scrapeProcam           },
-            { name: 'Runizen',          run: scrapeRunizen          },
-            { name: 'BookMyMarathon',   run: scrapeBookMyMarathon   },
-            { name: 'BSFIndia',         run: scrapeBSFIndia         },
-            { name: 'TriathlonBharath', run: scrapeTriathlonBharath },
-        ];
-
-        for (const scraper of legacyScrapers) {
-            let events: ScrapedEvent[];
-            try {
-                events = await scraper.run();
-            } catch (err) {
-                log.error(`${scraper.name}: uncaught error`, { err: String(err) });
-                stats.errors++;
+            // Skip disabled scrapers
+            if (!config.enabled) {
+                log.info(`${scraper.name}: skipped (disabled in config)`);
                 continue;
             }
 
-            log.info(`${scraper.name}: ${events.length} events to process`);
+            try {
+                // 1. Scrape
+                const events = await scraper.run();
+                log.info(`${scraper.name}: ${events.length} events to reconcile`);
 
-            for (const ev of events) {
-                try {
-                    const result = await upsertEvent(db, ev, dryRun);
-                    stats[result]++;
-                } catch (err) {
-                    log.error('upsert failed', { event: ev.name, err: String(err) });
-                    stats.errors++;
-                }
+                // 2. Reconcile with per-scraper config
+                const result = await reconcile(db, scraper.key, events, {
+                    dryRun,
+                    deriveSourceId:  (ev) => ev.sourceLocalId ?? null,
+                    sanityMinRatio:  config.sanityMinRatio,
+                    graceRuns:       config.graceRuns,
+                });
+
+                reconcileResults[scraper.key] = result;
+                stats.inserted += result.insertedCount;
+                stats.updated  += result.updatedCount + result.unchangedCount;
+                stats.archived += result.archivedCount;
+                if (result.status === 'FAILED') stats.errors++;
+
+                // 3. Alert if warranted
+                await notifyScrapeRun({ source: scraper.name, result });
+
+            } catch (err) {
+                log.error(`${scraper.name}: reconcile threw`, { err: String(err) });
+                stats.errors++;
+            }
+
+            // Check remaining time — warn if approaching the 5-min limit
+            const elapsed = Date.now() - startedAt.getTime();
+            if (elapsed > 240_000) { // 4 min
+                log.warn('Cron: approaching 5-min limit, remaining scrapers may be cut short', {
+                    elapsedMs: elapsed,
+                    completedScraper: scraper.name,
+                });
             }
         }
     } finally {
@@ -115,86 +134,11 @@ export async function GET(req: NextRequest) {
     log.info('Cron: scrape-events complete', { ...stats, durationMs });
 
     return NextResponse.json({
-        success:  true,
+        success:    true,
         dryRun,
         stats,
-        reconcile: reconcileStats,
+        reconcile:  reconcileResults,
         durationMs,
         finishedAt: new Date().toISOString(),
     });
-}
-
-// ─── Dedup + upsert (shared logic, kept in sync with scripts/scrape-events.ts) ─
-
-async function upsertEvent(
-    db:     PrismaClient,
-    ev:     ScrapedEvent,
-    dryRun: boolean,
-): Promise<'inserted' | 'updated' | 'skipped'> {
-    const nameLower  = ev.name.toLowerCase().trim();
-    const startOfDay = new Date(ev.date + 'T00:00:00.000Z');
-    const endOfDay   = new Date(ev.date + 'T23:59:59.999Z');
-
-    const existing = await db.event.findFirst({
-        where: { startDate: { gte: startOfDay, lte: endOfDay } },
-        select: { id: true, title: true, source: true },
-    });
-
-    if (existing && existing.title.toLowerCase().trim() === nameLower) {
-        if (existing.source === 'manual') {
-            log.info('Skipping manually entered event', { title: existing.title });
-            return 'skipped';
-        }
-        if (!dryRun) {
-            await db.event.update({
-                where: { id: existing.id },
-                data:  {
-                    externalRegistrationUrl: ev.registrationUrl,
-                    scrapedFromUrl:          ev.scrapedFromUrl,
-                    lastScrapedAt:           new Date(),
-                },
-            });
-        }
-        return 'updated';
-    }
-
-    const slug = await uniqueSlug(db, makeSlug(ev.name, ev.date));
-    if (!dryRun) {
-        // Mirror the image to our own S3 so we're not dependent on external CDNs
-        const coverImage = await mirrorImageToS3(ev.coverImage, slug);
-
-        await db.event.create({
-            data: {
-                slug,
-                title:                   ev.name,
-                description:             `${ev.name} — ${ev.city}. Source: ${ev.scrapedFromUrl}. Verify before publishing.`,
-                sport:                   ev.sportType,
-                startDate:               new Date(ev.date + 'T04:00:00.000Z'),
-                location:                ev.city,
-                city:                    ev.city,
-                state:                   ev.state,
-                status:                  'DRAFT',
-                source:                  'scraped',
-                registrationMode:        'EXTERNAL',
-                externalRegistrationUrl: ev.registrationUrl,
-                organizerName:           ev.organizerName,
-                scrapedFromUrl:          ev.scrapedFromUrl,
-                lastScrapedAt:           new Date(),
-                coverImage:              coverImage ?? null,
-                images:                  coverImage ? [coverImage] : [],
-            },
-        });
-    }
-    return 'inserted';
-}
-
-async function uniqueSlug(db: PrismaClient, base: string): Promise<string> {
-    let candidate = base;
-    let attempt   = 0;
-    while (true) {
-        const conflict = await db.event.findUnique({ where: { slug: candidate }, select: { id: true } });
-        if (!conflict) return candidate;
-        attempt++;
-        candidate = `${base}-${attempt}`;
-    }
 }
