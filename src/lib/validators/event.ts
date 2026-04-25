@@ -157,6 +157,43 @@ export function validatePublishable(event: Record<string, unknown>): string[] {
     return missing;
 }
 
+/**
+ * Strict validation gate for bulk publish.
+ * Returns { ok: true } or { ok: false, reason: string }.
+ */
+export function validateBulkPublishable(event: {
+    status: string;
+    coverImage: string | null;
+    startDate: Date | string;
+    city: string | null;
+    registrationMode: string;
+    externalRegistrationUrl: string | null;
+    _count?: { registrationTypes: number };
+}): { ok: true } | { ok: false; reason: string } {
+    if (event.status !== 'DRAFT') {
+        return { ok: false, reason: `Status is ${event.status}, expected DRAFT` };
+    }
+    if (!event.coverImage) {
+        return { ok: false, reason: 'Missing cover image' };
+    }
+    const startDate = new Date(event.startDate);
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    if (startDate < today) {
+        return { ok: false, reason: 'Start date is in the past' };
+    }
+    if (!event.city) {
+        return { ok: false, reason: 'Missing city' };
+    }
+    if (event.registrationMode === 'EXTERNAL' && !event.externalRegistrationUrl) {
+        return { ok: false, reason: 'External event missing registration URL' };
+    }
+    if (event.registrationMode === 'INTERNAL' && (event._count?.registrationTypes ?? 0) < 1) {
+        return { ok: false, reason: 'Internal event has no ticket categories' };
+    }
+    return { ok: true };
+}
+
 // --- Registration Schema ---
 export const RegistrationSchema = z.object({
     eventId: z.string().min(1, "Event ID is required"),
