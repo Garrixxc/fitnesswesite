@@ -82,7 +82,14 @@ export async function reconcile(
     db:     PrismaClient,
     source: string,
     events: ScrapedEvent[],
-    opts:   { dryRun?: boolean; deriveSourceId: (ev: ScrapedEvent) => string | null },
+    opts:   {
+        dryRun?: boolean;
+        deriveSourceId: (ev: ScrapedEvent) => string | null;
+        /** Override RECONCILE_POLICY.minRatioVsLastRun for this source. */
+        sanityMinRatio?: number;
+        /** Override RECONCILE_POLICY.archiveAfterMissedRuns for this source. */
+        graceRuns?: number;
+    },
 ): Promise<ReconcileResult> {
     const dryRun = opts.dryRun ?? false;
 
@@ -145,9 +152,10 @@ export async function reconcile(
         if (
             lastOk
             && lastOk.scrapedCount >= RECONCILE_POLICY.sanityCheckMinBaseline
-            && batch.length < lastOk.scrapedCount * RECONCILE_POLICY.minRatioVsLastRun
+            && batch.length < lastOk.scrapedCount * (opts.sanityMinRatio ?? RECONCILE_POLICY.minRatioVsLastRun)
         ) {
-            const reason = `Sanity check failed: scraped ${batch.length} < ${RECONCILE_POLICY.minRatioVsLastRun * 100}% of last baseline ${lastOk.scrapedCount} (from ${lastOk.startedAt.toISOString()})`;
+            const minRatio = opts.sanityMinRatio ?? RECONCILE_POLICY.minRatioVsLastRun;
+            const reason = `Sanity check failed: scraped ${batch.length} < ${minRatio * 100}% of last baseline ${lastOk.scrapedCount} (from ${lastOk.startedAt.toISOString()})`;
             log.warn('reconcile: ABORT', { source, reason });
             result.status = 'ABORTED';
             result.abortReason = reason;
@@ -213,6 +221,8 @@ export async function reconcile(
         }
 
         // 5. Stale handling — bump missedRunCount, archive past threshold
+        // TODO: Milestone 4 — sourcePriority from config.ts would slot in here
+        //       to resolve cross-source duplicates (lower priority wins).
         const liveOurs = await db.event.findMany({
             where:  { source: 'scraped', sourceId: { startsWith: `${source}:` } },
             select: { id: true, sourceId: true, status: true, missedRunCount: true, title: true },
@@ -221,7 +231,8 @@ export async function reconcile(
             if (ev.sourceId && seenSourceIds.has(ev.sourceId)) continue;
             result.missedCount++;
             const next = ev.missedRunCount + 1;
-            const shouldArchive = next >= RECONCILE_POLICY.archiveAfterMissedRuns
+            const archiveThreshold = opts.graceRuns ?? RECONCILE_POLICY.archiveAfterMissedRuns;
+            const shouldArchive = next >= archiveThreshold
                                   && ev.status !== 'ARCHIVED';
             if (!dryRun) {
                 await db.event.update({
