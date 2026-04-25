@@ -102,6 +102,7 @@ model Event {
   contentHash             String? // sha256 of normalized scrape payload; skip no-op updates
   missedRunCount          Int                      @default(0) // consecutive runs this sourceId was absent
   lastSeenAt              DateTime? // last cron run that observed this event
+  lifecycleTransitionedAt DateTime? // last time the lifecycle cron mutated this row's status
   organizer               User?                    @relation("OrganizerEvents", fields: [organizerId], references: [id])
   registrations           Registration[]
   registrationTypes       RegistrationTypeOption[]
@@ -118,6 +119,7 @@ model Event {
   @@index([slug])
   @@index([source, sourceId])
   @@index([source, lastSeenAt])
+  @@index([status, startDate]) // lifecycle cron filters by status + startDate
 }
 
 model ScrapedEventStaging {
@@ -154,6 +156,23 @@ model ScrapeRun {
 
   @@index([source, startedAt])
   @@index([source, status])
+}
+
+model LifecycleRun {
+  id                   String             @id @default(cuid())
+  startedAt            DateTime           @default(now())
+  finishedAt           DateTime?
+  status               LifecycleRunStatus @default(RUNNING)
+  dryRun               Boolean            @default(false)
+  publishedToPastCount Int                @default(0) // Transition 1
+  draftToArchivedCount Int                @default(0) // Transition 2 (scraped only)
+  pastToArchivedCount  Int                @default(0) // Transition 3 (90+ days)
+  capHit               Boolean            @default(false) // any transition hit the 1000 cap
+  errorMessage         String?
+  log                  Json? // {publishedToPast: [ids], draftToArchived: [ids], pastToArchived: [ids]}
+
+  @@index([startedAt])
+  @@index([status])
 }
 
 model PendingChange {
@@ -632,7 +651,14 @@ enum WorkoutIntensity {
 enum EventStatus {
   DRAFT
   PUBLISHED
+  PAST // event start date has passed; visible to admin, hidden from public listing
   ARCHIVED
+}
+
+enum LifecycleRunStatus {
+  RUNNING
+  SUCCESS
+  FAILED
 }
 
 enum EventSource {

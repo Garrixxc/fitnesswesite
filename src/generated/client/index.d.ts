@@ -34,6 +34,11 @@ export type ScrapedEventStaging = $Result.DefaultSelection<Prisma.$ScrapedEventS
  */
 export type ScrapeRun = $Result.DefaultSelection<Prisma.$ScrapeRunPayload>
 /**
+ * Model LifecycleRun
+ * 
+ */
+export type LifecycleRun = $Result.DefaultSelection<Prisma.$LifecycleRunPayload>
+/**
  * Model PendingChange
  * 
  */
@@ -249,10 +254,20 @@ export type WorkoutIntensity = (typeof WorkoutIntensity)[keyof typeof WorkoutInt
 export const EventStatus: {
   DRAFT: 'DRAFT',
   PUBLISHED: 'PUBLISHED',
+  PAST: 'PAST',
   ARCHIVED: 'ARCHIVED'
 };
 
 export type EventStatus = (typeof EventStatus)[keyof typeof EventStatus]
+
+
+export const LifecycleRunStatus: {
+  RUNNING: 'RUNNING',
+  SUCCESS: 'SUCCESS',
+  FAILED: 'FAILED'
+};
+
+export type LifecycleRunStatus = (typeof LifecycleRunStatus)[keyof typeof LifecycleRunStatus]
 
 
 export const EventSource: {
@@ -365,6 +380,10 @@ export const WorkoutIntensity: typeof $Enums.WorkoutIntensity
 export type EventStatus = $Enums.EventStatus
 
 export const EventStatus: typeof $Enums.EventStatus
+
+export type LifecycleRunStatus = $Enums.LifecycleRunStatus
+
+export const LifecycleRunStatus: typeof $Enums.LifecycleRunStatus
 
 export type EventSource = $Enums.EventSource
 
@@ -551,6 +570,16 @@ export class PrismaClient<
     * ```
     */
   get scrapeRun(): Prisma.ScrapeRunDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.lifecycleRun`: Exposes CRUD operations for the **LifecycleRun** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more LifecycleRuns
+    * const lifecycleRuns = await prisma.lifecycleRun.findMany()
+    * ```
+    */
+  get lifecycleRun(): Prisma.LifecycleRunDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.pendingChange`: Exposes CRUD operations for the **PendingChange** model.
@@ -1205,6 +1234,7 @@ export namespace Prisma {
     Event: 'Event',
     ScrapedEventStaging: 'ScrapedEventStaging',
     ScrapeRun: 'ScrapeRun',
+    LifecycleRun: 'LifecycleRun',
     PendingChange: 'PendingChange',
     RegistrationTypeOption: 'RegistrationTypeOption',
     Registration: 'Registration',
@@ -1244,7 +1274,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "user" | "event" | "scrapedEventStaging" | "scrapeRun" | "pendingChange" | "registrationTypeOption" | "registration" | "payment" | "club" | "adminAuditLog" | "expert" | "discountCode" | "userPreferences" | "savedEvent" | "trainingPlan" | "trainingWeek" | "trainingWorkout" | "userSavedPlan" | "workoutProgram" | "workoutStep" | "fitnessProfile" | "workoutCompletion" | "phoneVerification" | "eventReview" | "rateLimit"
+      modelProps: "user" | "event" | "scrapedEventStaging" | "scrapeRun" | "lifecycleRun" | "pendingChange" | "registrationTypeOption" | "registration" | "payment" | "club" | "adminAuditLog" | "expert" | "discountCode" | "userPreferences" | "savedEvent" | "trainingPlan" | "trainingWeek" | "trainingWorkout" | "userSavedPlan" | "workoutProgram" | "workoutStep" | "fitnessProfile" | "workoutCompletion" | "phoneVerification" | "eventReview" | "rateLimit"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -1541,6 +1571,80 @@ export namespace Prisma {
           count: {
             args: Prisma.ScrapeRunCountArgs<ExtArgs>
             result: $Utils.Optional<ScrapeRunCountAggregateOutputType> | number
+          }
+        }
+      }
+      LifecycleRun: {
+        payload: Prisma.$LifecycleRunPayload<ExtArgs>
+        fields: Prisma.LifecycleRunFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.LifecycleRunFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LifecycleRunPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.LifecycleRunFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LifecycleRunPayload>
+          }
+          findFirst: {
+            args: Prisma.LifecycleRunFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LifecycleRunPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.LifecycleRunFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LifecycleRunPayload>
+          }
+          findMany: {
+            args: Prisma.LifecycleRunFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LifecycleRunPayload>[]
+          }
+          create: {
+            args: Prisma.LifecycleRunCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LifecycleRunPayload>
+          }
+          createMany: {
+            args: Prisma.LifecycleRunCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.LifecycleRunCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LifecycleRunPayload>[]
+          }
+          delete: {
+            args: Prisma.LifecycleRunDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LifecycleRunPayload>
+          }
+          update: {
+            args: Prisma.LifecycleRunUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LifecycleRunPayload>
+          }
+          deleteMany: {
+            args: Prisma.LifecycleRunDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.LifecycleRunUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.LifecycleRunUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LifecycleRunPayload>[]
+          }
+          upsert: {
+            args: Prisma.LifecycleRunUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LifecycleRunPayload>
+          }
+          aggregate: {
+            args: Prisma.LifecycleRunAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateLifecycleRun>
+          }
+          groupBy: {
+            args: Prisma.LifecycleRunGroupByArgs<ExtArgs>
+            result: $Utils.Optional<LifecycleRunGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.LifecycleRunCountArgs<ExtArgs>
+            result: $Utils.Optional<LifecycleRunCountAggregateOutputType> | number
           }
         }
       }
@@ -3194,6 +3298,7 @@ export namespace Prisma {
     event?: EventOmit
     scrapedEventStaging?: ScrapedEventStagingOmit
     scrapeRun?: ScrapeRunOmit
+    lifecycleRun?: LifecycleRunOmit
     pendingChange?: PendingChangeOmit
     registrationTypeOption?: RegistrationTypeOptionOmit
     registration?: RegistrationOmit
@@ -5461,6 +5566,7 @@ export namespace Prisma {
     contentHash: string | null
     missedRunCount: number | null
     lastSeenAt: Date | null
+    lifecycleTransitionedAt: Date | null
   }
 
   export type EventMaxAggregateOutputType = {
@@ -5500,6 +5606,7 @@ export namespace Prisma {
     contentHash: string | null
     missedRunCount: number | null
     lastSeenAt: Date | null
+    lifecycleTransitionedAt: Date | null
   }
 
   export type EventCountAggregateOutputType = {
@@ -5541,6 +5648,7 @@ export namespace Prisma {
     contentHash: number
     missedRunCount: number
     lastSeenAt: number
+    lifecycleTransitionedAt: number
     _all: number
   }
 
@@ -5596,6 +5704,7 @@ export namespace Prisma {
     contentHash?: true
     missedRunCount?: true
     lastSeenAt?: true
+    lifecycleTransitionedAt?: true
   }
 
   export type EventMaxAggregateInputType = {
@@ -5635,6 +5744,7 @@ export namespace Prisma {
     contentHash?: true
     missedRunCount?: true
     lastSeenAt?: true
+    lifecycleTransitionedAt?: true
   }
 
   export type EventCountAggregateInputType = {
@@ -5676,6 +5786,7 @@ export namespace Prisma {
     contentHash?: true
     missedRunCount?: true
     lastSeenAt?: true
+    lifecycleTransitionedAt?: true
     _all?: true
   }
 
@@ -5804,6 +5915,7 @@ export namespace Prisma {
     contentHash: string | null
     missedRunCount: number
     lastSeenAt: Date | null
+    lifecycleTransitionedAt: Date | null
     _count: EventCountAggregateOutputType | null
     _avg: EventAvgAggregateOutputType | null
     _sum: EventSumAggregateOutputType | null
@@ -5864,6 +5976,7 @@ export namespace Prisma {
     contentHash?: boolean
     missedRunCount?: boolean
     lastSeenAt?: boolean
+    lifecycleTransitionedAt?: boolean
     organizer?: boolean | Event$organizerArgs<ExtArgs>
     registrations?: boolean | Event$registrationsArgs<ExtArgs>
     registrationTypes?: boolean | Event$registrationTypesArgs<ExtArgs>
@@ -5913,6 +6026,7 @@ export namespace Prisma {
     contentHash?: boolean
     missedRunCount?: boolean
     lastSeenAt?: boolean
+    lifecycleTransitionedAt?: boolean
     organizer?: boolean | Event$organizerArgs<ExtArgs>
   }, ExtArgs["result"]["event"]>
 
@@ -5955,6 +6069,7 @@ export namespace Prisma {
     contentHash?: boolean
     missedRunCount?: boolean
     lastSeenAt?: boolean
+    lifecycleTransitionedAt?: boolean
     organizer?: boolean | Event$organizerArgs<ExtArgs>
   }, ExtArgs["result"]["event"]>
 
@@ -5997,9 +6112,10 @@ export namespace Prisma {
     contentHash?: boolean
     missedRunCount?: boolean
     lastSeenAt?: boolean
+    lifecycleTransitionedAt?: boolean
   }
 
-  export type EventOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "slug" | "title" | "description" | "sport" | "startDate" | "endDate" | "registrationDeadline" | "location" | "city" | "state" | "venue" | "mapUrl" | "coverImage" | "images" | "currency" | "capacity" | "featured" | "status" | "tags" | "rating" | "reviewCount" | "organizerId" | "deletedAt" | "updatedById" | "createdAt" | "updatedAt" | "externalRegistrationUrl" | "registrationMode" | "organizerName" | "organizerUrl" | "source" | "scrapedFromUrl" | "lastScrapedAt" | "sourceId" | "contentHash" | "missedRunCount" | "lastSeenAt", ExtArgs["result"]["event"]>
+  export type EventOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "slug" | "title" | "description" | "sport" | "startDate" | "endDate" | "registrationDeadline" | "location" | "city" | "state" | "venue" | "mapUrl" | "coverImage" | "images" | "currency" | "capacity" | "featured" | "status" | "tags" | "rating" | "reviewCount" | "organizerId" | "deletedAt" | "updatedById" | "createdAt" | "updatedAt" | "externalRegistrationUrl" | "registrationMode" | "organizerName" | "organizerUrl" | "source" | "scrapedFromUrl" | "lastScrapedAt" | "sourceId" | "contentHash" | "missedRunCount" | "lastSeenAt" | "lifecycleTransitionedAt", ExtArgs["result"]["event"]>
   export type EventInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     organizer?: boolean | Event$organizerArgs<ExtArgs>
     registrations?: boolean | Event$registrationsArgs<ExtArgs>
@@ -6067,6 +6183,7 @@ export namespace Prisma {
       contentHash: string | null
       missedRunCount: number
       lastSeenAt: Date | null
+      lifecycleTransitionedAt: Date | null
     }, ExtArgs["result"]["event"]>
     composites: {}
   }
@@ -6535,6 +6652,7 @@ export namespace Prisma {
     readonly contentHash: FieldRef<"Event", 'String'>
     readonly missedRunCount: FieldRef<"Event", 'Int'>
     readonly lastSeenAt: FieldRef<"Event", 'DateTime'>
+    readonly lifecycleTransitionedAt: FieldRef<"Event", 'DateTime'>
   }
     
 
@@ -9454,6 +9572,1117 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: ScrapeRunInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model LifecycleRun
+   */
+
+  export type AggregateLifecycleRun = {
+    _count: LifecycleRunCountAggregateOutputType | null
+    _avg: LifecycleRunAvgAggregateOutputType | null
+    _sum: LifecycleRunSumAggregateOutputType | null
+    _min: LifecycleRunMinAggregateOutputType | null
+    _max: LifecycleRunMaxAggregateOutputType | null
+  }
+
+  export type LifecycleRunAvgAggregateOutputType = {
+    publishedToPastCount: number | null
+    draftToArchivedCount: number | null
+    pastToArchivedCount: number | null
+  }
+
+  export type LifecycleRunSumAggregateOutputType = {
+    publishedToPastCount: number | null
+    draftToArchivedCount: number | null
+    pastToArchivedCount: number | null
+  }
+
+  export type LifecycleRunMinAggregateOutputType = {
+    id: string | null
+    startedAt: Date | null
+    finishedAt: Date | null
+    status: $Enums.LifecycleRunStatus | null
+    dryRun: boolean | null
+    publishedToPastCount: number | null
+    draftToArchivedCount: number | null
+    pastToArchivedCount: number | null
+    capHit: boolean | null
+    errorMessage: string | null
+  }
+
+  export type LifecycleRunMaxAggregateOutputType = {
+    id: string | null
+    startedAt: Date | null
+    finishedAt: Date | null
+    status: $Enums.LifecycleRunStatus | null
+    dryRun: boolean | null
+    publishedToPastCount: number | null
+    draftToArchivedCount: number | null
+    pastToArchivedCount: number | null
+    capHit: boolean | null
+    errorMessage: string | null
+  }
+
+  export type LifecycleRunCountAggregateOutputType = {
+    id: number
+    startedAt: number
+    finishedAt: number
+    status: number
+    dryRun: number
+    publishedToPastCount: number
+    draftToArchivedCount: number
+    pastToArchivedCount: number
+    capHit: number
+    errorMessage: number
+    log: number
+    _all: number
+  }
+
+
+  export type LifecycleRunAvgAggregateInputType = {
+    publishedToPastCount?: true
+    draftToArchivedCount?: true
+    pastToArchivedCount?: true
+  }
+
+  export type LifecycleRunSumAggregateInputType = {
+    publishedToPastCount?: true
+    draftToArchivedCount?: true
+    pastToArchivedCount?: true
+  }
+
+  export type LifecycleRunMinAggregateInputType = {
+    id?: true
+    startedAt?: true
+    finishedAt?: true
+    status?: true
+    dryRun?: true
+    publishedToPastCount?: true
+    draftToArchivedCount?: true
+    pastToArchivedCount?: true
+    capHit?: true
+    errorMessage?: true
+  }
+
+  export type LifecycleRunMaxAggregateInputType = {
+    id?: true
+    startedAt?: true
+    finishedAt?: true
+    status?: true
+    dryRun?: true
+    publishedToPastCount?: true
+    draftToArchivedCount?: true
+    pastToArchivedCount?: true
+    capHit?: true
+    errorMessage?: true
+  }
+
+  export type LifecycleRunCountAggregateInputType = {
+    id?: true
+    startedAt?: true
+    finishedAt?: true
+    status?: true
+    dryRun?: true
+    publishedToPastCount?: true
+    draftToArchivedCount?: true
+    pastToArchivedCount?: true
+    capHit?: true
+    errorMessage?: true
+    log?: true
+    _all?: true
+  }
+
+  export type LifecycleRunAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which LifecycleRun to aggregate.
+     */
+    where?: LifecycleRunWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of LifecycleRuns to fetch.
+     */
+    orderBy?: LifecycleRunOrderByWithRelationInput | LifecycleRunOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: LifecycleRunWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` LifecycleRuns from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` LifecycleRuns.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned LifecycleRuns
+    **/
+    _count?: true | LifecycleRunCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: LifecycleRunAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: LifecycleRunSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: LifecycleRunMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: LifecycleRunMaxAggregateInputType
+  }
+
+  export type GetLifecycleRunAggregateType<T extends LifecycleRunAggregateArgs> = {
+        [P in keyof T & keyof AggregateLifecycleRun]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateLifecycleRun[P]>
+      : GetScalarType<T[P], AggregateLifecycleRun[P]>
+  }
+
+
+
+
+  export type LifecycleRunGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: LifecycleRunWhereInput
+    orderBy?: LifecycleRunOrderByWithAggregationInput | LifecycleRunOrderByWithAggregationInput[]
+    by: LifecycleRunScalarFieldEnum[] | LifecycleRunScalarFieldEnum
+    having?: LifecycleRunScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: LifecycleRunCountAggregateInputType | true
+    _avg?: LifecycleRunAvgAggregateInputType
+    _sum?: LifecycleRunSumAggregateInputType
+    _min?: LifecycleRunMinAggregateInputType
+    _max?: LifecycleRunMaxAggregateInputType
+  }
+
+  export type LifecycleRunGroupByOutputType = {
+    id: string
+    startedAt: Date
+    finishedAt: Date | null
+    status: $Enums.LifecycleRunStatus
+    dryRun: boolean
+    publishedToPastCount: number
+    draftToArchivedCount: number
+    pastToArchivedCount: number
+    capHit: boolean
+    errorMessage: string | null
+    log: JsonValue | null
+    _count: LifecycleRunCountAggregateOutputType | null
+    _avg: LifecycleRunAvgAggregateOutputType | null
+    _sum: LifecycleRunSumAggregateOutputType | null
+    _min: LifecycleRunMinAggregateOutputType | null
+    _max: LifecycleRunMaxAggregateOutputType | null
+  }
+
+  type GetLifecycleRunGroupByPayload<T extends LifecycleRunGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<LifecycleRunGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof LifecycleRunGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], LifecycleRunGroupByOutputType[P]>
+            : GetScalarType<T[P], LifecycleRunGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type LifecycleRunSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    startedAt?: boolean
+    finishedAt?: boolean
+    status?: boolean
+    dryRun?: boolean
+    publishedToPastCount?: boolean
+    draftToArchivedCount?: boolean
+    pastToArchivedCount?: boolean
+    capHit?: boolean
+    errorMessage?: boolean
+    log?: boolean
+  }, ExtArgs["result"]["lifecycleRun"]>
+
+  export type LifecycleRunSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    startedAt?: boolean
+    finishedAt?: boolean
+    status?: boolean
+    dryRun?: boolean
+    publishedToPastCount?: boolean
+    draftToArchivedCount?: boolean
+    pastToArchivedCount?: boolean
+    capHit?: boolean
+    errorMessage?: boolean
+    log?: boolean
+  }, ExtArgs["result"]["lifecycleRun"]>
+
+  export type LifecycleRunSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    startedAt?: boolean
+    finishedAt?: boolean
+    status?: boolean
+    dryRun?: boolean
+    publishedToPastCount?: boolean
+    draftToArchivedCount?: boolean
+    pastToArchivedCount?: boolean
+    capHit?: boolean
+    errorMessage?: boolean
+    log?: boolean
+  }, ExtArgs["result"]["lifecycleRun"]>
+
+  export type LifecycleRunSelectScalar = {
+    id?: boolean
+    startedAt?: boolean
+    finishedAt?: boolean
+    status?: boolean
+    dryRun?: boolean
+    publishedToPastCount?: boolean
+    draftToArchivedCount?: boolean
+    pastToArchivedCount?: boolean
+    capHit?: boolean
+    errorMessage?: boolean
+    log?: boolean
+  }
+
+  export type LifecycleRunOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "startedAt" | "finishedAt" | "status" | "dryRun" | "publishedToPastCount" | "draftToArchivedCount" | "pastToArchivedCount" | "capHit" | "errorMessage" | "log", ExtArgs["result"]["lifecycleRun"]>
+
+  export type $LifecycleRunPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "LifecycleRun"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      startedAt: Date
+      finishedAt: Date | null
+      status: $Enums.LifecycleRunStatus
+      dryRun: boolean
+      publishedToPastCount: number
+      draftToArchivedCount: number
+      pastToArchivedCount: number
+      capHit: boolean
+      errorMessage: string | null
+      log: Prisma.JsonValue | null
+    }, ExtArgs["result"]["lifecycleRun"]>
+    composites: {}
+  }
+
+  type LifecycleRunGetPayload<S extends boolean | null | undefined | LifecycleRunDefaultArgs> = $Result.GetResult<Prisma.$LifecycleRunPayload, S>
+
+  type LifecycleRunCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<LifecycleRunFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: LifecycleRunCountAggregateInputType | true
+    }
+
+  export interface LifecycleRunDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['LifecycleRun'], meta: { name: 'LifecycleRun' } }
+    /**
+     * Find zero or one LifecycleRun that matches the filter.
+     * @param {LifecycleRunFindUniqueArgs} args - Arguments to find a LifecycleRun
+     * @example
+     * // Get one LifecycleRun
+     * const lifecycleRun = await prisma.lifecycleRun.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends LifecycleRunFindUniqueArgs>(args: SelectSubset<T, LifecycleRunFindUniqueArgs<ExtArgs>>): Prisma__LifecycleRunClient<$Result.GetResult<Prisma.$LifecycleRunPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one LifecycleRun that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {LifecycleRunFindUniqueOrThrowArgs} args - Arguments to find a LifecycleRun
+     * @example
+     * // Get one LifecycleRun
+     * const lifecycleRun = await prisma.lifecycleRun.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends LifecycleRunFindUniqueOrThrowArgs>(args: SelectSubset<T, LifecycleRunFindUniqueOrThrowArgs<ExtArgs>>): Prisma__LifecycleRunClient<$Result.GetResult<Prisma.$LifecycleRunPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first LifecycleRun that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LifecycleRunFindFirstArgs} args - Arguments to find a LifecycleRun
+     * @example
+     * // Get one LifecycleRun
+     * const lifecycleRun = await prisma.lifecycleRun.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends LifecycleRunFindFirstArgs>(args?: SelectSubset<T, LifecycleRunFindFirstArgs<ExtArgs>>): Prisma__LifecycleRunClient<$Result.GetResult<Prisma.$LifecycleRunPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first LifecycleRun that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LifecycleRunFindFirstOrThrowArgs} args - Arguments to find a LifecycleRun
+     * @example
+     * // Get one LifecycleRun
+     * const lifecycleRun = await prisma.lifecycleRun.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends LifecycleRunFindFirstOrThrowArgs>(args?: SelectSubset<T, LifecycleRunFindFirstOrThrowArgs<ExtArgs>>): Prisma__LifecycleRunClient<$Result.GetResult<Prisma.$LifecycleRunPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more LifecycleRuns that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LifecycleRunFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all LifecycleRuns
+     * const lifecycleRuns = await prisma.lifecycleRun.findMany()
+     * 
+     * // Get first 10 LifecycleRuns
+     * const lifecycleRuns = await prisma.lifecycleRun.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const lifecycleRunWithIdOnly = await prisma.lifecycleRun.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends LifecycleRunFindManyArgs>(args?: SelectSubset<T, LifecycleRunFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LifecycleRunPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a LifecycleRun.
+     * @param {LifecycleRunCreateArgs} args - Arguments to create a LifecycleRun.
+     * @example
+     * // Create one LifecycleRun
+     * const LifecycleRun = await prisma.lifecycleRun.create({
+     *   data: {
+     *     // ... data to create a LifecycleRun
+     *   }
+     * })
+     * 
+     */
+    create<T extends LifecycleRunCreateArgs>(args: SelectSubset<T, LifecycleRunCreateArgs<ExtArgs>>): Prisma__LifecycleRunClient<$Result.GetResult<Prisma.$LifecycleRunPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many LifecycleRuns.
+     * @param {LifecycleRunCreateManyArgs} args - Arguments to create many LifecycleRuns.
+     * @example
+     * // Create many LifecycleRuns
+     * const lifecycleRun = await prisma.lifecycleRun.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends LifecycleRunCreateManyArgs>(args?: SelectSubset<T, LifecycleRunCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many LifecycleRuns and returns the data saved in the database.
+     * @param {LifecycleRunCreateManyAndReturnArgs} args - Arguments to create many LifecycleRuns.
+     * @example
+     * // Create many LifecycleRuns
+     * const lifecycleRun = await prisma.lifecycleRun.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many LifecycleRuns and only return the `id`
+     * const lifecycleRunWithIdOnly = await prisma.lifecycleRun.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends LifecycleRunCreateManyAndReturnArgs>(args?: SelectSubset<T, LifecycleRunCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LifecycleRunPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a LifecycleRun.
+     * @param {LifecycleRunDeleteArgs} args - Arguments to delete one LifecycleRun.
+     * @example
+     * // Delete one LifecycleRun
+     * const LifecycleRun = await prisma.lifecycleRun.delete({
+     *   where: {
+     *     // ... filter to delete one LifecycleRun
+     *   }
+     * })
+     * 
+     */
+    delete<T extends LifecycleRunDeleteArgs>(args: SelectSubset<T, LifecycleRunDeleteArgs<ExtArgs>>): Prisma__LifecycleRunClient<$Result.GetResult<Prisma.$LifecycleRunPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one LifecycleRun.
+     * @param {LifecycleRunUpdateArgs} args - Arguments to update one LifecycleRun.
+     * @example
+     * // Update one LifecycleRun
+     * const lifecycleRun = await prisma.lifecycleRun.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends LifecycleRunUpdateArgs>(args: SelectSubset<T, LifecycleRunUpdateArgs<ExtArgs>>): Prisma__LifecycleRunClient<$Result.GetResult<Prisma.$LifecycleRunPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more LifecycleRuns.
+     * @param {LifecycleRunDeleteManyArgs} args - Arguments to filter LifecycleRuns to delete.
+     * @example
+     * // Delete a few LifecycleRuns
+     * const { count } = await prisma.lifecycleRun.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends LifecycleRunDeleteManyArgs>(args?: SelectSubset<T, LifecycleRunDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more LifecycleRuns.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LifecycleRunUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many LifecycleRuns
+     * const lifecycleRun = await prisma.lifecycleRun.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends LifecycleRunUpdateManyArgs>(args: SelectSubset<T, LifecycleRunUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more LifecycleRuns and returns the data updated in the database.
+     * @param {LifecycleRunUpdateManyAndReturnArgs} args - Arguments to update many LifecycleRuns.
+     * @example
+     * // Update many LifecycleRuns
+     * const lifecycleRun = await prisma.lifecycleRun.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more LifecycleRuns and only return the `id`
+     * const lifecycleRunWithIdOnly = await prisma.lifecycleRun.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends LifecycleRunUpdateManyAndReturnArgs>(args: SelectSubset<T, LifecycleRunUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LifecycleRunPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one LifecycleRun.
+     * @param {LifecycleRunUpsertArgs} args - Arguments to update or create a LifecycleRun.
+     * @example
+     * // Update or create a LifecycleRun
+     * const lifecycleRun = await prisma.lifecycleRun.upsert({
+     *   create: {
+     *     // ... data to create a LifecycleRun
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the LifecycleRun we want to update
+     *   }
+     * })
+     */
+    upsert<T extends LifecycleRunUpsertArgs>(args: SelectSubset<T, LifecycleRunUpsertArgs<ExtArgs>>): Prisma__LifecycleRunClient<$Result.GetResult<Prisma.$LifecycleRunPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of LifecycleRuns.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LifecycleRunCountArgs} args - Arguments to filter LifecycleRuns to count.
+     * @example
+     * // Count the number of LifecycleRuns
+     * const count = await prisma.lifecycleRun.count({
+     *   where: {
+     *     // ... the filter for the LifecycleRuns we want to count
+     *   }
+     * })
+    **/
+    count<T extends LifecycleRunCountArgs>(
+      args?: Subset<T, LifecycleRunCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], LifecycleRunCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a LifecycleRun.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LifecycleRunAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends LifecycleRunAggregateArgs>(args: Subset<T, LifecycleRunAggregateArgs>): Prisma.PrismaPromise<GetLifecycleRunAggregateType<T>>
+
+    /**
+     * Group by LifecycleRun.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LifecycleRunGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends LifecycleRunGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: LifecycleRunGroupByArgs['orderBy'] }
+        : { orderBy?: LifecycleRunGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, LifecycleRunGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetLifecycleRunGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the LifecycleRun model
+   */
+  readonly fields: LifecycleRunFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for LifecycleRun.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__LifecycleRunClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the LifecycleRun model
+   */
+  interface LifecycleRunFieldRefs {
+    readonly id: FieldRef<"LifecycleRun", 'String'>
+    readonly startedAt: FieldRef<"LifecycleRun", 'DateTime'>
+    readonly finishedAt: FieldRef<"LifecycleRun", 'DateTime'>
+    readonly status: FieldRef<"LifecycleRun", 'LifecycleRunStatus'>
+    readonly dryRun: FieldRef<"LifecycleRun", 'Boolean'>
+    readonly publishedToPastCount: FieldRef<"LifecycleRun", 'Int'>
+    readonly draftToArchivedCount: FieldRef<"LifecycleRun", 'Int'>
+    readonly pastToArchivedCount: FieldRef<"LifecycleRun", 'Int'>
+    readonly capHit: FieldRef<"LifecycleRun", 'Boolean'>
+    readonly errorMessage: FieldRef<"LifecycleRun", 'String'>
+    readonly log: FieldRef<"LifecycleRun", 'Json'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * LifecycleRun findUnique
+   */
+  export type LifecycleRunFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LifecycleRun
+     */
+    select?: LifecycleRunSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LifecycleRun
+     */
+    omit?: LifecycleRunOmit<ExtArgs> | null
+    /**
+     * Filter, which LifecycleRun to fetch.
+     */
+    where: LifecycleRunWhereUniqueInput
+  }
+
+  /**
+   * LifecycleRun findUniqueOrThrow
+   */
+  export type LifecycleRunFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LifecycleRun
+     */
+    select?: LifecycleRunSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LifecycleRun
+     */
+    omit?: LifecycleRunOmit<ExtArgs> | null
+    /**
+     * Filter, which LifecycleRun to fetch.
+     */
+    where: LifecycleRunWhereUniqueInput
+  }
+
+  /**
+   * LifecycleRun findFirst
+   */
+  export type LifecycleRunFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LifecycleRun
+     */
+    select?: LifecycleRunSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LifecycleRun
+     */
+    omit?: LifecycleRunOmit<ExtArgs> | null
+    /**
+     * Filter, which LifecycleRun to fetch.
+     */
+    where?: LifecycleRunWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of LifecycleRuns to fetch.
+     */
+    orderBy?: LifecycleRunOrderByWithRelationInput | LifecycleRunOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for LifecycleRuns.
+     */
+    cursor?: LifecycleRunWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` LifecycleRuns from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` LifecycleRuns.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of LifecycleRuns.
+     */
+    distinct?: LifecycleRunScalarFieldEnum | LifecycleRunScalarFieldEnum[]
+  }
+
+  /**
+   * LifecycleRun findFirstOrThrow
+   */
+  export type LifecycleRunFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LifecycleRun
+     */
+    select?: LifecycleRunSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LifecycleRun
+     */
+    omit?: LifecycleRunOmit<ExtArgs> | null
+    /**
+     * Filter, which LifecycleRun to fetch.
+     */
+    where?: LifecycleRunWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of LifecycleRuns to fetch.
+     */
+    orderBy?: LifecycleRunOrderByWithRelationInput | LifecycleRunOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for LifecycleRuns.
+     */
+    cursor?: LifecycleRunWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` LifecycleRuns from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` LifecycleRuns.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of LifecycleRuns.
+     */
+    distinct?: LifecycleRunScalarFieldEnum | LifecycleRunScalarFieldEnum[]
+  }
+
+  /**
+   * LifecycleRun findMany
+   */
+  export type LifecycleRunFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LifecycleRun
+     */
+    select?: LifecycleRunSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LifecycleRun
+     */
+    omit?: LifecycleRunOmit<ExtArgs> | null
+    /**
+     * Filter, which LifecycleRuns to fetch.
+     */
+    where?: LifecycleRunWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of LifecycleRuns to fetch.
+     */
+    orderBy?: LifecycleRunOrderByWithRelationInput | LifecycleRunOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing LifecycleRuns.
+     */
+    cursor?: LifecycleRunWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` LifecycleRuns from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` LifecycleRuns.
+     */
+    skip?: number
+    distinct?: LifecycleRunScalarFieldEnum | LifecycleRunScalarFieldEnum[]
+  }
+
+  /**
+   * LifecycleRun create
+   */
+  export type LifecycleRunCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LifecycleRun
+     */
+    select?: LifecycleRunSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LifecycleRun
+     */
+    omit?: LifecycleRunOmit<ExtArgs> | null
+    /**
+     * The data needed to create a LifecycleRun.
+     */
+    data?: XOR<LifecycleRunCreateInput, LifecycleRunUncheckedCreateInput>
+  }
+
+  /**
+   * LifecycleRun createMany
+   */
+  export type LifecycleRunCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many LifecycleRuns.
+     */
+    data: LifecycleRunCreateManyInput | LifecycleRunCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * LifecycleRun createManyAndReturn
+   */
+  export type LifecycleRunCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LifecycleRun
+     */
+    select?: LifecycleRunSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the LifecycleRun
+     */
+    omit?: LifecycleRunOmit<ExtArgs> | null
+    /**
+     * The data used to create many LifecycleRuns.
+     */
+    data: LifecycleRunCreateManyInput | LifecycleRunCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * LifecycleRun update
+   */
+  export type LifecycleRunUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LifecycleRun
+     */
+    select?: LifecycleRunSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LifecycleRun
+     */
+    omit?: LifecycleRunOmit<ExtArgs> | null
+    /**
+     * The data needed to update a LifecycleRun.
+     */
+    data: XOR<LifecycleRunUpdateInput, LifecycleRunUncheckedUpdateInput>
+    /**
+     * Choose, which LifecycleRun to update.
+     */
+    where: LifecycleRunWhereUniqueInput
+  }
+
+  /**
+   * LifecycleRun updateMany
+   */
+  export type LifecycleRunUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update LifecycleRuns.
+     */
+    data: XOR<LifecycleRunUpdateManyMutationInput, LifecycleRunUncheckedUpdateManyInput>
+    /**
+     * Filter which LifecycleRuns to update
+     */
+    where?: LifecycleRunWhereInput
+    /**
+     * Limit how many LifecycleRuns to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * LifecycleRun updateManyAndReturn
+   */
+  export type LifecycleRunUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LifecycleRun
+     */
+    select?: LifecycleRunSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the LifecycleRun
+     */
+    omit?: LifecycleRunOmit<ExtArgs> | null
+    /**
+     * The data used to update LifecycleRuns.
+     */
+    data: XOR<LifecycleRunUpdateManyMutationInput, LifecycleRunUncheckedUpdateManyInput>
+    /**
+     * Filter which LifecycleRuns to update
+     */
+    where?: LifecycleRunWhereInput
+    /**
+     * Limit how many LifecycleRuns to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * LifecycleRun upsert
+   */
+  export type LifecycleRunUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LifecycleRun
+     */
+    select?: LifecycleRunSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LifecycleRun
+     */
+    omit?: LifecycleRunOmit<ExtArgs> | null
+    /**
+     * The filter to search for the LifecycleRun to update in case it exists.
+     */
+    where: LifecycleRunWhereUniqueInput
+    /**
+     * In case the LifecycleRun found by the `where` argument doesn't exist, create a new LifecycleRun with this data.
+     */
+    create: XOR<LifecycleRunCreateInput, LifecycleRunUncheckedCreateInput>
+    /**
+     * In case the LifecycleRun was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<LifecycleRunUpdateInput, LifecycleRunUncheckedUpdateInput>
+  }
+
+  /**
+   * LifecycleRun delete
+   */
+  export type LifecycleRunDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LifecycleRun
+     */
+    select?: LifecycleRunSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LifecycleRun
+     */
+    omit?: LifecycleRunOmit<ExtArgs> | null
+    /**
+     * Filter which LifecycleRun to delete.
+     */
+    where: LifecycleRunWhereUniqueInput
+  }
+
+  /**
+   * LifecycleRun deleteMany
+   */
+  export type LifecycleRunDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which LifecycleRuns to delete
+     */
+    where?: LifecycleRunWhereInput
+    /**
+     * Limit how many LifecycleRuns to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * LifecycleRun without action
+   */
+  export type LifecycleRunDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LifecycleRun
+     */
+    select?: LifecycleRunSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LifecycleRun
+     */
+    omit?: LifecycleRunOmit<ExtArgs> | null
   }
 
 
@@ -34139,7 +35368,8 @@ export namespace Prisma {
     sourceId: 'sourceId',
     contentHash: 'contentHash',
     missedRunCount: 'missedRunCount',
-    lastSeenAt: 'lastSeenAt'
+    lastSeenAt: 'lastSeenAt',
+    lifecycleTransitionedAt: 'lifecycleTransitionedAt'
   };
 
   export type EventScalarFieldEnum = (typeof EventScalarFieldEnum)[keyof typeof EventScalarFieldEnum]
@@ -34176,6 +35406,23 @@ export namespace Prisma {
   };
 
   export type ScrapeRunScalarFieldEnum = (typeof ScrapeRunScalarFieldEnum)[keyof typeof ScrapeRunScalarFieldEnum]
+
+
+  export const LifecycleRunScalarFieldEnum: {
+    id: 'id',
+    startedAt: 'startedAt',
+    finishedAt: 'finishedAt',
+    status: 'status',
+    dryRun: 'dryRun',
+    publishedToPastCount: 'publishedToPastCount',
+    draftToArchivedCount: 'draftToArchivedCount',
+    pastToArchivedCount: 'pastToArchivedCount',
+    capHit: 'capHit',
+    errorMessage: 'errorMessage',
+    log: 'log'
+  };
+
+  export type LifecycleRunScalarFieldEnum = (typeof LifecycleRunScalarFieldEnum)[keyof typeof LifecycleRunScalarFieldEnum]
 
 
   export const PendingChangeScalarFieldEnum: {
@@ -34757,6 +36004,20 @@ export namespace Prisma {
 
 
   /**
+   * Reference to a field of type 'LifecycleRunStatus'
+   */
+  export type EnumLifecycleRunStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'LifecycleRunStatus'>
+    
+
+
+  /**
+   * Reference to a field of type 'LifecycleRunStatus[]'
+   */
+  export type ListEnumLifecycleRunStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'LifecycleRunStatus[]'>
+    
+
+
+  /**
    * Reference to a field of type 'PendingChangeStatus'
    */
   export type EnumPendingChangeStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PendingChangeStatus'>
@@ -35218,6 +36479,7 @@ export namespace Prisma {
     contentHash?: StringNullableFilter<"Event"> | string | null
     missedRunCount?: IntFilter<"Event"> | number
     lastSeenAt?: DateTimeNullableFilter<"Event"> | Date | string | null
+    lifecycleTransitionedAt?: DateTimeNullableFilter<"Event"> | Date | string | null
     organizer?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
     registrations?: RegistrationListRelationFilter
     registrationTypes?: RegistrationTypeOptionListRelationFilter
@@ -35266,6 +36528,7 @@ export namespace Prisma {
     contentHash?: SortOrderInput | SortOrder
     missedRunCount?: SortOrder
     lastSeenAt?: SortOrderInput | SortOrder
+    lifecycleTransitionedAt?: SortOrderInput | SortOrder
     organizer?: UserOrderByWithRelationInput
     registrations?: RegistrationOrderByRelationAggregateInput
     registrationTypes?: RegistrationTypeOptionOrderByRelationAggregateInput
@@ -35317,6 +36580,7 @@ export namespace Prisma {
     contentHash?: StringNullableFilter<"Event"> | string | null
     missedRunCount?: IntFilter<"Event"> | number
     lastSeenAt?: DateTimeNullableFilter<"Event"> | Date | string | null
+    lifecycleTransitionedAt?: DateTimeNullableFilter<"Event"> | Date | string | null
     organizer?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
     registrations?: RegistrationListRelationFilter
     registrationTypes?: RegistrationTypeOptionListRelationFilter
@@ -35365,6 +36629,7 @@ export namespace Prisma {
     contentHash?: SortOrderInput | SortOrder
     missedRunCount?: SortOrder
     lastSeenAt?: SortOrderInput | SortOrder
+    lifecycleTransitionedAt?: SortOrderInput | SortOrder
     _count?: EventCountOrderByAggregateInput
     _avg?: EventAvgOrderByAggregateInput
     _max?: EventMaxOrderByAggregateInput
@@ -35414,6 +36679,7 @@ export namespace Prisma {
     contentHash?: StringNullableWithAggregatesFilter<"Event"> | string | null
     missedRunCount?: IntWithAggregatesFilter<"Event"> | number
     lastSeenAt?: DateTimeNullableWithAggregatesFilter<"Event"> | Date | string | null
+    lifecycleTransitionedAt?: DateTimeNullableWithAggregatesFilter<"Event"> | Date | string | null
   }
 
   export type ScrapedEventStagingWhereInput = {
@@ -35585,6 +36851,90 @@ export namespace Prisma {
     abortReason?: StringNullableWithAggregatesFilter<"ScrapeRun"> | string | null
     dryRun?: BoolWithAggregatesFilter<"ScrapeRun"> | boolean
     log?: JsonNullableWithAggregatesFilter<"ScrapeRun">
+  }
+
+  export type LifecycleRunWhereInput = {
+    AND?: LifecycleRunWhereInput | LifecycleRunWhereInput[]
+    OR?: LifecycleRunWhereInput[]
+    NOT?: LifecycleRunWhereInput | LifecycleRunWhereInput[]
+    id?: StringFilter<"LifecycleRun"> | string
+    startedAt?: DateTimeFilter<"LifecycleRun"> | Date | string
+    finishedAt?: DateTimeNullableFilter<"LifecycleRun"> | Date | string | null
+    status?: EnumLifecycleRunStatusFilter<"LifecycleRun"> | $Enums.LifecycleRunStatus
+    dryRun?: BoolFilter<"LifecycleRun"> | boolean
+    publishedToPastCount?: IntFilter<"LifecycleRun"> | number
+    draftToArchivedCount?: IntFilter<"LifecycleRun"> | number
+    pastToArchivedCount?: IntFilter<"LifecycleRun"> | number
+    capHit?: BoolFilter<"LifecycleRun"> | boolean
+    errorMessage?: StringNullableFilter<"LifecycleRun"> | string | null
+    log?: JsonNullableFilter<"LifecycleRun">
+  }
+
+  export type LifecycleRunOrderByWithRelationInput = {
+    id?: SortOrder
+    startedAt?: SortOrder
+    finishedAt?: SortOrderInput | SortOrder
+    status?: SortOrder
+    dryRun?: SortOrder
+    publishedToPastCount?: SortOrder
+    draftToArchivedCount?: SortOrder
+    pastToArchivedCount?: SortOrder
+    capHit?: SortOrder
+    errorMessage?: SortOrderInput | SortOrder
+    log?: SortOrderInput | SortOrder
+  }
+
+  export type LifecycleRunWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: LifecycleRunWhereInput | LifecycleRunWhereInput[]
+    OR?: LifecycleRunWhereInput[]
+    NOT?: LifecycleRunWhereInput | LifecycleRunWhereInput[]
+    startedAt?: DateTimeFilter<"LifecycleRun"> | Date | string
+    finishedAt?: DateTimeNullableFilter<"LifecycleRun"> | Date | string | null
+    status?: EnumLifecycleRunStatusFilter<"LifecycleRun"> | $Enums.LifecycleRunStatus
+    dryRun?: BoolFilter<"LifecycleRun"> | boolean
+    publishedToPastCount?: IntFilter<"LifecycleRun"> | number
+    draftToArchivedCount?: IntFilter<"LifecycleRun"> | number
+    pastToArchivedCount?: IntFilter<"LifecycleRun"> | number
+    capHit?: BoolFilter<"LifecycleRun"> | boolean
+    errorMessage?: StringNullableFilter<"LifecycleRun"> | string | null
+    log?: JsonNullableFilter<"LifecycleRun">
+  }, "id">
+
+  export type LifecycleRunOrderByWithAggregationInput = {
+    id?: SortOrder
+    startedAt?: SortOrder
+    finishedAt?: SortOrderInput | SortOrder
+    status?: SortOrder
+    dryRun?: SortOrder
+    publishedToPastCount?: SortOrder
+    draftToArchivedCount?: SortOrder
+    pastToArchivedCount?: SortOrder
+    capHit?: SortOrder
+    errorMessage?: SortOrderInput | SortOrder
+    log?: SortOrderInput | SortOrder
+    _count?: LifecycleRunCountOrderByAggregateInput
+    _avg?: LifecycleRunAvgOrderByAggregateInput
+    _max?: LifecycleRunMaxOrderByAggregateInput
+    _min?: LifecycleRunMinOrderByAggregateInput
+    _sum?: LifecycleRunSumOrderByAggregateInput
+  }
+
+  export type LifecycleRunScalarWhereWithAggregatesInput = {
+    AND?: LifecycleRunScalarWhereWithAggregatesInput | LifecycleRunScalarWhereWithAggregatesInput[]
+    OR?: LifecycleRunScalarWhereWithAggregatesInput[]
+    NOT?: LifecycleRunScalarWhereWithAggregatesInput | LifecycleRunScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"LifecycleRun"> | string
+    startedAt?: DateTimeWithAggregatesFilter<"LifecycleRun"> | Date | string
+    finishedAt?: DateTimeNullableWithAggregatesFilter<"LifecycleRun"> | Date | string | null
+    status?: EnumLifecycleRunStatusWithAggregatesFilter<"LifecycleRun"> | $Enums.LifecycleRunStatus
+    dryRun?: BoolWithAggregatesFilter<"LifecycleRun"> | boolean
+    publishedToPastCount?: IntWithAggregatesFilter<"LifecycleRun"> | number
+    draftToArchivedCount?: IntWithAggregatesFilter<"LifecycleRun"> | number
+    pastToArchivedCount?: IntWithAggregatesFilter<"LifecycleRun"> | number
+    capHit?: BoolWithAggregatesFilter<"LifecycleRun"> | boolean
+    errorMessage?: StringNullableWithAggregatesFilter<"LifecycleRun"> | string | null
+    log?: JsonNullableWithAggregatesFilter<"LifecycleRun">
   }
 
   export type PendingChangeWhereInput = {
@@ -37846,6 +39196,7 @@ export namespace Prisma {
     contentHash?: string | null
     missedRunCount?: number
     lastSeenAt?: Date | string | null
+    lifecycleTransitionedAt?: Date | string | null
     organizer?: UserCreateNestedOneWithoutOrganizedInput
     registrations?: RegistrationCreateNestedManyWithoutEventInput
     registrationTypes?: RegistrationTypeOptionCreateNestedManyWithoutEventInput
@@ -37894,6 +39245,7 @@ export namespace Prisma {
     contentHash?: string | null
     missedRunCount?: number
     lastSeenAt?: Date | string | null
+    lifecycleTransitionedAt?: Date | string | null
     registrations?: RegistrationUncheckedCreateNestedManyWithoutEventInput
     registrationTypes?: RegistrationTypeOptionUncheckedCreateNestedManyWithoutEventInput
     savedBy?: SavedEventUncheckedCreateNestedManyWithoutEventInput
@@ -37940,6 +39292,7 @@ export namespace Prisma {
     contentHash?: NullableStringFieldUpdateOperationsInput | string | null
     missedRunCount?: IntFieldUpdateOperationsInput | number
     lastSeenAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lifecycleTransitionedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     organizer?: UserUpdateOneWithoutOrganizedNestedInput
     registrations?: RegistrationUpdateManyWithoutEventNestedInput
     registrationTypes?: RegistrationTypeOptionUpdateManyWithoutEventNestedInput
@@ -37988,6 +39341,7 @@ export namespace Prisma {
     contentHash?: NullableStringFieldUpdateOperationsInput | string | null
     missedRunCount?: IntFieldUpdateOperationsInput | number
     lastSeenAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lifecycleTransitionedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     registrations?: RegistrationUncheckedUpdateManyWithoutEventNestedInput
     registrationTypes?: RegistrationTypeOptionUncheckedUpdateManyWithoutEventNestedInput
     savedBy?: SavedEventUncheckedUpdateManyWithoutEventNestedInput
@@ -38035,6 +39389,7 @@ export namespace Prisma {
     contentHash?: string | null
     missedRunCount?: number
     lastSeenAt?: Date | string | null
+    lifecycleTransitionedAt?: Date | string | null
   }
 
   export type EventUpdateManyMutationInput = {
@@ -38075,6 +39430,7 @@ export namespace Prisma {
     contentHash?: NullableStringFieldUpdateOperationsInput | string | null
     missedRunCount?: IntFieldUpdateOperationsInput | number
     lastSeenAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lifecycleTransitionedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type EventUncheckedUpdateManyInput = {
@@ -38116,6 +39472,7 @@ export namespace Prisma {
     contentHash?: NullableStringFieldUpdateOperationsInput | string | null
     missedRunCount?: IntFieldUpdateOperationsInput | number
     lastSeenAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lifecycleTransitionedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type ScrapedEventStagingCreateInput = {
@@ -38311,6 +39668,104 @@ export namespace Prisma {
     missedCount?: IntFieldUpdateOperationsInput | number
     abortReason?: NullableStringFieldUpdateOperationsInput | string | null
     dryRun?: BoolFieldUpdateOperationsInput | boolean
+    log?: NullableJsonNullValueInput | InputJsonValue
+  }
+
+  export type LifecycleRunCreateInput = {
+    id?: string
+    startedAt?: Date | string
+    finishedAt?: Date | string | null
+    status?: $Enums.LifecycleRunStatus
+    dryRun?: boolean
+    publishedToPastCount?: number
+    draftToArchivedCount?: number
+    pastToArchivedCount?: number
+    capHit?: boolean
+    errorMessage?: string | null
+    log?: NullableJsonNullValueInput | InputJsonValue
+  }
+
+  export type LifecycleRunUncheckedCreateInput = {
+    id?: string
+    startedAt?: Date | string
+    finishedAt?: Date | string | null
+    status?: $Enums.LifecycleRunStatus
+    dryRun?: boolean
+    publishedToPastCount?: number
+    draftToArchivedCount?: number
+    pastToArchivedCount?: number
+    capHit?: boolean
+    errorMessage?: string | null
+    log?: NullableJsonNullValueInput | InputJsonValue
+  }
+
+  export type LifecycleRunUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    startedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    finishedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    status?: EnumLifecycleRunStatusFieldUpdateOperationsInput | $Enums.LifecycleRunStatus
+    dryRun?: BoolFieldUpdateOperationsInput | boolean
+    publishedToPastCount?: IntFieldUpdateOperationsInput | number
+    draftToArchivedCount?: IntFieldUpdateOperationsInput | number
+    pastToArchivedCount?: IntFieldUpdateOperationsInput | number
+    capHit?: BoolFieldUpdateOperationsInput | boolean
+    errorMessage?: NullableStringFieldUpdateOperationsInput | string | null
+    log?: NullableJsonNullValueInput | InputJsonValue
+  }
+
+  export type LifecycleRunUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    startedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    finishedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    status?: EnumLifecycleRunStatusFieldUpdateOperationsInput | $Enums.LifecycleRunStatus
+    dryRun?: BoolFieldUpdateOperationsInput | boolean
+    publishedToPastCount?: IntFieldUpdateOperationsInput | number
+    draftToArchivedCount?: IntFieldUpdateOperationsInput | number
+    pastToArchivedCount?: IntFieldUpdateOperationsInput | number
+    capHit?: BoolFieldUpdateOperationsInput | boolean
+    errorMessage?: NullableStringFieldUpdateOperationsInput | string | null
+    log?: NullableJsonNullValueInput | InputJsonValue
+  }
+
+  export type LifecycleRunCreateManyInput = {
+    id?: string
+    startedAt?: Date | string
+    finishedAt?: Date | string | null
+    status?: $Enums.LifecycleRunStatus
+    dryRun?: boolean
+    publishedToPastCount?: number
+    draftToArchivedCount?: number
+    pastToArchivedCount?: number
+    capHit?: boolean
+    errorMessage?: string | null
+    log?: NullableJsonNullValueInput | InputJsonValue
+  }
+
+  export type LifecycleRunUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    startedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    finishedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    status?: EnumLifecycleRunStatusFieldUpdateOperationsInput | $Enums.LifecycleRunStatus
+    dryRun?: BoolFieldUpdateOperationsInput | boolean
+    publishedToPastCount?: IntFieldUpdateOperationsInput | number
+    draftToArchivedCount?: IntFieldUpdateOperationsInput | number
+    pastToArchivedCount?: IntFieldUpdateOperationsInput | number
+    capHit?: BoolFieldUpdateOperationsInput | boolean
+    errorMessage?: NullableStringFieldUpdateOperationsInput | string | null
+    log?: NullableJsonNullValueInput | InputJsonValue
+  }
+
+  export type LifecycleRunUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    startedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    finishedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    status?: EnumLifecycleRunStatusFieldUpdateOperationsInput | $Enums.LifecycleRunStatus
+    dryRun?: BoolFieldUpdateOperationsInput | boolean
+    publishedToPastCount?: IntFieldUpdateOperationsInput | number
+    draftToArchivedCount?: IntFieldUpdateOperationsInput | number
+    pastToArchivedCount?: IntFieldUpdateOperationsInput | number
+    capHit?: BoolFieldUpdateOperationsInput | boolean
+    errorMessage?: NullableStringFieldUpdateOperationsInput | string | null
     log?: NullableJsonNullValueInput | InputJsonValue
   }
 
@@ -40933,6 +42388,7 @@ export namespace Prisma {
     contentHash?: SortOrder
     missedRunCount?: SortOrder
     lastSeenAt?: SortOrder
+    lifecycleTransitionedAt?: SortOrder
   }
 
   export type EventAvgOrderByAggregateInput = {
@@ -40979,6 +42435,7 @@ export namespace Prisma {
     contentHash?: SortOrder
     missedRunCount?: SortOrder
     lastSeenAt?: SortOrder
+    lifecycleTransitionedAt?: SortOrder
   }
 
   export type EventMinOrderByAggregateInput = {
@@ -41018,6 +42475,7 @@ export namespace Prisma {
     contentHash?: SortOrder
     missedRunCount?: SortOrder
     lastSeenAt?: SortOrder
+    lifecycleTransitionedAt?: SortOrder
   }
 
   export type EventSumOrderByAggregateInput = {
@@ -41343,6 +42801,75 @@ export namespace Prisma {
     _count?: NestedIntNullableFilter<$PrismaModel>
     _min?: NestedJsonNullableFilter<$PrismaModel>
     _max?: NestedJsonNullableFilter<$PrismaModel>
+  }
+
+  export type EnumLifecycleRunStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.LifecycleRunStatus | EnumLifecycleRunStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.LifecycleRunStatus[] | ListEnumLifecycleRunStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.LifecycleRunStatus[] | ListEnumLifecycleRunStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumLifecycleRunStatusFilter<$PrismaModel> | $Enums.LifecycleRunStatus
+  }
+
+  export type LifecycleRunCountOrderByAggregateInput = {
+    id?: SortOrder
+    startedAt?: SortOrder
+    finishedAt?: SortOrder
+    status?: SortOrder
+    dryRun?: SortOrder
+    publishedToPastCount?: SortOrder
+    draftToArchivedCount?: SortOrder
+    pastToArchivedCount?: SortOrder
+    capHit?: SortOrder
+    errorMessage?: SortOrder
+    log?: SortOrder
+  }
+
+  export type LifecycleRunAvgOrderByAggregateInput = {
+    publishedToPastCount?: SortOrder
+    draftToArchivedCount?: SortOrder
+    pastToArchivedCount?: SortOrder
+  }
+
+  export type LifecycleRunMaxOrderByAggregateInput = {
+    id?: SortOrder
+    startedAt?: SortOrder
+    finishedAt?: SortOrder
+    status?: SortOrder
+    dryRun?: SortOrder
+    publishedToPastCount?: SortOrder
+    draftToArchivedCount?: SortOrder
+    pastToArchivedCount?: SortOrder
+    capHit?: SortOrder
+    errorMessage?: SortOrder
+  }
+
+  export type LifecycleRunMinOrderByAggregateInput = {
+    id?: SortOrder
+    startedAt?: SortOrder
+    finishedAt?: SortOrder
+    status?: SortOrder
+    dryRun?: SortOrder
+    publishedToPastCount?: SortOrder
+    draftToArchivedCount?: SortOrder
+    pastToArchivedCount?: SortOrder
+    capHit?: SortOrder
+    errorMessage?: SortOrder
+  }
+
+  export type LifecycleRunSumOrderByAggregateInput = {
+    publishedToPastCount?: SortOrder
+    draftToArchivedCount?: SortOrder
+    pastToArchivedCount?: SortOrder
+  }
+
+  export type EnumLifecycleRunStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.LifecycleRunStatus | EnumLifecycleRunStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.LifecycleRunStatus[] | ListEnumLifecycleRunStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.LifecycleRunStatus[] | ListEnumLifecycleRunStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumLifecycleRunStatusWithAggregatesFilter<$PrismaModel> | $Enums.LifecycleRunStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumLifecycleRunStatusFilter<$PrismaModel>
+    _max?: NestedEnumLifecycleRunStatusFilter<$PrismaModel>
   }
 
   export type EnumPendingChangeStatusFilter<$PrismaModel = never> = {
@@ -43505,6 +45032,10 @@ export namespace Prisma {
     deleteMany?: PendingChangeScalarWhereInput | PendingChangeScalarWhereInput[]
   }
 
+  export type EnumLifecycleRunStatusFieldUpdateOperationsInput = {
+    set?: $Enums.LifecycleRunStatus
+  }
+
   export type EventCreateNestedOneWithoutPendingChangesInput = {
     create?: XOR<EventCreateWithoutPendingChangesInput, EventUncheckedCreateWithoutPendingChangesInput>
     connectOrCreate?: EventCreateOrConnectWithoutPendingChangesInput
@@ -44714,6 +46245,23 @@ export namespace Prisma {
     not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
   }
 
+  export type NestedEnumLifecycleRunStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.LifecycleRunStatus | EnumLifecycleRunStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.LifecycleRunStatus[] | ListEnumLifecycleRunStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.LifecycleRunStatus[] | ListEnumLifecycleRunStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumLifecycleRunStatusFilter<$PrismaModel> | $Enums.LifecycleRunStatus
+  }
+
+  export type NestedEnumLifecycleRunStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.LifecycleRunStatus | EnumLifecycleRunStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.LifecycleRunStatus[] | ListEnumLifecycleRunStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.LifecycleRunStatus[] | ListEnumLifecycleRunStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumLifecycleRunStatusWithAggregatesFilter<$PrismaModel> | $Enums.LifecycleRunStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumLifecycleRunStatusFilter<$PrismaModel>
+    _max?: NestedEnumLifecycleRunStatusFilter<$PrismaModel>
+  }
+
   export type NestedEnumPendingChangeStatusFilter<$PrismaModel = never> = {
     equals?: $Enums.PendingChangeStatus | EnumPendingChangeStatusFieldRefInput<$PrismaModel>
     in?: $Enums.PendingChangeStatus[] | ListEnumPendingChangeStatusFieldRefInput<$PrismaModel>
@@ -44972,6 +46520,7 @@ export namespace Prisma {
     contentHash?: string | null
     missedRunCount?: number
     lastSeenAt?: Date | string | null
+    lifecycleTransitionedAt?: Date | string | null
     registrations?: RegistrationCreateNestedManyWithoutEventInput
     registrationTypes?: RegistrationTypeOptionCreateNestedManyWithoutEventInput
     savedBy?: SavedEventCreateNestedManyWithoutEventInput
@@ -45018,6 +46567,7 @@ export namespace Prisma {
     contentHash?: string | null
     missedRunCount?: number
     lastSeenAt?: Date | string | null
+    lifecycleTransitionedAt?: Date | string | null
     registrations?: RegistrationUncheckedCreateNestedManyWithoutEventInput
     registrationTypes?: RegistrationTypeOptionUncheckedCreateNestedManyWithoutEventInput
     savedBy?: SavedEventUncheckedCreateNestedManyWithoutEventInput
@@ -45353,6 +46903,7 @@ export namespace Prisma {
     contentHash?: StringNullableFilter<"Event"> | string | null
     missedRunCount?: IntFilter<"Event"> | number
     lastSeenAt?: DateTimeNullableFilter<"Event"> | Date | string | null
+    lifecycleTransitionedAt?: DateTimeNullableFilter<"Event"> | Date | string | null
   }
 
   export type FitnessProfileUpsertWithoutUserInput = {
@@ -46447,6 +47998,7 @@ export namespace Prisma {
     contentHash?: string | null
     missedRunCount?: number
     lastSeenAt?: Date | string | null
+    lifecycleTransitionedAt?: Date | string | null
     organizer?: UserCreateNestedOneWithoutOrganizedInput
     registrations?: RegistrationCreateNestedManyWithoutEventInput
     registrationTypes?: RegistrationTypeOptionCreateNestedManyWithoutEventInput
@@ -46494,6 +48046,7 @@ export namespace Prisma {
     contentHash?: string | null
     missedRunCount?: number
     lastSeenAt?: Date | string | null
+    lifecycleTransitionedAt?: Date | string | null
     registrations?: RegistrationUncheckedCreateNestedManyWithoutEventInput
     registrationTypes?: RegistrationTypeOptionUncheckedCreateNestedManyWithoutEventInput
     savedBy?: SavedEventUncheckedCreateNestedManyWithoutEventInput
@@ -46596,6 +48149,7 @@ export namespace Prisma {
     contentHash?: NullableStringFieldUpdateOperationsInput | string | null
     missedRunCount?: IntFieldUpdateOperationsInput | number
     lastSeenAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lifecycleTransitionedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     organizer?: UserUpdateOneWithoutOrganizedNestedInput
     registrations?: RegistrationUpdateManyWithoutEventNestedInput
     registrationTypes?: RegistrationTypeOptionUpdateManyWithoutEventNestedInput
@@ -46643,6 +48197,7 @@ export namespace Prisma {
     contentHash?: NullableStringFieldUpdateOperationsInput | string | null
     missedRunCount?: IntFieldUpdateOperationsInput | number
     lastSeenAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lifecycleTransitionedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     registrations?: RegistrationUncheckedUpdateManyWithoutEventNestedInput
     registrationTypes?: RegistrationTypeOptionUncheckedUpdateManyWithoutEventNestedInput
     savedBy?: SavedEventUncheckedUpdateManyWithoutEventNestedInput
@@ -46785,6 +48340,7 @@ export namespace Prisma {
     contentHash?: string | null
     missedRunCount?: number
     lastSeenAt?: Date | string | null
+    lifecycleTransitionedAt?: Date | string | null
     organizer?: UserCreateNestedOneWithoutOrganizedInput
     registrations?: RegistrationCreateNestedManyWithoutEventInput
     savedBy?: SavedEventCreateNestedManyWithoutEventInput
@@ -46832,6 +48388,7 @@ export namespace Prisma {
     contentHash?: string | null
     missedRunCount?: number
     lastSeenAt?: Date | string | null
+    lifecycleTransitionedAt?: Date | string | null
     registrations?: RegistrationUncheckedCreateNestedManyWithoutEventInput
     savedBy?: SavedEventUncheckedCreateNestedManyWithoutEventInput
     discountCodes?: DiscountCodeUncheckedCreateNestedManyWithoutApplicableEventsInput
@@ -46909,6 +48466,7 @@ export namespace Prisma {
     contentHash?: NullableStringFieldUpdateOperationsInput | string | null
     missedRunCount?: IntFieldUpdateOperationsInput | number
     lastSeenAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lifecycleTransitionedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     organizer?: UserUpdateOneWithoutOrganizedNestedInput
     registrations?: RegistrationUpdateManyWithoutEventNestedInput
     savedBy?: SavedEventUpdateManyWithoutEventNestedInput
@@ -46956,6 +48514,7 @@ export namespace Prisma {
     contentHash?: NullableStringFieldUpdateOperationsInput | string | null
     missedRunCount?: IntFieldUpdateOperationsInput | number
     lastSeenAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lifecycleTransitionedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     registrations?: RegistrationUncheckedUpdateManyWithoutEventNestedInput
     savedBy?: SavedEventUncheckedUpdateManyWithoutEventNestedInput
     discountCodes?: DiscountCodeUncheckedUpdateManyWithoutApplicableEventsNestedInput
@@ -47081,6 +48640,7 @@ export namespace Prisma {
     contentHash?: string | null
     missedRunCount?: number
     lastSeenAt?: Date | string | null
+    lifecycleTransitionedAt?: Date | string | null
     organizer?: UserCreateNestedOneWithoutOrganizedInput
     registrationTypes?: RegistrationTypeOptionCreateNestedManyWithoutEventInput
     savedBy?: SavedEventCreateNestedManyWithoutEventInput
@@ -47128,6 +48688,7 @@ export namespace Prisma {
     contentHash?: string | null
     missedRunCount?: number
     lastSeenAt?: Date | string | null
+    lifecycleTransitionedAt?: Date | string | null
     registrationTypes?: RegistrationTypeOptionUncheckedCreateNestedManyWithoutEventInput
     savedBy?: SavedEventUncheckedCreateNestedManyWithoutEventInput
     discountCodes?: DiscountCodeUncheckedCreateNestedManyWithoutApplicableEventsInput
@@ -47413,6 +48974,7 @@ export namespace Prisma {
     contentHash?: NullableStringFieldUpdateOperationsInput | string | null
     missedRunCount?: IntFieldUpdateOperationsInput | number
     lastSeenAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lifecycleTransitionedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     organizer?: UserUpdateOneWithoutOrganizedNestedInput
     registrationTypes?: RegistrationTypeOptionUpdateManyWithoutEventNestedInput
     savedBy?: SavedEventUpdateManyWithoutEventNestedInput
@@ -47460,6 +49022,7 @@ export namespace Prisma {
     contentHash?: NullableStringFieldUpdateOperationsInput | string | null
     missedRunCount?: IntFieldUpdateOperationsInput | number
     lastSeenAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lifecycleTransitionedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     registrationTypes?: RegistrationTypeOptionUncheckedUpdateManyWithoutEventNestedInput
     savedBy?: SavedEventUncheckedUpdateManyWithoutEventNestedInput
     discountCodes?: DiscountCodeUncheckedUpdateManyWithoutApplicableEventsNestedInput
@@ -47795,6 +49358,7 @@ export namespace Prisma {
     contentHash?: string | null
     missedRunCount?: number
     lastSeenAt?: Date | string | null
+    lifecycleTransitionedAt?: Date | string | null
     organizer?: UserCreateNestedOneWithoutOrganizedInput
     registrations?: RegistrationCreateNestedManyWithoutEventInput
     registrationTypes?: RegistrationTypeOptionCreateNestedManyWithoutEventInput
@@ -47842,6 +49406,7 @@ export namespace Prisma {
     contentHash?: string | null
     missedRunCount?: number
     lastSeenAt?: Date | string | null
+    lifecycleTransitionedAt?: Date | string | null
     registrations?: RegistrationUncheckedCreateNestedManyWithoutEventInput
     registrationTypes?: RegistrationTypeOptionUncheckedCreateNestedManyWithoutEventInput
     savedBy?: SavedEventUncheckedCreateNestedManyWithoutEventInput
@@ -48140,6 +49705,7 @@ export namespace Prisma {
     contentHash?: string | null
     missedRunCount?: number
     lastSeenAt?: Date | string | null
+    lifecycleTransitionedAt?: Date | string | null
     organizer?: UserCreateNestedOneWithoutOrganizedInput
     registrations?: RegistrationCreateNestedManyWithoutEventInput
     registrationTypes?: RegistrationTypeOptionCreateNestedManyWithoutEventInput
@@ -48187,6 +49753,7 @@ export namespace Prisma {
     contentHash?: string | null
     missedRunCount?: number
     lastSeenAt?: Date | string | null
+    lifecycleTransitionedAt?: Date | string | null
     registrations?: RegistrationUncheckedCreateNestedManyWithoutEventInput
     registrationTypes?: RegistrationTypeOptionUncheckedCreateNestedManyWithoutEventInput
     discountCodes?: DiscountCodeUncheckedCreateNestedManyWithoutApplicableEventsInput
@@ -48353,6 +49920,7 @@ export namespace Prisma {
     contentHash?: NullableStringFieldUpdateOperationsInput | string | null
     missedRunCount?: IntFieldUpdateOperationsInput | number
     lastSeenAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lifecycleTransitionedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     organizer?: UserUpdateOneWithoutOrganizedNestedInput
     registrations?: RegistrationUpdateManyWithoutEventNestedInput
     registrationTypes?: RegistrationTypeOptionUpdateManyWithoutEventNestedInput
@@ -48400,6 +49968,7 @@ export namespace Prisma {
     contentHash?: NullableStringFieldUpdateOperationsInput | string | null
     missedRunCount?: IntFieldUpdateOperationsInput | number
     lastSeenAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lifecycleTransitionedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     registrations?: RegistrationUncheckedUpdateManyWithoutEventNestedInput
     registrationTypes?: RegistrationTypeOptionUncheckedUpdateManyWithoutEventNestedInput
     discountCodes?: DiscountCodeUncheckedUpdateManyWithoutApplicableEventsNestedInput
@@ -50240,6 +51809,7 @@ export namespace Prisma {
     contentHash?: string | null
     missedRunCount?: number
     lastSeenAt?: Date | string | null
+    lifecycleTransitionedAt?: Date | string | null
     organizer?: UserCreateNestedOneWithoutOrganizedInput
     registrations?: RegistrationCreateNestedManyWithoutEventInput
     registrationTypes?: RegistrationTypeOptionCreateNestedManyWithoutEventInput
@@ -50287,6 +51857,7 @@ export namespace Prisma {
     contentHash?: string | null
     missedRunCount?: number
     lastSeenAt?: Date | string | null
+    lifecycleTransitionedAt?: Date | string | null
     registrations?: RegistrationUncheckedCreateNestedManyWithoutEventInput
     registrationTypes?: RegistrationTypeOptionUncheckedCreateNestedManyWithoutEventInput
     savedBy?: SavedEventUncheckedCreateNestedManyWithoutEventInput
@@ -50453,6 +52024,7 @@ export namespace Prisma {
     contentHash?: NullableStringFieldUpdateOperationsInput | string | null
     missedRunCount?: IntFieldUpdateOperationsInput | number
     lastSeenAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lifecycleTransitionedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     organizer?: UserUpdateOneWithoutOrganizedNestedInput
     registrations?: RegistrationUpdateManyWithoutEventNestedInput
     registrationTypes?: RegistrationTypeOptionUpdateManyWithoutEventNestedInput
@@ -50500,6 +52072,7 @@ export namespace Prisma {
     contentHash?: NullableStringFieldUpdateOperationsInput | string | null
     missedRunCount?: IntFieldUpdateOperationsInput | number
     lastSeenAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lifecycleTransitionedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     registrations?: RegistrationUncheckedUpdateManyWithoutEventNestedInput
     registrationTypes?: RegistrationTypeOptionUncheckedUpdateManyWithoutEventNestedInput
     savedBy?: SavedEventUncheckedUpdateManyWithoutEventNestedInput
@@ -50656,6 +52229,7 @@ export namespace Prisma {
     contentHash?: string | null
     missedRunCount?: number
     lastSeenAt?: Date | string | null
+    lifecycleTransitionedAt?: Date | string | null
   }
 
   export type RegistrationCreateManyUserInput = {
@@ -50751,6 +52325,7 @@ export namespace Prisma {
     contentHash?: NullableStringFieldUpdateOperationsInput | string | null
     missedRunCount?: IntFieldUpdateOperationsInput | number
     lastSeenAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lifecycleTransitionedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     registrations?: RegistrationUpdateManyWithoutEventNestedInput
     registrationTypes?: RegistrationTypeOptionUpdateManyWithoutEventNestedInput
     savedBy?: SavedEventUpdateManyWithoutEventNestedInput
@@ -50797,6 +52372,7 @@ export namespace Prisma {
     contentHash?: NullableStringFieldUpdateOperationsInput | string | null
     missedRunCount?: IntFieldUpdateOperationsInput | number
     lastSeenAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lifecycleTransitionedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     registrations?: RegistrationUncheckedUpdateManyWithoutEventNestedInput
     registrationTypes?: RegistrationTypeOptionUncheckedUpdateManyWithoutEventNestedInput
     savedBy?: SavedEventUncheckedUpdateManyWithoutEventNestedInput
@@ -50843,6 +52419,7 @@ export namespace Prisma {
     contentHash?: NullableStringFieldUpdateOperationsInput | string | null
     missedRunCount?: IntFieldUpdateOperationsInput | number
     lastSeenAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lifecycleTransitionedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type RegistrationUpdateWithoutUserInput = {
@@ -51600,6 +53177,7 @@ export namespace Prisma {
     contentHash?: NullableStringFieldUpdateOperationsInput | string | null
     missedRunCount?: IntFieldUpdateOperationsInput | number
     lastSeenAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lifecycleTransitionedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     organizer?: UserUpdateOneWithoutOrganizedNestedInput
     registrations?: RegistrationUpdateManyWithoutEventNestedInput
     registrationTypes?: RegistrationTypeOptionUpdateManyWithoutEventNestedInput
@@ -51647,6 +53225,7 @@ export namespace Prisma {
     contentHash?: NullableStringFieldUpdateOperationsInput | string | null
     missedRunCount?: IntFieldUpdateOperationsInput | number
     lastSeenAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lifecycleTransitionedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     registrations?: RegistrationUncheckedUpdateManyWithoutEventNestedInput
     registrationTypes?: RegistrationTypeOptionUncheckedUpdateManyWithoutEventNestedInput
     savedBy?: SavedEventUncheckedUpdateManyWithoutEventNestedInput
@@ -51693,6 +53272,7 @@ export namespace Prisma {
     contentHash?: NullableStringFieldUpdateOperationsInput | string | null
     missedRunCount?: IntFieldUpdateOperationsInput | number
     lastSeenAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lifecycleTransitionedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type TrainingWeekCreateManyPlanInput = {

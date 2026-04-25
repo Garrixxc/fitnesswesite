@@ -200,7 +200,8 @@ exports.Prisma.EventScalarFieldEnum = {
   sourceId: 'sourceId',
   contentHash: 'contentHash',
   missedRunCount: 'missedRunCount',
-  lastSeenAt: 'lastSeenAt'
+  lastSeenAt: 'lastSeenAt',
+  lifecycleTransitionedAt: 'lifecycleTransitionedAt'
 };
 
 exports.Prisma.ScrapedEventStagingScalarFieldEnum = {
@@ -227,6 +228,20 @@ exports.Prisma.ScrapeRunScalarFieldEnum = {
   missedCount: 'missedCount',
   abortReason: 'abortReason',
   dryRun: 'dryRun',
+  log: 'log'
+};
+
+exports.Prisma.LifecycleRunScalarFieldEnum = {
+  id: 'id',
+  startedAt: 'startedAt',
+  finishedAt: 'finishedAt',
+  status: 'status',
+  dryRun: 'dryRun',
+  publishedToPastCount: 'publishedToPastCount',
+  draftToArchivedCount: 'draftToArchivedCount',
+  pastToArchivedCount: 'pastToArchivedCount',
+  capHit: 'capHit',
+  errorMessage: 'errorMessage',
   log: 'log'
 };
 
@@ -578,6 +593,7 @@ exports.Sport = exports.$Enums.Sport = {
 exports.EventStatus = exports.$Enums.EventStatus = {
   DRAFT: 'DRAFT',
   PUBLISHED: 'PUBLISHED',
+  PAST: 'PAST',
   ARCHIVED: 'ARCHIVED'
 };
 
@@ -596,6 +612,12 @@ exports.ScrapeRunStatus = exports.$Enums.ScrapeRunStatus = {
   RUNNING: 'RUNNING',
   SUCCESS: 'SUCCESS',
   ABORTED: 'ABORTED',
+  FAILED: 'FAILED'
+};
+
+exports.LifecycleRunStatus = exports.$Enums.LifecycleRunStatus = {
+  RUNNING: 'RUNNING',
+  SUCCESS: 'SUCCESS',
   FAILED: 'FAILED'
 };
 
@@ -689,6 +711,7 @@ exports.Prisma.ModelName = {
   Event: 'Event',
   ScrapedEventStaging: 'ScrapedEventStaging',
   ScrapeRun: 'ScrapeRun',
+  LifecycleRun: 'LifecycleRun',
   PendingChange: 'PendingChange',
   RegistrationTypeOption: 'RegistrationTypeOption',
   Registration: 'Registration',
