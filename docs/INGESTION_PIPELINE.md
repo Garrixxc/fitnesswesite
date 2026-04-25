@@ -134,9 +134,84 @@ WHERE source = 'scraped' AND "missedRunCount" >= 2 AND status != 'ARCHIVED';
 
 ## Backfill
 
-Run once after deploying schema changes:
+Run after deploying schema changes or migrating a new scraper:
 ```bash
-npx tsx scripts/backfill-source-ids.ts --dry   # preview
-npx tsx scripts/backfill-source-ids.ts         # apply
+npx tsx scripts/backfill-source-ids.ts --scraper=all --dry   # preview all
+npx tsx scripts/backfill-source-ids.ts --scraper=all         # apply all
+npx tsx scripts/backfill-source-ids.ts --scraper=procam      # single source
 ```
 Idempotent — only touches rows where `sourceId IS NULL`.
+
+---
+
+## Per-scraper config (`src/lib/scrapers/config.ts`)
+
+Each scraper has tunable parameters that control reconcile behavior:
+
+| Scraper | `graceRuns` | `sanityMinRatio` | `sourcePriority` | `enabled` |
+|---|---|---|---|---|
+| IndiaRunning | 2 | 0.5 | 20 | true |
+| Procam | 2 | 0.4 | 10 (wins) | true |
+| BSFIndia | 3 | 0.4 | 15 | true |
+| Runizen | 3 | 0.5 | 25 | true |
+| TriathlonBharath | 3 | 0.4 | 25 | true |
+| BookMyMarathon | 3 | 0.5 | 30 | true |
+
+**Field explanations:**
+- `graceRuns` — consecutive missed runs before an event is archived. Lower = faster cleanup. Procam/IndiaRunning use 2 (fewer events, less flaky). Others use 3.
+- `sanityMinRatio` — abort threshold. If this run scraped fewer than `ratio × lastSuccessBaseline` events, the run is aborted. Lower = more tolerant of partial results.
+- `sourcePriority` — lower = higher priority. Used for future cross-source dedup (Milestone 4). Procam (organizer-direct) wins.
+- `enabled` — set to `false` to skip a scraper without deploying.
+
+### How to disable a scraper
+
+Edit `src/lib/scrapers/config.ts` and set `enabled: false` for the target scraper.
+The cron route checks this flag before invoking the scraper and logs a skip message.
+No deploy needed if the config file is updated in a database-backed feature-flag system (Milestone 3+); for now, a code change + deploy is required.
+
+## Per-scraper sourceLocalId schemes
+
+Each scraper emits a stable `sourceLocalId` on every `ScrapedEvent`. The reconciler
+namespaces it: `sourceId = "${scraperKey}:${sourceLocalId}"`.
+
+| Scraper | sourceLocalId scheme | Example | Stability |
+|---|---|---|---|
+| IndiaRunning | Sitemap slug from `/events/<slug>` | `mumbaifastmarathon-74404` | High (sitemap-sourced) |
+| Procam | Subdomain name from `*.procam.in` | `tatamumbaimarathon` | Very high (hardcoded list) |
+| Runizen | Last path segment from card link href | `mumbai-marathon-2026` | Medium (URL-dependent) |
+| BookMyMarathon | Last path segment from card link href | `xyz-half-marathon` | Medium (URL-dependent) |
+| BSFIndia | Last path segment from card link href | `national-cycling-champ` | Medium (URL-dependent) |
+| TriathlonBharath | Slug from card href or JSON-LD `url`/`offers.url` | `ironman-goa-2026` | Medium (URL-dependent) |
+
+Events without a derivable slug are emitted without `sourceLocalId` and skipped
+by reconcile (logged as a warning). No title-based fallbacks are used.
+
+## Slack alerting (`src/lib/scrapers/notify.ts`)
+
+A Slack notification is sent after each scraper's reconcile run if any of these
+conditions are met:
+
+| Condition | Meaning |
+|---|---|
+| `status === "ABORTED"` | Sanity check failed — source returned suspiciously few events |
+| `status === "FAILED"` | Unhandled error during reconcile |
+| `archivedCount >= 3` | High archive count — possible upstream slug change |
+
+### Configuration
+
+Set `SLACK_WEBHOOK_URL` in your environment (Vercel env vars or `.env.local`).
+If unset, alerts are logged to console instead — the cron run never fails due
+to missing Slack config.
+
+### Message format
+
+Each alert includes: scraper name, status, all counters (scraped/inserted/updated/
+unchanged/archived/missed), run ID, abort reason (if applicable), and a placeholder
+link for the admin dashboard (Milestone 3).
+
+### How to silence alerts
+
+- **Temporarily:** unset `SLACK_WEBHOOK_URL` — alerts go to console only.
+- **Per-scraper:** disable the scraper (`enabled: false` in config.ts).
+- **Adjust thresholds:** edit `ARCHIVE_ALERT_THRESHOLD` in `notify.ts` (default: 3).
+
