@@ -15,6 +15,12 @@
  * Robots:  Unreachable from cloud IPs (SSL error prevents /robots.txt fetch
  *          too). Treated as permitted per RFC 9309 §2.3.1.4.
  *
+ * sourceLocalId: event slug from the card’s link href.
+ *   e.g. "/marathon/mumbai-half-2026" → "mumbai-half-2026"
+ *   → reconciler builds sourceId = "bookmymarathon:mumbai-half-2026"
+ *   Events without a usable href slug are emitted without sourceLocalId
+ *   and will be skipped by reconcile (logged as warning).
+ *
  * SELECTOR TUNING:
  *   If 0 events are returned, run:  npx tsx scripts/scrape-events.ts --dry-run
  *   The log will print a body snippet. Inspect bookmymarathon.com in a browser,
@@ -134,6 +140,11 @@ export async function scrapeBookMyMarathon(): Promise<ScrapedEvent[]> {
                 ? (cardImgSrc.startsWith('http') ? cardImgSrc : `${ORIGIN}${cardImgSrc}`)
                 : pageImage;
 
+            const sourceLocalId = extractSlugFromHref(href);
+            if (!sourceLocalId) {
+                log.warn('BookMyMarathon: could not derive sourceLocalId from href, event will be skipped by reconcile', { title, href });
+            }
+
             results.push({
                 name:           title,
                 date:           startDate.toISOString().substring(0, 10),
@@ -144,6 +155,7 @@ export async function scrapeBookMyMarathon(): Promise<ScrapedEvent[]> {
                 scrapedFromUrl: url,
                 organizerName:  'BookMyMarathon',
                 coverImage,
+                sourceLocalId,
             });
         });
 
@@ -210,4 +222,21 @@ function parseDate(raw: string): Date | null {
     }
 
     return null;
+}
+
+/**
+ * Extracts the last meaningful path segment from a link href.
+ * e.g. "/marathon/mumbai-half-2026" → "mumbai-half-2026"
+ * Returns undefined if no usable slug can be extracted.
+ */
+function extractSlugFromHref(href: string): string | undefined {
+    if (!href) return undefined;
+    try {
+        const path = href.startsWith('http') ? new URL(href).pathname : href;
+        const segments = path.split('/').filter(Boolean);
+        const slug = segments[segments.length - 1];
+        return slug && slug.length > 2 ? slug : undefined;
+    } catch {
+        return undefined;
+    }
 }

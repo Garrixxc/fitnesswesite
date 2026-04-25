@@ -11,6 +11,12 @@
  *
  * Sport:   All events from BSF India are CYCLING.
  *
+ * sourceLocalId: event slug from the card’s link href.
+ *   e.g. "/events/national-cycling-championship" → "national-cycling-championship"
+ *   → reconciler builds sourceId = "bsfindia:national-cycling-championship"
+ *   Events without a usable href slug are emitted without sourceLocalId
+ *   and will be skipped by reconcile (logged as warning).
+ *
  * SELECTOR TUNING:
  *   If 0 events are returned, run locally with:
  *     npx tsx scripts/scrape-events.ts --dry-run
@@ -138,6 +144,11 @@ export async function scrapeBSFIndia(): Promise<ScrapedEvent[]> {
                 ? (cardImgSrc.startsWith('http') ? cardImgSrc : `${ORIGIN}${cardImgSrc}`)
                 : pageImage;
 
+            const sourceLocalId = extractSlugFromHref(href);
+            if (!sourceLocalId) {
+                log.warn('BSFIndia: could not derive sourceLocalId from href, event will be skipped by reconcile', { title, href });
+            }
+
             results.push({
                 name:           title,
                 date:           startDate.toISOString().substring(0, 10),
@@ -148,6 +159,7 @@ export async function scrapeBSFIndia(): Promise<ScrapedEvent[]> {
                 scrapedFromUrl: url,
                 organizerName:  'Bicycle Sports Federation of India',
                 coverImage,
+                sourceLocalId,
             });
         });
 
@@ -186,4 +198,20 @@ function parseDate(raw: string): Date | null {
     }
 
     return null;
+}
+
+/**
+ * Extracts the last meaningful path segment from a link href.
+ * Returns undefined if no usable slug can be extracted.
+ */
+function extractSlugFromHref(href: string): string | undefined {
+    if (!href) return undefined;
+    try {
+        const path = href.startsWith('http') ? new URL(href).pathname : href;
+        const segments = path.split('/').filter(Boolean);
+        const slug = segments[segments.length - 1];
+        return slug && slug.length > 2 ? slug : undefined;
+    } catch {
+        return undefined;
+    }
 }
