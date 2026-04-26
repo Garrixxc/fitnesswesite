@@ -175,8 +175,16 @@ export default async function EventDetailPage({ params }: PageProps) {
   ].filter(Boolean) as string[];
 
   return (
-    <main className="min-h-screen bg-warm-beige/40 text-charcoal selection:bg-primary selection:text-white">
-      <div className="mx-auto max-w-5xl px-6 py-8 md:py-10">
+    <main className="relative min-h-screen bg-warm-beige/40 text-charcoal selection:bg-primary selection:text-white">
+      {/* Soft sport-colored wash at the top of the page — gives the whole layout a tonal anchor */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 top-0 h-[520px]"
+        style={{
+          background: `linear-gradient(180deg, ${hero.bg}22 0%, transparent 100%)`,
+        }}
+      />
+      <div className="relative mx-auto max-w-5xl px-6 py-8 md:py-10">
 
         {/* Owner/Admin Actions */}
         {isOwnerOrAdmin && (
@@ -187,88 +195,92 @@ export default async function EventDetailPage({ params }: PageProps) {
           />
         )}
 
-        {/* Bold, energetic hero — saturated sport color, white type, image as a punchy multiply wash */}
-        <section
-          className="relative mt-2 overflow-hidden rounded-3xl shadow-[0_24px_60px_-30px_rgba(0,0,0,0.45)]"
-          style={{ backgroundColor: hero.bg, color: '#FFFFFF' }}
-        >
-          {/* Cover image — multiply blend pulls the brand color through it, so logos and white-bg posters fuse with the hero */}
-          {event.coverImage && (
-            <>
+        {/* Energetic hero — clean image up top, bold colored title block below */}
+        <section className="relative mt-2 overflow-hidden rounded-3xl shadow-[0_24px_60px_-30px_rgba(0,0,0,0.35)]">
+          {/* Clean cover image — no blend, no blur, full clarity. object-contain on a sport-tinted backdrop
+              so posters with white margins (very common for Indian race posters) don't get cropped weirdly. */}
+          {event.coverImage ? (
+            <div
+              className="relative aspect-[16/9] w-full"
+              style={{ backgroundColor: hero.bg }}
+            >
               <Image
                 src={event.coverImage}
                 alt={event.title}
                 fill
                 priority
                 sizes="(max-width: 1024px) 100vw, 1024px"
-                className="object-cover opacity-60 mix-blend-multiply"
+                className="object-contain"
               />
-              {/* Diagonal accent gradient — adds depth + energy */}
-              <div
-                className="absolute inset-0"
-                style={{
-                  background: `linear-gradient(135deg, ${hero.bg} 0%, transparent 45%, ${hero.accent} 100%)`,
-                  opacity: 0.85,
-                }}
-              />
-              {/* Bottom fade so the title always reads */}
-              <div
-                className="pointer-events-none absolute inset-x-0 bottom-0 h-2/3"
-                style={{ background: `linear-gradient(to top, ${hero.accent} 0%, transparent 100%)`, opacity: 0.9 }}
-              />
-            </>
+              {/* Eyebrow + draft chip float over the image, in a clean white pill so they read on any poster */}
+              <div className="absolute left-5 right-5 top-5 flex flex-wrap items-start justify-between gap-3">
+                <div className="flex flex-wrap items-center gap-2">
+                  {eyebrowParts.map((part, i) => (
+                    <span
+                      key={i}
+                      className="rounded-full px-3 py-1 text-[10px] font-bold uppercase tracking-[0.18em] backdrop-blur-md"
+                      style={{
+                        backgroundColor: i === 0 ? hero.bg : 'rgba(255,255,255,0.92)',
+                        color: i === 0 ? '#FFFFFF' : '#111111',
+                      }}
+                    >
+                      {part}
+                    </span>
+                  ))}
+                </div>
+                {!isPublished && (
+                  <span className="rounded-full bg-amber-400 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.18em] text-amber-950">
+                    Draft
+                  </span>
+                )}
+              </div>
+            </div>
+          ) : (
+            <div
+              className="flex aspect-[16/9] w-full items-center justify-center text-7xl"
+              style={{ backgroundColor: hero.bg, color: 'rgba(255,255,255,0.85)' }}
+            >
+              {sport === 'RUN'       && '🏃'}
+              {sport === 'CYCLING'   && '🚴'}
+              {sport === 'SWIM'      && '🏊'}
+              {sport === 'TRIATHLON' && '🏊'}
+              {sport === 'TREK'      && '🥾'}
+              {sport === 'OTHER'     && '🎯'}
+            </div>
           )}
 
-          {/* Subtle white halo behind the wordmark */}
+          {/* Bold colored title block — sits directly below the image, gives the page its energy */}
           <div
-            className="pointer-events-none absolute -left-24 -top-32 h-96 w-96 rounded-full blur-3xl"
-            style={{ backgroundColor: '#FFFFFF', opacity: 0.08 }}
-          />
+            className="relative px-7 py-9 md:px-12 md:py-12"
+            style={{
+              background: `linear-gradient(135deg, ${hero.bg} 0%, ${hero.accent} 100%)`,
+              color: '#FFFFFF',
+            }}
+          >
+            {/* Soft white halo for typographic depth */}
+            <div
+              className="pointer-events-none absolute -left-20 -top-20 h-72 w-72 rounded-full blur-3xl"
+              style={{ backgroundColor: '#FFFFFF', opacity: 0.1 }}
+            />
 
-          <div className="relative z-10 flex min-h-[460px] flex-col justify-between gap-12 p-8 md:min-h-[560px] md:p-14">
-            {/* Top — eyebrow + draft chip */}
-            <div className="flex flex-wrap items-start justify-between gap-3">
-              <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                {eyebrowParts.map((part, i) => (
-                  <span
-                    key={i}
-                    className="text-[11px] font-semibold uppercase tracking-[0.24em] text-white"
-                    style={{ opacity: i === 0 ? 1 : 0.7 }}
-                  >
-                    {i > 0 && <span className="mr-3 opacity-50">·</span>}
-                    {part}
-                  </span>
-                ))}
-              </div>
-              {!isPublished && (
-                <span className="rounded-full bg-white/20 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-white backdrop-blur-sm">
-                  Draft
-                </span>
-              )}
-            </div>
-
-            {/* Bottom — title + meta */}
-            <div>
+            <div className="relative">
               <h1
-                className="font-bold leading-[0.9] tracking-[-0.02em] text-white"
-                style={{
-                  fontSize: 'clamp(2.5rem, 7.5vw, 5.5rem)',
-                  textShadow: '0 2px 24px rgba(0,0,0,0.18)',
-                }}
+                className="font-bold leading-[0.92] tracking-[-0.02em] text-white"
+                style={{ fontSize: 'clamp(2.25rem, 6.5vw, 4.5rem)' }}
               >
                 {event.title}
               </h1>
 
-              <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm font-medium text-white/85">
+              <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm font-medium text-white/90">
                 <div className="flex items-center gap-2">
                   <Calendar className="h-4 w-4 shrink-0 opacity-80" />
                   <span>{dateLong} · {timeShort}</span>
                 </div>
-                <span className="hidden h-1 w-1 rounded-full bg-white/40 md:inline-block" />
+                <span className="hidden h-1 w-1 rounded-full bg-white/50 md:inline-block" />
                 <div className="flex items-center gap-2">
                   <MapPin className="h-4 w-4 shrink-0 opacity-80" />
                   <span>{event.venue || event.location}</span>
-                  {locationLine && <span className="text-white/65">· {locationLine}</span>}
+                  {locationLine && <span className="text-white/70">· {locationLine}</span>}
                 </div>
               </div>
             </div>
@@ -293,18 +305,22 @@ export default async function EventDetailPage({ params }: PageProps) {
         {/* Distance / category chips — quiet, only if more than one */}
         {event.registrationTypes.length > 1 && (
           <section className="mt-12">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-charcoal/50">
+            <p
+              className="text-[11px] font-bold uppercase tracking-[0.22em]"
+              style={{ color: hero.bg }}
+            >
               Categories
             </p>
             <div className="mt-3 flex flex-wrap gap-2">
               {event.registrationTypes.map((rt: any) => (
                 <span
                   key={rt.id}
-                  className="inline-flex items-center gap-2 rounded-full border border-charcoal/15 bg-white px-3.5 py-1.5 text-sm font-medium text-charcoal"
+                  className="inline-flex items-center gap-2 rounded-full border bg-white px-3.5 py-1.5 text-sm font-medium text-charcoal"
+                  style={{ borderColor: `${hero.bg}33` }}
                 >
                   {rt.name}
                   {rt.distanceKm != null && (
-                    <span className="text-charcoal/50">· {rt.distanceKm}K</span>
+                    <span style={{ color: hero.bg }}>· {rt.distanceKm}K</span>
                   )}
                 </span>
               ))}
@@ -314,17 +330,26 @@ export default async function EventDetailPage({ params }: PageProps) {
 
         {/* Description */}
         <section className="mt-12">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-charcoal/50">
+          <p
+            className="text-[11px] font-bold uppercase tracking-[0.22em]"
+            style={{ color: hero.bg }}
+          >
             About this event
           </p>
-          <div className="mt-4 whitespace-pre-line text-base leading-relaxed text-charcoal/80">
+          <div
+            className="mt-4 border-l-2 pl-5 whitespace-pre-line text-base leading-relaxed text-charcoal/80"
+            style={{ borderColor: `${hero.bg}55` }}
+          >
             {event.description}
           </div>
         </section>
 
         {/* Organizer */}
         <section className="mt-12 rounded-2xl border border-charcoal/10 bg-white p-6 md:p-8">
-          <p className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.22em] text-charcoal/50">
+          <p
+            className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.22em]"
+            style={{ color: hero.bg }}
+          >
             <User className="h-3.5 w-3.5" />
             Organizer
           </p>

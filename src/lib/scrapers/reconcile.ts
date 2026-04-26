@@ -360,6 +360,54 @@ export async function reconcile(
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 
+/**
+ * Build a clean, human-readable description from scraped fields.
+ * No source URLs, no internal "verify before publishing" notes — those
+ * leaked to public detail pages and looked broken. Admins can still see
+ * the raw scrapedFromUrl on the event row when reviewing drafts.
+ */
+function generateDescription(ev: {
+    name:           string;
+    city:           string;
+    state?:         string;
+    sportType:      ScrapedEvent['sportType'];
+    date:           string;
+    distanceKm?:    number;
+    organizerName?: string;
+}): string {
+    const where = [ev.city, ev.state].filter(Boolean).join(', ');
+    const dateStr = (() => {
+        try {
+            return new Date(ev.date + 'T04:00:00.000Z').toLocaleDateString('en-IN', {
+                weekday: 'long', day: 'numeric', month: 'long', year: 'numeric',
+            });
+        } catch { return ev.date; }
+    })();
+
+    const opener: Record<ScrapedEvent['sportType'], string> = {
+        RUN:       `Lace up for ${ev.name} — a running event coming to ${where} on ${dateStr}.`,
+        CYCLING:   `Saddle up for ${ev.name} — a cycling event in ${where} on ${dateStr}.`,
+        TRIATHLON: `Swim, bike, run. ${ev.name} brings triathlon to ${where} on ${dateStr}.`,
+        SWIM:      `${ev.name} is an open-water swim event in ${where} on ${dateStr}.`,
+        TREK:      `Hit the trail at ${ev.name} — a trek in ${where} on ${dateStr}.`,
+        OTHER:     `${ev.name} is a fitness event in ${where} on ${dateStr}.`,
+    };
+
+    const lines = [opener[ev.sportType]];
+
+    if (ev.distanceKm) {
+        lines.push(`Featured distance: ${ev.distanceKm}K. Multiple categories may be available — check the registration page for details.`);
+    }
+
+    if (ev.organizerName) {
+        lines.push(`Hosted by ${ev.organizerName}. Registration is open via the organizer's website.`);
+    } else {
+        lines.push(`Registration is open via the organizer's website.`);
+    }
+
+    return lines.join('\n\n');
+}
+
 function buildInsertPayload(
     ev:          ScrapedEvent,
     sourceId:    string,
@@ -370,7 +418,7 @@ function buildInsertPayload(
     return {
         slug,
         title:                   ev.name,
-        description:             `${ev.name} — ${ev.city}. Source: ${ev.scrapedFromUrl}. Verify before publishing.`,
+        description:             generateDescription(ev),
         sport:                   ev.sportType,
         startDate:               new Date(ev.date + 'T04:00:00.000Z'),
         location:                ev.city,
