@@ -1,7 +1,7 @@
 'use client';
 
 import { useRef } from 'react';
-import { SPORT_OPTIONS, DIFFICULTY_OPTIONS, RACE_MOOD_OPTIONS, SPORT_COLORS, getEventTypesForSport } from '@/lib/events-constants';
+import { SPORT_OPTIONS, RACE_MOOD_OPTIONS, SPORT_COLORS, getEventTypesForSport } from '@/lib/events-constants';
 import type { Sport } from '@/generated/client';
 
 export interface EventFiltersState {
@@ -87,16 +87,6 @@ export function EventFilters({ filters, onChange, cities }: EventFiltersProps) {
           {cities.map((c) => <option key={c} value={c}>{c}</option>)}
         </select>
       )}
-
-      {/* Difficulty Toggle */}
-      <select
-        value={filters.difficulty}
-        onChange={(e) => setFilter('difficulty', e.target.value)}
-        className="shrink-0 rounded-full border border-charcoal/10 bg-white px-5 py-2 text-sm font-medium text-charcoal/70 outline-none transition-all hover:bg-light-grey focus:border-charcoal/30"
-      >
-        <option value="">Difficulty</option>
-        {DIFFICULTY_OPTIONS.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
-      </select>
 
       {/* Mood Toggle */}
       <select

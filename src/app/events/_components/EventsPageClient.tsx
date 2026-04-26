@@ -170,24 +170,31 @@ export function EventsPageClient() {
         <p className="mt-2 text-lg text-charcoal/60">Find your movement, discover your community</p>
       </header>
 
-      {/* Tab Navigation + Create Button */}
+      {/* Tab Navigation + Create Button — only render the tab bar when there's
+          actually more than one tab to switch between (i.e. logged-in users
+          who have My Events / All Events). The standalone "Explore" tab was
+          a no-op for logged-out visitors. */}
       <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex items-center gap-1 rounded-xl bg-charcoal/5 p-1">
-          {tabs
-            .filter((t) => t.show)
-            .map((t) => (
-              <button
-                key={t.key}
-                onClick={() => handleTabChange(t.key)}
-                className={`rounded-lg px-5 py-2.5 text-sm font-semibold transition-all ${activeTab === t.key
-                  ? 'bg-white text-charcoal shadow-sm'
-                  : 'text-charcoal/50 hover:text-charcoal/80'
-                  }`}
-              >
-                {t.label}
-              </button>
-            ))}
-        </div>
+        {tabs.filter((t) => t.show).length > 1 ? (
+          <div className="flex items-center gap-1 rounded-xl bg-charcoal/5 p-1">
+            {tabs
+              .filter((t) => t.show)
+              .map((t) => (
+                <button
+                  key={t.key}
+                  onClick={() => handleTabChange(t.key)}
+                  className={`rounded-lg px-5 py-2.5 text-sm font-semibold transition-all ${activeTab === t.key
+                    ? 'bg-white text-charcoal shadow-sm'
+                    : 'text-charcoal/50 hover:text-charcoal/80'
+                    }`}
+                >
+                  {t.label}
+                </button>
+              ))}
+          </div>
+        ) : (
+          <div />
+        )}
 
         {isLoggedIn && (
           <Link
