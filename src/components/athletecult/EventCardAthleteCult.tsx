@@ -60,20 +60,28 @@ export function EventCardAthleteCult({ event }: { event: EventForCard }) {
             className={
               'object-cover transition-all duration-[800ms] ease-out ' +
               (isDark
-                ? 'opacity-40 mix-blend-luminosity group-hover:opacity-60'
-                : 'opacity-55 mix-blend-multiply group-hover:opacity-75 group-hover:scale-[1.02]')
+                ? 'opacity-30 blur-[2px] mix-blend-luminosity group-hover:opacity-55 group-hover:blur-0'
+                : 'opacity-35 blur-[2px] mix-blend-multiply group-hover:opacity-60 group-hover:blur-0 group-hover:scale-[1.02]')
             }
           />
         )}
 
         <div
           className="absolute inset-0 transition-opacity duration-[800ms] group-hover:opacity-30"
-          style={{ backgroundColor: tint, opacity: isDark ? 0.55 : 0.45 }}
+          style={{ backgroundColor: tint, opacity: isDark ? 0.6 : 0.5 }}
         />
 
         <div
           className="pointer-events-none absolute -left-10 -top-10 h-64 w-64 rounded-full blur-2xl"
-          style={{ backgroundColor: tint, opacity: isDark ? 0.5 : 0.7 }}
+          style={{ backgroundColor: tint, opacity: isDark ? 0.55 : 0.75 }}
+        />
+
+        <div
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2"
+          style={{
+            background: `linear-gradient(to top, ${tint} 0%, transparent 100%)`,
+            opacity: isDark ? 0.7 : 0.85,
+          }}
         />
 
         <div className="absolute right-5 top-5 z-10">
@@ -108,7 +116,7 @@ export function EventCardAthleteCult({ event }: { event: EventForCard }) {
           style={{
             fontSize: 'clamp(1.75rem, 5.5vw, 3rem)',
             color:    fg,
-            opacity:  isDark ? 0.4 : 0.25,
+            opacity:  isDark ? 0.95 : 0.85,
           }}
           title={cityLabel}
         >

@@ -74,7 +74,9 @@ export function EventCard({ event, index = 0 }: EventCardProps) {
           className="relative aspect-[4/5] overflow-hidden rounded-xl"
           style={{ backgroundColor: tint, color: fg }}
         >
-          {/* 1. Cover image — softened, tinted into the base. */}
+          {/* 1. Cover image — pushed back into texture. Light blur kills poster
+                text/phone numbers; on hover, blur clears and opacity rises so
+                the user gets a peek at the actual artwork. */}
           {cover && (
             <Image
               src={cover}
@@ -84,8 +86,8 @@ export function EventCard({ event, index = 0 }: EventCardProps) {
               className={
                 'object-cover transition-all duration-[800ms] ease-out ' +
                 (isDark
-                  ? 'opacity-40 mix-blend-luminosity group-hover:opacity-60'
-                  : 'opacity-55 mix-blend-multiply group-hover:opacity-75 group-hover:scale-[1.02]')
+                  ? 'opacity-30 blur-[2px] mix-blend-luminosity group-hover:opacity-55 group-hover:blur-0'
+                  : 'opacity-35 blur-[2px] mix-blend-multiply group-hover:opacity-60 group-hover:blur-0 group-hover:scale-[1.02]')
               }
             />
           )}
@@ -93,7 +95,7 @@ export function EventCard({ event, index = 0 }: EventCardProps) {
           {/* 2. Tint wash — keeps palette coherent across loud posters. */}
           <div
             className="absolute inset-0 transition-opacity duration-[800ms] group-hover:opacity-30"
-            style={{ backgroundColor: tint, opacity: isDark ? 0.55 : 0.45 }}
+            style={{ backgroundColor: tint, opacity: isDark ? 0.6 : 0.5 }}
           />
 
           {/* 3. Soft radial behind the date numeral so it stays readable
@@ -102,7 +104,17 @@ export function EventCard({ event, index = 0 }: EventCardProps) {
             className="pointer-events-none absolute -left-10 -top-10 h-64 w-64 rounded-full blur-2xl"
             style={{
               backgroundColor: tint,
-              opacity: isDark ? 0.5 : 0.7,
+              opacity: isDark ? 0.55 : 0.75,
+            }}
+          />
+
+          {/* 4. Bottom gradient — guarantees the city name is always readable
+                regardless of what's in that part of the image. */}
+          <div
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2"
+            style={{
+              background: `linear-gradient(to top, ${tint} 0%, transparent 100%)`,
+              opacity: isDark ? 0.7 : 0.85,
             }}
           />
 
@@ -141,13 +153,13 @@ export function EventCard({ event, index = 0 }: EventCardProps) {
             </p>
           </div>
 
-          {/* City — bottom backdrop */}
+          {/* City — bottom, prominent */}
           <p
             className="absolute bottom-5 left-6 right-6 z-10 truncate font-semibold leading-[0.9] tracking-tight"
             style={{
               fontSize: 'clamp(1.75rem, 5.5vw, 3rem)',
               color:    fg,
-              opacity:  isDark ? 0.4 : 0.25,
+              opacity:  isDark ? 0.95 : 0.85,
             }}
             title={cityLabel}
           >
