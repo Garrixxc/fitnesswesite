@@ -25,7 +25,7 @@ const SPORT_LABELS: Record<string, string> = {
     SWIM:      'Swimming',
     TRIATHLON: 'Triathlon',
     TREK:      'Trekking',
-    OTHER:     'Other',
+    OTHER:     'Strength',
 };
 
 const LEVEL_LABELS: Record<string, string> = {
