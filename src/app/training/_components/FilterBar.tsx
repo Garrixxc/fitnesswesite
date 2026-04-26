@@ -13,6 +13,7 @@ const SPORTS = [
     { value: 'TRIATHLON', label: 'Triathlon' },
     { value: 'SWIM', label: 'Swimming' },
     { value: 'TREK', label: 'Trekking' },
+    { value: 'OTHER', label: 'Strength' },
 ];
 
 const LEVELS = [
