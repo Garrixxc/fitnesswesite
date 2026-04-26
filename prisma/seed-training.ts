@@ -604,6 +604,251 @@ async function seedTrainingPlans() {
         });
     }
 
+    // ─────────────────────────────────────────────────────────────────────
+    //  GYM PLANS — for the lifting crowd. Sport.OTHER (no GYM enum value),
+    //  workoutType = STRENGTH for lifting days, CROSS_TRAIN for cardio,
+    //  REST for rest days.
+    // ─────────────────────────────────────────────────────────────────────
+
+    // 13. The Bro Split — 8 weeks, 6 days/week, classic Mon-chest, Tue-back…
+    const broSplit = await prisma.trainingPlan.create({
+        data: {
+            title: 'The Bro Split',
+            slug: 'the-bro-split',
+            sport: Sport.OTHER,
+            level: FitnessLevel.INTERMEDIATE,
+            description: 'Six days, six body parts, one mission: build a complete physique. Each day hammers a single muscle group with high volume and total focus.',
+            goal: 'Add quality muscle across chest, back, shoulders, arms, and legs over 8 weeks of high-volume isolation training.',
+            durationWeeks: 8,
+            daysPerWeekMin: 6,
+            daysPerWeekMax: 6,
+            tags: ['Bro Split', 'Hypertrophy', 'Classic'],
+            focusAreas: ['Body-part focus', 'High-volume sets', 'Mind-muscle connection', 'Progressive overload'],
+            isPublished: true,
+        },
+    });
+
+    for (let week = 1; week <= 8; week++) {
+        const weekData = await prisma.trainingWeek.create({
+            data: {
+                planId: broSplit.id,
+                weekNumber: week,
+                keySessions: ['Mon: Chest', 'Tue: Back', 'Wed: Shoulders', 'Thu: Arms', 'Fri: Legs', 'Sat: Cardio + Core'],
+                longRunMetric: 'Leg day',
+                notes: week === 1
+                    ? 'Pick weights you can move with strict form. Add 2.5–5 lb each week if all sets feel solid.'
+                    : week === 8
+                    ? 'Deload week — drop weight by 30% and focus on form. Recovery is the gain.'
+                    : `Week ${week}. Add a small load increase from last week if last set still had 2 reps in reserve.`,
+            },
+        });
+
+        const workouts = [
+            // Day 1 — Monday — CHEST
+            { day: 1, type: WorkoutType.STRENGTH, duration: '45 min', intensity: WorkoutIntensity.MODERATE,
+              desc: 'CHEST DAY. DB bench press 4×8–10 · Incline DB press 4×10 · Cable flyes 3×12 · Push-ups to failure ×3. Rest 75s between sets.' },
+            // Day 2 — Tuesday — BACK
+            { day: 2, type: WorkoutType.STRENGTH, duration: '50 min', intensity: WorkoutIntensity.MODERATE,
+              desc: 'BACK DAY. Pull-ups 4×AMRAP · Barbell row 4×8 · Single-arm DB row 3×10/side · Lat pulldown 3×12 · Face pulls 3×15. Squeeze every rep.' },
+            // Day 3 — Wednesday — SHOULDERS
+            { day: 3, type: WorkoutType.STRENGTH, duration: '40 min', intensity: WorkoutIntensity.MODERATE,
+              desc: 'SHOULDER DAY. Seated DB OHP 4×8 · Lateral raises 4×15 · Rear-delt flyes 3×15 · Front raise 3×12 · Shrugs 3×15. Light, strict, slow.' },
+            // Day 4 — Thursday — ARMS
+            { day: 4, type: WorkoutType.STRENGTH, duration: '40 min', intensity: WorkoutIntensity.MODERATE,
+              desc: 'ARM DAY. Superset: DB curl 4×12 + Tricep extension 4×12 · Hammer curl 3×12 + Skullcrushers 3×12 · Concentration curl 3×12 + Bench dips 3×AMRAP.' },
+            // Day 5 — Friday — LEGS
+            { day: 5, type: WorkoutType.STRENGTH, duration: '55 min', intensity: WorkoutIntensity.HARD,
+              desc: 'LEG DAY. NO SKIPPING. Goblet/Back squat 5×8 · Romanian deadlift 4×10 · Walking lunges 3×20 · Leg curls 3×12 · Calf raises 4×20. You should limp out.' },
+            // Day 6 — Saturday — CARDIO + CORE
+            { day: 6, type: WorkoutType.CROSS_TRAIN, duration: '30 min', intensity: WorkoutIntensity.EASY,
+              desc: 'CARDIO + CORE. 20 min steady-state cardio (incline walk, bike, or row) + Plank 3×60s · Hanging knee raises 3×12 · Russian twists 3×20.' },
+            // Day 0 — Sunday — REST
+            { day: 0, type: WorkoutType.REST, duration: 'Rest', intensity: WorkoutIntensity.EASY,
+              desc: 'REST DAY. Walk, stretch, hydrate, eat. Recovery is when you grow.' },
+        ];
+
+        await prisma.trainingWorkout.createMany({
+            data: workouts.map(w => ({
+                planId: broSplit.id,
+                weekId: weekData.id,
+                dayOfWeek: w.day,
+                workoutType: w.type,
+                durationOrDistance: w.duration,
+                intensity: w.intensity,
+                description: w.desc,
+            })),
+        });
+    }
+
+    // 14. Push-Pull-Legs — 6 weeks, 6 days/week
+    const ppl = await prisma.trainingPlan.create({
+        data: {
+            title: 'Push / Pull / Legs',
+            slug: 'push-pull-legs',
+            sport: Sport.OTHER,
+            level: FitnessLevel.INTERMEDIATE,
+            description: 'The most efficient hypertrophy split ever designed. Six days a week, every muscle hit twice, no wasted sessions.',
+            goal: 'Build size and strength across the whole body with each muscle group trained twice a week for optimal frequency.',
+            durationWeeks: 6,
+            daysPerWeekMin: 6,
+            daysPerWeekMax: 6,
+            tags: ['PPL', 'Hypertrophy', '6-Day Split'],
+            focusAreas: ['Twice-weekly frequency', 'Compound lifts', 'Progressive overload', 'Balanced volume'],
+            isPublished: true,
+        },
+    });
+
+    for (let week = 1; week <= 6; week++) {
+        const weekData = await prisma.trainingWeek.create({
+            data: {
+                planId: ppl.id,
+                weekNumber: week,
+                keySessions: ['Mon: Push A', 'Tue: Pull A', 'Wed: Legs A', 'Thu: Push B', 'Fri: Pull B', 'Sat: Legs B'],
+                longRunMetric: 'Leg day x2',
+                notes: week === 6 ? 'Final week — push the working sets close to failure on the last set.' : 'Add load when the top set feels easy. Track everything.',
+            },
+        });
+
+        const workouts = [
+            { day: 1, type: WorkoutType.STRENGTH, duration: '50 min', intensity: WorkoutIntensity.MODERATE,
+              desc: 'PUSH A (heavy). Bench press 4×6 · Seated OHP 4×8 · Incline DB press 3×10 · Lateral raise 3×15 · Tricep pushdown 3×12.' },
+            { day: 2, type: WorkoutType.STRENGTH, duration: '50 min', intensity: WorkoutIntensity.MODERATE,
+              desc: 'PULL A (heavy). Deadlift 4×5 · Pull-ups 4×AMRAP · Barbell row 3×8 · Face pulls 3×15 · Barbell curl 3×10.' },
+            { day: 3, type: WorkoutType.STRENGTH, duration: '55 min', intensity: WorkoutIntensity.HARD,
+              desc: 'LEGS A (squat-focused). Back squat 4×6 · Romanian DL 3×10 · Leg press 3×12 · Leg curl 3×12 · Calf raise 4×15.' },
+            { day: 4, type: WorkoutType.STRENGTH, duration: '50 min', intensity: WorkoutIntensity.MODERATE,
+              desc: 'PUSH B (volume). Incline bench 4×10 · DB shoulder press 4×10 · Cable flye 3×12 · Lateral raise 4×15 · Overhead tricep extension 3×12.' },
+            { day: 5, type: WorkoutType.STRENGTH, duration: '50 min', intensity: WorkoutIntensity.MODERATE,
+              desc: 'PULL B (volume). Lat pulldown 4×10 · Chest-supported row 4×10 · Single-arm DB row 3×10/side · Reverse flye 3×15 · Hammer curl 3×12.' },
+            { day: 6, type: WorkoutType.STRENGTH, duration: '55 min', intensity: WorkoutIntensity.HARD,
+              desc: 'LEGS B (deadlift-focused). Conventional DL 4×5 · Front squat 3×8 · Walking lunges 3×20 · Glute-ham raise 3×10 · Standing calf 4×20.' },
+            { day: 0, type: WorkoutType.REST, duration: 'Rest', intensity: WorkoutIntensity.EASY,
+              desc: 'REST DAY. Sleep 8+ hours. Eat your protein. Come back hungry.' },
+        ];
+
+        await prisma.trainingWorkout.createMany({
+            data: workouts.map(w => ({
+                planId: ppl.id,
+                weekId: weekData.id,
+                dayOfWeek: w.day,
+                workoutType: w.type,
+                durationOrDistance: w.duration,
+                intensity: w.intensity,
+                description: w.desc,
+            })),
+        });
+    }
+
+    // 15. Upper-Lower 4-Day — 8 weeks
+    const upperLower = await prisma.trainingPlan.create({
+        data: {
+            title: 'Upper / Lower Split',
+            slug: 'upper-lower-split',
+            sport: Sport.OTHER,
+            level: FitnessLevel.INTERMEDIATE,
+            description: 'Four days a week. Two upper, two lower. Maximum results, minimum gym time. Built for people with jobs.',
+            goal: 'Build balanced strength and size in 4 sessions a week — perfect for working professionals who lift.',
+            durationWeeks: 8,
+            daysPerWeekMin: 4,
+            daysPerWeekMax: 4,
+            tags: ['4-Day Split', 'Time-Efficient', 'Balanced'],
+            focusAreas: ['Upper / lower balance', 'Compound lifts', 'Twice-weekly frequency', 'Easy to recover from'],
+            isPublished: true,
+        },
+    });
+
+    for (let week = 1; week <= 8; week++) {
+        const weekData = await prisma.trainingWeek.create({
+            data: {
+                planId: upperLower.id,
+                weekNumber: week,
+                keySessions: ['Mon: Upper A', 'Tue: Lower A', 'Thu: Upper B', 'Fri: Lower B'],
+                longRunMetric: 'Heavy lower x2',
+                notes: 'Three full rest days a week. Use them for sleep, food, and walking — not more lifting.',
+            },
+        });
+
+        const workouts = [
+            { day: 1, type: WorkoutType.STRENGTH, duration: '60 min', intensity: WorkoutIntensity.MODERATE,
+              desc: 'UPPER A (strength). Bench press 4×5 · Barbell row 4×6 · Seated OHP 3×8 · Pull-ups 3×AMRAP · DB curl 3×10 · Tricep pushdown 3×10.' },
+            { day: 2, type: WorkoutType.STRENGTH, duration: '60 min', intensity: WorkoutIntensity.HARD,
+              desc: 'LOWER A (squat). Back squat 4×5 · Romanian DL 3×8 · Leg press 3×10 · Leg curl 3×12 · Calf raise 4×15.' },
+            { day: 4, type: WorkoutType.STRENGTH, duration: '60 min', intensity: WorkoutIntensity.MODERATE,
+              desc: 'UPPER B (hypertrophy). Incline DB press 4×10 · Lat pulldown 4×10 · DB shoulder press 3×12 · Cable row 3×12 · Lateral raise 3×15 · Hammer curl 3×12.' },
+            { day: 5, type: WorkoutType.STRENGTH, duration: '60 min', intensity: WorkoutIntensity.HARD,
+              desc: 'LOWER B (deadlift). Conventional DL 4×5 · Bulgarian split squat 3×10/side · Walking lunges 3×20 · Hip thrust 3×12 · Standing calf 4×15.' },
+            { day: 0, type: WorkoutType.REST, duration: 'Rest', intensity: WorkoutIntensity.EASY,
+              desc: 'REST. Walk if you want. Lift again Monday.' },
+        ];
+
+        await prisma.trainingWorkout.createMany({
+            data: workouts.map(w => ({
+                planId: upperLower.id,
+                weekId: weekData.id,
+                dayOfWeek: w.day,
+                workoutType: w.type,
+                durationOrDistance: w.duration,
+                intensity: w.intensity,
+                description: w.desc,
+            })),
+        });
+    }
+
+    // 16. Beginner Full-Body — 6 weeks, 3 days/week
+    const beginnerGym = await prisma.trainingPlan.create({
+        data: {
+            title: 'Gym Starter — Full Body',
+            slug: 'gym-starter-full-body',
+            sport: Sport.OTHER,
+            level: FitnessLevel.BEGINNER,
+            description: 'Your first six weeks in the gym. Three full-body sessions a week, the basic movement patterns, no nonsense. Build the foundation everything else stands on.',
+            goal: 'Learn the six fundamental lifts (squat, hinge, press, pull, lunge, carry) and build a base of strength in 6 weeks.',
+            durationWeeks: 6,
+            daysPerWeekMin: 3,
+            daysPerWeekMax: 3,
+            tags: ['Beginner', 'Full-Body', 'Foundation'],
+            focusAreas: ['Movement patterns', 'Form before weight', 'Linear progression', 'Recovery between sessions'],
+            isPublished: true,
+        },
+    });
+
+    for (let week = 1; week <= 6; week++) {
+        const weekData = await prisma.trainingWeek.create({
+            data: {
+                planId: beginnerGym.id,
+                weekNumber: week,
+                keySessions: ['Mon: Workout A', 'Wed: Workout B', 'Fri: Workout A or B alternating'],
+                longRunMetric: 'Workout A/B alternating',
+                notes: week === 1
+                    ? 'Use the empty bar or light dumbbells. Form first. Always.'
+                    : `Week ${week}. Add 2.5 kg / 5 lb to each lift if last week's sets felt strong.`,
+            },
+        });
+
+        const workouts = [
+            { day: 1, type: WorkoutType.STRENGTH, duration: '45 min', intensity: WorkoutIntensity.EASY,
+              desc: 'WORKOUT A. Goblet squat 3×8 · DB floor press 3×8 · Single-arm DB row 3×10/side · Plank 3×30s · Farmer carry 3×30s. Rest 90s between sets.' },
+            { day: 3, type: WorkoutType.STRENGTH, duration: '45 min', intensity: WorkoutIntensity.EASY,
+              desc: 'WORKOUT B. Romanian DL 3×8 · Seated DB OHP 3×8 · Lat pulldown 3×10 · DB reverse lunge 3×8/side · Glute bridge 3×12. Rest 90s between sets.' },
+            { day: 5, type: WorkoutType.STRENGTH, duration: '45 min', intensity: WorkoutIntensity.EASY,
+              desc: week % 2 === 1 ? 'WORKOUT A (repeat). Same lifts as Monday. Try to add a small load if Monday felt easy.' : 'WORKOUT B (repeat). Same lifts as Wednesday. Track what you used.' },
+            { day: 0, type: WorkoutType.REST, duration: 'Rest', intensity: WorkoutIntensity.EASY,
+              desc: 'REST. Optional easy walk 20–30 min.' },
+        ];
+
+        await prisma.trainingWorkout.createMany({
+            data: workouts.map(w => ({
+                planId: beginnerGym.id,
+                weekId: weekData.id,
+                dayOfWeek: w.day,
+                workoutType: w.type,
+                durationOrDistance: w.duration,
+                intensity: w.intensity,
+                description: w.desc,
+            })),
+        });
+    }
+
     console.log('✅ Training plans seeded successfully!');
 }
 
