@@ -1,7 +1,7 @@
 import { Metadata } from 'next';
 import { prisma } from '@/lib/prisma';
 import Link from 'next/link';
-import { Building2, Sparkles, Plus } from 'lucide-react';
+import { Building2 } from 'lucide-react';
 import { ClubCard } from '@/components/clubs/ClubCard';
 import { ClubFilters } from '@/components/clubs/ClubFilters';
 import { Sport, ClubType } from '@/generated/client';
@@ -60,44 +60,36 @@ export default async function ClubsPage({
     const cities = allCities.map(c => c.city).filter(Boolean) as string[];
 
     return (
-        <div className="min-h-screen bg-warm-beige/30 text-charcoal selection:bg-primary selection:text-white">
-            {/* Elegant Hero Header */}
-            <section className="relative overflow-hidden border-b border-charcoal/5 bg-white pb-12 pt-12 md:pb-16 md:pt-20">
-                <div className="absolute inset-x-0 top-0 -z-10 h-full bg-[radial-gradient(circle_at_top_right,rgba(255,87,34,0.05),transparent_40%)]" />
-                <div className="absolute inset-x-0 bottom-0 -z-10 h-full bg-[radial-gradient(circle_at_bottom_left,rgba(255,87,34,0.03),transparent_40%)]" />
+        <div className="min-h-screen bg-warm-beige/20 text-charcoal selection:bg-primary selection:text-white">
+            {/* Editorial header — quiet, magazine-deck style */}
+            <section className="border-b border-charcoal/10 bg-white">
+                <div className="mx-auto max-w-7xl px-6 pb-10 pt-16 md:pb-14 md:pt-24">
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-charcoal/50">
+                        Clubs · Crews · Collectives
+                    </p>
+                    <h1 className="mt-4 text-4xl font-semibold leading-[0.95] tracking-tight text-charcoal sm:text-5xl lg:text-6xl">
+                        Find your people.
+                    </h1>
+                    <p className="mt-4 max-w-xl text-base leading-relaxed text-charcoal/60 md:text-lg">
+                        Running crews, cycling collectives, and training communities — across India and the world. Show up for one ride and you might never run alone again.
+                    </p>
 
-                <div className="relative mx-auto max-w-7xl px-6">
-                    <div className="flex flex-col items-center text-center">
-                        <div className="mb-6 inline-flex items-center gap-2 rounded-full bg-primary/10 px-4 py-2 text-sm font-bold text-primary animate-in fade-in slide-in-from-bottom-4 duration-700">
-                            <Sparkles className="h-4 w-4" />
-                            EXPLORE ATHLETE COMMUNITIES
-                        </div>
-                        <h1 className="text-5xl font-black tracking-tighter text-charcoal sm:text-7xl lg:text-8xl animate-in fade-in slide-in-from-bottom-8 duration-700">
-                            Find Your <span className="font-handwriting text-primary">Squad.</span>
-                        </h1>
-                        <p className="mx-auto mt-6 max-w-2xl text-xl text-charcoal/60 animate-in fade-in slide-in-from-bottom-10 duration-1000">
-                            Discover premium running crews, cycling collectives, and fitness communities designed to push you further.
-                        </p>
-                    </div>
-
-                    {/* Integrated Search & Filter */}
-                    <div className="mt-16 animate-in fade-in zoom-in-95 duration-1000">
+                    <div className="mt-10">
                         <ClubFilters cities={cities} />
                     </div>
                 </div>
             </section>
 
-            {/* Featured Clubs Horizontal (Only if no active filters or just showing all) */}
+            {/* Featured strip — only on the unfiltered view */}
             {!query && !city && !sport && !type && !verified && featuredClubs.length > 0 && (
-                <section className="px-6 py-16 bg-white/50">
+                <section className="px-6 pt-14 md:pt-20">
                     <div className="mx-auto max-w-7xl">
-                        <div className="mb-10 flex items-center justify-between">
-                            <h2 className="text-3xl font-black tracking-tight flex items-center gap-3 italic">
-                                <span className="h-2 w-12 bg-primary rounded-full" />
-                                FEATURED COMMUNITIES
-                            </h2>
+                        <div className="mb-6 flex items-end justify-between">
+                            <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-charcoal/50">
+                                Featured this week
+                            </p>
                         </div>
-                        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+                        <div className="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
                             {featuredClubs.map((club) => (
                                 <ClubCard key={`featured-${club.id}`} club={club} />
                             ))}
@@ -106,35 +98,33 @@ export default async function ClubsPage({
                 </section>
             )}
 
-            {/* Main Listing Section */}
-            <section className="px-6 py-20 md:py-32">
+            {/* Main listing */}
+            <section className="px-6 py-14 md:py-20">
                 <div className="mx-auto max-w-7xl">
-                    <div className="mb-12 flex items-center justify-between">
-                        <div>
-                            <h2 className="text-4xl font-black tracking-tight text-charcoal">
-                                {query || city || sport ? 'Filtered Results' : 'All Clubs'}
-                            </h2>
-                            <p className="mt-2 font-bold text-charcoal/30">
-                                SHOWING {clubs.length} EXPERIENCES NEAR YOU
-                            </p>
-                        </div>
+                    <div className="mb-6 flex items-end justify-between">
+                        <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-charcoal/50">
+                            {query || city || sport ? 'Filtered results' : 'All clubs'} · {clubs.length}
+                        </p>
                     </div>
 
                     {clubs.length === 0 ? (
-                        <div className="flex flex-col items-center justify-center rounded-[3rem] border border-dashed border-charcoal/10 bg-white/50 py-32 text-center shadow-inner">
-                            <div className="mb-6 rounded-full bg-charcoal/5 p-8">
-                                <Building2 className="h-16 w-16 text-charcoal/20" />
+                        <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-charcoal/15 bg-white py-24 text-center">
+                            <div className="mb-5 rounded-full bg-charcoal/5 p-5">
+                                <Building2 className="h-8 w-8 text-charcoal/30" />
                             </div>
-                            <h3 className="text-3xl font-black text-charcoal/40 tracking-tight">NO SQUADS FOUND</h3>
-                            <p className="mt-4 max-w-md text-lg font-medium text-charcoal/30">
-                                We couldn't find any clubs matching your criteria. Try adjusting your filters or expanding your search.
+                            <h3 className="text-lg font-semibold text-charcoal">No clubs match those filters</h3>
+                            <p className="mt-2 max-w-md text-sm text-charcoal/60">
+                                Try a different sport or city, or browse all clubs.
                             </p>
-                            <Link href="/clubs" className="mt-10 rounded-full bg-charcoal px-8 py-4 font-black text-white hover:bg-primary transition-all active:scale-95">
-                                BROWSING ALL CLUBS
+                            <Link
+                                href="/clubs"
+                                className="mt-6 inline-flex items-center gap-1.5 rounded-full border border-charcoal/15 px-5 py-2 text-sm font-semibold text-charcoal hover:bg-charcoal hover:text-white transition-colors"
+                            >
+                                Browse all clubs
                             </Link>
                         </div>
                     ) : (
-                        <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-3 xl:gap-16">
+                        <div className="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
                             {clubs.map((club) => (
                                 <ClubCard key={club.id} club={club} />
                             ))}
@@ -143,33 +133,33 @@ export default async function ClubsPage({
                 </div>
             </section>
 
-            {/* Premium CTA: List Your Club */}
-            <section className="px-6 py-24 md:py-40">
-                <div className="mx-auto max-w-6xl relative">
-                    <div className="absolute inset-0 bg-primary blur-[120px] opacity-10 rounded-full" />
-                    <div className="relative overflow-hidden rounded-[4rem] bg-charcoal p-12 text-center shadow-2xl md:p-32 border border-white/5">
-                        <div className="absolute top-0 right-0 w-64 h-64 bg-primary/20 blur-[100px] -mr-32 -mt-32 rounded-full" />
-                        <div className="absolute bottom-0 left-0 w-64 h-64 bg-blue-500/10 blur-[100px] -ml-32 -mb-32 rounded-full" />
-
-                        <div className="relative flex justify-center mb-12">
-                            <div className="flex h-24 w-24 items-center justify-center rounded-[2.5rem] bg-white shadow-[0_20px_50px_rgba(255,87,34,0.3)]">
-                                <Plus className="h-12 w-12 text-primary" />
-                            </div>
-                        </div>
-                        <h2 className="text-4xl font-black tracking-tight text-white md:text-7xl">
-                            Run a Squad? <br /> <span className="text-primary italic">Get Listed.</span>
-                        </h2>
-                        <p className="mx-auto mt-8 max-w-2xl text-xl font-medium leading-relaxed text-white/50">
-                            Join India's most curated directory of fitness communities. Increase your visibility, manage your members, and grow your culture.
+            {/* Quiet CTA — list your club */}
+            <section className="border-t border-charcoal/10 bg-white px-6 py-16 md:py-24">
+                <div className="mx-auto flex max-w-4xl flex-col items-start gap-6 md:flex-row md:items-center md:justify-between">
+                    <div>
+                        <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-charcoal/50">
+                            Run a club?
                         </p>
-                        <div className="mt-16 flex flex-wrap items-center justify-center gap-6">
-                            <Link href="/contact?type=club" className="rounded-full bg-primary px-12 py-6 text-xl font-black text-white shadow-2xl shadow-primary/40 transition-all hover:bg-white hover:text-charcoal active:scale-95">
-                                SUBMIT YOUR CLUB
-                            </Link>
-                            <Link href="/about" className="rounded-full border border-white/20 bg-white/5 px-12 py-6 text-xl font-black text-white backdrop-blur-md transition-all hover:bg-white/10">
-                                LEARN MORE
-                            </Link>
-                        </div>
+                        <h2 className="mt-2 text-2xl font-semibold tracking-tight text-charcoal md:text-3xl">
+                            Get listed on AthleteCult.
+                        </h2>
+                        <p className="mt-2 max-w-xl text-sm text-charcoal/60 md:text-base">
+                            Free for community-led crews. Reach athletes near you and across India.
+                        </p>
+                    </div>
+                    <div className="flex flex-wrap gap-3">
+                        <Link
+                            href="/contact?type=club"
+                            className="inline-flex items-center gap-1.5 rounded-full bg-charcoal px-5 py-2.5 text-sm font-semibold text-white hover:bg-charcoal/90 transition-colors"
+                        >
+                            Submit your club
+                        </Link>
+                        <Link
+                            href="/about"
+                            className="inline-flex items-center gap-1.5 rounded-full border border-charcoal/15 px-5 py-2.5 text-sm font-semibold text-charcoal hover:bg-charcoal/5 transition-colors"
+                        >
+                            Learn more
+                        </Link>
                     </div>
                 </div>
             </section>
