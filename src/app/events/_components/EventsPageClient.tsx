@@ -124,7 +124,7 @@ export function EventsPageClient() {
         setEvents([]);
       })
       .finally(() => setLoading(false));
-  }, [filters, selectedDate, calendarMonth]);
+  }, [filters, selectedDate]);
 
   useEffect(() => {
     fetchEvents();

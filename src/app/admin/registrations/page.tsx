@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { AdminHeader } from '@/components/admin/AdminHeader';
 import {
     Users,
@@ -40,11 +40,7 @@ export default function AdminRegistrationsPage() {
     const [search, setSearch] = useState('');
     const [statusFilter, setStatusFilter] = useState('ALL');
 
-    useEffect(() => {
-        fetchRegistrations();
-    }, [statusFilter]);
-
-    const fetchRegistrations = async () => {
+    const fetchRegistrations = useCallback(async () => {
         setLoading(true);
         try {
             const url = new URL('/api/admin/registrations', window.location.origin);
@@ -61,7 +57,11 @@ export default function AdminRegistrationsPage() {
         } finally {
             setLoading(false);
         }
-    };
+    }, [statusFilter, search]);
+
+    useEffect(() => {
+        fetchRegistrations();
+    }, [fetchRegistrations]);
 
     const updateStatus = async (id: string, newStatus: string) => {
         try {

@@ -317,6 +317,7 @@ export function parseDistanceKm(label: string): number | undefined {
     if (l === '3k')  return 3;
     if (l === '<5k' || l === 'u5k') return 4;
     if (l === 'ultra' || l === 'u') return undefined;          // variable
+    // eslint-disable-next-line security/detect-unsafe-regex -- simple linear pattern, no backtracking risk
     const match = l.match(/^(\d+(?:\.\d+)?)\s*k(?:m)?$/);
     if (match) return parseFloat(match[1]);
     return undefined;

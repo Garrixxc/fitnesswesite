@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { AdminHeader } from '@/components/admin/AdminHeader';
@@ -18,7 +18,7 @@ export default function AdminClubsPage() {
   const [search, setSearch] = useState('');
   const [pagination, setPagination] = useState({ page: 1, totalPages: 1 });
 
-  const fetchClubs = async (page = 1) => {
+  const fetchClubs = useCallback(async (page = 1) => {
     setLoading(true);
     try {
       const res = await fetch(`/api/admin/clubs?page=${page}&search=${search}`);
@@ -30,14 +30,14 @@ export default function AdminClubsPage() {
     } finally {
       setLoading(false);
     }
-  };
+  }, [search]);
 
   useEffect(() => {
     const timer = setTimeout(() => {
       fetchClubs(1);
     }, 500);
     return () => clearTimeout(timer);
-  }, [search]);
+  }, [fetchClubs]);
 
   const getStatusColor = (status: DataQualityStatus) => {
     switch (status) {

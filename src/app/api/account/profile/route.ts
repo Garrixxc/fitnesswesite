@@ -10,7 +10,7 @@ function calculateCompleteness(preferences: any): number {
     if (!preferences) return 0;
 
     let filled = 0;
-    let total = 7; // Total important fields
+    const total = 7; // Total important fields
 
     if (preferences.displayName) filled++;
     if (preferences.homeCity) filled++;
