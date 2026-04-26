@@ -59,28 +59,30 @@ export function EventCardAthleteCult({ event }: { event: EventForCard }) {
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
             className={
               'object-cover transition-all duration-[800ms] ease-out ' +
+              'group-hover:opacity-100 group-hover:blur-0 group-hover:scale-[1.03] ' +
+              'group-hover:[mix-blend-mode:normal] ' +
               (isDark
-                ? 'opacity-30 blur-[2px] mix-blend-luminosity group-hover:opacity-55 group-hover:blur-0'
-                : 'opacity-35 blur-[2px] mix-blend-multiply group-hover:opacity-60 group-hover:blur-0 group-hover:scale-[1.02]')
+                ? 'opacity-45 blur-[2px] mix-blend-luminosity'
+                : 'opacity-50 blur-[2px] mix-blend-multiply')
             }
           />
         )}
 
         <div
-          className="absolute inset-0 transition-opacity duration-[800ms] group-hover:opacity-30"
-          style={{ backgroundColor: tint, opacity: isDark ? 0.6 : 0.5 }}
+          className="absolute inset-0 transition-opacity duration-[800ms] group-hover:opacity-0"
+          style={{ backgroundColor: tint, opacity: isDark ? 0.5 : 0.4 }}
         />
 
         <div
-          className="pointer-events-none absolute -left-10 -top-10 h-64 w-64 rounded-full blur-2xl"
+          className="pointer-events-none absolute -left-10 -top-10 h-64 w-64 rounded-full blur-2xl transition-opacity duration-[800ms] group-hover:opacity-90"
           style={{ backgroundColor: tint, opacity: isDark ? 0.55 : 0.75 }}
         />
 
         <div
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 transition-opacity duration-[800ms]"
           style={{
             background: `linear-gradient(to top, ${tint} 0%, transparent 100%)`,
-            opacity: isDark ? 0.7 : 0.85,
+            opacity: isDark ? 0.85 : 0.95,
           }}
         />
 
