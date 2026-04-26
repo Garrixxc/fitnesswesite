@@ -3,18 +3,9 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
-import { Calendar, MapPin, ExternalLink } from 'lucide-react';
-import { SPORT_LABELS, SPORT_COLOR_HEX } from '@/lib/events-constants';
+import { ArrowUpRight } from 'lucide-react';
+import { SPORT_LABELS } from '@/lib/events-constants';
 import type { Sport } from '@/generated/client';
-
-const SPORT_ICONS: Record<Sport, string> = {
-  RUN: '🏃',
-  CYCLING: '🚴',
-  SWIM: '🏊',
-  TRIATHLON: '🏊',
-  TREK: '🥾',
-  OTHER: '🎯',
-};
 
 export type EventCardData = {
   id: string;
@@ -34,106 +25,155 @@ interface EventCardProps {
   index?: number;
 }
 
+/**
+ * Hybrid card: typographic date stamp + softened poster backdrop.
+ * Image contributes color and texture; type stays the protagonist.
+ *
+ * Layering, bottom → top:
+ *   1. Sport-tinted base color
+ *   2. Cover image (object-cover, dim + multiply-blend so it tints into the base)
+ *   3. Tint overlay (softens, reduces contrast)
+ *   4. Soft white wash on the date corner so the numeral is always legible
+ *   5. Typography
+ */
+
+const SPORT_TINT: Record<Sport, string> = {
+  RUN:       '#F2EDE6',
+  CYCLING:   '#E6EBE7',
+  SWIM:      '#E4EAEC',
+  TRIATHLON: '#1A1A1A',
+  TREK:      '#ECE6D9',
+  OTHER:     '#EEECE8',
+};
+
 export function EventCard({ event, index = 0 }: EventCardProps) {
-  const imgs = [event.coverImage, ...(event.images || [])].filter(Boolean).slice(0, 2) as string[];
-  const sportHex = SPORT_COLOR_HEX[event.sport] ?? '#64748b';
-  const dateStr = new Date(event.startDate).toLocaleDateString('en-US', {
-    weekday: 'short',
-    day: 'numeric',
-    month: 'short',
-    year: 'numeric',
-  });
-  const timeStr = new Date(event.startDate).toLocaleTimeString('en-US', {
-    hour: 'numeric',
-    minute: '2-digit',
-    hour12: true,
-  });
-  const registerUrl = event.externalRegistrationUrl?.trim()
-    ? (event.externalRegistrationUrl.startsWith('http') ? event.externalRegistrationUrl : `https://${event.externalRegistrationUrl}`)
-    : null;
+  const cover = event.coverImage ?? event.images?.[0] ?? null;
+  const date  = new Date(event.startDate);
+
+  const realPrices = event.registrationTypes.map(rt => rt.price).filter(p => p > 0);
+  const minPrice   = realPrices.length > 0 ? Math.min(...realPrices) : null;
+
+  const dayShort   = date.toLocaleDateString('en-US', { weekday: 'short' }).toUpperCase();
+  const dayNumber  = date.getDate();
+  const monthShort = date.toLocaleDateString('en-US', { month: 'short' }).toUpperCase();
+  const cityLabel  = (event.city ?? 'INDIA').toUpperCase();
+
+  const tint   = SPORT_TINT[event.sport] ?? SPORT_TINT.OTHER;
+  const isDark = event.sport === 'TRIATHLON';
+  const fg     = isDark ? '#FFFFFF' : '#111111';
 
   return (
     <motion.article
-      initial={{ opacity: 0, y: 16 }}
+      initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.35, delay: index * 0.06 }}
-      whileHover={{ y: -4 }}
+      transition={{ duration: 0.4, delay: Math.min(index * 0.04, 0.3), ease: 'easeOut' }}
       className="group"
     >
       <Link href={`/events/${event.slug}`} className="block">
-        <div className="overflow-hidden rounded-2xl border border-charcoal/10 bg-white shadow-[0_4px_24px_-4px_rgba(0,0,0,0.06)] transition-all duration-300 hover:shadow-[0_12px_40px_-8px_rgba(0,0,0,0.12)]">
-          {/* Image */}
-          <div className="relative aspect-[16/10] overflow-hidden bg-light-grey">
-            {imgs[0] ? (
-              <Image
-                src={imgs[0]}
-                alt=""
-                fill
-                className="object-cover transition-transform duration-300 group-hover:scale-[1.02]"
-                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-              />
-            ) : (
-              <div
-                className="flex h-full items-center justify-center text-4xl text-white/90"
-                style={{ backgroundColor: sportHex }}
-              >
-                {SPORT_ICONS[event.sport]}
-              </div>
-            )}
-            <div
-              className="absolute left-3 top-3 rounded-full px-2.5 py-1 text-xs font-semibold text-white shadow-sm"
-              style={{ backgroundColor: sportHex }}
+        <div
+          className="relative aspect-[4/5] overflow-hidden rounded-xl"
+          style={{ backgroundColor: tint, color: fg }}
+        >
+          {/* 1. Cover image — softened, tinted into the base. */}
+          {cover && (
+            <Image
+              src={cover}
+              alt=""
+              fill
+              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+              className={
+                'object-cover transition-all duration-[800ms] ease-out ' +
+                (isDark
+                  ? 'opacity-40 mix-blend-luminosity group-hover:opacity-60'
+                  : 'opacity-55 mix-blend-multiply group-hover:opacity-75 group-hover:scale-[1.02]')
+              }
+            />
+          )}
+
+          {/* 2. Tint wash — keeps palette coherent across loud posters. */}
+          <div
+            className="absolute inset-0 transition-opacity duration-[800ms] group-hover:opacity-30"
+            style={{ backgroundColor: tint, opacity: isDark ? 0.55 : 0.45 }}
+          />
+
+          {/* 3. Soft radial behind the date numeral so it stays readable
+                regardless of what's in the image at that corner. */}
+          <div
+            className="pointer-events-none absolute -left-10 -top-10 h-64 w-64 rounded-full blur-2xl"
+            style={{
+              backgroundColor: tint,
+              opacity: isDark ? 0.5 : 0.7,
+            }}
+          />
+
+          {/* Sport tag — top-right */}
+          <div className="absolute right-5 top-5 z-10">
+            <span
+              className="rounded-full px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] backdrop-blur-sm"
+              style={{
+                backgroundColor: isDark ? 'rgba(255,255,255,0.15)' : 'rgba(255,255,255,0.7)',
+                color: fg,
+              }}
             >
               {SPORT_LABELS[event.sport]}
-            </div>
+            </span>
           </div>
 
-          <div className="p-4">
-            <h3 className="font-semibold leading-snug text-charcoal line-clamp-2 group-hover:text-charcoal/90">
-              {event.title}
-            </h3>
-            <div className="mt-2 flex flex-wrap items-center gap-2 text-sm text-charcoal/70">
-              {event.city && (
-                <span className="flex items-center gap-1">
-                  <MapPin className="h-3.5 w-3.5 shrink-0" />
-                  {event.city}
-                </span>
-              )}
-              <span className="flex items-center gap-1">
-                <Calendar className="h-3.5 w-3.5 shrink-0" />
-                {dateStr} · {timeStr}
-              </span>
-            </div>
-            {event.registrationTypes.length > 0 && (
-              <div className="mt-3 flex flex-wrap gap-1.5">
-                {event.registrationTypes.slice(0, 4).map((rt) => (
-                  <span
-                    key={rt.id}
-                    className="rounded-full bg-warm-beige/80 px-2.5 py-0.5 text-xs font-medium text-charcoal"
-                  >
-                    {rt.name}
-                  </span>
-                ))}
-              </div>
-            )}
+          {/* Date stamp — top-left, the protagonist */}
+          <div className="absolute left-6 top-6 z-10">
+            <p
+              className="text-[11px] font-semibold uppercase tracking-[0.2em]"
+              style={{ color: fg, opacity: 0.6 }}
+            >
+              {monthShort}
+            </p>
+            <p
+              className="font-semibold leading-[0.82] tracking-[-0.04em] tabular-nums transition-transform duration-[600ms] ease-out group-hover:-translate-y-0.5"
+              style={{ fontSize: 'clamp(5rem, 13vw, 8.5rem)', color: fg }}
+            >
+              {dayNumber}
+            </p>
+            <p
+              className="mt-1 text-[11px] font-semibold uppercase tracking-[0.2em]"
+              style={{ color: fg, opacity: 0.6 }}
+            >
+              {dayShort}
+            </p>
+          </div>
+
+          {/* City — bottom backdrop */}
+          <p
+            className="absolute bottom-5 left-6 right-6 z-10 truncate font-semibold leading-[0.9] tracking-tight"
+            style={{
+              fontSize: 'clamp(1.75rem, 5.5vw, 3rem)',
+              color:    fg,
+              opacity:  isDark ? 0.4 : 0.25,
+            }}
+            title={cityLabel}
+          >
+            {cityLabel}
+          </p>
+        </div>
+
+        {/* Title + meta */}
+        <div className="mt-4 px-0.5">
+          <h3 className="text-lg font-semibold leading-[1.2] tracking-tight text-charcoal line-clamp-2">
+            {event.title}
+          </h3>
+
+          <div className="mt-4 flex items-center justify-between border-t border-charcoal/10 pt-3">
+            <span className="text-sm text-charcoal/70">
+              {minPrice !== null
+                ? <>From <span className="font-semibold text-charcoal">₹{minPrice.toLocaleString('en-IN')}</span></>
+                : <span className="text-charcoal/50">Pricing TBA</span>}
+            </span>
+            <span className="inline-flex items-center gap-1 text-sm font-semibold text-charcoal">
+              View
+              <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </span>
           </div>
         </div>
       </Link>
-
-      {registerUrl && (
-        <div className="mt-3" onClick={(e) => e.preventDefault()}>
-          <a
-            href={registerUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex w-full items-center justify-center gap-2 rounded-xl border-2 border-charcoal bg-charcoal px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-charcoal/90"
-            onClick={(e) => e.stopPropagation()}
-          >
-            Register
-            <ExternalLink className="h-4 w-4" />
-          </a>
-        </div>
-      )}
     </motion.article>
   );
 }

@@ -1,99 +1,136 @@
 'use client';
 
-import { Sport } from '@/generated/client';
 import Link from 'next/link';
 import Image from 'next/image';
-import { Calendar, MapPin, TrendingUp } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
+import type { Sport } from '@/generated/client';
 import type { EventForCard } from './FeaturedEventsSection';
 
-const sportLabels: Record<Sport, string> = {
-  RUN: 'Running',
-  CYCLING: 'Cycling',
-  SWIM: 'Swimming',
+const SPORT_LABELS: Record<Sport, string> = {
+  RUN:       'Running',
+  CYCLING:   'Cycling',
+  SWIM:      'Swimming',
   TRIATHLON: 'Triathlon',
-  TREK: 'Trekking',
-  OTHER: 'Other',
+  TREK:      'Trekking',
+  OTHER:     'Other',
 };
 
-const sportIcons: Record<Sport, string> = {
-  RUN: '🏃',
-  CYCLING: '🚴',
-  SWIM: '🏊',
-  TRIATHLON: '🏊🚴🏃',
-  TREK: '🥾',
-  OTHER: '🎯',
+const SPORT_TINT: Record<Sport, string> = {
+  RUN:       '#F2EDE6',
+  CYCLING:   '#E6EBE7',
+  SWIM:      '#E4EAEC',
+  TRIATHLON: '#1A1A1A',
+  TREK:      '#ECE6D9',
+  OTHER:     '#EEECE8',
 };
 
+/**
+ * Hybrid card — typographic date stamp over a softened poster backdrop.
+ * Mirrors `src/app/events/_components/EventCard.tsx` so the homepage and
+ * the events listing speak the same visual language.
+ */
 export function EventCardAthleteCult({ event }: { event: EventForCard }) {
-  const minPrice = event.registrationTypes?.[0]?.price ?? 0;
-  const eventDate = new Date(event.startDate);
-  const isUpcoming = eventDate > new Date();
+  const cover = event.coverImage ?? null;
+  const date  = new Date(event.startDate);
+
+  const realPrices = (event.registrationTypes ?? []).map(rt => rt.price).filter(p => p > 0);
+  const minPrice   = realPrices.length > 0 ? Math.min(...realPrices) : null;
+
+  const dayShort   = date.toLocaleDateString('en-US', { weekday: 'short' }).toUpperCase();
+  const dayNumber  = date.getDate();
+  const monthShort = date.toLocaleDateString('en-US', { month: 'short' }).toUpperCase();
+  const cityLabel  = (event.city ?? event.location ?? 'INDIA').toUpperCase();
+
+  const tint   = SPORT_TINT[event.sport] ?? SPORT_TINT.OTHER;
+  const isDark = event.sport === 'TRIATHLON';
+  const fg     = isDark ? '#FFFFFF' : '#111111';
 
   return (
-    <Link href={`/events/${event.slug}`} className="block h-full">
-      <div className="group relative h-full overflow-hidden rounded-2xl border border-charcoal/10 bg-white shadow-card transition-all duration-300 hover:scale-[1.03] hover:shadow-card-hover hover:-translate-y-0.5">
-        <div className="relative aspect-[16/9] overflow-hidden bg-light-grey">
-          {event.coverImage ? (
-            <Image
-              src={event.coverImage}
-              alt={event.title}
-              fill
-              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-              className="object-cover transition-transform duration-500 group-hover:scale-105"
-            />
-          ) : (
-            <div className="flex h-full items-center justify-center bg-warm-beige/50">
-              <span className="text-5xl opacity-60">{sportIcons[event.sport]}</span>
-            </div>
-          )}
-          <div className="absolute left-3 top-3 rounded-full border border-charcoal/10 bg-white/95 px-3 py-1 text-xs font-semibold text-charcoal backdrop-blur-sm">
-            {sportLabels[event.sport]}
-          </div>
-          {event.featured && (
-            <div className="absolute right-3 top-3 flex items-center gap-1 rounded-full border border-charcoal/15 bg-warm-beige px-3 py-1 text-xs font-semibold text-charcoal">
-              <TrendingUp className="h-3 w-3" />
-              Featured
-            </div>
-          )}
+    <Link href={`/events/${event.slug}`} className="group block h-full">
+      <div
+        className="relative aspect-[4/5] overflow-hidden rounded-xl"
+        style={{ backgroundColor: tint, color: fg }}
+      >
+        {cover && (
+          <Image
+            src={cover}
+            alt={event.title}
+            fill
+            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+            className={
+              'object-cover transition-all duration-[800ms] ease-out ' +
+              (isDark
+                ? 'opacity-40 mix-blend-luminosity group-hover:opacity-60'
+                : 'opacity-55 mix-blend-multiply group-hover:opacity-75 group-hover:scale-[1.02]')
+            }
+          />
+        )}
+
+        <div
+          className="absolute inset-0 transition-opacity duration-[800ms] group-hover:opacity-30"
+          style={{ backgroundColor: tint, opacity: isDark ? 0.55 : 0.45 }}
+        />
+
+        <div
+          className="pointer-events-none absolute -left-10 -top-10 h-64 w-64 rounded-full blur-2xl"
+          style={{ backgroundColor: tint, opacity: isDark ? 0.5 : 0.7 }}
+        />
+
+        <div className="absolute right-5 top-5 z-10">
+          <span
+            className="rounded-full px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] backdrop-blur-sm"
+            style={{
+              backgroundColor: isDark ? 'rgba(255,255,255,0.15)' : 'rgba(255,255,255,0.7)',
+              color: fg,
+            }}
+          >
+            {SPORT_LABELS[event.sport]}
+          </span>
         </div>
-        <div className="p-5">
-          <h3 className="font-semibold leading-tight text-charcoal group-hover:text-charcoal/90">
-            {event.title}
-          </h3>
-          <p className="mt-2 line-clamp-2 text-sm text-charcoal/70">
-            {event.description}
+
+        <div className="absolute left-6 top-6 z-10">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.2em]" style={{ color: fg, opacity: 0.6 }}>
+            {monthShort}
           </p>
-          <div className="mt-4 space-y-2 text-sm text-charcoal/60">
-            <div className="flex items-center gap-2">
-              <Calendar className="h-4 w-4 text-charcoal/50" />
-              <span>
-                {eventDate.toLocaleDateString('en-IN', {
-                  day: 'numeric',
-                  month: 'short',
-                  year: 'numeric',
-                })}
-              </span>
-            </div>
-            <div className="flex items-center gap-2">
-              <MapPin className="h-4 w-4 text-charcoal/50" />
-              <span>{event.city || event.location}</span>
-            </div>
-          </div>
-          {event.rating != null && event.reviewCount > 0 && (
-            <div className="mt-3 flex items-center gap-2 text-sm text-charcoal/70">
-              <span className="font-medium">★ {event.rating.toFixed(1)}</span>
-              <span>({event.reviewCount} reviews)</span>
-            </div>
-          )}
-          <div className="mt-4 flex items-center justify-between border-t border-charcoal/10 pt-4">
-            <div>
-              <div className="text-xs text-charcoal/60">From</div>
-              <div className="text-lg font-bold text-charcoal">₹{minPrice.toLocaleString()}</div>
-            </div>
-            <span className="rounded-full bg-charcoal px-4 py-2 text-sm font-semibold text-white transition-transform group-hover:scale-105">
-              {isUpcoming ? 'Register' : 'View'}
-            </span>
-          </div>
+          <p
+            className="font-semibold leading-[0.82] tracking-[-0.04em] tabular-nums transition-transform duration-[600ms] ease-out group-hover:-translate-y-0.5"
+            style={{ fontSize: 'clamp(5rem, 13vw, 8.5rem)', color: fg }}
+          >
+            {dayNumber}
+          </p>
+          <p className="mt-1 text-[11px] font-semibold uppercase tracking-[0.2em]" style={{ color: fg, opacity: 0.6 }}>
+            {dayShort}
+          </p>
+        </div>
+
+        <p
+          className="absolute bottom-5 left-6 right-6 z-10 truncate font-semibold leading-[0.9] tracking-tight"
+          style={{
+            fontSize: 'clamp(1.75rem, 5.5vw, 3rem)',
+            color:    fg,
+            opacity:  isDark ? 0.4 : 0.25,
+          }}
+          title={cityLabel}
+        >
+          {cityLabel}
+        </p>
+      </div>
+
+      <div className="mt-4 px-0.5">
+        <h3 className="text-lg font-semibold leading-[1.2] tracking-tight text-charcoal line-clamp-2">
+          {event.title}
+        </h3>
+
+        <div className="mt-4 flex items-center justify-between border-t border-charcoal/10 pt-3">
+          <span className="text-sm text-charcoal/70">
+            {minPrice !== null
+              ? <>From <span className="font-semibold text-charcoal">₹{minPrice.toLocaleString('en-IN')}</span></>
+              : <span className="text-charcoal/50">Pricing TBA</span>}
+          </span>
+          <span className="inline-flex items-center gap-1 text-sm font-semibold text-charcoal">
+            View
+            <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          </span>
         </div>
       </div>
     </Link>

@@ -11,19 +11,16 @@ interface EventsGridProps {
 export function EventsGrid({ events, loading }: EventsGridProps) {
   if (loading) {
     return (
-      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
         {[1, 2, 3, 4, 5, 6].map((i) => (
-          <div
-            key={i}
-            className="animate-pulse overflow-hidden rounded-2xl border border-charcoal/10 bg-white"
-          >
-            <div className="aspect-[16/10] bg-light-grey" />
-            <div className="space-y-3 p-4">
-              <div className="h-5 w-3/4 rounded bg-charcoal/10" />
-              <div className="h-4 w-1/2 rounded bg-charcoal/10" />
-              <div className="flex gap-2">
-                <div className="h-6 w-16 rounded-full bg-charcoal/10" />
-                <div className="h-6 w-20 rounded-full bg-charcoal/10" />
+          <div key={i} className="animate-pulse">
+            <div className="aspect-[4/5] rounded-xl bg-warm-beige/60" />
+            <div className="mt-4 space-y-2">
+              <div className="h-3 w-1/2 rounded bg-charcoal/10" />
+              <div className="h-5 w-4/5 rounded bg-charcoal/10" />
+              <div className="mt-3 flex justify-between border-t border-charcoal/10 pt-3">
+                <div className="h-4 w-20 rounded bg-charcoal/10" />
+                <div className="h-4 w-12 rounded bg-charcoal/10" />
               </div>
             </div>
           </div>
@@ -47,7 +44,7 @@ export function EventsGrid({ events, loading }: EventsGridProps) {
 
   return (
     <motion.div
-      className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
+      className="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3"
       initial="hidden"
       animate="visible"
       variants={{
