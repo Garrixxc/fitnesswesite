@@ -65,9 +65,18 @@ export function TrainingPlansTab() {
                 <div className="mx-auto max-w-7xl">
                     <TrainingAuthBanner />
                     {loading ? (
-                        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-                            {[1, 2, 3].map(i => (
-                                <div key={i} className="h-72 animate-pulse rounded-3xl bg-charcoal/5" />
+                        <div className="grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+                            {[1, 2, 3, 4, 5, 6].map(i => (
+                                <div key={i} className="animate-pulse">
+                                    <div className="h-56 rounded-xl bg-warm-beige/60" />
+                                    <div className="mt-4 space-y-2">
+                                        <div className="h-5 w-4/5 rounded bg-charcoal/10" />
+                                        <div className="mt-3 flex justify-between border-t border-charcoal/10 pt-3">
+                                            <div className="h-4 w-32 rounded bg-charcoal/10" />
+                                            <div className="h-4 w-12 rounded bg-charcoal/10" />
+                                        </div>
+                                    </div>
+                                </div>
                             ))}
                         </div>
                     ) : filteredPlans.length === 0 ? (
@@ -77,7 +86,7 @@ export function TrainingPlansTab() {
                             subtext="Check back soon — expert plans are coming."
                         />
                     ) : (
-                        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+                        <div className="grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
                             {filteredPlans.map(plan => (
                                 <TrainingPlanCard key={plan.id} plan={plan} />
                             ))}
