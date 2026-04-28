@@ -44,7 +44,7 @@
     "lottie-react": "^2.4.1",
     "lucide-react": "^0.539.0",
     "next": "^14.2.35",
-    "next-auth": "5.0.0-beta.29",
+    "next-auth": "5.0.0-beta.30",
     "razorpay": "^2.9.6",
     "react": "^18.3.1",
     "react-day-picker": "^9.8.1",
@@ -93,7 +93,13 @@
       "effect": "^3.20.0",
       "defu": "^6.1.5",
       "nodemailer": "^8.0.4",
-      "mailparser": "^3.9.3"
+      "mailparser": "^3.9.3",
+      "qs": "^6.14.1",
+      "brace-expansion": "^2.0.3",
+      "yaml": "^2.8.3",
+      "follow-redirects": "^1.16.0",
+      "postcss": "^8.5.10",
+      "uuid": "^14.0.0"
     }
   }
 }
