@@ -1,9 +1,8 @@
 import { prisma } from '@/lib/prisma';
 import { Metadata } from 'next';
 
-export async function generateMetadata(
-    { params }: { params: { slug: string } }
-): Promise<Metadata> {
+export async function generateMetadata(props: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+    const params = await props.params;
     const plan = await prisma.trainingPlan.findUnique({
         where: { slug: params.slug },
         select: { title: true, goal: true, level: true, sport: true }

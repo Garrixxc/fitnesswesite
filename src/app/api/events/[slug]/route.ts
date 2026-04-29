@@ -57,10 +57,8 @@ const EVENT_SELECT = {
 } as any;
 
 // GET /api/events/[slug] — public single event
-export async function GET(
-  _: Request,
-  { params }: { params: { slug: string } }
-) {
+export async function GET(_: Request, props: { params: Promise<{ slug: string }> }) {
+  const params = await props.params;
   const event = await prisma.event.findUnique({
     where: { slug: params.slug },
     select: EVENT_SELECT,
@@ -74,10 +72,8 @@ export async function GET(
 }
 
 // PATCH /api/events/[slug] — update (owner or admin)
-export async function PATCH(
-  req: Request,
-  { params }: { params: { slug: string } }
-) {
+export async function PATCH(req: Request, props: { params: Promise<{ slug: string }> }) {
+  const params = await props.params;
   try {
     const user = await requireAuth();
 
@@ -165,10 +161,8 @@ export async function PATCH(
 }
 
 // DELETE /api/events/[slug] — soft delete (owner or admin)
-export async function DELETE(
-  req: Request,
-  { params }: { params: { slug: string } }
-) {
+export async function DELETE(req: Request, props: { params: Promise<{ slug: string }> }) {
+  const params = await props.params;
   try {
     const user = await requireAuth();
 

@@ -14,10 +14,8 @@ function generateSlug(name: string): string {
 }
 
 // GET - Get single club
-export async function GET(
-    req: NextRequest,
-    { params }: { params: { id: string } }
-) {
+export async function GET(req: NextRequest, props: { params: Promise<{ id: string }> }) {
+    const params = await props.params;
     try {
         const user = await requireAuth();
         requireAdmin(user);
@@ -42,10 +40,8 @@ export async function GET(
 }
 
 // PUT - Update club
-export async function PUT(
-    req: NextRequest,
-    { params }: { params: { id: string } }
-) {
+export async function PUT(req: NextRequest, props: { params: Promise<{ id: string }> }) {
+    const params = await props.params;
     try {
         const user = await requireAuth();
         requireAdmin(user);
@@ -116,10 +112,8 @@ export async function PUT(
 }
 
 // DELETE - Delete club
-export async function DELETE(
-    req: NextRequest,
-    { params }: { params: { id: string } }
-) {
+export async function DELETE(req: NextRequest, props: { params: Promise<{ id: string }> }) {
+    const params = await props.params;
     try {
         const user = await requireAuth();
         requireAdmin(user);

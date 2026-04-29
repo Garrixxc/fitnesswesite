@@ -6,11 +6,12 @@ import { notFound } from 'next/navigation';
 import { Search, Users } from 'lucide-react';
 import Link from 'next/link';
 
-export default async function EventRegistrationsPage({
-    params,
-}: {
-    params: { slug: string };
-}) {
+export default async function EventRegistrationsPage(
+    props: {
+        params: Promise<{ slug: string }>;
+    }
+) {
+    const params = await props.params;
     const session = await auth();
 
     const user = await prisma.user.findUnique({

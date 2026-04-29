@@ -11,10 +11,8 @@ import { validatePublishable } from "@/lib/validators/event";
 export const dynamic = "force-dynamic";
 
 // PATCH /api/events/[slug]/publish — transition event to PUBLISHED
-export async function PATCH(
-    _: Request,
-    { params }: { params: { slug: string } }
-) {
+export async function PATCH(_: Request, props: { params: Promise<{ slug: string }> }) {
+    const params = await props.params;
     try {
         const user = await requireAuth();
 

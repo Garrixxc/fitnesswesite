@@ -7,10 +7,11 @@ import EditEventForm from "./partials/edit-form";
 export const dynamic = "force-dynamic";
 
 interface EditEventPageProps {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 }
 
-export default async function EditEventPage({ params }: EditEventPageProps) {
+export default async function EditEventPage(props: EditEventPageProps) {
+  const params = await props.params;
   const user = await getCurrentUser();
   if (!user) {
     redirect(`/signin?callbackUrl=/events/${params.slug}/edit`);

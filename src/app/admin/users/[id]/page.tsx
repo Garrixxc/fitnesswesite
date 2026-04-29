@@ -19,7 +19,8 @@ import { auth } from '@/auth';
 import { redirect, notFound } from 'next/navigation';
 import Link from 'next/link';
 
-export default async function UserDetailPage({ params }: { params: { id: string } }) {
+export default async function UserDetailPage(props: { params: Promise<{ id: string }> }) {
+    const params = await props.params;
     const session = await auth();
     if (session?.user?.role !== 'ADMIN') {
         redirect('/');

@@ -29,9 +29,8 @@ function sportLabel(s: SportEnum) {
 }
 
 /* ---------- page ---------- */
-export default async function SportHub({
-  params,
-}: { params: { sport?: string } }) {
+export default async function SportHub(props: { params: Promise<{ sport?: string }> }) {
+  const params = await props.params;
   const slug = (params.sport ?? "").toLowerCase() as keyof typeof SPORT_SLUGS;
   const sport = SPORT_SLUGS[slug] as SportEnum | undefined;
   if (!sport) notFound();

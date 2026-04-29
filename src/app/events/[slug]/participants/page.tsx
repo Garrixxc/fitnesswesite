@@ -5,12 +5,13 @@ import { Download, Users, CheckCircle2, Clock, XCircle } from 'lucide-react';
 import Link from 'next/link';
 
 interface ParticipantsPageProps {
-    params: {
+    params: Promise<{
         slug: string;
-    };
+    }>;
 }
 
-export default async function ParticipantsPage({ params }: ParticipantsPageProps) {
+export default async function ParticipantsPage(props: ParticipantsPageProps) {
+    const params = await props.params;
     const session = await auth();
 
     if (!session?.user) {

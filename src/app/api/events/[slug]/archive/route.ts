@@ -10,10 +10,8 @@ import {
 export const dynamic = "force-dynamic";
 
 // PATCH /api/events/[slug]/archive — transition event to ARCHIVED
-export async function PATCH(
-    _: Request,
-    { params }: { params: { slug: string } }
-) {
+export async function PATCH(_: Request, props: { params: Promise<{ slug: string }> }) {
+    const params = await props.params;
     try {
         const user = await requireAuth();
 

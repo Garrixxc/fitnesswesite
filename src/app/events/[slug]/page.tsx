@@ -22,10 +22,8 @@ const SPORT_HERO: Record<string, { bg: string; accent: string }> = {
   OTHER:     { bg: '#1F2937', accent: '#000000' }, // slate
 };
 
-export async function generateMetadata(
-  { params }: { params: { slug: string } },
-  parent: ResolvingMetadata
-): Promise<Metadata> {
+export async function generateMetadata(props: { params: Promise<{ slug: string }> }, parent: ResolvingMetadata): Promise<Metadata> {
+  const params = await props.params;
   const event = await prisma.event.findUnique({
     where: { slug: params.slug },
     select: { title: true, sport: true, city: true }
@@ -50,7 +48,7 @@ export async function generateMetadata(
 }
 
 interface PageProps {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 }
 
 
@@ -131,7 +129,8 @@ async function checkCanReview(
   return new Date(startDate) <= new Date();
 }
 
-export default async function EventDetailPage({ params }: PageProps) {
+export default async function EventDetailPage(props: PageProps) {
+  const params = await props.params;
   const event = await getEvent(params.slug);
   const user  = await getCurrentUser();
 

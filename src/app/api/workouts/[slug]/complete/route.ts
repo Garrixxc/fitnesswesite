@@ -3,10 +3,8 @@ import { prisma } from '@/lib/prisma';
 import { auth } from '@/auth';
 import { track } from '@/lib/analytics';
 
-export async function POST(
-    request: Request,
-    { params }: { params: { slug: string } }
-) {
+export async function POST(request: Request, props: { params: Promise<{ slug: string }> }) {
+    const params = await props.params;
     try {
         const session = await auth();
         if (!session?.user) {

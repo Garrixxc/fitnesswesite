@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, use } from 'react';
 import { useRouter } from 'next/navigation';
 import { AdminHeader } from '@/components/admin/AdminHeader';
 import { FormSection } from '@/components/admin/FormSection';
@@ -26,7 +26,8 @@ const getCurrencySymbol = (currency: string) => {
   return symbols[currency] || currency;
 };
 
-export default function EditEventPage({ params }: { params: { id: string } }) {
+export default function EditEventPage(props: { params: Promise<{ id: string }> }) {
+  const params = use(props.params);
   const router = useRouter();
   const [loading, setLoading] = useState(false);
   const [fetching, setFetching] = useState(true);

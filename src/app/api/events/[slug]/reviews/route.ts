@@ -5,10 +5,8 @@ import { getCurrentUser } from '@/lib/auth';
 // ─── GET /api/events/[slug]/reviews ──────────────────────────────────────────
 // Public. Returns paginated reviews + summary stats.
 
-export async function GET(
-    req: NextRequest,
-    { params }: { params: { slug: string } },
-) {
+export async function GET(req: NextRequest, props: { params: Promise<{ slug: string }> }) {
+    const params = await props.params;
     const event = await prisma.event.findUnique({
         where: { slug: params.slug },
         select: { id: true, rating: true, reviewCount: true },
@@ -65,10 +63,8 @@ export async function GET(
 // ─── POST /api/events/[slug]/reviews ─────────────────────────────────────────
 // Authenticated. One review per user. Event must have started.
 
-export async function POST(
-    req: NextRequest,
-    { params }: { params: { slug: string } },
-) {
+export async function POST(req: NextRequest, props: { params: Promise<{ slug: string }> }) {
+    const params = await props.params;
     const user = await getCurrentUser();
     if (!user) return NextResponse.json({ error: 'Sign in to leave a review' }, { status: 401 });
 

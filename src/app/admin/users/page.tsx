@@ -7,11 +7,12 @@ import { revalidatePath } from 'next/cache';
 import Link from 'next/link';
 import { AdminSearchInput } from './_components/AdminSearchInput';
 
-export default async function AdminUsersPage({
-    searchParams
-}: {
-    searchParams: { q?: string }
-}) {
+export default async function AdminUsersPage(
+    props: {
+        searchParams: Promise<{ q?: string }>
+    }
+) {
+    const searchParams = await props.searchParams;
     const session = await auth();
     if (session?.user?.role !== 'ADMIN') {
         redirect('/');

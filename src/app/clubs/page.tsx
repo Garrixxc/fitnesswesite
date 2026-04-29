@@ -13,11 +13,12 @@ export const metadata: Metadata = {
 
 export const revalidate = 60;
 
-export default async function ClubsPage({
-    searchParams
-}: {
-    searchParams: { [key: string]: string | string[] | undefined }
-}) {
+export default async function ClubsPage(
+    props: {
+        searchParams: Promise<{ [key: string]: string | string[] | undefined }>
+    }
+) {
+    const searchParams = await props.searchParams;
     // Parse filters
     const query = typeof searchParams.q === 'string' ? searchParams.q : undefined;
     const city = typeof searchParams.city === 'string' ? searchParams.city : undefined;

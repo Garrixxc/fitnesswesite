@@ -17,10 +17,11 @@ function isValidTab(value: string | undefined): value is Tab {
 }
 
 interface TrainPageProps {
-    searchParams: { tab?: string };
+    searchParams: Promise<{ tab?: string }>;
 }
 
-export default function TrainPage({ searchParams }: TrainPageProps) {
+export default async function TrainPage(props: TrainPageProps) {
+    const searchParams = await props.searchParams;
     const defaultTab: Tab = isValidTab(searchParams.tab) ? searchParams.tab : 'plans';
 
     return (

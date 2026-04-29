@@ -14,10 +14,8 @@ function generateSlug(title: string): string {
 }
 
 // GET - Get single event
-export async function GET(
-    req: NextRequest,
-    { params }: { params: { id: string } }
-) {
+export async function GET(req: NextRequest, props: { params: Promise<{ id: string }> }) {
+    const params = await props.params;
     try {
         const user = await requireAuth();
         requireAdmin(user);
@@ -46,10 +44,8 @@ export async function GET(
 }
 
 // PUT - Update event
-export async function PUT(
-    req: NextRequest,
-    { params }: { params: { id: string } }
-) {
+export async function PUT(req: NextRequest, props: { params: Promise<{ id: string }> }) {
+    const params = await props.params;
     try {
         const user = await requireAuth();
         requireAdmin(user);
@@ -174,10 +170,8 @@ export async function PUT(
 }
 
 // DELETE - Delete event
-export async function DELETE(
-    req: NextRequest,
-    { params }: { params: { id: string } }
-) {
+export async function DELETE(req: NextRequest, props: { params: Promise<{ id: string }> }) {
+    const params = await props.params;
     try {
         const user = await requireAuth();
         requireAdmin(user);

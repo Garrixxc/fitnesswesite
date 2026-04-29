@@ -1,11 +1,12 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, use } from 'react';
 import { AdminHeader } from '@/components/admin/AdminHeader';
 import { ClubForm } from '@/components/admin/ClubForm';
 import { Loader2 } from 'lucide-react';
 
-export default function EditClubPage({ params }: { params: { id: string } }) {
+export default function EditClubPage(props: { params: Promise<{ id: string }> }) {
+    const params = use(props.params);
     const [club, setClub] = useState<any>(null);
     const [fetching, setFetching] = useState(true);
     const [error, setError] = useState<string | null>(null);
