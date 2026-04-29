@@ -121,7 +121,7 @@ export async function POST(req: NextRequest, props: { params: Promise<{ slug: st
 
 export async function DELETE(
     req: NextRequest,
-    { params }: { params: { slug: string } },
+    _props: { params: Promise<{ slug: string }> },
 ) {
     const user = await getCurrentUser();
     if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
