@@ -9,16 +9,30 @@ import { Providers } from "@/components/Providers";
 import { CookieConsent } from "@/components/CookieConsent";
 import { Analytics } from "@vercel/analytics/react";
 
-// Force dynamic rendering to ensure session is always fresh
-export const dynamic = 'force-dynamic';
+// NOTE: We deliberately do NOT set `dynamic = 'force-dynamic'` at the root.
+// That setting opts every page out of static generation / ISR, which crushes
+// SEO (no prerendered HTML for crawlers, no Vercel edge cache). Pages that
+// truly need dynamic rendering (auth-dependent admin/profile/api routes)
+// already opt-in individually. The Navbar reads session via a Client
+// Component, so root layout itself is safe to be static.
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://athletecult.com'),
   title: {
-    default: "AthleteCult – Discover Your Next Race & Training Plan",
+    default: "AthleteCult — Marathons, Cycling Races & Training Plans in India",
     template: "%s | AthleteCult"
   },
-  description: "Join India's most vibrant community of runners, cyclists, and triathletes. Discover local races, expert-designed training plans, and connect with fitness professionals who share your passion.",
+  description: "Discover marathons, cycling races, triathlons & trekking events across India. Find expert-led training plans, running clubs near you, and the best races in Mumbai, Bengaluru, Delhi, and more.",
+  keywords: [
+    'marathon India', 'running events India', 'cycling races India',
+    'triathlon India', 'half marathon', 'training plans',
+    'running clubs India', 'fitness events Bengaluru',
+    'Mumbai marathon', 'Delhi half marathon', 'Procam events',
+    'IndiaRunning events', 'race calendar India',
+  ],
+  authors: [{ name: 'AthleteCult' }],
+  creator: 'AthleteCult',
+  publisher: 'AthleteCult',
   alternates: {
     canonical: '/',
   },
@@ -27,6 +41,33 @@ export const metadata: Metadata = {
     locale: 'en_IN',
     url: 'https://athletecult.com',
     siteName: 'AthleteCult',
+    title: 'AthleteCult — Marathons, Cycling Races & Training Plans in India',
+    description: "India's home for endurance events. Discover marathons, cycling races, triathlons, training plans, and running clubs across the country.",
+    images: [
+      {
+        url: '/banners/og-default.jpg',
+        width: 1200,
+        height: 630,
+        alt: 'AthleteCult — endurance sports community in India',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'AthleteCult — India\'s Endurance Events Hub',
+    description: 'Marathons, cycling races, triathlons, training plans & running clubs across India.',
+    images: ['/banners/og-default.jpg'],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+      'max-video-preview': -1,
+    },
   },
   icons: {
     icon: [
