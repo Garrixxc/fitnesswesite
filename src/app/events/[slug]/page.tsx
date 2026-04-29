@@ -26,24 +26,56 @@ export async function generateMetadata(props: { params: Promise<{ slug: string }
   const params = await props.params;
   const event = await prisma.event.findUnique({
     where: { slug: params.slug },
-    select: { title: true, sport: true, city: true }
+    select: {
+      title: true, sport: true, city: true, state: true,
+      coverImage: true, startDate: true, status: true,
+    }
   });
 
-  if (!event) return {};
+  if (!event) return { title: 'Event not found' };
 
   const sportLabel = SPORT_LABELS[event.sport as any as Sport] || event.sport;
+  const dateStr = event.startDate.toLocaleDateString('en-IN', {
+    day: 'numeric', month: 'long', year: 'numeric',
+  });
+  const where = [event.city, event.state].filter(Boolean).join(', ');
+
+  // Don't index DRAFT events
+  const isPublished = event.status === 'PUBLISHED';
 
   return {
-    title: `${event.title} - ${sportLabel} in ${event.city}`,
-    description: `Register for ${event.title}, a ${sportLabel} event in ${event.city}. Get all the details on race day, registration categories, and join the community.`,
+    title: `${event.title} — ${sportLabel} in ${event.city || 'India'} (${dateStr})`,
+    description: `${event.title} on ${dateStr} in ${where || 'India'}. Register, see categories, distances, and race details for this ${sportLabel.toLowerCase()} event.`,
+    keywords: [
+      event.title,
+      sportLabel,
+      `${sportLabel} ${event.city || ''}`.trim(),
+      `marathon ${event.city || ''}`.trim(),
+      `running events ${event.city || ''}`.trim(),
+      'race registration',
+      'India',
+    ].filter(Boolean) as string[],
     alternates: {
       canonical: `/events/${params.slug}`,
     },
     openGraph: {
-      title: event.title,
-      description: `Join the ${event.title} in ${event.city}. Register now on AthleteCult.`,
-      url: `https://athletecult.com/events/${params.slug}`,
-    }
+      type: 'article',
+      title: `${event.title} — ${sportLabel} in ${event.city || 'India'}`,
+      description: `${dateStr} · ${where || 'India'}. Register on AthleteCult.`,
+      url: `/events/${params.slug}`,
+      images: event.coverImage
+        ? [{ url: event.coverImage, alt: event.title }]
+        : [{ url: '/banners/og-default.jpg' }],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: `${event.title} — ${dateStr}`,
+      description: `${sportLabel} event in ${where || 'India'}. Register on AthleteCult.`,
+      images: event.coverImage ? [event.coverImage] : ['/banners/og-default.jpg'],
+    },
+    robots: isPublished
+      ? { index: true, follow: true }
+      : { index: false, follow: false },
   };
 }
 
@@ -173,8 +205,74 @@ export default async function EventDetailPage(props: PageProps) {
     event.city,
   ].filter(Boolean) as string[];
 
+  // ── Schema.org Event JSON-LD ──────────────────────────────────────────────
+  // Drives Google's rich Event results (date pill, location, registration link).
+  // This is the single biggest organic-traffic lever for an events site.
+  const baseUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://athletecult.com';
+  const eventSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'SportsEvent',
+    name: event.title,
+    description: event.description,
+    startDate: eventDate.toISOString(),
+    ...(event.endDate ? { endDate: new Date(event.endDate).toISOString() } : {}),
+    eventStatus: 'https://schema.org/EventScheduled',
+    eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+    location: {
+      '@type': 'Place',
+      name: event.venue || event.location || event.city || 'India',
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: event.city || undefined,
+        addressRegion: event.state || undefined,
+        addressCountry: 'IN',
+        streetAddress: event.venue || undefined,
+      },
+    },
+    image: event.coverImage ? [event.coverImage] : undefined,
+    organizer: event.organizerName
+      ? {
+          '@type': 'Organization',
+          name: event.organizerName,
+          url: event.organizerUrl || undefined,
+        }
+      : undefined,
+    offers: event.registrationTypes.length
+      ? event.registrationTypes.map((rt: any) => ({
+          '@type': 'Offer',
+          name: rt.name,
+          price: rt.price?.toString?.() ?? '0',
+          priceCurrency: event.currency || 'INR',
+          url: event.externalRegistrationUrl || `${baseUrl}/events/${event.slug}`,
+          availability: 'https://schema.org/InStock',
+          validFrom: event.createdAt?.toISOString?.(),
+        }))
+      : undefined,
+    url: `${baseUrl}/events/${event.slug}`,
+  };
+
+  const breadcrumbSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home',   item: baseUrl },
+      { '@type': 'ListItem', position: 2, name: 'Events', item: `${baseUrl}/events` },
+      { '@type': 'ListItem', position: 3, name: event.title, item: `${baseUrl}/events/${event.slug}` },
+    ],
+  };
+
   return (
     <main className="relative min-h-screen bg-warm-beige/40 text-charcoal selection:bg-primary selection:text-white">
+      {/* Schema.org structured data — drives Google's Event rich results */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(eventSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
+
       {/* Soft sport-colored wash at the top of the page — gives the whole layout a tonal anchor */}
       <div
         aria-hidden
