@@ -45,7 +45,7 @@ export const metadata: Metadata = {
     description: "India's home for endurance events. Discover marathons, cycling races, triathlons, training plans, and running clubs across the country.",
     images: [
       {
-        url: '/banners/og-default.jpg',
+        url: '/banners/hero-run.jpg',
         width: 1200,
         height: 630,
         alt: 'AthleteCult — endurance sports community in India',
@@ -56,7 +56,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'AthleteCult — India\'s Endurance Events Hub',
     description: 'Marathons, cycling races, triathlons, training plans & running clubs across India.',
-    images: ['/banners/og-default.jpg'],
+    images: ['/banners/hero-run.jpg'],
   },
   robots: {
     index: true,

@@ -3,6 +3,11 @@ import { redirect } from 'next/navigation';
 import { prisma } from '@/lib/prisma';
 import { ManageSidebar } from '@/components/manage/ManageSidebar';
 import { AdminMobileNav } from '@/components/admin/AdminMobileNav';
+import type { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  robots: { index: false, follow: false, nocache: true },
+};
 
 export default async function ManageLayout({
     children,

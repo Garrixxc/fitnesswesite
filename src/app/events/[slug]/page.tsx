@@ -65,13 +65,13 @@ export async function generateMetadata(props: { params: Promise<{ slug: string }
       url: `/events/${params.slug}`,
       images: event.coverImage
         ? [{ url: event.coverImage, alt: event.title }]
-        : [{ url: '/banners/og-default.jpg' }],
+        : [{ url: '/banners/hero-run.jpg' }],
     },
     twitter: {
       card: 'summary_large_image',
       title: `${event.title} — ${dateStr}`,
       description: `${sportLabel} event in ${where || 'India'}. Register on AthleteCult.`,
-      images: event.coverImage ? [event.coverImage] : ['/banners/og-default.jpg'],
+      images: event.coverImage ? [event.coverImage] : ['/banners/hero-run.jpg'],
     },
     robots: isPublished
       ? { index: true, follow: true }
