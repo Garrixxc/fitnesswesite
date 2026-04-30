@@ -61,21 +61,25 @@ export default async function ClubsPage(
     const cities = allCities.map(c => c.city).filter(Boolean) as string[];
 
     return (
-        <div className="min-h-screen bg-warm-beige/20 text-charcoal selection:bg-primary selection:text-white">
-            {/* Editorial header — quiet, magazine-deck style */}
-            <section className="border-b border-charcoal/10 bg-white">
-                <div className="mx-auto max-w-7xl px-6 pb-10 pt-16 md:pb-14 md:pt-24">
-                    <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-charcoal/50">
-                        Clubs · Crews · Collectives
-                    </p>
-                    <h1 className="mt-4 text-4xl font-semibold leading-[0.95] tracking-tight text-charcoal sm:text-5xl lg:text-6xl">
-                        Find your people.
-                    </h1>
-                    <p className="mt-4 max-w-xl text-base leading-relaxed text-charcoal/60 md:text-lg">
-                        Running crews, cycling collectives, and training communities — across India and the world. Show up for one ride and you might never run alone again.
-                    </p>
+        <div className="min-h-screen bg-warm-beige/30 text-charcoal selection:bg-primary selection:text-white">
+            {/* Centered hero — matches /train and /events pattern */}
+            <section className="relative overflow-hidden border-b border-charcoal/10 bg-white pb-12 pt-12 md:pb-16 md:pt-20">
+                <div className="absolute inset-0 -z-10 bg-grid-light opacity-60" />
+                <div className="relative mx-auto max-w-7xl px-6">
+                    <div className="text-center">
+                        <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-charcoal/50">
+                            Clubs · Crews · Collectives
+                        </p>
+                        <h1 className="mt-4 text-5xl font-bold tracking-tight text-charcoal sm:text-6xl lg:text-7xl">
+                            Find your <span className="font-handwriting text-primary">People</span>
+                        </h1>
+                        <p className="mx-auto mt-6 max-w-2xl text-lg text-charcoal/60 md:text-xl">
+                            Running crews, cycling collectives, and training communities — across India and the world.
+                            Show up for one ride and you might never run alone again.
+                        </p>
+                    </div>
 
-                    <div className="mt-10">
+                    <div className="mt-10 md:mt-12">
                         <ClubFilters cities={cities} />
                     </div>
                 </div>
