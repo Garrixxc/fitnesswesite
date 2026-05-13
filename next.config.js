@@ -1,5 +1,11 @@
+const path = require('path');
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // Fix workspace-root mis-detection caused by a stray pnpm-lock.yaml
+  // in a parent directory (/Users/gauravsalvi/pnpm-lock.yaml)
+  output: undefined,
+  outputFileTracingRoot: path.join(__dirname),
   async redirects() {
     return [
       {
