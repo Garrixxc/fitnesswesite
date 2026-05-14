@@ -15,14 +15,12 @@ export default function robots(): MetadataRoute.Robots {
                 allow: [
                     '/',
                     '/events',
-                    '/events/',
                     '/clubs',
-                    '/clubs/',
                     '/train',
-                    '/training/',
-                    '/workouts/',
+                    '/training',
+                    '/workouts',
                     '/experts',
-                    '/sport/',
+                    '/sport',
                     '/calculators',
                     '/about',
                     '/contact',
@@ -42,14 +40,16 @@ export default function robots(): MetadataRoute.Robots {
                 ],
             },
             // Block AI scraper bots that don't bring traffic.
-            // Comment out if you actively want AI training/citations.
-            { userAgent: 'GPTBot',           disallow: '/' },
-            { userAgent: 'CCBot',            disallow: '/' },
-            { userAgent: 'anthropic-ai',     disallow: '/' },
-            { userAgent: 'ClaudeBot',        disallow: '/' },
-            { userAgent: 'Google-Extended',  disallow: '/' },
+            // NOTE: Google-Extended is intentionally NOT blocked here —
+            // it powers Google's SGE (AI search) indexing; blocking it
+            // removes the site from AI-powered search results.
+            { userAgent: 'GPTBot',       disallow: '/' },
+            { userAgent: 'CCBot',        disallow: '/' },
+            { userAgent: 'anthropic-ai', disallow: '/' },
+            { userAgent: 'ClaudeBot',    disallow: '/' },
         ],
         sitemap: `${BASE_URL}/sitemap.xml`,
         host: BASE_URL,
     };
 }
+

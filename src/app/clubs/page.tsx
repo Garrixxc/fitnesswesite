@@ -7,9 +7,30 @@ import { ClubFilters } from '@/components/clubs/ClubFilters';
 import { Sport, ClubType } from '@/generated/client';
 
 export const metadata: Metadata = {
-    title: "Athletics Clubs & Communities | AthleteCult",
-    description: "Find your squad. Discover local running, cycling, and fitness communities across India. Join a group that matches your pace and passion.",
+    title: "Running Clubs & Fitness Communities in India | AthleteCult",
+    description: "Find running clubs, cycling collectives, and fitness communities near you. Discover verified clubs across Mumbai, Delhi, Bengaluru, Pune, and cities across India.",
+    keywords: [
+        'running clubs India', 'cycling clubs India', 'fitness communities India',
+        'running crew Mumbai', 'running club Bengaluru', 'Delhi running group',
+        'triathlon club India', 'athletics community',
+    ],
+    alternates: {
+        canonical: '/clubs',
+    },
+    openGraph: {
+        title: 'Running Clubs & Fitness Communities in India | AthleteCult',
+        description: 'Find running crews, cycling collectives, and training communities across India. Join a club that matches your pace.',
+        url: '/clubs',
+        images: [{ url: '/banners/hero-run.jpg', width: 1200, height: 630, alt: 'Running and fitness clubs in India' }],
+    },
+    twitter: {
+        card: 'summary_large_image',
+        title: 'Running Clubs in India | AthleteCult',
+        description: 'Discover running crews and fitness communities near you across India.',
+        images: ['/banners/hero-run.jpg'],
+    },
 };
+
 
 export const revalidate = 60;
 

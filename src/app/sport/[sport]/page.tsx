@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
+import { Metadata } from "next";
 
 export const revalidate = 60;
 
@@ -28,7 +29,39 @@ function sportLabel(s: SportEnum) {
   }
 }
 
+/* ---------- metadata ---------- */
+export async function generateMetadata(
+  props: { params: Promise<{ sport?: string }> }
+): Promise<Metadata> {
+  const params = await props.params;
+  const slug = (params.sport ?? "").toLowerCase() as keyof typeof SPORT_SLUGS;
+  const sport = SPORT_SLUGS[slug] as SportEnum | undefined;
+  if (!sport) return { title: "Sport Hub | AthleteCult" };
+
+  const label = sportLabel(sport);
+  return {
+    title: `${label} Events in India — ${label} Races & Calendar | AthleteCult`,
+    description: `Find upcoming ${label.toLowerCase()} events, races, and competitions across India. Browse the full ${label.toLowerCase()} race calendar and register on AthleteCult.`,
+    keywords: [
+      `${label.toLowerCase()} events India`,
+      `${label.toLowerCase()} races India`,
+      `${label.toLowerCase()} calendar India`,
+      `India ${label.toLowerCase()} competitions`,
+    ],
+    alternates: {
+      canonical: `/sport/${slug}`,
+    },
+    openGraph: {
+      title: `${label} Events in India | AthleteCult`,
+      description: `Upcoming ${label.toLowerCase()} races and events across India. Find your next ${label.toLowerCase()} challenge.`,
+      url: `/sport/${slug}`,
+      images: [{ url: '/banners/hero-run.jpg', width: 1200, height: 630, alt: `${label} events in India` }],
+    },
+  };
+}
+
 /* ---------- page ---------- */
+
 export default async function SportHub(props: { params: Promise<{ sport?: string }> }) {
   const params = await props.params;
   const slug = (params.sport ?? "").toLowerCase() as keyof typeof SPORT_SLUGS;

@@ -18,19 +18,49 @@ export async function generateMetadata(props: { params: Promise<{ slug: string }
                 { id: params.slug },
             ],
         },
-        select: { name: true, city: true, tagline: true }
+        select: { name: true, city: true, tagline: true, description: true, primarySport: true, coverImage: true, logo: true }
     });
 
     if (!club) return {};
 
+    const sportLabel = {
+        RUN: 'Running', CYCLING: 'Cycling', SWIM: 'Swimming',
+        TRIATHLON: 'Triathlon', TREK: 'Trekking', OTHER: 'Fitness',
+    }[club.primarySport as string] ?? 'Fitness';
+
+    const ogImage = club.coverImage || club.logo || '/banners/hero-run.jpg';
+    const title = `${club.name}${club.city ? ` — ${sportLabel} Club in ${club.city}` : ` | ${sportLabel} Community`} | AthleteCult`;
+    const description = club.description
+        ? club.description.slice(0, 160)
+        : `Join ${club.name} on AthleteCult. ${club.tagline || `Discover this ${sportLabel.toLowerCase()} community and connect with athletes.`}`;
+
     return {
-        title: `${club.name} | ${club.tagline || 'Athletics Community'} | ${club.city || 'India'}`,
-        description: `Join ${club.name} on AthleteCult. ${club.tagline || 'Explore local fitness clubs and communities.'} Connect with athletes, join elite crews, and level up your performance.`,
+        title,
+        description,
+        keywords: [
+            club.name,
+            `${sportLabel.toLowerCase()} club${club.city ? ` ${club.city}` : ''}`,
+            `${sportLabel.toLowerCase()} community India`,
+            'running club India',
+        ].filter(Boolean) as string[],
         alternates: {
             canonical: `/clubs/${params.slug}`,
         },
+        openGraph: {
+            title,
+            description,
+            url: `/clubs/${params.slug}`,
+            images: [{ url: ogImage, alt: club.name }],
+        },
+        twitter: {
+            card: 'summary_large_image',
+            title: `${club.name} | AthleteCult`,
+            description,
+            images: [ogImage],
+        },
     };
 }
+
 
 export default async function ClubDetailPage(props: { params: Promise<{ slug: string }> }) {
     const params = await props.params;

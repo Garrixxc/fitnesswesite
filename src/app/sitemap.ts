@@ -52,6 +52,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
                 take:   10000,
             }),
             prisma.club.findMany({
+                where:  { slug: { not: null } },
                 select: { slug: true, updatedAt: true },
                 take:   5000,
             }),
@@ -76,12 +77,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
             };
         });
 
-        const clubEntries: SitemapEntry[] = clubs.map((c) => ({
-            url:            `${BASE_URL}/clubs/${c.slug}`,
-            lastModified:   c.updatedAt,
-            changeFrequency: 'weekly',
-            priority:       0.7,
-        }));
+        const clubEntries: SitemapEntry[] = clubs
+            .filter((c) => c.slug != null)
+            .map((c) => ({
+                url:            `${BASE_URL}/clubs/${c.slug}`,
+                lastModified:   c.updatedAt,
+                changeFrequency: 'weekly',
+                priority:       0.7,
+            }));
 
         const planEntries: SitemapEntry[] = trainingPlans.map((p) => ({
             url:            `${BASE_URL}/training/${p.slug}`,
