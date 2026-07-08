@@ -51,14 +51,6 @@ const SLIDES: Slide[] = [
         lines: ['Find your pace.', 'Find your people.'],
         sub: 'Running crews and cycling collectives — from Bandra to Boston.',
     },
-    {
-        id: 'tri',
-        video: '/videos/hero/tri.mp4',
-        poster: '/banners/tri.jpg',
-        eyebrow: 'Triathlon · Endurance',
-        lines: ['Swim. Bike. Run.', 'Repeat forever.'],
-        sub: 'Expert training plans that take you from first brick to full Ironman.',
-    },
 ];
 
 export function HeroCinematic() {
@@ -274,20 +266,6 @@ export function HeroCinematic() {
                 </div>
             </motion.div>
 
-            {/* Scroll hint */}
-            <motion.div
-                className="pointer-events-none absolute bottom-7 left-1/2 hidden -translate-x-1/2 md:block"
-                style={{ opacity: contentOpacity }}
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 1.4, duration: 0.8 }}
-            >
-                <motion.span
-                    className="block h-9 w-[1.5px] bg-gradient-to-b from-white/0 via-white/60 to-white/0"
-                    animate={prefersReducedMotion ? undefined : { y: [0, 6, 0] }}
-                    transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
-                />
-            </motion.div>
         </section>
     );
 }

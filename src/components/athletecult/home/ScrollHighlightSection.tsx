@@ -17,41 +17,39 @@ export function ScrollHighlightSection() {
     offset: ['start end', 'end start'],
   });
 
-  const op0 = useTransform(scrollYProgress, [0, 0.15, 0.25], [0.4, 1, 1]);
-  const op1 = useTransform(scrollYProgress, [0.15, 0.35, 0.45], [0.4, 1, 1]);
-  const op2 = useTransform(scrollYProgress, [0.35, 0.55, 0.65], [0.4, 1, 1]);
-  const op3 = useTransform(scrollYProgress, [0.55, 0.75, 0.85], [0.4, 1, 1]);
-  const acc0 = useTransform(scrollYProgress, [0, 0.2], [0.6, 1]);
-  const acc1 = useTransform(scrollYProgress, [0.2, 0.4], [0.6, 1]);
-  const acc2 = useTransform(scrollYProgress, [0.4, 0.6], [0.6, 1]);
-  const acc3 = useTransform(scrollYProgress, [0.6, 0.8], [0.6, 1]);
+  const op0 = useTransform(scrollYProgress, [0, 0.15, 0.25], [0.15, 1, 1]);
+  const op1 = useTransform(scrollYProgress, [0.15, 0.35, 0.45], [0.15, 1, 1]);
+  const op2 = useTransform(scrollYProgress, [0.35, 0.55, 0.65], [0.15, 1, 1]);
+  const op3 = useTransform(scrollYProgress, [0.55, 0.75, 0.85], [0.15, 1, 1]);
 
   const opacities = [op0, op1, op2, op3];
-  const accentOpacities = [acc0, acc1, acc2, acc3];
 
   return (
     <section
       ref={sectionRef}
       id="story"
-      className="relative overflow-hidden border-y border-charcoal/10 bg-light-grey py-24 md:py-32"
+      className="relative overflow-hidden border-t border-white/10 bg-[#151515] py-28 text-white md:py-36"
     >
-      <div className="mx-auto max-w-3xl px-6">
-        <div className="space-y-6 md:space-y-8">
+      {/* Faint teal glow anchoring the accent line */}
+      <div className="pointer-events-none absolute -bottom-40 left-1/2 h-96 w-[42rem] -translate-x-1/2 rounded-full bg-primary/10 blur-3xl" />
+
+      <div className="relative mx-auto max-w-3xl px-6">
+        <p className="mb-10 text-[11px] font-semibold uppercase tracking-[0.28em] text-white/40">
+          The cult
+        </p>
+        <div className="space-y-5 md:space-y-7">
           {LINES.map((line, i) => (
             <motion.p
               key={i}
               style={{ opacity: opacities[i] }}
-              className="text-2xl font-medium leading-relaxed text-charcoal md:text-3xl md:leading-relaxed"
+              className="text-3xl font-semibold leading-tight tracking-tight md:text-4xl"
             >
               {line.accent ? (
-                <motion.span
-                  style={{ opacity: accentOpacities[i] }}
-                  className="font-handwriting text-3xl text-[#0d9488] md:text-4xl"
-                >
+                <span className="font-handwriting font-normal text-primary" style={{ fontSize: '1.15em' }}>
                   {line.text}
-                </motion.span>
+                </span>
               ) : (
-                line.text
+                <span className="text-white/90">{line.text}</span>
               )}
             </motion.p>
           ))}
