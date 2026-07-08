@@ -44,20 +44,20 @@ const SLIDES: Slide[] = [
         sub: 'Marathons, 10Ks, and midnight crews across 30+ Indian cities.',
     },
     {
-        id: 'tri',
-        video: '/videos/hero/tri.mp4',
-        poster: '/banners/tri.jpg',
-        eyebrow: 'Triathlon · Endurance',
-        lines: ['Swim. Bike. Run.', 'Repeat forever.'],
-        sub: 'Expert training plans that take you from first brick to full Ironman.',
-    },
-    {
         id: 'cult',
         video: '/videos/hero/community.mp4',
         poster: '/banners/pickleball.jpg',
         eyebrow: 'Community · Clubs',
         lines: ['Find your pace.', 'Find your people.'],
         sub: 'Running crews and cycling collectives — from Bandra to Boston.',
+    },
+    {
+        id: 'tri',
+        video: '/videos/hero/tri.mp4',
+        poster: '/banners/tri.jpg',
+        eyebrow: 'Triathlon · Endurance',
+        lines: ['Swim. Bike. Run.', 'Repeat forever.'],
+        sub: 'Expert training plans that take you from first brick to full Ironman.',
     },
 ];
 
