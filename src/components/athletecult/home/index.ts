@@ -1,4 +1,5 @@
 export { HeroLifestyle } from './HeroLifestyle';
+export { HeroCinematic } from './HeroCinematic';
 export { QuotesSlider } from './QuotesSlider';
 export { ScrollHighlightSection } from './ScrollHighlightSection';
 export { AthleteCultureSection } from './AthleteCultureSection';

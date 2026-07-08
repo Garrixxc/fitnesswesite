@@ -1,5 +1,5 @@
 import {
-  HeroLifestyle,
+  HeroCinematic,
   QuotesSlider,
   ScrollHighlightSection,
   AthleteCultureSection,
@@ -53,7 +53,7 @@ export default function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
       />
 
-      <HeroLifestyle />
+      <HeroCinematic />
       <QuotesSlider />
       <ScrollHighlightSection />
       <AthleteCultureSection />
