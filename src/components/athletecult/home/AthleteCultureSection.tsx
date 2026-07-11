@@ -1,34 +1,34 @@
 'use client';
 
-import Link from 'next/link';
 import { useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
-import { ArrowUpRight, Dumbbell, Users, TrendingUp } from 'lucide-react';
+import { Dumbbell, Users, TrendingUp } from 'lucide-react';
+import { LottieAnimation } from '@/components/athletecult/LottieAnimation';
+import trainingData from '../../../../public/animations/training.json';
+import communityData from '../../../../public/animations/community.json';
+import progressData from '../../../../public/animations/progress.json';
 
 const CARDS = [
   {
     id: 'training',
-    index: '01',
     title: 'Training',
-    subtitle: 'Expert plans for 5K to Ironman — and gym splits for everyone else.',
+    subtitle: 'Build consistency.',
     icon: Dumbbell,
-    href: '/train',
+    animationData: trainingData as object,
   },
   {
     id: 'community',
-    index: '02',
     title: 'Community',
-    subtitle: 'Running crews and cycling collectives, from Bandra to Boston.',
+    subtitle: 'Find your people.',
     icon: Users,
-    href: '/clubs',
+    animationData: communityData as object,
   },
   {
     id: 'progress',
-    index: '03',
-    title: 'Events',
-    subtitle: '100+ races across India. Find the start line that scares you a little.',
+    title: 'Progress',
+    subtitle: 'Track your movement.',
     icon: TrendingUp,
-    href: '/events',
+    animationData: progressData as object,
   },
 ];
 
@@ -37,26 +37,24 @@ export function AthleteCultureSection() {
   const isInView = useInView(ref, { once: true, margin: '-60px' });
 
   return (
-    <section className="border-t border-white/10 bg-charcoal py-24 text-white md:py-32">
+    <section className="border-b border-charcoal/10 bg-white py-20 md:py-28">
       <div className="mx-auto max-w-7xl px-6">
         <motion.div
           ref={ref}
-          className="mb-16"
+          className="mb-14 text-center"
           initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6 }}
         >
-          <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-white/40">
-            What&apos;s inside
-          </p>
-          <h2 className="mt-4 text-4xl font-bold tracking-tight md:text-5xl lg:text-6xl">
-            Built for the ones
-            <br />
-            who <span className="font-handwriting font-normal text-primary">show up.</span>
+          <h2 className="text-3xl font-bold tracking-tight text-charcoal md:text-4xl lg:text-5xl">
+            Built For The Ones Who Show Up.
           </h2>
+          <p className="mt-4 font-handwriting text-3xl text-charcoal md:text-4xl">
+            Every. Single. Day.
+          </p>
         </motion.div>
 
-        <div className="grid gap-5 md:grid-cols-3">
+        <div className="grid gap-8 md:grid-cols-3">
           {CARDS.map((card, i) => {
             const Icon = card.icon;
             return (
@@ -65,31 +63,18 @@ export function AthleteCultureSection() {
                 initial={{ opacity: 0, y: 24 }}
                 animate={isInView ? { opacity: 1, y: 0 } : {}}
                 transition={{ duration: 0.5, delay: i * 0.12 }}
+                whileHover={{ y: -6 }}
+                className="group relative overflow-hidden rounded-3xl border border-charcoal/10 bg-gradient-to-br from-light-grey to-white p-8 shadow-[0_4px_24px_-4px_rgba(0,0,0,0.06)] transition-shadow hover:shadow-[0_12px_40px_-8px_rgba(0,0,0,0.1)]"
               >
-                <Link
-                  href={card.href}
-                  className="group flex h-full flex-col justify-between rounded-2xl border border-white/10 bg-white/[0.04] p-8 transition-all duration-300 hover:-translate-y-1.5 hover:border-white/25 hover:bg-white/[0.07] md:p-10"
-                >
-                  <div className="flex items-start justify-between">
-                    <span className="text-sm font-semibold tabular-nums tracking-[0.2em] text-white/30">
-                      {card.index}
-                    </span>
-                    <Icon className="h-5 w-5 text-primary opacity-80" />
-                  </div>
-
-                  <div className="mt-20 md:mt-28">
-                    <h3 className="text-2xl font-bold tracking-tight md:text-3xl">
-                      {card.title}
-                    </h3>
-                    <p className="mt-3 text-sm leading-relaxed text-white/60 md:text-base">
-                      {card.subtitle}
-                    </p>
-                    <span className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-white/80 transition-colors group-hover:text-primary">
-                      Explore
-                      <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                    </span>
-                  </div>
-                </Link>
+                <div className="relative flex h-32 items-center justify-center rounded-2xl bg-white/80">
+                  <LottieAnimation
+                    animationData={card.animationData}
+                    className="h-24 w-24 opacity-80"
+                    fallback={<Icon className="h-14 w-14 text-primary/40" />}
+                  />
+                </div>
+                <h3 className="mt-6 text-xl font-bold text-charcoal">{card.title}</h3>
+                <p className="mt-2 text-charcoal/70">{card.subtitle}</p>
               </motion.div>
             );
           })}

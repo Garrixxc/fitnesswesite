@@ -43,7 +43,7 @@ const websiteSchema = {
 
 export default function HomePage() {
   return (
-    <main className="min-h-screen bg-charcoal">
+    <main className="min-h-screen bg-white">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
