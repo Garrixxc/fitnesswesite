@@ -1,3 +1,4 @@
+import { UPI_ID_REGEX } from '@/lib/upi';
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { Sport, EventStatus } from '@/generated/client';
@@ -73,8 +74,14 @@ export async function PUT(req: NextRequest, props: { params: Promise<{ id: strin
             tags,
             registrationMode,
             externalRegistrationUrl,
+            upiId,
+            upiPayeeName,
             registrationTypes: registrationTypesBody,
         } = body;
+
+        if (upiId && !UPI_ID_REGEX.test(String(upiId).trim())) {
+            return NextResponse.json({ error: 'Invalid UPI ID (expected name@bank)' }, { status: 400 });
+        }
 
         // Check if event exists
         const existingEvent = await prisma.event.findUnique({
@@ -124,6 +131,8 @@ export async function PUT(req: NextRequest, props: { params: Promise<{ id: strin
             tags: tags || [],
             registrationMode: registrationMode || 'EXTERNAL',
             externalRegistrationUrl: externalRegistrationUrl || null,
+            ...(upiId !== undefined ? { upiId: upiId ? String(upiId).trim() : null } : {}),
+            ...(upiPayeeName !== undefined ? { upiPayeeName: upiPayeeName ? String(upiPayeeName).trim().slice(0, 50) : null } : {}),
         };
 
         const result = await prisma.$transaction(async (tx) => {

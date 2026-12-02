@@ -7,6 +7,7 @@ export const SPORT_COLORS: Record<Sport, string> = {
   SWIM: 'sport-swim',
   TRIATHLON: 'sport-triathlon',
   TREK: 'sport-trek',
+  CRICKET: 'sport-cricket',
   OTHER: 'sport-other',
 };
 
@@ -17,6 +18,7 @@ export const SPORT_COLOR_HEX: Record<Sport, string> = {
   SWIM: '#2563eb',
   TRIATHLON: '#7c3aed',
   TREK: '#16a34a',
+  CRICKET: '#1e3a8a',
   OTHER: '#64748b',
 };
 
@@ -26,6 +28,7 @@ export const SPORT_LABELS: Record<Sport, string> = {
   SWIM: 'Swimming',
   TRIATHLON: 'Triathlon',
   TREK: 'Trek',
+  CRICKET: 'Cricket',
   OTHER: 'Other',
 };
 
@@ -61,6 +64,12 @@ export const EVENT_TYPES_BY_SPORT: Record<Sport, { value: string; label: string 
     { value: 'Nighttime', label: 'Nighttime' },
     { value: 'One Day', label: 'One Day' },
     { value: 'Multi Day', label: 'Multi Day' },
+  ],
+  CRICKET: [
+    { value: 'Box Cricket', label: 'Box Cricket' },
+    { value: 'Tennis Ball', label: 'Tennis Ball' },
+    { value: 'Leather Ball', label: 'Leather Ball' },
+    { value: 'Auction League', label: 'Auction League' },
   ],
   OTHER: [
     { value: 'Custom', label: 'Custom' },

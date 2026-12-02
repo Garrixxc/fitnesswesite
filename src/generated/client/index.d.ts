@@ -182,6 +182,7 @@ export const Sport: {
   SWIM: 'SWIM',
   TRIATHLON: 'TRIATHLON',
   TREK: 'TREK',
+  CRICKET: 'CRICKET',
   OTHER: 'OTHER'
 };
 
@@ -200,6 +201,7 @@ export type RegStatus = (typeof RegStatus)[keyof typeof RegStatus]
 
 export const PaymentStatus: {
   PENDING: 'PENDING',
+  UNDER_REVIEW: 'UNDER_REVIEW',
   COMPLETED: 'COMPLETED',
   FAILED: 'FAILED',
   REFUNDED: 'REFUNDED'
@@ -5557,6 +5559,8 @@ export namespace Prisma {
     updatedAt: Date | null
     externalRegistrationUrl: string | null
     registrationMode: $Enums.RegistrationType | null
+    upiId: string | null
+    upiPayeeName: string | null
     organizerName: string | null
     organizerUrl: string | null
     source: $Enums.EventSource | null
@@ -5597,6 +5601,8 @@ export namespace Prisma {
     updatedAt: Date | null
     externalRegistrationUrl: string | null
     registrationMode: $Enums.RegistrationType | null
+    upiId: string | null
+    upiPayeeName: string | null
     organizerName: string | null
     organizerUrl: string | null
     source: $Enums.EventSource | null
@@ -5639,6 +5645,8 @@ export namespace Prisma {
     updatedAt: number
     externalRegistrationUrl: number
     registrationMode: number
+    upiId: number
+    upiPayeeName: number
     organizerName: number
     organizerUrl: number
     source: number
@@ -5695,6 +5703,8 @@ export namespace Prisma {
     updatedAt?: true
     externalRegistrationUrl?: true
     registrationMode?: true
+    upiId?: true
+    upiPayeeName?: true
     organizerName?: true
     organizerUrl?: true
     source?: true
@@ -5735,6 +5745,8 @@ export namespace Prisma {
     updatedAt?: true
     externalRegistrationUrl?: true
     registrationMode?: true
+    upiId?: true
+    upiPayeeName?: true
     organizerName?: true
     organizerUrl?: true
     source?: true
@@ -5777,6 +5789,8 @@ export namespace Prisma {
     updatedAt?: true
     externalRegistrationUrl?: true
     registrationMode?: true
+    upiId?: true
+    upiPayeeName?: true
     organizerName?: true
     organizerUrl?: true
     source?: true
@@ -5906,6 +5920,8 @@ export namespace Prisma {
     updatedAt: Date
     externalRegistrationUrl: string | null
     registrationMode: $Enums.RegistrationType
+    upiId: string | null
+    upiPayeeName: string | null
     organizerName: string | null
     organizerUrl: string | null
     source: $Enums.EventSource
@@ -5967,6 +5983,8 @@ export namespace Prisma {
     updatedAt?: boolean
     externalRegistrationUrl?: boolean
     registrationMode?: boolean
+    upiId?: boolean
+    upiPayeeName?: boolean
     organizerName?: boolean
     organizerUrl?: boolean
     source?: boolean
@@ -6017,6 +6035,8 @@ export namespace Prisma {
     updatedAt?: boolean
     externalRegistrationUrl?: boolean
     registrationMode?: boolean
+    upiId?: boolean
+    upiPayeeName?: boolean
     organizerName?: boolean
     organizerUrl?: boolean
     source?: boolean
@@ -6060,6 +6080,8 @@ export namespace Prisma {
     updatedAt?: boolean
     externalRegistrationUrl?: boolean
     registrationMode?: boolean
+    upiId?: boolean
+    upiPayeeName?: boolean
     organizerName?: boolean
     organizerUrl?: boolean
     source?: boolean
@@ -6103,6 +6125,8 @@ export namespace Prisma {
     updatedAt?: boolean
     externalRegistrationUrl?: boolean
     registrationMode?: boolean
+    upiId?: boolean
+    upiPayeeName?: boolean
     organizerName?: boolean
     organizerUrl?: boolean
     source?: boolean
@@ -6115,7 +6139,7 @@ export namespace Prisma {
     lifecycleTransitionedAt?: boolean
   }
 
-  export type EventOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "slug" | "title" | "description" | "sport" | "startDate" | "endDate" | "registrationDeadline" | "location" | "city" | "state" | "venue" | "mapUrl" | "coverImage" | "images" | "currency" | "capacity" | "featured" | "status" | "tags" | "rating" | "reviewCount" | "organizerId" | "deletedAt" | "updatedById" | "createdAt" | "updatedAt" | "externalRegistrationUrl" | "registrationMode" | "organizerName" | "organizerUrl" | "source" | "scrapedFromUrl" | "lastScrapedAt" | "sourceId" | "contentHash" | "missedRunCount" | "lastSeenAt" | "lifecycleTransitionedAt", ExtArgs["result"]["event"]>
+  export type EventOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "slug" | "title" | "description" | "sport" | "startDate" | "endDate" | "registrationDeadline" | "location" | "city" | "state" | "venue" | "mapUrl" | "coverImage" | "images" | "currency" | "capacity" | "featured" | "status" | "tags" | "rating" | "reviewCount" | "organizerId" | "deletedAt" | "updatedById" | "createdAt" | "updatedAt" | "externalRegistrationUrl" | "registrationMode" | "upiId" | "upiPayeeName" | "organizerName" | "organizerUrl" | "source" | "scrapedFromUrl" | "lastScrapedAt" | "sourceId" | "contentHash" | "missedRunCount" | "lastSeenAt" | "lifecycleTransitionedAt", ExtArgs["result"]["event"]>
   export type EventInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     organizer?: boolean | Event$organizerArgs<ExtArgs>
     registrations?: boolean | Event$registrationsArgs<ExtArgs>
@@ -6174,6 +6198,8 @@ export namespace Prisma {
       updatedAt: Date
       externalRegistrationUrl: string | null
       registrationMode: $Enums.RegistrationType
+      upiId: string | null
+      upiPayeeName: string | null
       organizerName: string | null
       organizerUrl: string | null
       source: $Enums.EventSource
@@ -6643,6 +6669,8 @@ export namespace Prisma {
     readonly updatedAt: FieldRef<"Event", 'DateTime'>
     readonly externalRegistrationUrl: FieldRef<"Event", 'String'>
     readonly registrationMode: FieldRef<"Event", 'RegistrationType'>
+    readonly upiId: FieldRef<"Event", 'String'>
+    readonly upiPayeeName: FieldRef<"Event", 'String'>
     readonly organizerName: FieldRef<"Event", 'String'>
     readonly organizerUrl: FieldRef<"Event", 'String'>
     readonly source: FieldRef<"Event", 'EventSource'>
@@ -13029,6 +13057,8 @@ export namespace Prisma {
     bibNumber: string | null
     discountCodeId: string | null
     discountAmount: number | null
+    photoUrl: string | null
+    referenceCode: string | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -13049,6 +13079,8 @@ export namespace Prisma {
     bibNumber: string | null
     discountCodeId: string | null
     discountAmount: number | null
+    photoUrl: string | null
+    referenceCode: string | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -13069,6 +13101,9 @@ export namespace Prisma {
     bibNumber: number
     discountCodeId: number
     discountAmount: number
+    formAnswers: number
+    photoUrl: number
+    referenceCode: number
     createdAt: number
     updatedAt: number
     _all: number
@@ -13101,6 +13136,8 @@ export namespace Prisma {
     bibNumber?: true
     discountCodeId?: true
     discountAmount?: true
+    photoUrl?: true
+    referenceCode?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -13121,6 +13158,8 @@ export namespace Prisma {
     bibNumber?: true
     discountCodeId?: true
     discountAmount?: true
+    photoUrl?: true
+    referenceCode?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -13141,6 +13180,9 @@ export namespace Prisma {
     bibNumber?: true
     discountCodeId?: true
     discountAmount?: true
+    formAnswers?: true
+    photoUrl?: true
+    referenceCode?: true
     createdAt?: true
     updatedAt?: true
     _all?: true
@@ -13248,6 +13290,9 @@ export namespace Prisma {
     bibNumber: string | null
     discountCodeId: string | null
     discountAmount: number | null
+    formAnswers: JsonValue | null
+    photoUrl: string | null
+    referenceCode: string | null
     createdAt: Date
     updatedAt: Date
     _count: RegistrationCountAggregateOutputType | null
@@ -13287,6 +13332,9 @@ export namespace Prisma {
     bibNumber?: boolean
     discountCodeId?: boolean
     discountAmount?: boolean
+    formAnswers?: boolean
+    photoUrl?: boolean
+    referenceCode?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     payment?: boolean | Registration$paymentArgs<ExtArgs>
@@ -13312,6 +13360,9 @@ export namespace Prisma {
     bibNumber?: boolean
     discountCodeId?: boolean
     discountAmount?: boolean
+    formAnswers?: boolean
+    photoUrl?: boolean
+    referenceCode?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     discountCode?: boolean | Registration$discountCodeArgs<ExtArgs>
@@ -13336,6 +13387,9 @@ export namespace Prisma {
     bibNumber?: boolean
     discountCodeId?: boolean
     discountAmount?: boolean
+    formAnswers?: boolean
+    photoUrl?: boolean
+    referenceCode?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     discountCode?: boolean | Registration$discountCodeArgs<ExtArgs>
@@ -13360,11 +13414,14 @@ export namespace Prisma {
     bibNumber?: boolean
     discountCodeId?: boolean
     discountAmount?: boolean
+    formAnswers?: boolean
+    photoUrl?: boolean
+    referenceCode?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
 
-  export type RegistrationOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "eventId" | "name" | "email" | "phone" | "age" | "gender" | "city" | "emergencyContact" | "registrationTypeId" | "status" | "bibNumber" | "discountCodeId" | "discountAmount" | "createdAt" | "updatedAt", ExtArgs["result"]["registration"]>
+  export type RegistrationOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "eventId" | "name" | "email" | "phone" | "age" | "gender" | "city" | "emergencyContact" | "registrationTypeId" | "status" | "bibNumber" | "discountCodeId" | "discountAmount" | "formAnswers" | "photoUrl" | "referenceCode" | "createdAt" | "updatedAt", ExtArgs["result"]["registration"]>
   export type RegistrationInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     payment?: boolean | Registration$paymentArgs<ExtArgs>
     discountCode?: boolean | Registration$discountCodeArgs<ExtArgs>
@@ -13410,6 +13467,9 @@ export namespace Prisma {
       bibNumber: string | null
       discountCodeId: string | null
       discountAmount: number | null
+      formAnswers: Prisma.JsonValue | null
+      photoUrl: string | null
+      referenceCode: string | null
       createdAt: Date
       updatedAt: Date
     }, ExtArgs["result"]["registration"]>
@@ -13855,6 +13915,9 @@ export namespace Prisma {
     readonly bibNumber: FieldRef<"Registration", 'String'>
     readonly discountCodeId: FieldRef<"Registration", 'String'>
     readonly discountAmount: FieldRef<"Registration", 'Float'>
+    readonly formAnswers: FieldRef<"Registration", 'Json'>
+    readonly photoUrl: FieldRef<"Registration", 'String'>
+    readonly referenceCode: FieldRef<"Registration", 'String'>
     readonly createdAt: FieldRef<"Registration", 'DateTime'>
     readonly updatedAt: FieldRef<"Registration", 'DateTime'>
   }
@@ -14378,6 +14441,11 @@ export namespace Prisma {
     razorpaySignature: string | null
     paymentMethod: string | null
     failureReason: string | null
+    upiUtr: string | null
+    proofUrl: string | null
+    submittedAt: Date | null
+    verifiedAt: Date | null
+    verifiedById: string | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -14393,6 +14461,11 @@ export namespace Prisma {
     razorpaySignature: string | null
     paymentMethod: string | null
     failureReason: string | null
+    upiUtr: string | null
+    proofUrl: string | null
+    submittedAt: Date | null
+    verifiedAt: Date | null
+    verifiedById: string | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -14408,6 +14481,11 @@ export namespace Prisma {
     razorpaySignature: number
     paymentMethod: number
     failureReason: number
+    upiUtr: number
+    proofUrl: number
+    submittedAt: number
+    verifiedAt: number
+    verifiedById: number
     createdAt: number
     updatedAt: number
     _all: number
@@ -14433,6 +14511,11 @@ export namespace Prisma {
     razorpaySignature?: true
     paymentMethod?: true
     failureReason?: true
+    upiUtr?: true
+    proofUrl?: true
+    submittedAt?: true
+    verifiedAt?: true
+    verifiedById?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -14448,6 +14531,11 @@ export namespace Prisma {
     razorpaySignature?: true
     paymentMethod?: true
     failureReason?: true
+    upiUtr?: true
+    proofUrl?: true
+    submittedAt?: true
+    verifiedAt?: true
+    verifiedById?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -14463,6 +14551,11 @@ export namespace Prisma {
     razorpaySignature?: true
     paymentMethod?: true
     failureReason?: true
+    upiUtr?: true
+    proofUrl?: true
+    submittedAt?: true
+    verifiedAt?: true
+    verifiedById?: true
     createdAt?: true
     updatedAt?: true
     _all?: true
@@ -14565,6 +14658,11 @@ export namespace Prisma {
     razorpaySignature: string | null
     paymentMethod: string | null
     failureReason: string | null
+    upiUtr: string | null
+    proofUrl: string | null
+    submittedAt: Date | null
+    verifiedAt: Date | null
+    verifiedById: string | null
     createdAt: Date
     updatedAt: Date
     _count: PaymentCountAggregateOutputType | null
@@ -14599,6 +14697,11 @@ export namespace Prisma {
     razorpaySignature?: boolean
     paymentMethod?: boolean
     failureReason?: boolean
+    upiUtr?: boolean
+    proofUrl?: boolean
+    submittedAt?: boolean
+    verifiedAt?: boolean
+    verifiedById?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     registration?: boolean | RegistrationDefaultArgs<ExtArgs>
@@ -14615,6 +14718,11 @@ export namespace Prisma {
     razorpaySignature?: boolean
     paymentMethod?: boolean
     failureReason?: boolean
+    upiUtr?: boolean
+    proofUrl?: boolean
+    submittedAt?: boolean
+    verifiedAt?: boolean
+    verifiedById?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     registration?: boolean | RegistrationDefaultArgs<ExtArgs>
@@ -14631,6 +14739,11 @@ export namespace Prisma {
     razorpaySignature?: boolean
     paymentMethod?: boolean
     failureReason?: boolean
+    upiUtr?: boolean
+    proofUrl?: boolean
+    submittedAt?: boolean
+    verifiedAt?: boolean
+    verifiedById?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     registration?: boolean | RegistrationDefaultArgs<ExtArgs>
@@ -14647,11 +14760,16 @@ export namespace Prisma {
     razorpaySignature?: boolean
     paymentMethod?: boolean
     failureReason?: boolean
+    upiUtr?: boolean
+    proofUrl?: boolean
+    submittedAt?: boolean
+    verifiedAt?: boolean
+    verifiedById?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
 
-  export type PaymentOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "registrationId" | "amount" | "currency" | "status" | "razorpayOrderId" | "razorpayPaymentId" | "razorpaySignature" | "paymentMethod" | "failureReason" | "createdAt" | "updatedAt", ExtArgs["result"]["payment"]>
+  export type PaymentOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "registrationId" | "amount" | "currency" | "status" | "razorpayOrderId" | "razorpayPaymentId" | "razorpaySignature" | "paymentMethod" | "failureReason" | "upiUtr" | "proofUrl" | "submittedAt" | "verifiedAt" | "verifiedById" | "createdAt" | "updatedAt", ExtArgs["result"]["payment"]>
   export type PaymentInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     registration?: boolean | RegistrationDefaultArgs<ExtArgs>
   }
@@ -14678,6 +14796,11 @@ export namespace Prisma {
       razorpaySignature: string | null
       paymentMethod: string | null
       failureReason: string | null
+      upiUtr: string | null
+      proofUrl: string | null
+      submittedAt: Date | null
+      verifiedAt: Date | null
+      verifiedById: string | null
       createdAt: Date
       updatedAt: Date
     }, ExtArgs["result"]["payment"]>
@@ -15114,6 +15237,11 @@ export namespace Prisma {
     readonly razorpaySignature: FieldRef<"Payment", 'String'>
     readonly paymentMethod: FieldRef<"Payment", 'String'>
     readonly failureReason: FieldRef<"Payment", 'String'>
+    readonly upiUtr: FieldRef<"Payment", 'String'>
+    readonly proofUrl: FieldRef<"Payment", 'String'>
+    readonly submittedAt: FieldRef<"Payment", 'DateTime'>
+    readonly verifiedAt: FieldRef<"Payment", 'DateTime'>
+    readonly verifiedById: FieldRef<"Payment", 'String'>
     readonly createdAt: FieldRef<"Payment", 'DateTime'>
     readonly updatedAt: FieldRef<"Payment", 'DateTime'>
   }
@@ -35360,6 +35488,8 @@ export namespace Prisma {
     updatedAt: 'updatedAt',
     externalRegistrationUrl: 'externalRegistrationUrl',
     registrationMode: 'registrationMode',
+    upiId: 'upiId',
+    upiPayeeName: 'upiPayeeName',
     organizerName: 'organizerName',
     organizerUrl: 'organizerUrl',
     source: 'source',
@@ -35472,6 +35602,9 @@ export namespace Prisma {
     bibNumber: 'bibNumber',
     discountCodeId: 'discountCodeId',
     discountAmount: 'discountAmount',
+    formAnswers: 'formAnswers',
+    photoUrl: 'photoUrl',
+    referenceCode: 'referenceCode',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
   };
@@ -35490,6 +35623,11 @@ export namespace Prisma {
     razorpaySignature: 'razorpaySignature',
     paymentMethod: 'paymentMethod',
     failureReason: 'failureReason',
+    upiUtr: 'upiUtr',
+    proofUrl: 'proofUrl',
+    submittedAt: 'submittedAt',
+    verifiedAt: 'verifiedAt',
+    verifiedById: 'verifiedById',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
   };
@@ -36470,6 +36608,8 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"Event"> | Date | string
     externalRegistrationUrl?: StringNullableFilter<"Event"> | string | null
     registrationMode?: EnumRegistrationTypeFilter<"Event"> | $Enums.RegistrationType
+    upiId?: StringNullableFilter<"Event"> | string | null
+    upiPayeeName?: StringNullableFilter<"Event"> | string | null
     organizerName?: StringNullableFilter<"Event"> | string | null
     organizerUrl?: StringNullableFilter<"Event"> | string | null
     source?: EnumEventSourceFilter<"Event"> | $Enums.EventSource
@@ -36519,6 +36659,8 @@ export namespace Prisma {
     updatedAt?: SortOrder
     externalRegistrationUrl?: SortOrderInput | SortOrder
     registrationMode?: SortOrder
+    upiId?: SortOrderInput | SortOrder
+    upiPayeeName?: SortOrderInput | SortOrder
     organizerName?: SortOrderInput | SortOrder
     organizerUrl?: SortOrderInput | SortOrder
     source?: SortOrder
@@ -36572,6 +36714,8 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"Event"> | Date | string
     externalRegistrationUrl?: StringNullableFilter<"Event"> | string | null
     registrationMode?: EnumRegistrationTypeFilter<"Event"> | $Enums.RegistrationType
+    upiId?: StringNullableFilter<"Event"> | string | null
+    upiPayeeName?: StringNullableFilter<"Event"> | string | null
     organizerName?: StringNullableFilter<"Event"> | string | null
     organizerUrl?: StringNullableFilter<"Event"> | string | null
     source?: EnumEventSourceFilter<"Event"> | $Enums.EventSource
@@ -36620,6 +36764,8 @@ export namespace Prisma {
     updatedAt?: SortOrder
     externalRegistrationUrl?: SortOrderInput | SortOrder
     registrationMode?: SortOrder
+    upiId?: SortOrderInput | SortOrder
+    upiPayeeName?: SortOrderInput | SortOrder
     organizerName?: SortOrderInput | SortOrder
     organizerUrl?: SortOrderInput | SortOrder
     source?: SortOrder
@@ -36670,6 +36816,8 @@ export namespace Prisma {
     updatedAt?: DateTimeWithAggregatesFilter<"Event"> | Date | string
     externalRegistrationUrl?: StringNullableWithAggregatesFilter<"Event"> | string | null
     registrationMode?: EnumRegistrationTypeWithAggregatesFilter<"Event"> | $Enums.RegistrationType
+    upiId?: StringNullableWithAggregatesFilter<"Event"> | string | null
+    upiPayeeName?: StringNullableWithAggregatesFilter<"Event"> | string | null
     organizerName?: StringNullableWithAggregatesFilter<"Event"> | string | null
     organizerUrl?: StringNullableWithAggregatesFilter<"Event"> | string | null
     source?: EnumEventSourceWithAggregatesFilter<"Event"> | $Enums.EventSource
@@ -37119,6 +37267,9 @@ export namespace Prisma {
     bibNumber?: StringNullableFilter<"Registration"> | string | null
     discountCodeId?: StringNullableFilter<"Registration"> | string | null
     discountAmount?: FloatNullableFilter<"Registration"> | number | null
+    formAnswers?: JsonNullableFilter<"Registration">
+    photoUrl?: StringNullableFilter<"Registration"> | string | null
+    referenceCode?: StringNullableFilter<"Registration"> | string | null
     createdAt?: DateTimeFilter<"Registration"> | Date | string
     updatedAt?: DateTimeFilter<"Registration"> | Date | string
     payment?: XOR<PaymentNullableScalarRelationFilter, PaymentWhereInput> | null
@@ -37144,6 +37295,9 @@ export namespace Prisma {
     bibNumber?: SortOrderInput | SortOrder
     discountCodeId?: SortOrderInput | SortOrder
     discountAmount?: SortOrderInput | SortOrder
+    formAnswers?: SortOrderInput | SortOrder
+    photoUrl?: SortOrderInput | SortOrder
+    referenceCode?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     payment?: PaymentOrderByWithRelationInput
@@ -37155,6 +37309,7 @@ export namespace Prisma {
 
   export type RegistrationWhereUniqueInput = Prisma.AtLeast<{
     id?: string
+    referenceCode?: string
     email_eventId?: RegistrationEmailEventIdCompoundUniqueInput
     AND?: RegistrationWhereInput | RegistrationWhereInput[]
     OR?: RegistrationWhereInput[]
@@ -37173,6 +37328,8 @@ export namespace Prisma {
     bibNumber?: StringNullableFilter<"Registration"> | string | null
     discountCodeId?: StringNullableFilter<"Registration"> | string | null
     discountAmount?: FloatNullableFilter<"Registration"> | number | null
+    formAnswers?: JsonNullableFilter<"Registration">
+    photoUrl?: StringNullableFilter<"Registration"> | string | null
     createdAt?: DateTimeFilter<"Registration"> | Date | string
     updatedAt?: DateTimeFilter<"Registration"> | Date | string
     payment?: XOR<PaymentNullableScalarRelationFilter, PaymentWhereInput> | null
@@ -37180,7 +37337,7 @@ export namespace Prisma {
     event?: XOR<EventScalarRelationFilter, EventWhereInput>
     registrationOption?: XOR<RegistrationTypeOptionNullableScalarRelationFilter, RegistrationTypeOptionWhereInput> | null
     user?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
-  }, "id" | "email_eventId">
+  }, "id" | "referenceCode" | "email_eventId">
 
   export type RegistrationOrderByWithAggregationInput = {
     id?: SortOrder
@@ -37198,6 +37355,9 @@ export namespace Prisma {
     bibNumber?: SortOrderInput | SortOrder
     discountCodeId?: SortOrderInput | SortOrder
     discountAmount?: SortOrderInput | SortOrder
+    formAnswers?: SortOrderInput | SortOrder
+    photoUrl?: SortOrderInput | SortOrder
+    referenceCode?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     _count?: RegistrationCountOrderByAggregateInput
@@ -37226,6 +37386,9 @@ export namespace Prisma {
     bibNumber?: StringNullableWithAggregatesFilter<"Registration"> | string | null
     discountCodeId?: StringNullableWithAggregatesFilter<"Registration"> | string | null
     discountAmount?: FloatNullableWithAggregatesFilter<"Registration"> | number | null
+    formAnswers?: JsonNullableWithAggregatesFilter<"Registration">
+    photoUrl?: StringNullableWithAggregatesFilter<"Registration"> | string | null
+    referenceCode?: StringNullableWithAggregatesFilter<"Registration"> | string | null
     createdAt?: DateTimeWithAggregatesFilter<"Registration"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"Registration"> | Date | string
   }
@@ -37244,6 +37407,11 @@ export namespace Prisma {
     razorpaySignature?: StringNullableFilter<"Payment"> | string | null
     paymentMethod?: StringNullableFilter<"Payment"> | string | null
     failureReason?: StringNullableFilter<"Payment"> | string | null
+    upiUtr?: StringNullableFilter<"Payment"> | string | null
+    proofUrl?: StringNullableFilter<"Payment"> | string | null
+    submittedAt?: DateTimeNullableFilter<"Payment"> | Date | string | null
+    verifiedAt?: DateTimeNullableFilter<"Payment"> | Date | string | null
+    verifiedById?: StringNullableFilter<"Payment"> | string | null
     createdAt?: DateTimeFilter<"Payment"> | Date | string
     updatedAt?: DateTimeFilter<"Payment"> | Date | string
     registration?: XOR<RegistrationScalarRelationFilter, RegistrationWhereInput>
@@ -37260,6 +37428,11 @@ export namespace Prisma {
     razorpaySignature?: SortOrderInput | SortOrder
     paymentMethod?: SortOrderInput | SortOrder
     failureReason?: SortOrderInput | SortOrder
+    upiUtr?: SortOrderInput | SortOrder
+    proofUrl?: SortOrderInput | SortOrder
+    submittedAt?: SortOrderInput | SortOrder
+    verifiedAt?: SortOrderInput | SortOrder
+    verifiedById?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     registration?: RegistrationOrderByWithRelationInput
@@ -37268,6 +37441,7 @@ export namespace Prisma {
   export type PaymentWhereUniqueInput = Prisma.AtLeast<{
     id?: string
     registrationId?: string
+    upiUtr?: string
     AND?: PaymentWhereInput | PaymentWhereInput[]
     OR?: PaymentWhereInput[]
     NOT?: PaymentWhereInput | PaymentWhereInput[]
@@ -37279,10 +37453,14 @@ export namespace Prisma {
     razorpaySignature?: StringNullableFilter<"Payment"> | string | null
     paymentMethod?: StringNullableFilter<"Payment"> | string | null
     failureReason?: StringNullableFilter<"Payment"> | string | null
+    proofUrl?: StringNullableFilter<"Payment"> | string | null
+    submittedAt?: DateTimeNullableFilter<"Payment"> | Date | string | null
+    verifiedAt?: DateTimeNullableFilter<"Payment"> | Date | string | null
+    verifiedById?: StringNullableFilter<"Payment"> | string | null
     createdAt?: DateTimeFilter<"Payment"> | Date | string
     updatedAt?: DateTimeFilter<"Payment"> | Date | string
     registration?: XOR<RegistrationScalarRelationFilter, RegistrationWhereInput>
-  }, "id" | "registrationId">
+  }, "id" | "registrationId" | "upiUtr">
 
   export type PaymentOrderByWithAggregationInput = {
     id?: SortOrder
@@ -37295,6 +37473,11 @@ export namespace Prisma {
     razorpaySignature?: SortOrderInput | SortOrder
     paymentMethod?: SortOrderInput | SortOrder
     failureReason?: SortOrderInput | SortOrder
+    upiUtr?: SortOrderInput | SortOrder
+    proofUrl?: SortOrderInput | SortOrder
+    submittedAt?: SortOrderInput | SortOrder
+    verifiedAt?: SortOrderInput | SortOrder
+    verifiedById?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     _count?: PaymentCountOrderByAggregateInput
@@ -37318,6 +37501,11 @@ export namespace Prisma {
     razorpaySignature?: StringNullableWithAggregatesFilter<"Payment"> | string | null
     paymentMethod?: StringNullableWithAggregatesFilter<"Payment"> | string | null
     failureReason?: StringNullableWithAggregatesFilter<"Payment"> | string | null
+    upiUtr?: StringNullableWithAggregatesFilter<"Payment"> | string | null
+    proofUrl?: StringNullableWithAggregatesFilter<"Payment"> | string | null
+    submittedAt?: DateTimeNullableWithAggregatesFilter<"Payment"> | Date | string | null
+    verifiedAt?: DateTimeNullableWithAggregatesFilter<"Payment"> | Date | string | null
+    verifiedById?: StringNullableWithAggregatesFilter<"Payment"> | string | null
     createdAt?: DateTimeWithAggregatesFilter<"Payment"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"Payment"> | Date | string
   }
@@ -39187,6 +39375,8 @@ export namespace Prisma {
     updatedAt?: Date | string
     externalRegistrationUrl?: string | null
     registrationMode?: $Enums.RegistrationType
+    upiId?: string | null
+    upiPayeeName?: string | null
     organizerName?: string | null
     organizerUrl?: string | null
     source?: $Enums.EventSource
@@ -39236,6 +39426,8 @@ export namespace Prisma {
     updatedAt?: Date | string
     externalRegistrationUrl?: string | null
     registrationMode?: $Enums.RegistrationType
+    upiId?: string | null
+    upiPayeeName?: string | null
     organizerName?: string | null
     organizerUrl?: string | null
     source?: $Enums.EventSource
@@ -39283,6 +39475,8 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     externalRegistrationUrl?: NullableStringFieldUpdateOperationsInput | string | null
     registrationMode?: EnumRegistrationTypeFieldUpdateOperationsInput | $Enums.RegistrationType
+    upiId?: NullableStringFieldUpdateOperationsInput | string | null
+    upiPayeeName?: NullableStringFieldUpdateOperationsInput | string | null
     organizerName?: NullableStringFieldUpdateOperationsInput | string | null
     organizerUrl?: NullableStringFieldUpdateOperationsInput | string | null
     source?: EnumEventSourceFieldUpdateOperationsInput | $Enums.EventSource
@@ -39332,6 +39526,8 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     externalRegistrationUrl?: NullableStringFieldUpdateOperationsInput | string | null
     registrationMode?: EnumRegistrationTypeFieldUpdateOperationsInput | $Enums.RegistrationType
+    upiId?: NullableStringFieldUpdateOperationsInput | string | null
+    upiPayeeName?: NullableStringFieldUpdateOperationsInput | string | null
     organizerName?: NullableStringFieldUpdateOperationsInput | string | null
     organizerUrl?: NullableStringFieldUpdateOperationsInput | string | null
     source?: EnumEventSourceFieldUpdateOperationsInput | $Enums.EventSource
@@ -39380,6 +39576,8 @@ export namespace Prisma {
     updatedAt?: Date | string
     externalRegistrationUrl?: string | null
     registrationMode?: $Enums.RegistrationType
+    upiId?: string | null
+    upiPayeeName?: string | null
     organizerName?: string | null
     organizerUrl?: string | null
     source?: $Enums.EventSource
@@ -39421,6 +39619,8 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     externalRegistrationUrl?: NullableStringFieldUpdateOperationsInput | string | null
     registrationMode?: EnumRegistrationTypeFieldUpdateOperationsInput | $Enums.RegistrationType
+    upiId?: NullableStringFieldUpdateOperationsInput | string | null
+    upiPayeeName?: NullableStringFieldUpdateOperationsInput | string | null
     organizerName?: NullableStringFieldUpdateOperationsInput | string | null
     organizerUrl?: NullableStringFieldUpdateOperationsInput | string | null
     source?: EnumEventSourceFieldUpdateOperationsInput | $Enums.EventSource
@@ -39463,6 +39663,8 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     externalRegistrationUrl?: NullableStringFieldUpdateOperationsInput | string | null
     registrationMode?: EnumRegistrationTypeFieldUpdateOperationsInput | $Enums.RegistrationType
+    upiId?: NullableStringFieldUpdateOperationsInput | string | null
+    upiPayeeName?: NullableStringFieldUpdateOperationsInput | string | null
     organizerName?: NullableStringFieldUpdateOperationsInput | string | null
     organizerUrl?: NullableStringFieldUpdateOperationsInput | string | null
     source?: EnumEventSourceFieldUpdateOperationsInput | $Enums.EventSource
@@ -39957,6 +40159,9 @@ export namespace Prisma {
     status?: $Enums.RegStatus
     bibNumber?: string | null
     discountAmount?: number | null
+    formAnswers?: NullableJsonNullValueInput | InputJsonValue
+    photoUrl?: string | null
+    referenceCode?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     payment?: PaymentCreateNestedOneWithoutRegistrationInput
@@ -39982,6 +40187,9 @@ export namespace Prisma {
     bibNumber?: string | null
     discountCodeId?: string | null
     discountAmount?: number | null
+    formAnswers?: NullableJsonNullValueInput | InputJsonValue
+    photoUrl?: string | null
+    referenceCode?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     payment?: PaymentUncheckedCreateNestedOneWithoutRegistrationInput
@@ -39999,6 +40207,9 @@ export namespace Prisma {
     status?: EnumRegStatusFieldUpdateOperationsInput | $Enums.RegStatus
     bibNumber?: NullableStringFieldUpdateOperationsInput | string | null
     discountAmount?: NullableFloatFieldUpdateOperationsInput | number | null
+    formAnswers?: NullableJsonNullValueInput | InputJsonValue
+    photoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    referenceCode?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     payment?: PaymentUpdateOneWithoutRegistrationNestedInput
@@ -40024,6 +40235,9 @@ export namespace Prisma {
     bibNumber?: NullableStringFieldUpdateOperationsInput | string | null
     discountCodeId?: NullableStringFieldUpdateOperationsInput | string | null
     discountAmount?: NullableFloatFieldUpdateOperationsInput | number | null
+    formAnswers?: NullableJsonNullValueInput | InputJsonValue
+    photoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    referenceCode?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     payment?: PaymentUncheckedUpdateOneWithoutRegistrationNestedInput
@@ -40045,6 +40259,9 @@ export namespace Prisma {
     bibNumber?: string | null
     discountCodeId?: string | null
     discountAmount?: number | null
+    formAnswers?: NullableJsonNullValueInput | InputJsonValue
+    photoUrl?: string | null
+    referenceCode?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -40061,6 +40278,9 @@ export namespace Prisma {
     status?: EnumRegStatusFieldUpdateOperationsInput | $Enums.RegStatus
     bibNumber?: NullableStringFieldUpdateOperationsInput | string | null
     discountAmount?: NullableFloatFieldUpdateOperationsInput | number | null
+    formAnswers?: NullableJsonNullValueInput | InputJsonValue
+    photoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    referenceCode?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -40081,6 +40301,9 @@ export namespace Prisma {
     bibNumber?: NullableStringFieldUpdateOperationsInput | string | null
     discountCodeId?: NullableStringFieldUpdateOperationsInput | string | null
     discountAmount?: NullableFloatFieldUpdateOperationsInput | number | null
+    formAnswers?: NullableJsonNullValueInput | InputJsonValue
+    photoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    referenceCode?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -40095,6 +40318,11 @@ export namespace Prisma {
     razorpaySignature?: string | null
     paymentMethod?: string | null
     failureReason?: string | null
+    upiUtr?: string | null
+    proofUrl?: string | null
+    submittedAt?: Date | string | null
+    verifiedAt?: Date | string | null
+    verifiedById?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     registration: RegistrationCreateNestedOneWithoutPaymentInput
@@ -40111,6 +40339,11 @@ export namespace Prisma {
     razorpaySignature?: string | null
     paymentMethod?: string | null
     failureReason?: string | null
+    upiUtr?: string | null
+    proofUrl?: string | null
+    submittedAt?: Date | string | null
+    verifiedAt?: Date | string | null
+    verifiedById?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -40125,6 +40358,11 @@ export namespace Prisma {
     razorpaySignature?: NullableStringFieldUpdateOperationsInput | string | null
     paymentMethod?: NullableStringFieldUpdateOperationsInput | string | null
     failureReason?: NullableStringFieldUpdateOperationsInput | string | null
+    upiUtr?: NullableStringFieldUpdateOperationsInput | string | null
+    proofUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    submittedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    verifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    verifiedById?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     registration?: RegistrationUpdateOneRequiredWithoutPaymentNestedInput
@@ -40141,6 +40379,11 @@ export namespace Prisma {
     razorpaySignature?: NullableStringFieldUpdateOperationsInput | string | null
     paymentMethod?: NullableStringFieldUpdateOperationsInput | string | null
     failureReason?: NullableStringFieldUpdateOperationsInput | string | null
+    upiUtr?: NullableStringFieldUpdateOperationsInput | string | null
+    proofUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    submittedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    verifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    verifiedById?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -40156,6 +40399,11 @@ export namespace Prisma {
     razorpaySignature?: string | null
     paymentMethod?: string | null
     failureReason?: string | null
+    upiUtr?: string | null
+    proofUrl?: string | null
+    submittedAt?: Date | string | null
+    verifiedAt?: Date | string | null
+    verifiedById?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -40170,6 +40418,11 @@ export namespace Prisma {
     razorpaySignature?: NullableStringFieldUpdateOperationsInput | string | null
     paymentMethod?: NullableStringFieldUpdateOperationsInput | string | null
     failureReason?: NullableStringFieldUpdateOperationsInput | string | null
+    upiUtr?: NullableStringFieldUpdateOperationsInput | string | null
+    proofUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    submittedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    verifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    verifiedById?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -40185,6 +40438,11 @@ export namespace Prisma {
     razorpaySignature?: NullableStringFieldUpdateOperationsInput | string | null
     paymentMethod?: NullableStringFieldUpdateOperationsInput | string | null
     failureReason?: NullableStringFieldUpdateOperationsInput | string | null
+    upiUtr?: NullableStringFieldUpdateOperationsInput | string | null
+    proofUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    submittedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    verifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    verifiedById?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -42379,6 +42637,8 @@ export namespace Prisma {
     updatedAt?: SortOrder
     externalRegistrationUrl?: SortOrder
     registrationMode?: SortOrder
+    upiId?: SortOrder
+    upiPayeeName?: SortOrder
     organizerName?: SortOrder
     organizerUrl?: SortOrder
     source?: SortOrder
@@ -42426,6 +42686,8 @@ export namespace Prisma {
     updatedAt?: SortOrder
     externalRegistrationUrl?: SortOrder
     registrationMode?: SortOrder
+    upiId?: SortOrder
+    upiPayeeName?: SortOrder
     organizerName?: SortOrder
     organizerUrl?: SortOrder
     source?: SortOrder
@@ -42466,6 +42728,8 @@ export namespace Prisma {
     updatedAt?: SortOrder
     externalRegistrationUrl?: SortOrder
     registrationMode?: SortOrder
+    upiId?: SortOrder
+    upiPayeeName?: SortOrder
     organizerName?: SortOrder
     organizerUrl?: SortOrder
     source?: SortOrder
@@ -43020,6 +43284,9 @@ export namespace Prisma {
     bibNumber?: SortOrder
     discountCodeId?: SortOrder
     discountAmount?: SortOrder
+    formAnswers?: SortOrder
+    photoUrl?: SortOrder
+    referenceCode?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -43045,6 +43312,8 @@ export namespace Prisma {
     bibNumber?: SortOrder
     discountCodeId?: SortOrder
     discountAmount?: SortOrder
+    photoUrl?: SortOrder
+    referenceCode?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -43065,6 +43334,8 @@ export namespace Prisma {
     bibNumber?: SortOrder
     discountCodeId?: SortOrder
     discountAmount?: SortOrder
+    photoUrl?: SortOrder
+    referenceCode?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -43107,6 +43378,11 @@ export namespace Prisma {
     razorpaySignature?: SortOrder
     paymentMethod?: SortOrder
     failureReason?: SortOrder
+    upiUtr?: SortOrder
+    proofUrl?: SortOrder
+    submittedAt?: SortOrder
+    verifiedAt?: SortOrder
+    verifiedById?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -43126,6 +43402,11 @@ export namespace Prisma {
     razorpaySignature?: SortOrder
     paymentMethod?: SortOrder
     failureReason?: SortOrder
+    upiUtr?: SortOrder
+    proofUrl?: SortOrder
+    submittedAt?: SortOrder
+    verifiedAt?: SortOrder
+    verifiedById?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -43141,6 +43422,11 @@ export namespace Prisma {
     razorpaySignature?: SortOrder
     paymentMethod?: SortOrder
     failureReason?: SortOrder
+    upiUtr?: SortOrder
+    proofUrl?: SortOrder
+    submittedAt?: SortOrder
+    verifiedAt?: SortOrder
+    verifiedById?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -46511,6 +46797,8 @@ export namespace Prisma {
     updatedAt?: Date | string
     externalRegistrationUrl?: string | null
     registrationMode?: $Enums.RegistrationType
+    upiId?: string | null
+    upiPayeeName?: string | null
     organizerName?: string | null
     organizerUrl?: string | null
     source?: $Enums.EventSource
@@ -46558,6 +46846,8 @@ export namespace Prisma {
     updatedAt?: Date | string
     externalRegistrationUrl?: string | null
     registrationMode?: $Enums.RegistrationType
+    upiId?: string | null
+    upiPayeeName?: string | null
     organizerName?: string | null
     organizerUrl?: string | null
     source?: $Enums.EventSource
@@ -46652,6 +46942,9 @@ export namespace Prisma {
     status?: $Enums.RegStatus
     bibNumber?: string | null
     discountAmount?: number | null
+    formAnswers?: NullableJsonNullValueInput | InputJsonValue
+    photoUrl?: string | null
+    referenceCode?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     payment?: PaymentCreateNestedOneWithoutRegistrationInput
@@ -46675,6 +46968,9 @@ export namespace Prisma {
     bibNumber?: string | null
     discountCodeId?: string | null
     discountAmount?: number | null
+    formAnswers?: NullableJsonNullValueInput | InputJsonValue
+    photoUrl?: string | null
+    referenceCode?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     payment?: PaymentUncheckedCreateNestedOneWithoutRegistrationInput
@@ -46894,6 +47190,8 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"Event"> | Date | string
     externalRegistrationUrl?: StringNullableFilter<"Event"> | string | null
     registrationMode?: EnumRegistrationTypeFilter<"Event"> | $Enums.RegistrationType
+    upiId?: StringNullableFilter<"Event"> | string | null
+    upiPayeeName?: StringNullableFilter<"Event"> | string | null
     organizerName?: StringNullableFilter<"Event"> | string | null
     organizerUrl?: StringNullableFilter<"Event"> | string | null
     source?: EnumEventSourceFilter<"Event"> | $Enums.EventSource
@@ -47007,6 +47305,9 @@ export namespace Prisma {
     bibNumber?: StringNullableFilter<"Registration"> | string | null
     discountCodeId?: StringNullableFilter<"Registration"> | string | null
     discountAmount?: FloatNullableFilter<"Registration"> | number | null
+    formAnswers?: JsonNullableFilter<"Registration">
+    photoUrl?: StringNullableFilter<"Registration"> | string | null
+    referenceCode?: StringNullableFilter<"Registration"> | string | null
     createdAt?: DateTimeFilter<"Registration"> | Date | string
     updatedAt?: DateTimeFilter<"Registration"> | Date | string
   }
@@ -47293,6 +47594,9 @@ export namespace Prisma {
     status?: $Enums.RegStatus
     bibNumber?: string | null
     discountAmount?: number | null
+    formAnswers?: NullableJsonNullValueInput | InputJsonValue
+    photoUrl?: string | null
+    referenceCode?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     payment?: PaymentCreateNestedOneWithoutRegistrationInput
@@ -47316,6 +47620,9 @@ export namespace Prisma {
     bibNumber?: string | null
     discountCodeId?: string | null
     discountAmount?: number | null
+    formAnswers?: NullableJsonNullValueInput | InputJsonValue
+    photoUrl?: string | null
+    referenceCode?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     payment?: PaymentUncheckedCreateNestedOneWithoutRegistrationInput
@@ -47989,6 +48296,8 @@ export namespace Prisma {
     updatedAt?: Date | string
     externalRegistrationUrl?: string | null
     registrationMode?: $Enums.RegistrationType
+    upiId?: string | null
+    upiPayeeName?: string | null
     organizerName?: string | null
     organizerUrl?: string | null
     source?: $Enums.EventSource
@@ -48037,6 +48346,8 @@ export namespace Prisma {
     updatedAt?: Date | string
     externalRegistrationUrl?: string | null
     registrationMode?: $Enums.RegistrationType
+    upiId?: string | null
+    upiPayeeName?: string | null
     organizerName?: string | null
     organizerUrl?: string | null
     source?: $Enums.EventSource
@@ -48140,6 +48451,8 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     externalRegistrationUrl?: NullableStringFieldUpdateOperationsInput | string | null
     registrationMode?: EnumRegistrationTypeFieldUpdateOperationsInput | $Enums.RegistrationType
+    upiId?: NullableStringFieldUpdateOperationsInput | string | null
+    upiPayeeName?: NullableStringFieldUpdateOperationsInput | string | null
     organizerName?: NullableStringFieldUpdateOperationsInput | string | null
     organizerUrl?: NullableStringFieldUpdateOperationsInput | string | null
     source?: EnumEventSourceFieldUpdateOperationsInput | $Enums.EventSource
@@ -48188,6 +48501,8 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     externalRegistrationUrl?: NullableStringFieldUpdateOperationsInput | string | null
     registrationMode?: EnumRegistrationTypeFieldUpdateOperationsInput | $Enums.RegistrationType
+    upiId?: NullableStringFieldUpdateOperationsInput | string | null
+    upiPayeeName?: NullableStringFieldUpdateOperationsInput | string | null
     organizerName?: NullableStringFieldUpdateOperationsInput | string | null
     organizerUrl?: NullableStringFieldUpdateOperationsInput | string | null
     source?: EnumEventSourceFieldUpdateOperationsInput | $Enums.EventSource
@@ -48264,6 +48579,9 @@ export namespace Prisma {
     status?: $Enums.RegStatus
     bibNumber?: string | null
     discountAmount?: number | null
+    formAnswers?: NullableJsonNullValueInput | InputJsonValue
+    photoUrl?: string | null
+    referenceCode?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     payment?: PaymentCreateNestedOneWithoutRegistrationInput
@@ -48287,6 +48605,9 @@ export namespace Prisma {
     bibNumber?: string | null
     discountCodeId?: string | null
     discountAmount?: number | null
+    formAnswers?: NullableJsonNullValueInput | InputJsonValue
+    photoUrl?: string | null
+    referenceCode?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     payment?: PaymentUncheckedCreateNestedOneWithoutRegistrationInput
@@ -48331,6 +48652,8 @@ export namespace Prisma {
     updatedAt?: Date | string
     externalRegistrationUrl?: string | null
     registrationMode?: $Enums.RegistrationType
+    upiId?: string | null
+    upiPayeeName?: string | null
     organizerName?: string | null
     organizerUrl?: string | null
     source?: $Enums.EventSource
@@ -48379,6 +48702,8 @@ export namespace Prisma {
     updatedAt?: Date | string
     externalRegistrationUrl?: string | null
     registrationMode?: $Enums.RegistrationType
+    upiId?: string | null
+    upiPayeeName?: string | null
     organizerName?: string | null
     organizerUrl?: string | null
     source?: $Enums.EventSource
@@ -48457,6 +48782,8 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     externalRegistrationUrl?: NullableStringFieldUpdateOperationsInput | string | null
     registrationMode?: EnumRegistrationTypeFieldUpdateOperationsInput | $Enums.RegistrationType
+    upiId?: NullableStringFieldUpdateOperationsInput | string | null
+    upiPayeeName?: NullableStringFieldUpdateOperationsInput | string | null
     organizerName?: NullableStringFieldUpdateOperationsInput | string | null
     organizerUrl?: NullableStringFieldUpdateOperationsInput | string | null
     source?: EnumEventSourceFieldUpdateOperationsInput | $Enums.EventSource
@@ -48505,6 +48832,8 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     externalRegistrationUrl?: NullableStringFieldUpdateOperationsInput | string | null
     registrationMode?: EnumRegistrationTypeFieldUpdateOperationsInput | $Enums.RegistrationType
+    upiId?: NullableStringFieldUpdateOperationsInput | string | null
+    upiPayeeName?: NullableStringFieldUpdateOperationsInput | string | null
     organizerName?: NullableStringFieldUpdateOperationsInput | string | null
     organizerUrl?: NullableStringFieldUpdateOperationsInput | string | null
     source?: EnumEventSourceFieldUpdateOperationsInput | $Enums.EventSource
@@ -48532,6 +48861,11 @@ export namespace Prisma {
     razorpaySignature?: string | null
     paymentMethod?: string | null
     failureReason?: string | null
+    upiUtr?: string | null
+    proofUrl?: string | null
+    submittedAt?: Date | string | null
+    verifiedAt?: Date | string | null
+    verifiedById?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -48546,6 +48880,11 @@ export namespace Prisma {
     razorpaySignature?: string | null
     paymentMethod?: string | null
     failureReason?: string | null
+    upiUtr?: string | null
+    proofUrl?: string | null
+    submittedAt?: Date | string | null
+    verifiedAt?: Date | string | null
+    verifiedById?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -48631,6 +48970,8 @@ export namespace Prisma {
     updatedAt?: Date | string
     externalRegistrationUrl?: string | null
     registrationMode?: $Enums.RegistrationType
+    upiId?: string | null
+    upiPayeeName?: string | null
     organizerName?: string | null
     organizerUrl?: string | null
     source?: $Enums.EventSource
@@ -48679,6 +49020,8 @@ export namespace Prisma {
     updatedAt?: Date | string
     externalRegistrationUrl?: string | null
     registrationMode?: $Enums.RegistrationType
+    upiId?: string | null
+    upiPayeeName?: string | null
     organizerName?: string | null
     organizerUrl?: string | null
     source?: $Enums.EventSource
@@ -48854,6 +49197,11 @@ export namespace Prisma {
     razorpaySignature?: NullableStringFieldUpdateOperationsInput | string | null
     paymentMethod?: NullableStringFieldUpdateOperationsInput | string | null
     failureReason?: NullableStringFieldUpdateOperationsInput | string | null
+    upiUtr?: NullableStringFieldUpdateOperationsInput | string | null
+    proofUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    submittedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    verifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    verifiedById?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -48868,6 +49216,11 @@ export namespace Prisma {
     razorpaySignature?: NullableStringFieldUpdateOperationsInput | string | null
     paymentMethod?: NullableStringFieldUpdateOperationsInput | string | null
     failureReason?: NullableStringFieldUpdateOperationsInput | string | null
+    upiUtr?: NullableStringFieldUpdateOperationsInput | string | null
+    proofUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    submittedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    verifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    verifiedById?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -48965,6 +49318,8 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     externalRegistrationUrl?: NullableStringFieldUpdateOperationsInput | string | null
     registrationMode?: EnumRegistrationTypeFieldUpdateOperationsInput | $Enums.RegistrationType
+    upiId?: NullableStringFieldUpdateOperationsInput | string | null
+    upiPayeeName?: NullableStringFieldUpdateOperationsInput | string | null
     organizerName?: NullableStringFieldUpdateOperationsInput | string | null
     organizerUrl?: NullableStringFieldUpdateOperationsInput | string | null
     source?: EnumEventSourceFieldUpdateOperationsInput | $Enums.EventSource
@@ -49013,6 +49368,8 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     externalRegistrationUrl?: NullableStringFieldUpdateOperationsInput | string | null
     registrationMode?: EnumRegistrationTypeFieldUpdateOperationsInput | $Enums.RegistrationType
+    upiId?: NullableStringFieldUpdateOperationsInput | string | null
+    upiPayeeName?: NullableStringFieldUpdateOperationsInput | string | null
     organizerName?: NullableStringFieldUpdateOperationsInput | string | null
     organizerUrl?: NullableStringFieldUpdateOperationsInput | string | null
     source?: EnumEventSourceFieldUpdateOperationsInput | $Enums.EventSource
@@ -49186,6 +49543,9 @@ export namespace Prisma {
     status?: $Enums.RegStatus
     bibNumber?: string | null
     discountAmount?: number | null
+    formAnswers?: NullableJsonNullValueInput | InputJsonValue
+    photoUrl?: string | null
+    referenceCode?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     discountCode?: DiscountCodeCreateNestedOneWithoutRegistrationsInput
@@ -49210,6 +49570,9 @@ export namespace Prisma {
     bibNumber?: string | null
     discountCodeId?: string | null
     discountAmount?: number | null
+    formAnswers?: NullableJsonNullValueInput | InputJsonValue
+    photoUrl?: string | null
+    referenceCode?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -49242,6 +49605,9 @@ export namespace Prisma {
     status?: EnumRegStatusFieldUpdateOperationsInput | $Enums.RegStatus
     bibNumber?: NullableStringFieldUpdateOperationsInput | string | null
     discountAmount?: NullableFloatFieldUpdateOperationsInput | number | null
+    formAnswers?: NullableJsonNullValueInput | InputJsonValue
+    photoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    referenceCode?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     discountCode?: DiscountCodeUpdateOneWithoutRegistrationsNestedInput
@@ -49266,6 +49632,9 @@ export namespace Prisma {
     bibNumber?: NullableStringFieldUpdateOperationsInput | string | null
     discountCodeId?: NullableStringFieldUpdateOperationsInput | string | null
     discountAmount?: NullableFloatFieldUpdateOperationsInput | number | null
+    formAnswers?: NullableJsonNullValueInput | InputJsonValue
+    photoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    referenceCode?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -49282,6 +49651,9 @@ export namespace Prisma {
     status?: $Enums.RegStatus
     bibNumber?: string | null
     discountAmount?: number | null
+    formAnswers?: NullableJsonNullValueInput | InputJsonValue
+    photoUrl?: string | null
+    referenceCode?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     payment?: PaymentCreateNestedOneWithoutRegistrationInput
@@ -49305,6 +49677,9 @@ export namespace Prisma {
     status?: $Enums.RegStatus
     bibNumber?: string | null
     discountAmount?: number | null
+    formAnswers?: NullableJsonNullValueInput | InputJsonValue
+    photoUrl?: string | null
+    referenceCode?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     payment?: PaymentUncheckedCreateNestedOneWithoutRegistrationInput
@@ -49349,6 +49724,8 @@ export namespace Prisma {
     updatedAt?: Date | string
     externalRegistrationUrl?: string | null
     registrationMode?: $Enums.RegistrationType
+    upiId?: string | null
+    upiPayeeName?: string | null
     organizerName?: string | null
     organizerUrl?: string | null
     source?: $Enums.EventSource
@@ -49397,6 +49774,8 @@ export namespace Prisma {
     updatedAt?: Date | string
     externalRegistrationUrl?: string | null
     registrationMode?: $Enums.RegistrationType
+    upiId?: string | null
+    upiPayeeName?: string | null
     organizerName?: string | null
     organizerUrl?: string | null
     source?: $Enums.EventSource
@@ -49696,6 +50075,8 @@ export namespace Prisma {
     updatedAt?: Date | string
     externalRegistrationUrl?: string | null
     registrationMode?: $Enums.RegistrationType
+    upiId?: string | null
+    upiPayeeName?: string | null
     organizerName?: string | null
     organizerUrl?: string | null
     source?: $Enums.EventSource
@@ -49744,6 +50125,8 @@ export namespace Prisma {
     updatedAt?: Date | string
     externalRegistrationUrl?: string | null
     registrationMode?: $Enums.RegistrationType
+    upiId?: string | null
+    upiPayeeName?: string | null
     organizerName?: string | null
     organizerUrl?: string | null
     source?: $Enums.EventSource
@@ -49911,6 +50294,8 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     externalRegistrationUrl?: NullableStringFieldUpdateOperationsInput | string | null
     registrationMode?: EnumRegistrationTypeFieldUpdateOperationsInput | $Enums.RegistrationType
+    upiId?: NullableStringFieldUpdateOperationsInput | string | null
+    upiPayeeName?: NullableStringFieldUpdateOperationsInput | string | null
     organizerName?: NullableStringFieldUpdateOperationsInput | string | null
     organizerUrl?: NullableStringFieldUpdateOperationsInput | string | null
     source?: EnumEventSourceFieldUpdateOperationsInput | $Enums.EventSource
@@ -49959,6 +50344,8 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     externalRegistrationUrl?: NullableStringFieldUpdateOperationsInput | string | null
     registrationMode?: EnumRegistrationTypeFieldUpdateOperationsInput | $Enums.RegistrationType
+    upiId?: NullableStringFieldUpdateOperationsInput | string | null
+    upiPayeeName?: NullableStringFieldUpdateOperationsInput | string | null
     organizerName?: NullableStringFieldUpdateOperationsInput | string | null
     organizerUrl?: NullableStringFieldUpdateOperationsInput | string | null
     source?: EnumEventSourceFieldUpdateOperationsInput | $Enums.EventSource
@@ -51800,6 +52187,8 @@ export namespace Prisma {
     updatedAt?: Date | string
     externalRegistrationUrl?: string | null
     registrationMode?: $Enums.RegistrationType
+    upiId?: string | null
+    upiPayeeName?: string | null
     organizerName?: string | null
     organizerUrl?: string | null
     source?: $Enums.EventSource
@@ -51848,6 +52237,8 @@ export namespace Prisma {
     updatedAt?: Date | string
     externalRegistrationUrl?: string | null
     registrationMode?: $Enums.RegistrationType
+    upiId?: string | null
+    upiPayeeName?: string | null
     organizerName?: string | null
     organizerUrl?: string | null
     source?: $Enums.EventSource
@@ -52015,6 +52406,8 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     externalRegistrationUrl?: NullableStringFieldUpdateOperationsInput | string | null
     registrationMode?: EnumRegistrationTypeFieldUpdateOperationsInput | $Enums.RegistrationType
+    upiId?: NullableStringFieldUpdateOperationsInput | string | null
+    upiPayeeName?: NullableStringFieldUpdateOperationsInput | string | null
     organizerName?: NullableStringFieldUpdateOperationsInput | string | null
     organizerUrl?: NullableStringFieldUpdateOperationsInput | string | null
     source?: EnumEventSourceFieldUpdateOperationsInput | $Enums.EventSource
@@ -52063,6 +52456,8 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     externalRegistrationUrl?: NullableStringFieldUpdateOperationsInput | string | null
     registrationMode?: EnumRegistrationTypeFieldUpdateOperationsInput | $Enums.RegistrationType
+    upiId?: NullableStringFieldUpdateOperationsInput | string | null
+    upiPayeeName?: NullableStringFieldUpdateOperationsInput | string | null
     organizerName?: NullableStringFieldUpdateOperationsInput | string | null
     organizerUrl?: NullableStringFieldUpdateOperationsInput | string | null
     source?: EnumEventSourceFieldUpdateOperationsInput | $Enums.EventSource
@@ -52220,6 +52615,8 @@ export namespace Prisma {
     updatedAt?: Date | string
     externalRegistrationUrl?: string | null
     registrationMode?: $Enums.RegistrationType
+    upiId?: string | null
+    upiPayeeName?: string | null
     organizerName?: string | null
     organizerUrl?: string | null
     source?: $Enums.EventSource
@@ -52247,6 +52644,9 @@ export namespace Prisma {
     bibNumber?: string | null
     discountCodeId?: string | null
     discountAmount?: number | null
+    formAnswers?: NullableJsonNullValueInput | InputJsonValue
+    photoUrl?: string | null
+    referenceCode?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -52316,6 +52716,8 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     externalRegistrationUrl?: NullableStringFieldUpdateOperationsInput | string | null
     registrationMode?: EnumRegistrationTypeFieldUpdateOperationsInput | $Enums.RegistrationType
+    upiId?: NullableStringFieldUpdateOperationsInput | string | null
+    upiPayeeName?: NullableStringFieldUpdateOperationsInput | string | null
     organizerName?: NullableStringFieldUpdateOperationsInput | string | null
     organizerUrl?: NullableStringFieldUpdateOperationsInput | string | null
     source?: EnumEventSourceFieldUpdateOperationsInput | $Enums.EventSource
@@ -52363,6 +52765,8 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     externalRegistrationUrl?: NullableStringFieldUpdateOperationsInput | string | null
     registrationMode?: EnumRegistrationTypeFieldUpdateOperationsInput | $Enums.RegistrationType
+    upiId?: NullableStringFieldUpdateOperationsInput | string | null
+    upiPayeeName?: NullableStringFieldUpdateOperationsInput | string | null
     organizerName?: NullableStringFieldUpdateOperationsInput | string | null
     organizerUrl?: NullableStringFieldUpdateOperationsInput | string | null
     source?: EnumEventSourceFieldUpdateOperationsInput | $Enums.EventSource
@@ -52410,6 +52814,8 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     externalRegistrationUrl?: NullableStringFieldUpdateOperationsInput | string | null
     registrationMode?: EnumRegistrationTypeFieldUpdateOperationsInput | $Enums.RegistrationType
+    upiId?: NullableStringFieldUpdateOperationsInput | string | null
+    upiPayeeName?: NullableStringFieldUpdateOperationsInput | string | null
     organizerName?: NullableStringFieldUpdateOperationsInput | string | null
     organizerUrl?: NullableStringFieldUpdateOperationsInput | string | null
     source?: EnumEventSourceFieldUpdateOperationsInput | $Enums.EventSource
@@ -52434,6 +52840,9 @@ export namespace Prisma {
     status?: EnumRegStatusFieldUpdateOperationsInput | $Enums.RegStatus
     bibNumber?: NullableStringFieldUpdateOperationsInput | string | null
     discountAmount?: NullableFloatFieldUpdateOperationsInput | number | null
+    formAnswers?: NullableJsonNullValueInput | InputJsonValue
+    photoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    referenceCode?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     payment?: PaymentUpdateOneWithoutRegistrationNestedInput
@@ -52457,6 +52866,9 @@ export namespace Prisma {
     bibNumber?: NullableStringFieldUpdateOperationsInput | string | null
     discountCodeId?: NullableStringFieldUpdateOperationsInput | string | null
     discountAmount?: NullableFloatFieldUpdateOperationsInput | number | null
+    formAnswers?: NullableJsonNullValueInput | InputJsonValue
+    photoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    referenceCode?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     payment?: PaymentUncheckedUpdateOneWithoutRegistrationNestedInput
@@ -52477,6 +52889,9 @@ export namespace Prisma {
     bibNumber?: NullableStringFieldUpdateOperationsInput | string | null
     discountCodeId?: NullableStringFieldUpdateOperationsInput | string | null
     discountAmount?: NullableFloatFieldUpdateOperationsInput | number | null
+    formAnswers?: NullableJsonNullValueInput | InputJsonValue
+    photoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    referenceCode?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -52604,6 +53019,9 @@ export namespace Prisma {
     bibNumber?: string | null
     discountCodeId?: string | null
     discountAmount?: number | null
+    formAnswers?: NullableJsonNullValueInput | InputJsonValue
+    photoUrl?: string | null
+    referenceCode?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -52661,6 +53079,9 @@ export namespace Prisma {
     status?: EnumRegStatusFieldUpdateOperationsInput | $Enums.RegStatus
     bibNumber?: NullableStringFieldUpdateOperationsInput | string | null
     discountAmount?: NullableFloatFieldUpdateOperationsInput | number | null
+    formAnswers?: NullableJsonNullValueInput | InputJsonValue
+    photoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    referenceCode?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     payment?: PaymentUpdateOneWithoutRegistrationNestedInput
@@ -52684,6 +53105,9 @@ export namespace Prisma {
     bibNumber?: NullableStringFieldUpdateOperationsInput | string | null
     discountCodeId?: NullableStringFieldUpdateOperationsInput | string | null
     discountAmount?: NullableFloatFieldUpdateOperationsInput | number | null
+    formAnswers?: NullableJsonNullValueInput | InputJsonValue
+    photoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    referenceCode?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     payment?: PaymentUncheckedUpdateOneWithoutRegistrationNestedInput
@@ -52704,6 +53128,9 @@ export namespace Prisma {
     bibNumber?: NullableStringFieldUpdateOperationsInput | string | null
     discountCodeId?: NullableStringFieldUpdateOperationsInput | string | null
     discountAmount?: NullableFloatFieldUpdateOperationsInput | number | null
+    formAnswers?: NullableJsonNullValueInput | InputJsonValue
+    photoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    referenceCode?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -52998,6 +53425,9 @@ export namespace Prisma {
     bibNumber?: string | null
     discountCodeId?: string | null
     discountAmount?: number | null
+    formAnswers?: NullableJsonNullValueInput | InputJsonValue
+    photoUrl?: string | null
+    referenceCode?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -53014,6 +53444,9 @@ export namespace Prisma {
     status?: EnumRegStatusFieldUpdateOperationsInput | $Enums.RegStatus
     bibNumber?: NullableStringFieldUpdateOperationsInput | string | null
     discountAmount?: NullableFloatFieldUpdateOperationsInput | number | null
+    formAnswers?: NullableJsonNullValueInput | InputJsonValue
+    photoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    referenceCode?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     payment?: PaymentUpdateOneWithoutRegistrationNestedInput
@@ -53037,6 +53470,9 @@ export namespace Prisma {
     bibNumber?: NullableStringFieldUpdateOperationsInput | string | null
     discountCodeId?: NullableStringFieldUpdateOperationsInput | string | null
     discountAmount?: NullableFloatFieldUpdateOperationsInput | number | null
+    formAnswers?: NullableJsonNullValueInput | InputJsonValue
+    photoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    referenceCode?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     payment?: PaymentUncheckedUpdateOneWithoutRegistrationNestedInput
@@ -53057,6 +53493,9 @@ export namespace Prisma {
     bibNumber?: NullableStringFieldUpdateOperationsInput | string | null
     discountCodeId?: NullableStringFieldUpdateOperationsInput | string | null
     discountAmount?: NullableFloatFieldUpdateOperationsInput | number | null
+    formAnswers?: NullableJsonNullValueInput | InputJsonValue
+    photoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    referenceCode?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -53076,6 +53515,9 @@ export namespace Prisma {
     status?: $Enums.RegStatus
     bibNumber?: string | null
     discountAmount?: number | null
+    formAnswers?: NullableJsonNullValueInput | InputJsonValue
+    photoUrl?: string | null
+    referenceCode?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -53092,6 +53534,9 @@ export namespace Prisma {
     status?: EnumRegStatusFieldUpdateOperationsInput | $Enums.RegStatus
     bibNumber?: NullableStringFieldUpdateOperationsInput | string | null
     discountAmount?: NullableFloatFieldUpdateOperationsInput | number | null
+    formAnswers?: NullableJsonNullValueInput | InputJsonValue
+    photoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    referenceCode?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     payment?: PaymentUpdateOneWithoutRegistrationNestedInput
@@ -53115,6 +53560,9 @@ export namespace Prisma {
     status?: EnumRegStatusFieldUpdateOperationsInput | $Enums.RegStatus
     bibNumber?: NullableStringFieldUpdateOperationsInput | string | null
     discountAmount?: NullableFloatFieldUpdateOperationsInput | number | null
+    formAnswers?: NullableJsonNullValueInput | InputJsonValue
+    photoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    referenceCode?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     payment?: PaymentUncheckedUpdateOneWithoutRegistrationNestedInput
@@ -53135,6 +53583,9 @@ export namespace Prisma {
     status?: EnumRegStatusFieldUpdateOperationsInput | $Enums.RegStatus
     bibNumber?: NullableStringFieldUpdateOperationsInput | string | null
     discountAmount?: NullableFloatFieldUpdateOperationsInput | number | null
+    formAnswers?: NullableJsonNullValueInput | InputJsonValue
+    photoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    referenceCode?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -53168,6 +53619,8 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     externalRegistrationUrl?: NullableStringFieldUpdateOperationsInput | string | null
     registrationMode?: EnumRegistrationTypeFieldUpdateOperationsInput | $Enums.RegistrationType
+    upiId?: NullableStringFieldUpdateOperationsInput | string | null
+    upiPayeeName?: NullableStringFieldUpdateOperationsInput | string | null
     organizerName?: NullableStringFieldUpdateOperationsInput | string | null
     organizerUrl?: NullableStringFieldUpdateOperationsInput | string | null
     source?: EnumEventSourceFieldUpdateOperationsInput | $Enums.EventSource
@@ -53216,6 +53669,8 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     externalRegistrationUrl?: NullableStringFieldUpdateOperationsInput | string | null
     registrationMode?: EnumRegistrationTypeFieldUpdateOperationsInput | $Enums.RegistrationType
+    upiId?: NullableStringFieldUpdateOperationsInput | string | null
+    upiPayeeName?: NullableStringFieldUpdateOperationsInput | string | null
     organizerName?: NullableStringFieldUpdateOperationsInput | string | null
     organizerUrl?: NullableStringFieldUpdateOperationsInput | string | null
     source?: EnumEventSourceFieldUpdateOperationsInput | $Enums.EventSource
@@ -53263,6 +53718,8 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     externalRegistrationUrl?: NullableStringFieldUpdateOperationsInput | string | null
     registrationMode?: EnumRegistrationTypeFieldUpdateOperationsInput | $Enums.RegistrationType
+    upiId?: NullableStringFieldUpdateOperationsInput | string | null
+    upiPayeeName?: NullableStringFieldUpdateOperationsInput | string | null
     organizerName?: NullableStringFieldUpdateOperationsInput | string | null
     organizerUrl?: NullableStringFieldUpdateOperationsInput | string | null
     source?: EnumEventSourceFieldUpdateOperationsInput | $Enums.EventSource

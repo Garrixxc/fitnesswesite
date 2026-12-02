@@ -56,6 +56,8 @@ export default function EditEventPage(props: { params: Promise<{ id: string }> }
     status: 'PUBLISHED' as any,
     registrationMode: 'EXTERNAL' as 'INTERNAL' | 'EXTERNAL',
     externalRegistrationUrl: '',
+    upiId: '',
+    upiPayeeName: '',
     difficulty: '',
     raceMood: '',
   });
@@ -106,6 +108,8 @@ export default function EditEventPage(props: { params: Promise<{ id: string }> }
           status: event.status || 'PUBLISHED',
           registrationMode: event.registrationMode || 'EXTERNAL',
           externalRegistrationUrl: event.externalRegistrationUrl || '',
+          upiId: event.upiId || '',
+          upiPayeeName: event.upiPayeeName || '',
           difficulty: (event.tags ?? []).find((t: string) => DIFFICULTY_OPTIONS.some((d) => d.value === t)) ?? '',
           raceMood: (event.tags ?? []).find((t: string) => RACE_MOOD_OPTIONS.some((r) => r.value === t)) ?? '',
         });
@@ -159,6 +163,8 @@ export default function EditEventPage(props: { params: Promise<{ id: string }> }
           status: formData.status,
           registrationMode: formData.registrationMode,
           externalRegistrationUrl: formData.registrationMode === 'EXTERNAL' ? formData.externalRegistrationUrl : null,
+          upiId: formData.registrationMode === 'INTERNAL' ? formData.upiId.trim() || null : null,
+          upiPayeeName: formData.registrationMode === 'INTERNAL' ? formData.upiPayeeName.trim() || null : null,
           tags,
           registrationTypes,
         }),
@@ -459,11 +465,33 @@ export default function EditEventPage(props: { params: Promise<{ id: string }> }
                   <p className="mt-1.5 text-xs text-charcoal/60">Participants will be redirected to this URL to sign up.</p>
                 </div>
               ) : (
-                <div className="rounded-xl border-2 border-primary/20 bg-primary/5 p-4 animate-in fade-in slide-in-from-top-2">
+                <div className="space-y-4 rounded-xl border-2 border-primary/20 bg-primary/5 p-4 animate-in fade-in slide-in-from-top-2">
                   <p className="text-xs text-charcoal/70">
-                    We will collect participant details directly on AthleteCult.
-                    <strong> Note: </strong> This is currently supported for free events only. Ensure the price is set to 0.
+                    We collect participant details directly on AthleteCult. Leave UPI ID empty for free events.
+                    Set a UPI ID to collect the entry fee (first ticket category price) by GPay/PhonePe QR — you verify
+                    each payment under Admin → Registrations.
                   </p>
+                  <div className="grid gap-4 sm:grid-cols-2">
+                    <div>
+                      <label className="mb-2 block text-sm font-semibold text-charcoal">UPI ID</label>
+                      <input
+                        value={formData.upiId}
+                        onChange={(e) => setFormData({ ...formData, upiId: e.target.value })}
+                        className="admin-input w-full rounded-xl px-4 py-2.5"
+                        placeholder="yourname@okaxis"
+                        pattern="[a-zA-Z0-9.\-_]{2,256}@[a-zA-Z][a-zA-Z0-9]{1,64}"
+                      />
+                    </div>
+                    <div>
+                      <label className="mb-2 block text-sm font-semibold text-charcoal">Payee name (shown to payer)</label>
+                      <input
+                        value={formData.upiPayeeName}
+                        onChange={(e) => setFormData({ ...formData, upiPayeeName: e.target.value })}
+                        className="admin-input w-full rounded-xl px-4 py-2.5"
+                        placeholder="Name on the UPI account"
+                      />
+                    </div>
+                  </div>
                 </div>
               )}
             </div>

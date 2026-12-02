@@ -58,6 +58,7 @@ module.exports = {
         'sport-swim': '#2563eb',
         'sport-triathlon': '#7c3aed',
         'sport-trek': '#16a34a',
+        'sport-cricket': '#1e3a8a',
         'sport-other': '#64748b',
       },
       fontFamily: {

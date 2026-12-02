@@ -12,10 +12,12 @@ export async function GET(req: NextRequest) {
         const eventId = searchParams.get('eventId');
         const status = searchParams.get('status');
         const search = searchParams.get('search');
+        const paymentStatus = searchParams.get('paymentStatus');
 
         const where: any = {};
         if (eventId) where.eventId = eventId;
         if (status) where.status = status;
+        if (paymentStatus) where.payment = { status: paymentStatus };
         if (search) {
             where.OR = [
                 { name: { contains: search, mode: 'insensitive' } },
@@ -37,6 +39,18 @@ export async function GET(req: NextRequest) {
                 registrationOption: {
                     select: {
                         name: true,
+                    }
+                },
+                payment: {
+                    select: {
+                        amount: true,
+                        status: true,
+                        paymentMethod: true,
+                        upiUtr: true,
+                        proofUrl: true,
+                        submittedAt: true,
+                        verifiedAt: true,
+                        failureReason: true,
                     }
                 }
             },

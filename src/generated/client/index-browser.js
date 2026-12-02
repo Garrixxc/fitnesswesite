@@ -192,6 +192,8 @@ exports.Prisma.EventScalarFieldEnum = {
   updatedAt: 'updatedAt',
   externalRegistrationUrl: 'externalRegistrationUrl',
   registrationMode: 'registrationMode',
+  upiId: 'upiId',
+  upiPayeeName: 'upiPayeeName',
   organizerName: 'organizerName',
   organizerUrl: 'organizerUrl',
   source: 'source',
@@ -286,6 +288,9 @@ exports.Prisma.RegistrationScalarFieldEnum = {
   bibNumber: 'bibNumber',
   discountCodeId: 'discountCodeId',
   discountAmount: 'discountAmount',
+  formAnswers: 'formAnswers',
+  photoUrl: 'photoUrl',
+  referenceCode: 'referenceCode',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 };
@@ -301,6 +306,11 @@ exports.Prisma.PaymentScalarFieldEnum = {
   razorpaySignature: 'razorpaySignature',
   paymentMethod: 'paymentMethod',
   failureReason: 'failureReason',
+  upiUtr: 'upiUtr',
+  proofUrl: 'proofUrl',
+  submittedAt: 'submittedAt',
+  verifiedAt: 'verifiedAt',
+  verifiedById: 'verifiedById',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 };
@@ -587,6 +597,7 @@ exports.Sport = exports.$Enums.Sport = {
   SWIM: 'SWIM',
   TRIATHLON: 'TRIATHLON',
   TREK: 'TREK',
+  CRICKET: 'CRICKET',
   OTHER: 'OTHER'
 };
 
@@ -636,6 +647,7 @@ exports.RegStatus = exports.$Enums.RegStatus = {
 
 exports.PaymentStatus = exports.$Enums.PaymentStatus = {
   PENDING: 'PENDING',
+  UNDER_REVIEW: 'UNDER_REVIEW',
   COMPLETED: 'COMPLETED',
   FAILED: 'FAILED',
   REFUNDED: 'REFUNDED'

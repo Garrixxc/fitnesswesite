@@ -67,3 +67,16 @@ export function getRegistrationCancelledHtml(eventTitle: string, userName: strin
   `;
 }
 
+
+export function getUpiPaymentRejectedHtml(eventTitle: string, userName: string, reason: string, eventUrl: string) {
+  return `
+    <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; border: 1px solid #eee; border-radius: 10px;">
+      <h1 style="color: #b45309;">We couldn't verify your payment</h1>
+      <p>Hi ${userName},</p>
+      <p>We couldn't match your UPI payment for <strong>${eventTitle}</strong>.</p>
+      <p><strong>Reason:</strong> ${reason}</p>
+      <p>Please check the transaction ID in your UPI app and resubmit it on the <a href="${eventUrl}">event page</a>, or reply to this email if you have already paid.</p>
+      <p>— The AthleteCult Team</p>
+    </div>
+  `;
+}

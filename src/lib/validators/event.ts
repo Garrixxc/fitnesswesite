@@ -2,7 +2,7 @@
 import { z } from "zod";
 
 // --- Sport enum values ---
-const SPORT_VALUES = ["RUN", "CYCLING", "SWIM", "TRIATHLON", "TREK", "OTHER"] as const;
+const SPORT_VALUES = ["RUN", "CYCLING", "SWIM", "TRIATHLON", "TREK", "CRICKET", "OTHER"] as const;
 
 // Helper to handle empty strings as null for optional fields
 const nullishString = z.preprocess((val) => (val === "" ? null : val), z.string().optional().nullable());

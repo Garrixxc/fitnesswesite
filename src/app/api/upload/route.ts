@@ -5,7 +5,7 @@ import { rateLimit } from '@/lib/rate-limit';
 import { logger } from '@/lib/logger';
 
 // Allowlist of valid S3 folder prefixes to prevent path traversal
-const ALLOWED_FOLDERS = new Set(['events', 'experts', 'clubs', 'profile', 'uploads']);
+const ALLOWED_FOLDERS = new Set(['events', 'experts', 'clubs', 'profile', 'uploads', 'players', 'payments']);
 
 export async function POST(req: NextRequest) {
   try {

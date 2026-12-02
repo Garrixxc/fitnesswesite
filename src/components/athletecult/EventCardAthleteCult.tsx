@@ -12,6 +12,7 @@ const SPORT_LABELS: Record<Sport, string> = {
   SWIM:      'Swimming',
   TRIATHLON: 'Triathlon',
   TREK:      'Trekking',
+  CRICKET:   'Cricket',
   OTHER:     'Other',
 };
 
@@ -21,6 +22,7 @@ const SPORT_TINT: Record<Sport, string> = {
   SWIM:      '#E4EAEC',
   TRIATHLON: '#1A1A1A',
   TREK:      '#ECE6D9',
+  CRICKET:   '#E3E7F0',
   OTHER:     '#EEECE8',
 };
 

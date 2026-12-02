@@ -10,6 +10,8 @@ import { EventRegistrationSection } from './_components/EventRegistrationSection
 import { EventActions } from './_components/EventActions';
 import { getCurrentUser, canManageEvent } from '@/lib/auth';
 import { ReviewsSection } from './_components/ReviewsSection';
+import { UpiRegistrationFlow, type UpiRegistrationState } from './_components/UpiRegistrationFlow';
+import { buildUpiLink } from '@/lib/upi';
 
 // Bold, energetic sport palette for the hero — saturated, white type on top.
 // Paired with a deeper accent for the gradient finish.
@@ -19,6 +21,7 @@ const SPORT_HERO: Record<string, { bg: string; accent: string }> = {
   SWIM:      { bg: '#1D4ED8', accent: '#0C1F5C' }, // blue
   TRIATHLON: { bg: '#7C3AED', accent: '#2E1065' }, // violet
   TREK:      { bg: '#15803D', accent: '#052E16' }, // green
+  CRICKET:   { bg: '#1E3A8A', accent: '#0B1437' }, // stadium navy
   OTHER:     { bg: '#1F2937', accent: '#000000' }, // slate
 };
 
@@ -93,6 +96,46 @@ async function getEvent(slug: string) {
       organizer: { select: { id: true, name: true, email: true, role: true } },
     },
   });
+}
+
+/** Data for events that take manual UPI payments (registrationMode INTERNAL + upiId set). */
+async function getUpiRegistrationData(
+  event: { id: string; title: string; upiId: string; upiPayeeName: string | null; capacity: number | null },
+  user: { id: string; email: string } | null,
+) {
+  const [taken, profile, existing] = await Promise.all([
+    event.capacity
+      ? prisma.registration.count({ where: { eventId: event.id, status: { not: 'CANCELLED' } } })
+      : Promise.resolve(0),
+    user ? prisma.user.findUnique({ where: { id: user.id }, select: { name: true, phone: true } }) : null,
+    user
+      ? prisma.registration.findUnique({
+          where: { email_eventId: { email: user.email, eventId: event.id } },
+          select: {
+            id: true, status: true, referenceCode: true, name: true, phone: true, age: true,
+            emergencyContact: true, photoUrl: true, formAnswers: true,
+            payment: { select: { status: true, amount: true, upiUtr: true, failureReason: true } },
+          },
+        })
+      : null,
+  ]);
+
+  const upiLink =
+    existing?.referenceCode && existing.payment
+      ? buildUpiLink({
+          upiId: event.upiId,
+          payeeName: event.upiPayeeName,
+          amount: existing.payment.amount,
+          note: `${existing.referenceCode} ${event.title}`,
+        })
+      : null;
+
+  return {
+    spotsLeft: event.capacity ? Math.max(0, event.capacity - taken) : null,
+    prefill: { name: profile?.name ?? '', phone: profile?.phone ?? '' },
+    existing: existing as UpiRegistrationState | null,
+    upiLink,
+  };
 }
 
 async function getReviewsData(eventId: string, userId: string | null) {
@@ -173,11 +216,16 @@ export default async function EventDetailPage(props: PageProps) {
 
   if (!isPublished && !isOwnerOrAdmin) notFound();
 
-  // Fetch reviews + eligibility in parallel
-  const [{ reviews, total, stars, userReview }, canReview] = await Promise.all([
+  const usesUpi = event.registrationMode === 'INTERNAL' && !!event.upiId;
+
+  // Fetch reviews + eligibility (+ UPI registration state) in parallel
+  const [{ reviews, total, stars, userReview }, canReview, upiData] = await Promise.all([
     getReviewsData(event.id, user?.id ?? null),
     checkCanReview(event.id, event.startDate, user?.id ?? null, user?.role ?? null),
+    usesUpi ? getUpiRegistrationData({ ...event, upiId: event.upiId! }, user) : Promise.resolve(null),
   ]);
+  const registrationDeadline = event.registrationDeadline ?? event.startDate;
+  const upiRegistrationOpen = new Date(registrationDeadline) > new Date() && (upiData?.spotsLeft ?? 1) > 0;
 
   const eventDate = new Date(event.startDate);
   const locationLine = [event.city, event.state].filter(Boolean).join(', ');
@@ -393,10 +441,29 @@ export default async function EventDetailPage(props: PageProps) {
 
         {/* Register CTA */}
         <div className="mt-10">
-          <EventRegistrationSection
-            event={event as any}
-            user={user as any}
-          />
+          {usesUpi && upiData ? (
+            <UpiRegistrationFlow
+              event={{
+                slug: event.slug,
+                title: event.title,
+                sport: event.sport,
+                upiId: event.upiId!,
+                upiPayeeName: event.upiPayeeName,
+              }}
+              price={event.registrationTypes[0]?.price ?? 0}
+              signedIn={!!user}
+              registrationOpen={upiRegistrationOpen}
+              spotsLeft={upiData.spotsLeft}
+              prefill={upiData.prefill}
+              existing={upiData.existing}
+              upiLink={upiData.upiLink}
+            />
+          ) : (
+            <EventRegistrationSection
+              event={event as any}
+              user={user as any}
+            />
+          )}
         </div>
 
         {/* Distance / category chips — quiet, only if more than one */}

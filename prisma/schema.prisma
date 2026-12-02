@@ -93,6 +93,8 @@ model Event {
   updatedAt               DateTime                 @updatedAt
   externalRegistrationUrl String?
   registrationMode        RegistrationType         @default(EXTERNAL)
+  upiId                   String?                           // set → INTERNAL events take manual UPI (GPay QR) payments
+  upiPayeeName            String?
   organizerName           String?
   organizerUrl            String?
   source                  EventSource @default(manual)
@@ -226,6 +228,9 @@ model Registration {
   bibNumber          String?
   discountCodeId     String?
   discountAmount     Float?                  @default(0)
+  formAnswers        Json?                             // sport-specific questionnaire (e.g. cricket role, batting hand)
+  photoUrl           String?                           // player photo (shown in auction / player pool)
+  referenceCode      String?                 @unique   // short code put in the UPI payment note, e.g. AC-7K3M9Q
   createdAt          DateTime                @default(now())
   updatedAt          DateTime                @updatedAt
   payment            Payment?
@@ -251,6 +256,11 @@ model Payment {
   razorpaySignature String?
   paymentMethod     String?
   failureReason     String?
+  upiUtr            String?       @unique  // 12-digit UPI transaction ref submitted by the payer
+  proofUrl          String?                // payment screenshot
+  submittedAt       DateTime?
+  verifiedAt        DateTime?
+  verifiedById      String?
   createdAt         DateTime      @default(now())
   updatedAt         DateTime      @updatedAt
   registration      Registration  @relation(fields: [registrationId], references: [id], onDelete: Cascade)
@@ -601,6 +611,7 @@ enum Sport {
   SWIM
   TRIATHLON
   TREK
+  CRICKET
   OTHER
 }
 
@@ -613,6 +624,7 @@ enum RegStatus {
 
 enum PaymentStatus {
   PENDING
+  UNDER_REVIEW
   COMPLETED
   FAILED
   REFUNDED
