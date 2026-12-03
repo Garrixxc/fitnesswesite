@@ -54,6 +54,26 @@ export type RegistrationTypeOption = $Result.DefaultSelection<Prisma.$Registrati
  */
 export type Registration = $Result.DefaultSelection<Prisma.$RegistrationPayload>
 /**
+ * Model LeagueConfig
+ * 
+ */
+export type LeagueConfig = $Result.DefaultSelection<Prisma.$LeagueConfigPayload>
+/**
+ * Model LeagueTeam
+ * 
+ */
+export type LeagueTeam = $Result.DefaultSelection<Prisma.$LeagueTeamPayload>
+/**
+ * Model LeagueMatch
+ * 
+ */
+export type LeagueMatch = $Result.DefaultSelection<Prisma.$LeagueMatchPayload>
+/**
+ * Model LeagueVideo
+ * 
+ */
+export type LeagueVideo = $Result.DefaultSelection<Prisma.$LeagueVideoPayload>
+/**
  * Model Payment
  * 
  */
@@ -197,6 +217,36 @@ export const RegStatus: {
 };
 
 export type RegStatus = (typeof RegStatus)[keyof typeof RegStatus]
+
+
+export const LeagueStage: {
+  LEAGUE: 'LEAGUE',
+  SEMI_FINAL: 'SEMI_FINAL',
+  FINAL: 'FINAL'
+};
+
+export type LeagueStage = (typeof LeagueStage)[keyof typeof LeagueStage]
+
+
+export const LeagueMatchStatus: {
+  SCHEDULED: 'SCHEDULED',
+  LIVE: 'LIVE',
+  INNINGS_BREAK: 'INNINGS_BREAK',
+  COMPLETED: 'COMPLETED',
+  ABANDONED: 'ABANDONED'
+};
+
+export type LeagueMatchStatus = (typeof LeagueMatchStatus)[keyof typeof LeagueMatchStatus]
+
+
+export const LeagueVideoKind: {
+  INTERVIEW: 'INTERVIEW',
+  LIVE: 'LIVE',
+  HIGHLIGHT: 'HIGHLIGHT',
+  OWNER_REVEAL: 'OWNER_REVEAL'
+};
+
+export type LeagueVideoKind = (typeof LeagueVideoKind)[keyof typeof LeagueVideoKind]
 
 
 export const PaymentStatus: {
@@ -358,6 +408,18 @@ export const Sport: typeof $Enums.Sport
 export type RegStatus = $Enums.RegStatus
 
 export const RegStatus: typeof $Enums.RegStatus
+
+export type LeagueStage = $Enums.LeagueStage
+
+export const LeagueStage: typeof $Enums.LeagueStage
+
+export type LeagueMatchStatus = $Enums.LeagueMatchStatus
+
+export const LeagueMatchStatus: typeof $Enums.LeagueMatchStatus
+
+export type LeagueVideoKind = $Enums.LeagueVideoKind
+
+export const LeagueVideoKind: typeof $Enums.LeagueVideoKind
 
 export type PaymentStatus = $Enums.PaymentStatus
 
@@ -612,6 +674,46 @@ export class PrismaClient<
     * ```
     */
   get registration(): Prisma.RegistrationDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.leagueConfig`: Exposes CRUD operations for the **LeagueConfig** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more LeagueConfigs
+    * const leagueConfigs = await prisma.leagueConfig.findMany()
+    * ```
+    */
+  get leagueConfig(): Prisma.LeagueConfigDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.leagueTeam`: Exposes CRUD operations for the **LeagueTeam** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more LeagueTeams
+    * const leagueTeams = await prisma.leagueTeam.findMany()
+    * ```
+    */
+  get leagueTeam(): Prisma.LeagueTeamDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.leagueMatch`: Exposes CRUD operations for the **LeagueMatch** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more LeagueMatches
+    * const leagueMatches = await prisma.leagueMatch.findMany()
+    * ```
+    */
+  get leagueMatch(): Prisma.LeagueMatchDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.leagueVideo`: Exposes CRUD operations for the **LeagueVideo** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more LeagueVideos
+    * const leagueVideos = await prisma.leagueVideo.findMany()
+    * ```
+    */
+  get leagueVideo(): Prisma.LeagueVideoDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.payment`: Exposes CRUD operations for the **Payment** model.
@@ -1240,6 +1342,10 @@ export namespace Prisma {
     PendingChange: 'PendingChange',
     RegistrationTypeOption: 'RegistrationTypeOption',
     Registration: 'Registration',
+    LeagueConfig: 'LeagueConfig',
+    LeagueTeam: 'LeagueTeam',
+    LeagueMatch: 'LeagueMatch',
+    LeagueVideo: 'LeagueVideo',
     Payment: 'Payment',
     Club: 'Club',
     AdminAuditLog: 'AdminAuditLog',
@@ -1276,7 +1382,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "user" | "event" | "scrapedEventStaging" | "scrapeRun" | "lifecycleRun" | "pendingChange" | "registrationTypeOption" | "registration" | "payment" | "club" | "adminAuditLog" | "expert" | "discountCode" | "userPreferences" | "savedEvent" | "trainingPlan" | "trainingWeek" | "trainingWorkout" | "userSavedPlan" | "workoutProgram" | "workoutStep" | "fitnessProfile" | "workoutCompletion" | "phoneVerification" | "eventReview" | "rateLimit"
+      modelProps: "user" | "event" | "scrapedEventStaging" | "scrapeRun" | "lifecycleRun" | "pendingChange" | "registrationTypeOption" | "registration" | "leagueConfig" | "leagueTeam" | "leagueMatch" | "leagueVideo" | "payment" | "club" | "adminAuditLog" | "expert" | "discountCode" | "userPreferences" | "savedEvent" | "trainingPlan" | "trainingWeek" | "trainingWorkout" | "userSavedPlan" | "workoutProgram" | "workoutStep" | "fitnessProfile" | "workoutCompletion" | "phoneVerification" | "eventReview" | "rateLimit"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -1869,6 +1975,302 @@ export namespace Prisma {
           count: {
             args: Prisma.RegistrationCountArgs<ExtArgs>
             result: $Utils.Optional<RegistrationCountAggregateOutputType> | number
+          }
+        }
+      }
+      LeagueConfig: {
+        payload: Prisma.$LeagueConfigPayload<ExtArgs>
+        fields: Prisma.LeagueConfigFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.LeagueConfigFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeagueConfigPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.LeagueConfigFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeagueConfigPayload>
+          }
+          findFirst: {
+            args: Prisma.LeagueConfigFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeagueConfigPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.LeagueConfigFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeagueConfigPayload>
+          }
+          findMany: {
+            args: Prisma.LeagueConfigFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeagueConfigPayload>[]
+          }
+          create: {
+            args: Prisma.LeagueConfigCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeagueConfigPayload>
+          }
+          createMany: {
+            args: Prisma.LeagueConfigCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.LeagueConfigCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeagueConfigPayload>[]
+          }
+          delete: {
+            args: Prisma.LeagueConfigDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeagueConfigPayload>
+          }
+          update: {
+            args: Prisma.LeagueConfigUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeagueConfigPayload>
+          }
+          deleteMany: {
+            args: Prisma.LeagueConfigDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.LeagueConfigUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.LeagueConfigUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeagueConfigPayload>[]
+          }
+          upsert: {
+            args: Prisma.LeagueConfigUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeagueConfigPayload>
+          }
+          aggregate: {
+            args: Prisma.LeagueConfigAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateLeagueConfig>
+          }
+          groupBy: {
+            args: Prisma.LeagueConfigGroupByArgs<ExtArgs>
+            result: $Utils.Optional<LeagueConfigGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.LeagueConfigCountArgs<ExtArgs>
+            result: $Utils.Optional<LeagueConfigCountAggregateOutputType> | number
+          }
+        }
+      }
+      LeagueTeam: {
+        payload: Prisma.$LeagueTeamPayload<ExtArgs>
+        fields: Prisma.LeagueTeamFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.LeagueTeamFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeagueTeamPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.LeagueTeamFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeagueTeamPayload>
+          }
+          findFirst: {
+            args: Prisma.LeagueTeamFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeagueTeamPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.LeagueTeamFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeagueTeamPayload>
+          }
+          findMany: {
+            args: Prisma.LeagueTeamFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeagueTeamPayload>[]
+          }
+          create: {
+            args: Prisma.LeagueTeamCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeagueTeamPayload>
+          }
+          createMany: {
+            args: Prisma.LeagueTeamCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.LeagueTeamCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeagueTeamPayload>[]
+          }
+          delete: {
+            args: Prisma.LeagueTeamDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeagueTeamPayload>
+          }
+          update: {
+            args: Prisma.LeagueTeamUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeagueTeamPayload>
+          }
+          deleteMany: {
+            args: Prisma.LeagueTeamDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.LeagueTeamUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.LeagueTeamUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeagueTeamPayload>[]
+          }
+          upsert: {
+            args: Prisma.LeagueTeamUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeagueTeamPayload>
+          }
+          aggregate: {
+            args: Prisma.LeagueTeamAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateLeagueTeam>
+          }
+          groupBy: {
+            args: Prisma.LeagueTeamGroupByArgs<ExtArgs>
+            result: $Utils.Optional<LeagueTeamGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.LeagueTeamCountArgs<ExtArgs>
+            result: $Utils.Optional<LeagueTeamCountAggregateOutputType> | number
+          }
+        }
+      }
+      LeagueMatch: {
+        payload: Prisma.$LeagueMatchPayload<ExtArgs>
+        fields: Prisma.LeagueMatchFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.LeagueMatchFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeagueMatchPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.LeagueMatchFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeagueMatchPayload>
+          }
+          findFirst: {
+            args: Prisma.LeagueMatchFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeagueMatchPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.LeagueMatchFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeagueMatchPayload>
+          }
+          findMany: {
+            args: Prisma.LeagueMatchFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeagueMatchPayload>[]
+          }
+          create: {
+            args: Prisma.LeagueMatchCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeagueMatchPayload>
+          }
+          createMany: {
+            args: Prisma.LeagueMatchCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.LeagueMatchCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeagueMatchPayload>[]
+          }
+          delete: {
+            args: Prisma.LeagueMatchDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeagueMatchPayload>
+          }
+          update: {
+            args: Prisma.LeagueMatchUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeagueMatchPayload>
+          }
+          deleteMany: {
+            args: Prisma.LeagueMatchDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.LeagueMatchUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.LeagueMatchUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeagueMatchPayload>[]
+          }
+          upsert: {
+            args: Prisma.LeagueMatchUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeagueMatchPayload>
+          }
+          aggregate: {
+            args: Prisma.LeagueMatchAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateLeagueMatch>
+          }
+          groupBy: {
+            args: Prisma.LeagueMatchGroupByArgs<ExtArgs>
+            result: $Utils.Optional<LeagueMatchGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.LeagueMatchCountArgs<ExtArgs>
+            result: $Utils.Optional<LeagueMatchCountAggregateOutputType> | number
+          }
+        }
+      }
+      LeagueVideo: {
+        payload: Prisma.$LeagueVideoPayload<ExtArgs>
+        fields: Prisma.LeagueVideoFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.LeagueVideoFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeagueVideoPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.LeagueVideoFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeagueVideoPayload>
+          }
+          findFirst: {
+            args: Prisma.LeagueVideoFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeagueVideoPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.LeagueVideoFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeagueVideoPayload>
+          }
+          findMany: {
+            args: Prisma.LeagueVideoFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeagueVideoPayload>[]
+          }
+          create: {
+            args: Prisma.LeagueVideoCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeagueVideoPayload>
+          }
+          createMany: {
+            args: Prisma.LeagueVideoCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.LeagueVideoCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeagueVideoPayload>[]
+          }
+          delete: {
+            args: Prisma.LeagueVideoDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeagueVideoPayload>
+          }
+          update: {
+            args: Prisma.LeagueVideoUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeagueVideoPayload>
+          }
+          deleteMany: {
+            args: Prisma.LeagueVideoDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.LeagueVideoUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.LeagueVideoUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeagueVideoPayload>[]
+          }
+          upsert: {
+            args: Prisma.LeagueVideoUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeagueVideoPayload>
+          }
+          aggregate: {
+            args: Prisma.LeagueVideoAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateLeagueVideo>
+          }
+          groupBy: {
+            args: Prisma.LeagueVideoGroupByArgs<ExtArgs>
+            result: $Utils.Optional<LeagueVideoGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.LeagueVideoCountArgs<ExtArgs>
+            result: $Utils.Optional<LeagueVideoCountAggregateOutputType> | number
           }
         }
       }
@@ -3304,6 +3706,10 @@ export namespace Prisma {
     pendingChange?: PendingChangeOmit
     registrationTypeOption?: RegistrationTypeOptionOmit
     registration?: RegistrationOmit
+    leagueConfig?: LeagueConfigOmit
+    leagueTeam?: LeagueTeamOmit
+    leagueMatch?: LeagueMatchOmit
+    leagueVideo?: LeagueVideoOmit
     payment?: PaymentOmit
     club?: ClubOmit
     adminAuditLog?: AdminAuditLogOmit
@@ -3484,6 +3890,9 @@ export namespace Prisma {
     discountCodes: number
     reviews: number
     pendingChanges: number
+    leagueTeams: number
+    leagueMatches: number
+    leagueVideos: number
   }
 
   export type EventCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -3493,6 +3902,9 @@ export namespace Prisma {
     discountCodes?: boolean | EventCountOutputTypeCountDiscountCodesArgs
     reviews?: boolean | EventCountOutputTypeCountReviewsArgs
     pendingChanges?: boolean | EventCountOutputTypeCountPendingChangesArgs
+    leagueTeams?: boolean | EventCountOutputTypeCountLeagueTeamsArgs
+    leagueMatches?: boolean | EventCountOutputTypeCountLeagueMatchesArgs
+    leagueVideos?: boolean | EventCountOutputTypeCountLeagueVideosArgs
   }
 
   // Custom InputTypes
@@ -3546,6 +3958,27 @@ export namespace Prisma {
    */
   export type EventCountOutputTypeCountPendingChangesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: PendingChangeWhereInput
+  }
+
+  /**
+   * EventCountOutputType without action
+   */
+  export type EventCountOutputTypeCountLeagueTeamsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: LeagueTeamWhereInput
+  }
+
+  /**
+   * EventCountOutputType without action
+   */
+  export type EventCountOutputTypeCountLeagueMatchesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: LeagueMatchWhereInput
+  }
+
+  /**
+   * EventCountOutputType without action
+   */
+  export type EventCountOutputTypeCountLeagueVideosArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: LeagueVideoWhereInput
   }
 
 
@@ -3617,6 +4050,95 @@ export namespace Prisma {
    */
   export type RegistrationTypeOptionCountOutputTypeCountRegistrationsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: RegistrationWhereInput
+  }
+
+
+  /**
+   * Count Type RegistrationCountOutputType
+   */
+
+  export type RegistrationCountOutputType = {
+    leagueVideos: number
+  }
+
+  export type RegistrationCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    leagueVideos?: boolean | RegistrationCountOutputTypeCountLeagueVideosArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * RegistrationCountOutputType without action
+   */
+  export type RegistrationCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RegistrationCountOutputType
+     */
+    select?: RegistrationCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * RegistrationCountOutputType without action
+   */
+  export type RegistrationCountOutputTypeCountLeagueVideosArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: LeagueVideoWhereInput
+  }
+
+
+  /**
+   * Count Type LeagueTeamCountOutputType
+   */
+
+  export type LeagueTeamCountOutputType = {
+    players: number
+    matchesAsA: number
+    matchesAsB: number
+    videos: number
+  }
+
+  export type LeagueTeamCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    players?: boolean | LeagueTeamCountOutputTypeCountPlayersArgs
+    matchesAsA?: boolean | LeagueTeamCountOutputTypeCountMatchesAsAArgs
+    matchesAsB?: boolean | LeagueTeamCountOutputTypeCountMatchesAsBArgs
+    videos?: boolean | LeagueTeamCountOutputTypeCountVideosArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * LeagueTeamCountOutputType without action
+   */
+  export type LeagueTeamCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeagueTeamCountOutputType
+     */
+    select?: LeagueTeamCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * LeagueTeamCountOutputType without action
+   */
+  export type LeagueTeamCountOutputTypeCountPlayersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: RegistrationWhereInput
+  }
+
+  /**
+   * LeagueTeamCountOutputType without action
+   */
+  export type LeagueTeamCountOutputTypeCountMatchesAsAArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: LeagueMatchWhereInput
+  }
+
+  /**
+   * LeagueTeamCountOutputType without action
+   */
+  export type LeagueTeamCountOutputTypeCountMatchesAsBArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: LeagueMatchWhereInput
+  }
+
+  /**
+   * LeagueTeamCountOutputType without action
+   */
+  export type LeagueTeamCountOutputTypeCountVideosArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: LeagueVideoWhereInput
   }
 
 
@@ -6002,6 +6524,10 @@ export namespace Prisma {
     discountCodes?: boolean | Event$discountCodesArgs<ExtArgs>
     reviews?: boolean | Event$reviewsArgs<ExtArgs>
     pendingChanges?: boolean | Event$pendingChangesArgs<ExtArgs>
+    league?: boolean | Event$leagueArgs<ExtArgs>
+    leagueTeams?: boolean | Event$leagueTeamsArgs<ExtArgs>
+    leagueMatches?: boolean | Event$leagueMatchesArgs<ExtArgs>
+    leagueVideos?: boolean | Event$leagueVideosArgs<ExtArgs>
     _count?: boolean | EventCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["event"]>
 
@@ -6148,6 +6674,10 @@ export namespace Prisma {
     discountCodes?: boolean | Event$discountCodesArgs<ExtArgs>
     reviews?: boolean | Event$reviewsArgs<ExtArgs>
     pendingChanges?: boolean | Event$pendingChangesArgs<ExtArgs>
+    league?: boolean | Event$leagueArgs<ExtArgs>
+    leagueTeams?: boolean | Event$leagueTeamsArgs<ExtArgs>
+    leagueMatches?: boolean | Event$leagueMatchesArgs<ExtArgs>
+    leagueVideos?: boolean | Event$leagueVideosArgs<ExtArgs>
     _count?: boolean | EventCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type EventIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -6167,6 +6697,10 @@ export namespace Prisma {
       discountCodes: Prisma.$DiscountCodePayload<ExtArgs>[]
       reviews: Prisma.$EventReviewPayload<ExtArgs>[]
       pendingChanges: Prisma.$PendingChangePayload<ExtArgs>[]
+      league: Prisma.$LeagueConfigPayload<ExtArgs> | null
+      leagueTeams: Prisma.$LeagueTeamPayload<ExtArgs>[]
+      leagueMatches: Prisma.$LeagueMatchPayload<ExtArgs>[]
+      leagueVideos: Prisma.$LeagueVideoPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -6611,6 +7145,10 @@ export namespace Prisma {
     discountCodes<T extends Event$discountCodesArgs<ExtArgs> = {}>(args?: Subset<T, Event$discountCodesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DiscountCodePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     reviews<T extends Event$reviewsArgs<ExtArgs> = {}>(args?: Subset<T, Event$reviewsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EventReviewPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     pendingChanges<T extends Event$pendingChangesArgs<ExtArgs> = {}>(args?: Subset<T, Event$pendingChangesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PendingChangePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    league<T extends Event$leagueArgs<ExtArgs> = {}>(args?: Subset<T, Event$leagueArgs<ExtArgs>>): Prisma__LeagueConfigClient<$Result.GetResult<Prisma.$LeagueConfigPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    leagueTeams<T extends Event$leagueTeamsArgs<ExtArgs> = {}>(args?: Subset<T, Event$leagueTeamsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LeagueTeamPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    leagueMatches<T extends Event$leagueMatchesArgs<ExtArgs> = {}>(args?: Subset<T, Event$leagueMatchesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LeagueMatchPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    leagueVideos<T extends Event$leagueVideosArgs<ExtArgs> = {}>(args?: Subset<T, Event$leagueVideosArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LeagueVideoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -7237,6 +7775,97 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: PendingChangeScalarFieldEnum | PendingChangeScalarFieldEnum[]
+  }
+
+  /**
+   * Event.league
+   */
+  export type Event$leagueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeagueConfig
+     */
+    select?: LeagueConfigSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeagueConfig
+     */
+    omit?: LeagueConfigOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LeagueConfigInclude<ExtArgs> | null
+    where?: LeagueConfigWhereInput
+  }
+
+  /**
+   * Event.leagueTeams
+   */
+  export type Event$leagueTeamsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeagueTeam
+     */
+    select?: LeagueTeamSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeagueTeam
+     */
+    omit?: LeagueTeamOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LeagueTeamInclude<ExtArgs> | null
+    where?: LeagueTeamWhereInput
+    orderBy?: LeagueTeamOrderByWithRelationInput | LeagueTeamOrderByWithRelationInput[]
+    cursor?: LeagueTeamWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: LeagueTeamScalarFieldEnum | LeagueTeamScalarFieldEnum[]
+  }
+
+  /**
+   * Event.leagueMatches
+   */
+  export type Event$leagueMatchesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeagueMatch
+     */
+    select?: LeagueMatchSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeagueMatch
+     */
+    omit?: LeagueMatchOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LeagueMatchInclude<ExtArgs> | null
+    where?: LeagueMatchWhereInput
+    orderBy?: LeagueMatchOrderByWithRelationInput | LeagueMatchOrderByWithRelationInput[]
+    cursor?: LeagueMatchWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: LeagueMatchScalarFieldEnum | LeagueMatchScalarFieldEnum[]
+  }
+
+  /**
+   * Event.leagueVideos
+   */
+  export type Event$leagueVideosArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeagueVideo
+     */
+    select?: LeagueVideoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeagueVideo
+     */
+    omit?: LeagueVideoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LeagueVideoInclude<ExtArgs> | null
+    where?: LeagueVideoWhereInput
+    orderBy?: LeagueVideoOrderByWithRelationInput | LeagueVideoOrderByWithRelationInput[]
+    cursor?: LeagueVideoWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: LeagueVideoScalarFieldEnum | LeagueVideoScalarFieldEnum[]
   }
 
   /**
@@ -13034,11 +13663,13 @@ export namespace Prisma {
   export type RegistrationAvgAggregateOutputType = {
     age: number | null
     discountAmount: number | null
+    auctionPoints: number | null
   }
 
   export type RegistrationSumAggregateOutputType = {
     age: number | null
     discountAmount: number | null
+    auctionPoints: number | null
   }
 
   export type RegistrationMinAggregateOutputType = {
@@ -13059,6 +13690,9 @@ export namespace Prisma {
     discountAmount: number | null
     photoUrl: string | null
     referenceCode: string | null
+    leagueTeamId: string | null
+    auctionPoints: number | null
+    isCaptain: boolean | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -13081,6 +13715,9 @@ export namespace Prisma {
     discountAmount: number | null
     photoUrl: string | null
     referenceCode: string | null
+    leagueTeamId: string | null
+    auctionPoints: number | null
+    isCaptain: boolean | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -13104,6 +13741,9 @@ export namespace Prisma {
     formAnswers: number
     photoUrl: number
     referenceCode: number
+    leagueTeamId: number
+    auctionPoints: number
+    isCaptain: number
     createdAt: number
     updatedAt: number
     _all: number
@@ -13113,11 +13753,13 @@ export namespace Prisma {
   export type RegistrationAvgAggregateInputType = {
     age?: true
     discountAmount?: true
+    auctionPoints?: true
   }
 
   export type RegistrationSumAggregateInputType = {
     age?: true
     discountAmount?: true
+    auctionPoints?: true
   }
 
   export type RegistrationMinAggregateInputType = {
@@ -13138,6 +13780,9 @@ export namespace Prisma {
     discountAmount?: true
     photoUrl?: true
     referenceCode?: true
+    leagueTeamId?: true
+    auctionPoints?: true
+    isCaptain?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -13160,6 +13805,9 @@ export namespace Prisma {
     discountAmount?: true
     photoUrl?: true
     referenceCode?: true
+    leagueTeamId?: true
+    auctionPoints?: true
+    isCaptain?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -13183,6 +13831,9 @@ export namespace Prisma {
     formAnswers?: true
     photoUrl?: true
     referenceCode?: true
+    leagueTeamId?: true
+    auctionPoints?: true
+    isCaptain?: true
     createdAt?: true
     updatedAt?: true
     _all?: true
@@ -13293,6 +13944,9 @@ export namespace Prisma {
     formAnswers: JsonValue | null
     photoUrl: string | null
     referenceCode: string | null
+    leagueTeamId: string | null
+    auctionPoints: number | null
+    isCaptain: boolean
     createdAt: Date
     updatedAt: Date
     _count: RegistrationCountAggregateOutputType | null
@@ -13335,13 +13989,19 @@ export namespace Prisma {
     formAnswers?: boolean
     photoUrl?: boolean
     referenceCode?: boolean
+    leagueTeamId?: boolean
+    auctionPoints?: boolean
+    isCaptain?: boolean
     createdAt?: boolean
     updatedAt?: boolean
+    leagueTeam?: boolean | Registration$leagueTeamArgs<ExtArgs>
+    leagueVideos?: boolean | Registration$leagueVideosArgs<ExtArgs>
     payment?: boolean | Registration$paymentArgs<ExtArgs>
     discountCode?: boolean | Registration$discountCodeArgs<ExtArgs>
     event?: boolean | EventDefaultArgs<ExtArgs>
     registrationOption?: boolean | Registration$registrationOptionArgs<ExtArgs>
     user?: boolean | Registration$userArgs<ExtArgs>
+    _count?: boolean | RegistrationCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["registration"]>
 
   export type RegistrationSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -13363,8 +14023,12 @@ export namespace Prisma {
     formAnswers?: boolean
     photoUrl?: boolean
     referenceCode?: boolean
+    leagueTeamId?: boolean
+    auctionPoints?: boolean
+    isCaptain?: boolean
     createdAt?: boolean
     updatedAt?: boolean
+    leagueTeam?: boolean | Registration$leagueTeamArgs<ExtArgs>
     discountCode?: boolean | Registration$discountCodeArgs<ExtArgs>
     event?: boolean | EventDefaultArgs<ExtArgs>
     registrationOption?: boolean | Registration$registrationOptionArgs<ExtArgs>
@@ -13390,8 +14054,12 @@ export namespace Prisma {
     formAnswers?: boolean
     photoUrl?: boolean
     referenceCode?: boolean
+    leagueTeamId?: boolean
+    auctionPoints?: boolean
+    isCaptain?: boolean
     createdAt?: boolean
     updatedAt?: boolean
+    leagueTeam?: boolean | Registration$leagueTeamArgs<ExtArgs>
     discountCode?: boolean | Registration$discountCodeArgs<ExtArgs>
     event?: boolean | EventDefaultArgs<ExtArgs>
     registrationOption?: boolean | Registration$registrationOptionArgs<ExtArgs>
@@ -13417,25 +14085,33 @@ export namespace Prisma {
     formAnswers?: boolean
     photoUrl?: boolean
     referenceCode?: boolean
+    leagueTeamId?: boolean
+    auctionPoints?: boolean
+    isCaptain?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
 
-  export type RegistrationOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "eventId" | "name" | "email" | "phone" | "age" | "gender" | "city" | "emergencyContact" | "registrationTypeId" | "status" | "bibNumber" | "discountCodeId" | "discountAmount" | "formAnswers" | "photoUrl" | "referenceCode" | "createdAt" | "updatedAt", ExtArgs["result"]["registration"]>
+  export type RegistrationOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "eventId" | "name" | "email" | "phone" | "age" | "gender" | "city" | "emergencyContact" | "registrationTypeId" | "status" | "bibNumber" | "discountCodeId" | "discountAmount" | "formAnswers" | "photoUrl" | "referenceCode" | "leagueTeamId" | "auctionPoints" | "isCaptain" | "createdAt" | "updatedAt", ExtArgs["result"]["registration"]>
   export type RegistrationInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    leagueTeam?: boolean | Registration$leagueTeamArgs<ExtArgs>
+    leagueVideos?: boolean | Registration$leagueVideosArgs<ExtArgs>
     payment?: boolean | Registration$paymentArgs<ExtArgs>
     discountCode?: boolean | Registration$discountCodeArgs<ExtArgs>
     event?: boolean | EventDefaultArgs<ExtArgs>
     registrationOption?: boolean | Registration$registrationOptionArgs<ExtArgs>
     user?: boolean | Registration$userArgs<ExtArgs>
+    _count?: boolean | RegistrationCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type RegistrationIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    leagueTeam?: boolean | Registration$leagueTeamArgs<ExtArgs>
     discountCode?: boolean | Registration$discountCodeArgs<ExtArgs>
     event?: boolean | EventDefaultArgs<ExtArgs>
     registrationOption?: boolean | Registration$registrationOptionArgs<ExtArgs>
     user?: boolean | Registration$userArgs<ExtArgs>
   }
   export type RegistrationIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    leagueTeam?: boolean | Registration$leagueTeamArgs<ExtArgs>
     discountCode?: boolean | Registration$discountCodeArgs<ExtArgs>
     event?: boolean | EventDefaultArgs<ExtArgs>
     registrationOption?: boolean | Registration$registrationOptionArgs<ExtArgs>
@@ -13445,6 +14121,8 @@ export namespace Prisma {
   export type $RegistrationPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "Registration"
     objects: {
+      leagueTeam: Prisma.$LeagueTeamPayload<ExtArgs> | null
+      leagueVideos: Prisma.$LeagueVideoPayload<ExtArgs>[]
       payment: Prisma.$PaymentPayload<ExtArgs> | null
       discountCode: Prisma.$DiscountCodePayload<ExtArgs> | null
       event: Prisma.$EventPayload<ExtArgs>
@@ -13470,6 +14148,9 @@ export namespace Prisma {
       formAnswers: Prisma.JsonValue | null
       photoUrl: string | null
       referenceCode: string | null
+      leagueTeamId: string | null
+      auctionPoints: number | null
+      isCaptain: boolean
       createdAt: Date
       updatedAt: Date
     }, ExtArgs["result"]["registration"]>
@@ -13866,6 +14547,8 @@ export namespace Prisma {
    */
   export interface Prisma__RegistrationClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
+    leagueTeam<T extends Registration$leagueTeamArgs<ExtArgs> = {}>(args?: Subset<T, Registration$leagueTeamArgs<ExtArgs>>): Prisma__LeagueTeamClient<$Result.GetResult<Prisma.$LeagueTeamPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    leagueVideos<T extends Registration$leagueVideosArgs<ExtArgs> = {}>(args?: Subset<T, Registration$leagueVideosArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LeagueVideoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     payment<T extends Registration$paymentArgs<ExtArgs> = {}>(args?: Subset<T, Registration$paymentArgs<ExtArgs>>): Prisma__PaymentClient<$Result.GetResult<Prisma.$PaymentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     discountCode<T extends Registration$discountCodeArgs<ExtArgs> = {}>(args?: Subset<T, Registration$discountCodeArgs<ExtArgs>>): Prisma__DiscountCodeClient<$Result.GetResult<Prisma.$DiscountCodePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     event<T extends EventDefaultArgs<ExtArgs> = {}>(args?: Subset<T, EventDefaultArgs<ExtArgs>>): Prisma__EventClient<$Result.GetResult<Prisma.$EventPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
@@ -13918,6 +14601,9 @@ export namespace Prisma {
     readonly formAnswers: FieldRef<"Registration", 'Json'>
     readonly photoUrl: FieldRef<"Registration", 'String'>
     readonly referenceCode: FieldRef<"Registration", 'String'>
+    readonly leagueTeamId: FieldRef<"Registration", 'String'>
+    readonly auctionPoints: FieldRef<"Registration", 'Int'>
+    readonly isCaptain: FieldRef<"Registration", 'Boolean'>
     readonly createdAt: FieldRef<"Registration", 'DateTime'>
     readonly updatedAt: FieldRef<"Registration", 'DateTime'>
   }
@@ -14316,6 +15002,49 @@ export namespace Prisma {
   }
 
   /**
+   * Registration.leagueTeam
+   */
+  export type Registration$leagueTeamArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeagueTeam
+     */
+    select?: LeagueTeamSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeagueTeam
+     */
+    omit?: LeagueTeamOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LeagueTeamInclude<ExtArgs> | null
+    where?: LeagueTeamWhereInput
+  }
+
+  /**
+   * Registration.leagueVideos
+   */
+  export type Registration$leagueVideosArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeagueVideo
+     */
+    select?: LeagueVideoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeagueVideo
+     */
+    omit?: LeagueVideoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LeagueVideoInclude<ExtArgs> | null
+    where?: LeagueVideoWhereInput
+    orderBy?: LeagueVideoOrderByWithRelationInput | LeagueVideoOrderByWithRelationInput[]
+    cursor?: LeagueVideoWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: LeagueVideoScalarFieldEnum | LeagueVideoScalarFieldEnum[]
+  }
+
+  /**
    * Registration.payment
    */
   export type Registration$paymentArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -14407,6 +15136,5088 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: RegistrationInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model LeagueConfig
+   */
+
+  export type AggregateLeagueConfig = {
+    _count: LeagueConfigCountAggregateOutputType | null
+    _avg: LeagueConfigAvgAggregateOutputType | null
+    _sum: LeagueConfigSumAggregateOutputType | null
+    _min: LeagueConfigMinAggregateOutputType | null
+    _max: LeagueConfigMaxAggregateOutputType | null
+  }
+
+  export type LeagueConfigAvgAggregateOutputType = {
+    teamCount: number | null
+    pointsPerTeam: number | null
+  }
+
+  export type LeagueConfigSumAggregateOutputType = {
+    teamCount: number | null
+    pointsPerTeam: number | null
+  }
+
+  export type LeagueConfigMinAggregateOutputType = {
+    id: string | null
+    eventId: string | null
+    name: string | null
+    tagline: string | null
+    teamCount: number | null
+    pointsPerTeam: number | null
+    auctionAt: Date | null
+    squadsPublished: boolean | null
+    liveStreamUrl: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type LeagueConfigMaxAggregateOutputType = {
+    id: string | null
+    eventId: string | null
+    name: string | null
+    tagline: string | null
+    teamCount: number | null
+    pointsPerTeam: number | null
+    auctionAt: Date | null
+    squadsPublished: boolean | null
+    liveStreamUrl: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type LeagueConfigCountAggregateOutputType = {
+    id: number
+    eventId: number
+    name: number
+    tagline: number
+    teamCount: number
+    pointsPerTeam: number
+    auctionAt: number
+    squadsPublished: number
+    liveStreamUrl: number
+    scorerEmails: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type LeagueConfigAvgAggregateInputType = {
+    teamCount?: true
+    pointsPerTeam?: true
+  }
+
+  export type LeagueConfigSumAggregateInputType = {
+    teamCount?: true
+    pointsPerTeam?: true
+  }
+
+  export type LeagueConfigMinAggregateInputType = {
+    id?: true
+    eventId?: true
+    name?: true
+    tagline?: true
+    teamCount?: true
+    pointsPerTeam?: true
+    auctionAt?: true
+    squadsPublished?: true
+    liveStreamUrl?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type LeagueConfigMaxAggregateInputType = {
+    id?: true
+    eventId?: true
+    name?: true
+    tagline?: true
+    teamCount?: true
+    pointsPerTeam?: true
+    auctionAt?: true
+    squadsPublished?: true
+    liveStreamUrl?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type LeagueConfigCountAggregateInputType = {
+    id?: true
+    eventId?: true
+    name?: true
+    tagline?: true
+    teamCount?: true
+    pointsPerTeam?: true
+    auctionAt?: true
+    squadsPublished?: true
+    liveStreamUrl?: true
+    scorerEmails?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type LeagueConfigAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which LeagueConfig to aggregate.
+     */
+    where?: LeagueConfigWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of LeagueConfigs to fetch.
+     */
+    orderBy?: LeagueConfigOrderByWithRelationInput | LeagueConfigOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: LeagueConfigWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` LeagueConfigs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` LeagueConfigs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned LeagueConfigs
+    **/
+    _count?: true | LeagueConfigCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: LeagueConfigAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: LeagueConfigSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: LeagueConfigMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: LeagueConfigMaxAggregateInputType
+  }
+
+  export type GetLeagueConfigAggregateType<T extends LeagueConfigAggregateArgs> = {
+        [P in keyof T & keyof AggregateLeagueConfig]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateLeagueConfig[P]>
+      : GetScalarType<T[P], AggregateLeagueConfig[P]>
+  }
+
+
+
+
+  export type LeagueConfigGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: LeagueConfigWhereInput
+    orderBy?: LeagueConfigOrderByWithAggregationInput | LeagueConfigOrderByWithAggregationInput[]
+    by: LeagueConfigScalarFieldEnum[] | LeagueConfigScalarFieldEnum
+    having?: LeagueConfigScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: LeagueConfigCountAggregateInputType | true
+    _avg?: LeagueConfigAvgAggregateInputType
+    _sum?: LeagueConfigSumAggregateInputType
+    _min?: LeagueConfigMinAggregateInputType
+    _max?: LeagueConfigMaxAggregateInputType
+  }
+
+  export type LeagueConfigGroupByOutputType = {
+    id: string
+    eventId: string
+    name: string
+    tagline: string | null
+    teamCount: number
+    pointsPerTeam: number
+    auctionAt: Date | null
+    squadsPublished: boolean
+    liveStreamUrl: string | null
+    scorerEmails: string[]
+    createdAt: Date
+    updatedAt: Date
+    _count: LeagueConfigCountAggregateOutputType | null
+    _avg: LeagueConfigAvgAggregateOutputType | null
+    _sum: LeagueConfigSumAggregateOutputType | null
+    _min: LeagueConfigMinAggregateOutputType | null
+    _max: LeagueConfigMaxAggregateOutputType | null
+  }
+
+  type GetLeagueConfigGroupByPayload<T extends LeagueConfigGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<LeagueConfigGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof LeagueConfigGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], LeagueConfigGroupByOutputType[P]>
+            : GetScalarType<T[P], LeagueConfigGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type LeagueConfigSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    eventId?: boolean
+    name?: boolean
+    tagline?: boolean
+    teamCount?: boolean
+    pointsPerTeam?: boolean
+    auctionAt?: boolean
+    squadsPublished?: boolean
+    liveStreamUrl?: boolean
+    scorerEmails?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    event?: boolean | EventDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["leagueConfig"]>
+
+  export type LeagueConfigSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    eventId?: boolean
+    name?: boolean
+    tagline?: boolean
+    teamCount?: boolean
+    pointsPerTeam?: boolean
+    auctionAt?: boolean
+    squadsPublished?: boolean
+    liveStreamUrl?: boolean
+    scorerEmails?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    event?: boolean | EventDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["leagueConfig"]>
+
+  export type LeagueConfigSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    eventId?: boolean
+    name?: boolean
+    tagline?: boolean
+    teamCount?: boolean
+    pointsPerTeam?: boolean
+    auctionAt?: boolean
+    squadsPublished?: boolean
+    liveStreamUrl?: boolean
+    scorerEmails?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    event?: boolean | EventDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["leagueConfig"]>
+
+  export type LeagueConfigSelectScalar = {
+    id?: boolean
+    eventId?: boolean
+    name?: boolean
+    tagline?: boolean
+    teamCount?: boolean
+    pointsPerTeam?: boolean
+    auctionAt?: boolean
+    squadsPublished?: boolean
+    liveStreamUrl?: boolean
+    scorerEmails?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type LeagueConfigOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "eventId" | "name" | "tagline" | "teamCount" | "pointsPerTeam" | "auctionAt" | "squadsPublished" | "liveStreamUrl" | "scorerEmails" | "createdAt" | "updatedAt", ExtArgs["result"]["leagueConfig"]>
+  export type LeagueConfigInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    event?: boolean | EventDefaultArgs<ExtArgs>
+  }
+  export type LeagueConfigIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    event?: boolean | EventDefaultArgs<ExtArgs>
+  }
+  export type LeagueConfigIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    event?: boolean | EventDefaultArgs<ExtArgs>
+  }
+
+  export type $LeagueConfigPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "LeagueConfig"
+    objects: {
+      event: Prisma.$EventPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      eventId: string
+      name: string
+      tagline: string | null
+      teamCount: number
+      pointsPerTeam: number
+      auctionAt: Date | null
+      squadsPublished: boolean
+      liveStreamUrl: string | null
+      scorerEmails: string[]
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["leagueConfig"]>
+    composites: {}
+  }
+
+  type LeagueConfigGetPayload<S extends boolean | null | undefined | LeagueConfigDefaultArgs> = $Result.GetResult<Prisma.$LeagueConfigPayload, S>
+
+  type LeagueConfigCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<LeagueConfigFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: LeagueConfigCountAggregateInputType | true
+    }
+
+  export interface LeagueConfigDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['LeagueConfig'], meta: { name: 'LeagueConfig' } }
+    /**
+     * Find zero or one LeagueConfig that matches the filter.
+     * @param {LeagueConfigFindUniqueArgs} args - Arguments to find a LeagueConfig
+     * @example
+     * // Get one LeagueConfig
+     * const leagueConfig = await prisma.leagueConfig.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends LeagueConfigFindUniqueArgs>(args: SelectSubset<T, LeagueConfigFindUniqueArgs<ExtArgs>>): Prisma__LeagueConfigClient<$Result.GetResult<Prisma.$LeagueConfigPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one LeagueConfig that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {LeagueConfigFindUniqueOrThrowArgs} args - Arguments to find a LeagueConfig
+     * @example
+     * // Get one LeagueConfig
+     * const leagueConfig = await prisma.leagueConfig.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends LeagueConfigFindUniqueOrThrowArgs>(args: SelectSubset<T, LeagueConfigFindUniqueOrThrowArgs<ExtArgs>>): Prisma__LeagueConfigClient<$Result.GetResult<Prisma.$LeagueConfigPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first LeagueConfig that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LeagueConfigFindFirstArgs} args - Arguments to find a LeagueConfig
+     * @example
+     * // Get one LeagueConfig
+     * const leagueConfig = await prisma.leagueConfig.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends LeagueConfigFindFirstArgs>(args?: SelectSubset<T, LeagueConfigFindFirstArgs<ExtArgs>>): Prisma__LeagueConfigClient<$Result.GetResult<Prisma.$LeagueConfigPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first LeagueConfig that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LeagueConfigFindFirstOrThrowArgs} args - Arguments to find a LeagueConfig
+     * @example
+     * // Get one LeagueConfig
+     * const leagueConfig = await prisma.leagueConfig.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends LeagueConfigFindFirstOrThrowArgs>(args?: SelectSubset<T, LeagueConfigFindFirstOrThrowArgs<ExtArgs>>): Prisma__LeagueConfigClient<$Result.GetResult<Prisma.$LeagueConfigPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more LeagueConfigs that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LeagueConfigFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all LeagueConfigs
+     * const leagueConfigs = await prisma.leagueConfig.findMany()
+     * 
+     * // Get first 10 LeagueConfigs
+     * const leagueConfigs = await prisma.leagueConfig.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const leagueConfigWithIdOnly = await prisma.leagueConfig.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends LeagueConfigFindManyArgs>(args?: SelectSubset<T, LeagueConfigFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LeagueConfigPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a LeagueConfig.
+     * @param {LeagueConfigCreateArgs} args - Arguments to create a LeagueConfig.
+     * @example
+     * // Create one LeagueConfig
+     * const LeagueConfig = await prisma.leagueConfig.create({
+     *   data: {
+     *     // ... data to create a LeagueConfig
+     *   }
+     * })
+     * 
+     */
+    create<T extends LeagueConfigCreateArgs>(args: SelectSubset<T, LeagueConfigCreateArgs<ExtArgs>>): Prisma__LeagueConfigClient<$Result.GetResult<Prisma.$LeagueConfigPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many LeagueConfigs.
+     * @param {LeagueConfigCreateManyArgs} args - Arguments to create many LeagueConfigs.
+     * @example
+     * // Create many LeagueConfigs
+     * const leagueConfig = await prisma.leagueConfig.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends LeagueConfigCreateManyArgs>(args?: SelectSubset<T, LeagueConfigCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many LeagueConfigs and returns the data saved in the database.
+     * @param {LeagueConfigCreateManyAndReturnArgs} args - Arguments to create many LeagueConfigs.
+     * @example
+     * // Create many LeagueConfigs
+     * const leagueConfig = await prisma.leagueConfig.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many LeagueConfigs and only return the `id`
+     * const leagueConfigWithIdOnly = await prisma.leagueConfig.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends LeagueConfigCreateManyAndReturnArgs>(args?: SelectSubset<T, LeagueConfigCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LeagueConfigPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a LeagueConfig.
+     * @param {LeagueConfigDeleteArgs} args - Arguments to delete one LeagueConfig.
+     * @example
+     * // Delete one LeagueConfig
+     * const LeagueConfig = await prisma.leagueConfig.delete({
+     *   where: {
+     *     // ... filter to delete one LeagueConfig
+     *   }
+     * })
+     * 
+     */
+    delete<T extends LeagueConfigDeleteArgs>(args: SelectSubset<T, LeagueConfigDeleteArgs<ExtArgs>>): Prisma__LeagueConfigClient<$Result.GetResult<Prisma.$LeagueConfigPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one LeagueConfig.
+     * @param {LeagueConfigUpdateArgs} args - Arguments to update one LeagueConfig.
+     * @example
+     * // Update one LeagueConfig
+     * const leagueConfig = await prisma.leagueConfig.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends LeagueConfigUpdateArgs>(args: SelectSubset<T, LeagueConfigUpdateArgs<ExtArgs>>): Prisma__LeagueConfigClient<$Result.GetResult<Prisma.$LeagueConfigPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more LeagueConfigs.
+     * @param {LeagueConfigDeleteManyArgs} args - Arguments to filter LeagueConfigs to delete.
+     * @example
+     * // Delete a few LeagueConfigs
+     * const { count } = await prisma.leagueConfig.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends LeagueConfigDeleteManyArgs>(args?: SelectSubset<T, LeagueConfigDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more LeagueConfigs.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LeagueConfigUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many LeagueConfigs
+     * const leagueConfig = await prisma.leagueConfig.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends LeagueConfigUpdateManyArgs>(args: SelectSubset<T, LeagueConfigUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more LeagueConfigs and returns the data updated in the database.
+     * @param {LeagueConfigUpdateManyAndReturnArgs} args - Arguments to update many LeagueConfigs.
+     * @example
+     * // Update many LeagueConfigs
+     * const leagueConfig = await prisma.leagueConfig.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more LeagueConfigs and only return the `id`
+     * const leagueConfigWithIdOnly = await prisma.leagueConfig.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends LeagueConfigUpdateManyAndReturnArgs>(args: SelectSubset<T, LeagueConfigUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LeagueConfigPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one LeagueConfig.
+     * @param {LeagueConfigUpsertArgs} args - Arguments to update or create a LeagueConfig.
+     * @example
+     * // Update or create a LeagueConfig
+     * const leagueConfig = await prisma.leagueConfig.upsert({
+     *   create: {
+     *     // ... data to create a LeagueConfig
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the LeagueConfig we want to update
+     *   }
+     * })
+     */
+    upsert<T extends LeagueConfigUpsertArgs>(args: SelectSubset<T, LeagueConfigUpsertArgs<ExtArgs>>): Prisma__LeagueConfigClient<$Result.GetResult<Prisma.$LeagueConfigPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of LeagueConfigs.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LeagueConfigCountArgs} args - Arguments to filter LeagueConfigs to count.
+     * @example
+     * // Count the number of LeagueConfigs
+     * const count = await prisma.leagueConfig.count({
+     *   where: {
+     *     // ... the filter for the LeagueConfigs we want to count
+     *   }
+     * })
+    **/
+    count<T extends LeagueConfigCountArgs>(
+      args?: Subset<T, LeagueConfigCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], LeagueConfigCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a LeagueConfig.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LeagueConfigAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends LeagueConfigAggregateArgs>(args: Subset<T, LeagueConfigAggregateArgs>): Prisma.PrismaPromise<GetLeagueConfigAggregateType<T>>
+
+    /**
+     * Group by LeagueConfig.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LeagueConfigGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends LeagueConfigGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: LeagueConfigGroupByArgs['orderBy'] }
+        : { orderBy?: LeagueConfigGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, LeagueConfigGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetLeagueConfigGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the LeagueConfig model
+   */
+  readonly fields: LeagueConfigFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for LeagueConfig.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__LeagueConfigClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    event<T extends EventDefaultArgs<ExtArgs> = {}>(args?: Subset<T, EventDefaultArgs<ExtArgs>>): Prisma__EventClient<$Result.GetResult<Prisma.$EventPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the LeagueConfig model
+   */
+  interface LeagueConfigFieldRefs {
+    readonly id: FieldRef<"LeagueConfig", 'String'>
+    readonly eventId: FieldRef<"LeagueConfig", 'String'>
+    readonly name: FieldRef<"LeagueConfig", 'String'>
+    readonly tagline: FieldRef<"LeagueConfig", 'String'>
+    readonly teamCount: FieldRef<"LeagueConfig", 'Int'>
+    readonly pointsPerTeam: FieldRef<"LeagueConfig", 'Int'>
+    readonly auctionAt: FieldRef<"LeagueConfig", 'DateTime'>
+    readonly squadsPublished: FieldRef<"LeagueConfig", 'Boolean'>
+    readonly liveStreamUrl: FieldRef<"LeagueConfig", 'String'>
+    readonly scorerEmails: FieldRef<"LeagueConfig", 'String[]'>
+    readonly createdAt: FieldRef<"LeagueConfig", 'DateTime'>
+    readonly updatedAt: FieldRef<"LeagueConfig", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * LeagueConfig findUnique
+   */
+  export type LeagueConfigFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeagueConfig
+     */
+    select?: LeagueConfigSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeagueConfig
+     */
+    omit?: LeagueConfigOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LeagueConfigInclude<ExtArgs> | null
+    /**
+     * Filter, which LeagueConfig to fetch.
+     */
+    where: LeagueConfigWhereUniqueInput
+  }
+
+  /**
+   * LeagueConfig findUniqueOrThrow
+   */
+  export type LeagueConfigFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeagueConfig
+     */
+    select?: LeagueConfigSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeagueConfig
+     */
+    omit?: LeagueConfigOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LeagueConfigInclude<ExtArgs> | null
+    /**
+     * Filter, which LeagueConfig to fetch.
+     */
+    where: LeagueConfigWhereUniqueInput
+  }
+
+  /**
+   * LeagueConfig findFirst
+   */
+  export type LeagueConfigFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeagueConfig
+     */
+    select?: LeagueConfigSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeagueConfig
+     */
+    omit?: LeagueConfigOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LeagueConfigInclude<ExtArgs> | null
+    /**
+     * Filter, which LeagueConfig to fetch.
+     */
+    where?: LeagueConfigWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of LeagueConfigs to fetch.
+     */
+    orderBy?: LeagueConfigOrderByWithRelationInput | LeagueConfigOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for LeagueConfigs.
+     */
+    cursor?: LeagueConfigWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` LeagueConfigs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` LeagueConfigs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of LeagueConfigs.
+     */
+    distinct?: LeagueConfigScalarFieldEnum | LeagueConfigScalarFieldEnum[]
+  }
+
+  /**
+   * LeagueConfig findFirstOrThrow
+   */
+  export type LeagueConfigFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeagueConfig
+     */
+    select?: LeagueConfigSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeagueConfig
+     */
+    omit?: LeagueConfigOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LeagueConfigInclude<ExtArgs> | null
+    /**
+     * Filter, which LeagueConfig to fetch.
+     */
+    where?: LeagueConfigWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of LeagueConfigs to fetch.
+     */
+    orderBy?: LeagueConfigOrderByWithRelationInput | LeagueConfigOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for LeagueConfigs.
+     */
+    cursor?: LeagueConfigWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` LeagueConfigs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` LeagueConfigs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of LeagueConfigs.
+     */
+    distinct?: LeagueConfigScalarFieldEnum | LeagueConfigScalarFieldEnum[]
+  }
+
+  /**
+   * LeagueConfig findMany
+   */
+  export type LeagueConfigFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeagueConfig
+     */
+    select?: LeagueConfigSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeagueConfig
+     */
+    omit?: LeagueConfigOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LeagueConfigInclude<ExtArgs> | null
+    /**
+     * Filter, which LeagueConfigs to fetch.
+     */
+    where?: LeagueConfigWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of LeagueConfigs to fetch.
+     */
+    orderBy?: LeagueConfigOrderByWithRelationInput | LeagueConfigOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing LeagueConfigs.
+     */
+    cursor?: LeagueConfigWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` LeagueConfigs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` LeagueConfigs.
+     */
+    skip?: number
+    distinct?: LeagueConfigScalarFieldEnum | LeagueConfigScalarFieldEnum[]
+  }
+
+  /**
+   * LeagueConfig create
+   */
+  export type LeagueConfigCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeagueConfig
+     */
+    select?: LeagueConfigSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeagueConfig
+     */
+    omit?: LeagueConfigOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LeagueConfigInclude<ExtArgs> | null
+    /**
+     * The data needed to create a LeagueConfig.
+     */
+    data: XOR<LeagueConfigCreateInput, LeagueConfigUncheckedCreateInput>
+  }
+
+  /**
+   * LeagueConfig createMany
+   */
+  export type LeagueConfigCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many LeagueConfigs.
+     */
+    data: LeagueConfigCreateManyInput | LeagueConfigCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * LeagueConfig createManyAndReturn
+   */
+  export type LeagueConfigCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeagueConfig
+     */
+    select?: LeagueConfigSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeagueConfig
+     */
+    omit?: LeagueConfigOmit<ExtArgs> | null
+    /**
+     * The data used to create many LeagueConfigs.
+     */
+    data: LeagueConfigCreateManyInput | LeagueConfigCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LeagueConfigIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * LeagueConfig update
+   */
+  export type LeagueConfigUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeagueConfig
+     */
+    select?: LeagueConfigSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeagueConfig
+     */
+    omit?: LeagueConfigOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LeagueConfigInclude<ExtArgs> | null
+    /**
+     * The data needed to update a LeagueConfig.
+     */
+    data: XOR<LeagueConfigUpdateInput, LeagueConfigUncheckedUpdateInput>
+    /**
+     * Choose, which LeagueConfig to update.
+     */
+    where: LeagueConfigWhereUniqueInput
+  }
+
+  /**
+   * LeagueConfig updateMany
+   */
+  export type LeagueConfigUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update LeagueConfigs.
+     */
+    data: XOR<LeagueConfigUpdateManyMutationInput, LeagueConfigUncheckedUpdateManyInput>
+    /**
+     * Filter which LeagueConfigs to update
+     */
+    where?: LeagueConfigWhereInput
+    /**
+     * Limit how many LeagueConfigs to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * LeagueConfig updateManyAndReturn
+   */
+  export type LeagueConfigUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeagueConfig
+     */
+    select?: LeagueConfigSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeagueConfig
+     */
+    omit?: LeagueConfigOmit<ExtArgs> | null
+    /**
+     * The data used to update LeagueConfigs.
+     */
+    data: XOR<LeagueConfigUpdateManyMutationInput, LeagueConfigUncheckedUpdateManyInput>
+    /**
+     * Filter which LeagueConfigs to update
+     */
+    where?: LeagueConfigWhereInput
+    /**
+     * Limit how many LeagueConfigs to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LeagueConfigIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * LeagueConfig upsert
+   */
+  export type LeagueConfigUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeagueConfig
+     */
+    select?: LeagueConfigSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeagueConfig
+     */
+    omit?: LeagueConfigOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LeagueConfigInclude<ExtArgs> | null
+    /**
+     * The filter to search for the LeagueConfig to update in case it exists.
+     */
+    where: LeagueConfigWhereUniqueInput
+    /**
+     * In case the LeagueConfig found by the `where` argument doesn't exist, create a new LeagueConfig with this data.
+     */
+    create: XOR<LeagueConfigCreateInput, LeagueConfigUncheckedCreateInput>
+    /**
+     * In case the LeagueConfig was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<LeagueConfigUpdateInput, LeagueConfigUncheckedUpdateInput>
+  }
+
+  /**
+   * LeagueConfig delete
+   */
+  export type LeagueConfigDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeagueConfig
+     */
+    select?: LeagueConfigSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeagueConfig
+     */
+    omit?: LeagueConfigOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LeagueConfigInclude<ExtArgs> | null
+    /**
+     * Filter which LeagueConfig to delete.
+     */
+    where: LeagueConfigWhereUniqueInput
+  }
+
+  /**
+   * LeagueConfig deleteMany
+   */
+  export type LeagueConfigDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which LeagueConfigs to delete
+     */
+    where?: LeagueConfigWhereInput
+    /**
+     * Limit how many LeagueConfigs to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * LeagueConfig without action
+   */
+  export type LeagueConfigDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeagueConfig
+     */
+    select?: LeagueConfigSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeagueConfig
+     */
+    omit?: LeagueConfigOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LeagueConfigInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model LeagueTeam
+   */
+
+  export type AggregateLeagueTeam = {
+    _count: LeagueTeamCountAggregateOutputType | null
+    _avg: LeagueTeamAvgAggregateOutputType | null
+    _sum: LeagueTeamSumAggregateOutputType | null
+    _min: LeagueTeamMinAggregateOutputType | null
+    _max: LeagueTeamMaxAggregateOutputType | null
+  }
+
+  export type LeagueTeamAvgAggregateOutputType = {
+    sortOrder: number | null
+  }
+
+  export type LeagueTeamSumAggregateOutputType = {
+    sortOrder: number | null
+  }
+
+  export type LeagueTeamMinAggregateOutputType = {
+    id: string | null
+    eventId: string | null
+    name: string | null
+    shortName: string | null
+    color: string | null
+    logoUrl: string | null
+    ownerName: string | null
+    ownerPhotoUrl: string | null
+    ownerBio: string | null
+    revealed: boolean | null
+    sortOrder: number | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type LeagueTeamMaxAggregateOutputType = {
+    id: string | null
+    eventId: string | null
+    name: string | null
+    shortName: string | null
+    color: string | null
+    logoUrl: string | null
+    ownerName: string | null
+    ownerPhotoUrl: string | null
+    ownerBio: string | null
+    revealed: boolean | null
+    sortOrder: number | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type LeagueTeamCountAggregateOutputType = {
+    id: number
+    eventId: number
+    name: number
+    shortName: number
+    color: number
+    logoUrl: number
+    ownerName: number
+    ownerPhotoUrl: number
+    ownerBio: number
+    revealed: number
+    sortOrder: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type LeagueTeamAvgAggregateInputType = {
+    sortOrder?: true
+  }
+
+  export type LeagueTeamSumAggregateInputType = {
+    sortOrder?: true
+  }
+
+  export type LeagueTeamMinAggregateInputType = {
+    id?: true
+    eventId?: true
+    name?: true
+    shortName?: true
+    color?: true
+    logoUrl?: true
+    ownerName?: true
+    ownerPhotoUrl?: true
+    ownerBio?: true
+    revealed?: true
+    sortOrder?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type LeagueTeamMaxAggregateInputType = {
+    id?: true
+    eventId?: true
+    name?: true
+    shortName?: true
+    color?: true
+    logoUrl?: true
+    ownerName?: true
+    ownerPhotoUrl?: true
+    ownerBio?: true
+    revealed?: true
+    sortOrder?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type LeagueTeamCountAggregateInputType = {
+    id?: true
+    eventId?: true
+    name?: true
+    shortName?: true
+    color?: true
+    logoUrl?: true
+    ownerName?: true
+    ownerPhotoUrl?: true
+    ownerBio?: true
+    revealed?: true
+    sortOrder?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type LeagueTeamAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which LeagueTeam to aggregate.
+     */
+    where?: LeagueTeamWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of LeagueTeams to fetch.
+     */
+    orderBy?: LeagueTeamOrderByWithRelationInput | LeagueTeamOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: LeagueTeamWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` LeagueTeams from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` LeagueTeams.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned LeagueTeams
+    **/
+    _count?: true | LeagueTeamCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: LeagueTeamAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: LeagueTeamSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: LeagueTeamMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: LeagueTeamMaxAggregateInputType
+  }
+
+  export type GetLeagueTeamAggregateType<T extends LeagueTeamAggregateArgs> = {
+        [P in keyof T & keyof AggregateLeagueTeam]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateLeagueTeam[P]>
+      : GetScalarType<T[P], AggregateLeagueTeam[P]>
+  }
+
+
+
+
+  export type LeagueTeamGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: LeagueTeamWhereInput
+    orderBy?: LeagueTeamOrderByWithAggregationInput | LeagueTeamOrderByWithAggregationInput[]
+    by: LeagueTeamScalarFieldEnum[] | LeagueTeamScalarFieldEnum
+    having?: LeagueTeamScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: LeagueTeamCountAggregateInputType | true
+    _avg?: LeagueTeamAvgAggregateInputType
+    _sum?: LeagueTeamSumAggregateInputType
+    _min?: LeagueTeamMinAggregateInputType
+    _max?: LeagueTeamMaxAggregateInputType
+  }
+
+  export type LeagueTeamGroupByOutputType = {
+    id: string
+    eventId: string
+    name: string
+    shortName: string | null
+    color: string
+    logoUrl: string | null
+    ownerName: string | null
+    ownerPhotoUrl: string | null
+    ownerBio: string | null
+    revealed: boolean
+    sortOrder: number
+    createdAt: Date
+    updatedAt: Date
+    _count: LeagueTeamCountAggregateOutputType | null
+    _avg: LeagueTeamAvgAggregateOutputType | null
+    _sum: LeagueTeamSumAggregateOutputType | null
+    _min: LeagueTeamMinAggregateOutputType | null
+    _max: LeagueTeamMaxAggregateOutputType | null
+  }
+
+  type GetLeagueTeamGroupByPayload<T extends LeagueTeamGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<LeagueTeamGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof LeagueTeamGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], LeagueTeamGroupByOutputType[P]>
+            : GetScalarType<T[P], LeagueTeamGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type LeagueTeamSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    eventId?: boolean
+    name?: boolean
+    shortName?: boolean
+    color?: boolean
+    logoUrl?: boolean
+    ownerName?: boolean
+    ownerPhotoUrl?: boolean
+    ownerBio?: boolean
+    revealed?: boolean
+    sortOrder?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    event?: boolean | EventDefaultArgs<ExtArgs>
+    players?: boolean | LeagueTeam$playersArgs<ExtArgs>
+    matchesAsA?: boolean | LeagueTeam$matchesAsAArgs<ExtArgs>
+    matchesAsB?: boolean | LeagueTeam$matchesAsBArgs<ExtArgs>
+    videos?: boolean | LeagueTeam$videosArgs<ExtArgs>
+    _count?: boolean | LeagueTeamCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["leagueTeam"]>
+
+  export type LeagueTeamSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    eventId?: boolean
+    name?: boolean
+    shortName?: boolean
+    color?: boolean
+    logoUrl?: boolean
+    ownerName?: boolean
+    ownerPhotoUrl?: boolean
+    ownerBio?: boolean
+    revealed?: boolean
+    sortOrder?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    event?: boolean | EventDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["leagueTeam"]>
+
+  export type LeagueTeamSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    eventId?: boolean
+    name?: boolean
+    shortName?: boolean
+    color?: boolean
+    logoUrl?: boolean
+    ownerName?: boolean
+    ownerPhotoUrl?: boolean
+    ownerBio?: boolean
+    revealed?: boolean
+    sortOrder?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    event?: boolean | EventDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["leagueTeam"]>
+
+  export type LeagueTeamSelectScalar = {
+    id?: boolean
+    eventId?: boolean
+    name?: boolean
+    shortName?: boolean
+    color?: boolean
+    logoUrl?: boolean
+    ownerName?: boolean
+    ownerPhotoUrl?: boolean
+    ownerBio?: boolean
+    revealed?: boolean
+    sortOrder?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type LeagueTeamOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "eventId" | "name" | "shortName" | "color" | "logoUrl" | "ownerName" | "ownerPhotoUrl" | "ownerBio" | "revealed" | "sortOrder" | "createdAt" | "updatedAt", ExtArgs["result"]["leagueTeam"]>
+  export type LeagueTeamInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    event?: boolean | EventDefaultArgs<ExtArgs>
+    players?: boolean | LeagueTeam$playersArgs<ExtArgs>
+    matchesAsA?: boolean | LeagueTeam$matchesAsAArgs<ExtArgs>
+    matchesAsB?: boolean | LeagueTeam$matchesAsBArgs<ExtArgs>
+    videos?: boolean | LeagueTeam$videosArgs<ExtArgs>
+    _count?: boolean | LeagueTeamCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type LeagueTeamIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    event?: boolean | EventDefaultArgs<ExtArgs>
+  }
+  export type LeagueTeamIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    event?: boolean | EventDefaultArgs<ExtArgs>
+  }
+
+  export type $LeagueTeamPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "LeagueTeam"
+    objects: {
+      event: Prisma.$EventPayload<ExtArgs>
+      players: Prisma.$RegistrationPayload<ExtArgs>[]
+      matchesAsA: Prisma.$LeagueMatchPayload<ExtArgs>[]
+      matchesAsB: Prisma.$LeagueMatchPayload<ExtArgs>[]
+      videos: Prisma.$LeagueVideoPayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      eventId: string
+      name: string
+      shortName: string | null
+      color: string
+      logoUrl: string | null
+      ownerName: string | null
+      ownerPhotoUrl: string | null
+      ownerBio: string | null
+      revealed: boolean
+      sortOrder: number
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["leagueTeam"]>
+    composites: {}
+  }
+
+  type LeagueTeamGetPayload<S extends boolean | null | undefined | LeagueTeamDefaultArgs> = $Result.GetResult<Prisma.$LeagueTeamPayload, S>
+
+  type LeagueTeamCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<LeagueTeamFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: LeagueTeamCountAggregateInputType | true
+    }
+
+  export interface LeagueTeamDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['LeagueTeam'], meta: { name: 'LeagueTeam' } }
+    /**
+     * Find zero or one LeagueTeam that matches the filter.
+     * @param {LeagueTeamFindUniqueArgs} args - Arguments to find a LeagueTeam
+     * @example
+     * // Get one LeagueTeam
+     * const leagueTeam = await prisma.leagueTeam.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends LeagueTeamFindUniqueArgs>(args: SelectSubset<T, LeagueTeamFindUniqueArgs<ExtArgs>>): Prisma__LeagueTeamClient<$Result.GetResult<Prisma.$LeagueTeamPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one LeagueTeam that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {LeagueTeamFindUniqueOrThrowArgs} args - Arguments to find a LeagueTeam
+     * @example
+     * // Get one LeagueTeam
+     * const leagueTeam = await prisma.leagueTeam.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends LeagueTeamFindUniqueOrThrowArgs>(args: SelectSubset<T, LeagueTeamFindUniqueOrThrowArgs<ExtArgs>>): Prisma__LeagueTeamClient<$Result.GetResult<Prisma.$LeagueTeamPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first LeagueTeam that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LeagueTeamFindFirstArgs} args - Arguments to find a LeagueTeam
+     * @example
+     * // Get one LeagueTeam
+     * const leagueTeam = await prisma.leagueTeam.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends LeagueTeamFindFirstArgs>(args?: SelectSubset<T, LeagueTeamFindFirstArgs<ExtArgs>>): Prisma__LeagueTeamClient<$Result.GetResult<Prisma.$LeagueTeamPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first LeagueTeam that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LeagueTeamFindFirstOrThrowArgs} args - Arguments to find a LeagueTeam
+     * @example
+     * // Get one LeagueTeam
+     * const leagueTeam = await prisma.leagueTeam.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends LeagueTeamFindFirstOrThrowArgs>(args?: SelectSubset<T, LeagueTeamFindFirstOrThrowArgs<ExtArgs>>): Prisma__LeagueTeamClient<$Result.GetResult<Prisma.$LeagueTeamPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more LeagueTeams that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LeagueTeamFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all LeagueTeams
+     * const leagueTeams = await prisma.leagueTeam.findMany()
+     * 
+     * // Get first 10 LeagueTeams
+     * const leagueTeams = await prisma.leagueTeam.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const leagueTeamWithIdOnly = await prisma.leagueTeam.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends LeagueTeamFindManyArgs>(args?: SelectSubset<T, LeagueTeamFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LeagueTeamPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a LeagueTeam.
+     * @param {LeagueTeamCreateArgs} args - Arguments to create a LeagueTeam.
+     * @example
+     * // Create one LeagueTeam
+     * const LeagueTeam = await prisma.leagueTeam.create({
+     *   data: {
+     *     // ... data to create a LeagueTeam
+     *   }
+     * })
+     * 
+     */
+    create<T extends LeagueTeamCreateArgs>(args: SelectSubset<T, LeagueTeamCreateArgs<ExtArgs>>): Prisma__LeagueTeamClient<$Result.GetResult<Prisma.$LeagueTeamPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many LeagueTeams.
+     * @param {LeagueTeamCreateManyArgs} args - Arguments to create many LeagueTeams.
+     * @example
+     * // Create many LeagueTeams
+     * const leagueTeam = await prisma.leagueTeam.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends LeagueTeamCreateManyArgs>(args?: SelectSubset<T, LeagueTeamCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many LeagueTeams and returns the data saved in the database.
+     * @param {LeagueTeamCreateManyAndReturnArgs} args - Arguments to create many LeagueTeams.
+     * @example
+     * // Create many LeagueTeams
+     * const leagueTeam = await prisma.leagueTeam.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many LeagueTeams and only return the `id`
+     * const leagueTeamWithIdOnly = await prisma.leagueTeam.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends LeagueTeamCreateManyAndReturnArgs>(args?: SelectSubset<T, LeagueTeamCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LeagueTeamPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a LeagueTeam.
+     * @param {LeagueTeamDeleteArgs} args - Arguments to delete one LeagueTeam.
+     * @example
+     * // Delete one LeagueTeam
+     * const LeagueTeam = await prisma.leagueTeam.delete({
+     *   where: {
+     *     // ... filter to delete one LeagueTeam
+     *   }
+     * })
+     * 
+     */
+    delete<T extends LeagueTeamDeleteArgs>(args: SelectSubset<T, LeagueTeamDeleteArgs<ExtArgs>>): Prisma__LeagueTeamClient<$Result.GetResult<Prisma.$LeagueTeamPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one LeagueTeam.
+     * @param {LeagueTeamUpdateArgs} args - Arguments to update one LeagueTeam.
+     * @example
+     * // Update one LeagueTeam
+     * const leagueTeam = await prisma.leagueTeam.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends LeagueTeamUpdateArgs>(args: SelectSubset<T, LeagueTeamUpdateArgs<ExtArgs>>): Prisma__LeagueTeamClient<$Result.GetResult<Prisma.$LeagueTeamPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more LeagueTeams.
+     * @param {LeagueTeamDeleteManyArgs} args - Arguments to filter LeagueTeams to delete.
+     * @example
+     * // Delete a few LeagueTeams
+     * const { count } = await prisma.leagueTeam.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends LeagueTeamDeleteManyArgs>(args?: SelectSubset<T, LeagueTeamDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more LeagueTeams.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LeagueTeamUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many LeagueTeams
+     * const leagueTeam = await prisma.leagueTeam.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends LeagueTeamUpdateManyArgs>(args: SelectSubset<T, LeagueTeamUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more LeagueTeams and returns the data updated in the database.
+     * @param {LeagueTeamUpdateManyAndReturnArgs} args - Arguments to update many LeagueTeams.
+     * @example
+     * // Update many LeagueTeams
+     * const leagueTeam = await prisma.leagueTeam.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more LeagueTeams and only return the `id`
+     * const leagueTeamWithIdOnly = await prisma.leagueTeam.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends LeagueTeamUpdateManyAndReturnArgs>(args: SelectSubset<T, LeagueTeamUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LeagueTeamPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one LeagueTeam.
+     * @param {LeagueTeamUpsertArgs} args - Arguments to update or create a LeagueTeam.
+     * @example
+     * // Update or create a LeagueTeam
+     * const leagueTeam = await prisma.leagueTeam.upsert({
+     *   create: {
+     *     // ... data to create a LeagueTeam
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the LeagueTeam we want to update
+     *   }
+     * })
+     */
+    upsert<T extends LeagueTeamUpsertArgs>(args: SelectSubset<T, LeagueTeamUpsertArgs<ExtArgs>>): Prisma__LeagueTeamClient<$Result.GetResult<Prisma.$LeagueTeamPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of LeagueTeams.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LeagueTeamCountArgs} args - Arguments to filter LeagueTeams to count.
+     * @example
+     * // Count the number of LeagueTeams
+     * const count = await prisma.leagueTeam.count({
+     *   where: {
+     *     // ... the filter for the LeagueTeams we want to count
+     *   }
+     * })
+    **/
+    count<T extends LeagueTeamCountArgs>(
+      args?: Subset<T, LeagueTeamCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], LeagueTeamCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a LeagueTeam.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LeagueTeamAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends LeagueTeamAggregateArgs>(args: Subset<T, LeagueTeamAggregateArgs>): Prisma.PrismaPromise<GetLeagueTeamAggregateType<T>>
+
+    /**
+     * Group by LeagueTeam.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LeagueTeamGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends LeagueTeamGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: LeagueTeamGroupByArgs['orderBy'] }
+        : { orderBy?: LeagueTeamGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, LeagueTeamGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetLeagueTeamGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the LeagueTeam model
+   */
+  readonly fields: LeagueTeamFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for LeagueTeam.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__LeagueTeamClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    event<T extends EventDefaultArgs<ExtArgs> = {}>(args?: Subset<T, EventDefaultArgs<ExtArgs>>): Prisma__EventClient<$Result.GetResult<Prisma.$EventPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    players<T extends LeagueTeam$playersArgs<ExtArgs> = {}>(args?: Subset<T, LeagueTeam$playersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RegistrationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    matchesAsA<T extends LeagueTeam$matchesAsAArgs<ExtArgs> = {}>(args?: Subset<T, LeagueTeam$matchesAsAArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LeagueMatchPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    matchesAsB<T extends LeagueTeam$matchesAsBArgs<ExtArgs> = {}>(args?: Subset<T, LeagueTeam$matchesAsBArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LeagueMatchPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    videos<T extends LeagueTeam$videosArgs<ExtArgs> = {}>(args?: Subset<T, LeagueTeam$videosArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LeagueVideoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the LeagueTeam model
+   */
+  interface LeagueTeamFieldRefs {
+    readonly id: FieldRef<"LeagueTeam", 'String'>
+    readonly eventId: FieldRef<"LeagueTeam", 'String'>
+    readonly name: FieldRef<"LeagueTeam", 'String'>
+    readonly shortName: FieldRef<"LeagueTeam", 'String'>
+    readonly color: FieldRef<"LeagueTeam", 'String'>
+    readonly logoUrl: FieldRef<"LeagueTeam", 'String'>
+    readonly ownerName: FieldRef<"LeagueTeam", 'String'>
+    readonly ownerPhotoUrl: FieldRef<"LeagueTeam", 'String'>
+    readonly ownerBio: FieldRef<"LeagueTeam", 'String'>
+    readonly revealed: FieldRef<"LeagueTeam", 'Boolean'>
+    readonly sortOrder: FieldRef<"LeagueTeam", 'Int'>
+    readonly createdAt: FieldRef<"LeagueTeam", 'DateTime'>
+    readonly updatedAt: FieldRef<"LeagueTeam", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * LeagueTeam findUnique
+   */
+  export type LeagueTeamFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeagueTeam
+     */
+    select?: LeagueTeamSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeagueTeam
+     */
+    omit?: LeagueTeamOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LeagueTeamInclude<ExtArgs> | null
+    /**
+     * Filter, which LeagueTeam to fetch.
+     */
+    where: LeagueTeamWhereUniqueInput
+  }
+
+  /**
+   * LeagueTeam findUniqueOrThrow
+   */
+  export type LeagueTeamFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeagueTeam
+     */
+    select?: LeagueTeamSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeagueTeam
+     */
+    omit?: LeagueTeamOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LeagueTeamInclude<ExtArgs> | null
+    /**
+     * Filter, which LeagueTeam to fetch.
+     */
+    where: LeagueTeamWhereUniqueInput
+  }
+
+  /**
+   * LeagueTeam findFirst
+   */
+  export type LeagueTeamFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeagueTeam
+     */
+    select?: LeagueTeamSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeagueTeam
+     */
+    omit?: LeagueTeamOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LeagueTeamInclude<ExtArgs> | null
+    /**
+     * Filter, which LeagueTeam to fetch.
+     */
+    where?: LeagueTeamWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of LeagueTeams to fetch.
+     */
+    orderBy?: LeagueTeamOrderByWithRelationInput | LeagueTeamOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for LeagueTeams.
+     */
+    cursor?: LeagueTeamWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` LeagueTeams from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` LeagueTeams.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of LeagueTeams.
+     */
+    distinct?: LeagueTeamScalarFieldEnum | LeagueTeamScalarFieldEnum[]
+  }
+
+  /**
+   * LeagueTeam findFirstOrThrow
+   */
+  export type LeagueTeamFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeagueTeam
+     */
+    select?: LeagueTeamSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeagueTeam
+     */
+    omit?: LeagueTeamOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LeagueTeamInclude<ExtArgs> | null
+    /**
+     * Filter, which LeagueTeam to fetch.
+     */
+    where?: LeagueTeamWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of LeagueTeams to fetch.
+     */
+    orderBy?: LeagueTeamOrderByWithRelationInput | LeagueTeamOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for LeagueTeams.
+     */
+    cursor?: LeagueTeamWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` LeagueTeams from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` LeagueTeams.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of LeagueTeams.
+     */
+    distinct?: LeagueTeamScalarFieldEnum | LeagueTeamScalarFieldEnum[]
+  }
+
+  /**
+   * LeagueTeam findMany
+   */
+  export type LeagueTeamFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeagueTeam
+     */
+    select?: LeagueTeamSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeagueTeam
+     */
+    omit?: LeagueTeamOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LeagueTeamInclude<ExtArgs> | null
+    /**
+     * Filter, which LeagueTeams to fetch.
+     */
+    where?: LeagueTeamWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of LeagueTeams to fetch.
+     */
+    orderBy?: LeagueTeamOrderByWithRelationInput | LeagueTeamOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing LeagueTeams.
+     */
+    cursor?: LeagueTeamWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` LeagueTeams from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` LeagueTeams.
+     */
+    skip?: number
+    distinct?: LeagueTeamScalarFieldEnum | LeagueTeamScalarFieldEnum[]
+  }
+
+  /**
+   * LeagueTeam create
+   */
+  export type LeagueTeamCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeagueTeam
+     */
+    select?: LeagueTeamSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeagueTeam
+     */
+    omit?: LeagueTeamOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LeagueTeamInclude<ExtArgs> | null
+    /**
+     * The data needed to create a LeagueTeam.
+     */
+    data: XOR<LeagueTeamCreateInput, LeagueTeamUncheckedCreateInput>
+  }
+
+  /**
+   * LeagueTeam createMany
+   */
+  export type LeagueTeamCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many LeagueTeams.
+     */
+    data: LeagueTeamCreateManyInput | LeagueTeamCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * LeagueTeam createManyAndReturn
+   */
+  export type LeagueTeamCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeagueTeam
+     */
+    select?: LeagueTeamSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeagueTeam
+     */
+    omit?: LeagueTeamOmit<ExtArgs> | null
+    /**
+     * The data used to create many LeagueTeams.
+     */
+    data: LeagueTeamCreateManyInput | LeagueTeamCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LeagueTeamIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * LeagueTeam update
+   */
+  export type LeagueTeamUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeagueTeam
+     */
+    select?: LeagueTeamSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeagueTeam
+     */
+    omit?: LeagueTeamOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LeagueTeamInclude<ExtArgs> | null
+    /**
+     * The data needed to update a LeagueTeam.
+     */
+    data: XOR<LeagueTeamUpdateInput, LeagueTeamUncheckedUpdateInput>
+    /**
+     * Choose, which LeagueTeam to update.
+     */
+    where: LeagueTeamWhereUniqueInput
+  }
+
+  /**
+   * LeagueTeam updateMany
+   */
+  export type LeagueTeamUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update LeagueTeams.
+     */
+    data: XOR<LeagueTeamUpdateManyMutationInput, LeagueTeamUncheckedUpdateManyInput>
+    /**
+     * Filter which LeagueTeams to update
+     */
+    where?: LeagueTeamWhereInput
+    /**
+     * Limit how many LeagueTeams to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * LeagueTeam updateManyAndReturn
+   */
+  export type LeagueTeamUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeagueTeam
+     */
+    select?: LeagueTeamSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeagueTeam
+     */
+    omit?: LeagueTeamOmit<ExtArgs> | null
+    /**
+     * The data used to update LeagueTeams.
+     */
+    data: XOR<LeagueTeamUpdateManyMutationInput, LeagueTeamUncheckedUpdateManyInput>
+    /**
+     * Filter which LeagueTeams to update
+     */
+    where?: LeagueTeamWhereInput
+    /**
+     * Limit how many LeagueTeams to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LeagueTeamIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * LeagueTeam upsert
+   */
+  export type LeagueTeamUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeagueTeam
+     */
+    select?: LeagueTeamSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeagueTeam
+     */
+    omit?: LeagueTeamOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LeagueTeamInclude<ExtArgs> | null
+    /**
+     * The filter to search for the LeagueTeam to update in case it exists.
+     */
+    where: LeagueTeamWhereUniqueInput
+    /**
+     * In case the LeagueTeam found by the `where` argument doesn't exist, create a new LeagueTeam with this data.
+     */
+    create: XOR<LeagueTeamCreateInput, LeagueTeamUncheckedCreateInput>
+    /**
+     * In case the LeagueTeam was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<LeagueTeamUpdateInput, LeagueTeamUncheckedUpdateInput>
+  }
+
+  /**
+   * LeagueTeam delete
+   */
+  export type LeagueTeamDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeagueTeam
+     */
+    select?: LeagueTeamSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeagueTeam
+     */
+    omit?: LeagueTeamOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LeagueTeamInclude<ExtArgs> | null
+    /**
+     * Filter which LeagueTeam to delete.
+     */
+    where: LeagueTeamWhereUniqueInput
+  }
+
+  /**
+   * LeagueTeam deleteMany
+   */
+  export type LeagueTeamDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which LeagueTeams to delete
+     */
+    where?: LeagueTeamWhereInput
+    /**
+     * Limit how many LeagueTeams to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * LeagueTeam.players
+   */
+  export type LeagueTeam$playersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Registration
+     */
+    select?: RegistrationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Registration
+     */
+    omit?: RegistrationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RegistrationInclude<ExtArgs> | null
+    where?: RegistrationWhereInput
+    orderBy?: RegistrationOrderByWithRelationInput | RegistrationOrderByWithRelationInput[]
+    cursor?: RegistrationWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: RegistrationScalarFieldEnum | RegistrationScalarFieldEnum[]
+  }
+
+  /**
+   * LeagueTeam.matchesAsA
+   */
+  export type LeagueTeam$matchesAsAArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeagueMatch
+     */
+    select?: LeagueMatchSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeagueMatch
+     */
+    omit?: LeagueMatchOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LeagueMatchInclude<ExtArgs> | null
+    where?: LeagueMatchWhereInput
+    orderBy?: LeagueMatchOrderByWithRelationInput | LeagueMatchOrderByWithRelationInput[]
+    cursor?: LeagueMatchWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: LeagueMatchScalarFieldEnum | LeagueMatchScalarFieldEnum[]
+  }
+
+  /**
+   * LeagueTeam.matchesAsB
+   */
+  export type LeagueTeam$matchesAsBArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeagueMatch
+     */
+    select?: LeagueMatchSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeagueMatch
+     */
+    omit?: LeagueMatchOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LeagueMatchInclude<ExtArgs> | null
+    where?: LeagueMatchWhereInput
+    orderBy?: LeagueMatchOrderByWithRelationInput | LeagueMatchOrderByWithRelationInput[]
+    cursor?: LeagueMatchWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: LeagueMatchScalarFieldEnum | LeagueMatchScalarFieldEnum[]
+  }
+
+  /**
+   * LeagueTeam.videos
+   */
+  export type LeagueTeam$videosArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeagueVideo
+     */
+    select?: LeagueVideoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeagueVideo
+     */
+    omit?: LeagueVideoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LeagueVideoInclude<ExtArgs> | null
+    where?: LeagueVideoWhereInput
+    orderBy?: LeagueVideoOrderByWithRelationInput | LeagueVideoOrderByWithRelationInput[]
+    cursor?: LeagueVideoWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: LeagueVideoScalarFieldEnum | LeagueVideoScalarFieldEnum[]
+  }
+
+  /**
+   * LeagueTeam without action
+   */
+  export type LeagueTeamDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeagueTeam
+     */
+    select?: LeagueTeamSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeagueTeam
+     */
+    omit?: LeagueTeamOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LeagueTeamInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model LeagueMatch
+   */
+
+  export type AggregateLeagueMatch = {
+    _count: LeagueMatchCountAggregateOutputType | null
+    _avg: LeagueMatchAvgAggregateOutputType | null
+    _sum: LeagueMatchSumAggregateOutputType | null
+    _min: LeagueMatchMinAggregateOutputType | null
+    _max: LeagueMatchMaxAggregateOutputType | null
+  }
+
+  export type LeagueMatchAvgAggregateOutputType = {
+    matchNumber: number | null
+    overs: number | null
+    aRuns: number | null
+    aWickets: number | null
+    aBalls: number | null
+    bRuns: number | null
+    bWickets: number | null
+    bBalls: number | null
+  }
+
+  export type LeagueMatchSumAggregateOutputType = {
+    matchNumber: number | null
+    overs: number | null
+    aRuns: number | null
+    aWickets: number | null
+    aBalls: number | null
+    bRuns: number | null
+    bWickets: number | null
+    bBalls: number | null
+  }
+
+  export type LeagueMatchMinAggregateOutputType = {
+    id: string | null
+    eventId: string | null
+    matchNumber: number | null
+    stage: $Enums.LeagueStage | null
+    teamAId: string | null
+    teamBId: string | null
+    scheduledAt: Date | null
+    overs: number | null
+    status: $Enums.LeagueMatchStatus | null
+    battingFirst: string | null
+    aRuns: number | null
+    aWickets: number | null
+    aBalls: number | null
+    bRuns: number | null
+    bWickets: number | null
+    bBalls: number | null
+    winnerTeamId: string | null
+    resultText: string | null
+    youtubeUrl: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type LeagueMatchMaxAggregateOutputType = {
+    id: string | null
+    eventId: string | null
+    matchNumber: number | null
+    stage: $Enums.LeagueStage | null
+    teamAId: string | null
+    teamBId: string | null
+    scheduledAt: Date | null
+    overs: number | null
+    status: $Enums.LeagueMatchStatus | null
+    battingFirst: string | null
+    aRuns: number | null
+    aWickets: number | null
+    aBalls: number | null
+    bRuns: number | null
+    bWickets: number | null
+    bBalls: number | null
+    winnerTeamId: string | null
+    resultText: string | null
+    youtubeUrl: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type LeagueMatchCountAggregateOutputType = {
+    id: number
+    eventId: number
+    matchNumber: number
+    stage: number
+    teamAId: number
+    teamBId: number
+    scheduledAt: number
+    overs: number
+    status: number
+    battingFirst: number
+    aRuns: number
+    aWickets: number
+    aBalls: number
+    bRuns: number
+    bWickets: number
+    bBalls: number
+    ballLog: number
+    winnerTeamId: number
+    resultText: number
+    youtubeUrl: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type LeagueMatchAvgAggregateInputType = {
+    matchNumber?: true
+    overs?: true
+    aRuns?: true
+    aWickets?: true
+    aBalls?: true
+    bRuns?: true
+    bWickets?: true
+    bBalls?: true
+  }
+
+  export type LeagueMatchSumAggregateInputType = {
+    matchNumber?: true
+    overs?: true
+    aRuns?: true
+    aWickets?: true
+    aBalls?: true
+    bRuns?: true
+    bWickets?: true
+    bBalls?: true
+  }
+
+  export type LeagueMatchMinAggregateInputType = {
+    id?: true
+    eventId?: true
+    matchNumber?: true
+    stage?: true
+    teamAId?: true
+    teamBId?: true
+    scheduledAt?: true
+    overs?: true
+    status?: true
+    battingFirst?: true
+    aRuns?: true
+    aWickets?: true
+    aBalls?: true
+    bRuns?: true
+    bWickets?: true
+    bBalls?: true
+    winnerTeamId?: true
+    resultText?: true
+    youtubeUrl?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type LeagueMatchMaxAggregateInputType = {
+    id?: true
+    eventId?: true
+    matchNumber?: true
+    stage?: true
+    teamAId?: true
+    teamBId?: true
+    scheduledAt?: true
+    overs?: true
+    status?: true
+    battingFirst?: true
+    aRuns?: true
+    aWickets?: true
+    aBalls?: true
+    bRuns?: true
+    bWickets?: true
+    bBalls?: true
+    winnerTeamId?: true
+    resultText?: true
+    youtubeUrl?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type LeagueMatchCountAggregateInputType = {
+    id?: true
+    eventId?: true
+    matchNumber?: true
+    stage?: true
+    teamAId?: true
+    teamBId?: true
+    scheduledAt?: true
+    overs?: true
+    status?: true
+    battingFirst?: true
+    aRuns?: true
+    aWickets?: true
+    aBalls?: true
+    bRuns?: true
+    bWickets?: true
+    bBalls?: true
+    ballLog?: true
+    winnerTeamId?: true
+    resultText?: true
+    youtubeUrl?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type LeagueMatchAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which LeagueMatch to aggregate.
+     */
+    where?: LeagueMatchWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of LeagueMatches to fetch.
+     */
+    orderBy?: LeagueMatchOrderByWithRelationInput | LeagueMatchOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: LeagueMatchWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` LeagueMatches from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` LeagueMatches.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned LeagueMatches
+    **/
+    _count?: true | LeagueMatchCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: LeagueMatchAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: LeagueMatchSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: LeagueMatchMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: LeagueMatchMaxAggregateInputType
+  }
+
+  export type GetLeagueMatchAggregateType<T extends LeagueMatchAggregateArgs> = {
+        [P in keyof T & keyof AggregateLeagueMatch]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateLeagueMatch[P]>
+      : GetScalarType<T[P], AggregateLeagueMatch[P]>
+  }
+
+
+
+
+  export type LeagueMatchGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: LeagueMatchWhereInput
+    orderBy?: LeagueMatchOrderByWithAggregationInput | LeagueMatchOrderByWithAggregationInput[]
+    by: LeagueMatchScalarFieldEnum[] | LeagueMatchScalarFieldEnum
+    having?: LeagueMatchScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: LeagueMatchCountAggregateInputType | true
+    _avg?: LeagueMatchAvgAggregateInputType
+    _sum?: LeagueMatchSumAggregateInputType
+    _min?: LeagueMatchMinAggregateInputType
+    _max?: LeagueMatchMaxAggregateInputType
+  }
+
+  export type LeagueMatchGroupByOutputType = {
+    id: string
+    eventId: string
+    matchNumber: number
+    stage: $Enums.LeagueStage
+    teamAId: string | null
+    teamBId: string | null
+    scheduledAt: Date | null
+    overs: number
+    status: $Enums.LeagueMatchStatus
+    battingFirst: string | null
+    aRuns: number
+    aWickets: number
+    aBalls: number
+    bRuns: number
+    bWickets: number
+    bBalls: number
+    ballLog: JsonValue
+    winnerTeamId: string | null
+    resultText: string | null
+    youtubeUrl: string | null
+    createdAt: Date
+    updatedAt: Date
+    _count: LeagueMatchCountAggregateOutputType | null
+    _avg: LeagueMatchAvgAggregateOutputType | null
+    _sum: LeagueMatchSumAggregateOutputType | null
+    _min: LeagueMatchMinAggregateOutputType | null
+    _max: LeagueMatchMaxAggregateOutputType | null
+  }
+
+  type GetLeagueMatchGroupByPayload<T extends LeagueMatchGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<LeagueMatchGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof LeagueMatchGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], LeagueMatchGroupByOutputType[P]>
+            : GetScalarType<T[P], LeagueMatchGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type LeagueMatchSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    eventId?: boolean
+    matchNumber?: boolean
+    stage?: boolean
+    teamAId?: boolean
+    teamBId?: boolean
+    scheduledAt?: boolean
+    overs?: boolean
+    status?: boolean
+    battingFirst?: boolean
+    aRuns?: boolean
+    aWickets?: boolean
+    aBalls?: boolean
+    bRuns?: boolean
+    bWickets?: boolean
+    bBalls?: boolean
+    ballLog?: boolean
+    winnerTeamId?: boolean
+    resultText?: boolean
+    youtubeUrl?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    event?: boolean | EventDefaultArgs<ExtArgs>
+    teamA?: boolean | LeagueMatch$teamAArgs<ExtArgs>
+    teamB?: boolean | LeagueMatch$teamBArgs<ExtArgs>
+  }, ExtArgs["result"]["leagueMatch"]>
+
+  export type LeagueMatchSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    eventId?: boolean
+    matchNumber?: boolean
+    stage?: boolean
+    teamAId?: boolean
+    teamBId?: boolean
+    scheduledAt?: boolean
+    overs?: boolean
+    status?: boolean
+    battingFirst?: boolean
+    aRuns?: boolean
+    aWickets?: boolean
+    aBalls?: boolean
+    bRuns?: boolean
+    bWickets?: boolean
+    bBalls?: boolean
+    ballLog?: boolean
+    winnerTeamId?: boolean
+    resultText?: boolean
+    youtubeUrl?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    event?: boolean | EventDefaultArgs<ExtArgs>
+    teamA?: boolean | LeagueMatch$teamAArgs<ExtArgs>
+    teamB?: boolean | LeagueMatch$teamBArgs<ExtArgs>
+  }, ExtArgs["result"]["leagueMatch"]>
+
+  export type LeagueMatchSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    eventId?: boolean
+    matchNumber?: boolean
+    stage?: boolean
+    teamAId?: boolean
+    teamBId?: boolean
+    scheduledAt?: boolean
+    overs?: boolean
+    status?: boolean
+    battingFirst?: boolean
+    aRuns?: boolean
+    aWickets?: boolean
+    aBalls?: boolean
+    bRuns?: boolean
+    bWickets?: boolean
+    bBalls?: boolean
+    ballLog?: boolean
+    winnerTeamId?: boolean
+    resultText?: boolean
+    youtubeUrl?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    event?: boolean | EventDefaultArgs<ExtArgs>
+    teamA?: boolean | LeagueMatch$teamAArgs<ExtArgs>
+    teamB?: boolean | LeagueMatch$teamBArgs<ExtArgs>
+  }, ExtArgs["result"]["leagueMatch"]>
+
+  export type LeagueMatchSelectScalar = {
+    id?: boolean
+    eventId?: boolean
+    matchNumber?: boolean
+    stage?: boolean
+    teamAId?: boolean
+    teamBId?: boolean
+    scheduledAt?: boolean
+    overs?: boolean
+    status?: boolean
+    battingFirst?: boolean
+    aRuns?: boolean
+    aWickets?: boolean
+    aBalls?: boolean
+    bRuns?: boolean
+    bWickets?: boolean
+    bBalls?: boolean
+    ballLog?: boolean
+    winnerTeamId?: boolean
+    resultText?: boolean
+    youtubeUrl?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type LeagueMatchOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "eventId" | "matchNumber" | "stage" | "teamAId" | "teamBId" | "scheduledAt" | "overs" | "status" | "battingFirst" | "aRuns" | "aWickets" | "aBalls" | "bRuns" | "bWickets" | "bBalls" | "ballLog" | "winnerTeamId" | "resultText" | "youtubeUrl" | "createdAt" | "updatedAt", ExtArgs["result"]["leagueMatch"]>
+  export type LeagueMatchInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    event?: boolean | EventDefaultArgs<ExtArgs>
+    teamA?: boolean | LeagueMatch$teamAArgs<ExtArgs>
+    teamB?: boolean | LeagueMatch$teamBArgs<ExtArgs>
+  }
+  export type LeagueMatchIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    event?: boolean | EventDefaultArgs<ExtArgs>
+    teamA?: boolean | LeagueMatch$teamAArgs<ExtArgs>
+    teamB?: boolean | LeagueMatch$teamBArgs<ExtArgs>
+  }
+  export type LeagueMatchIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    event?: boolean | EventDefaultArgs<ExtArgs>
+    teamA?: boolean | LeagueMatch$teamAArgs<ExtArgs>
+    teamB?: boolean | LeagueMatch$teamBArgs<ExtArgs>
+  }
+
+  export type $LeagueMatchPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "LeagueMatch"
+    objects: {
+      event: Prisma.$EventPayload<ExtArgs>
+      teamA: Prisma.$LeagueTeamPayload<ExtArgs> | null
+      teamB: Prisma.$LeagueTeamPayload<ExtArgs> | null
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      eventId: string
+      matchNumber: number
+      stage: $Enums.LeagueStage
+      teamAId: string | null
+      teamBId: string | null
+      scheduledAt: Date | null
+      overs: number
+      status: $Enums.LeagueMatchStatus
+      battingFirst: string | null
+      aRuns: number
+      aWickets: number
+      aBalls: number
+      bRuns: number
+      bWickets: number
+      bBalls: number
+      ballLog: Prisma.JsonValue
+      winnerTeamId: string | null
+      resultText: string | null
+      youtubeUrl: string | null
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["leagueMatch"]>
+    composites: {}
+  }
+
+  type LeagueMatchGetPayload<S extends boolean | null | undefined | LeagueMatchDefaultArgs> = $Result.GetResult<Prisma.$LeagueMatchPayload, S>
+
+  type LeagueMatchCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<LeagueMatchFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: LeagueMatchCountAggregateInputType | true
+    }
+
+  export interface LeagueMatchDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['LeagueMatch'], meta: { name: 'LeagueMatch' } }
+    /**
+     * Find zero or one LeagueMatch that matches the filter.
+     * @param {LeagueMatchFindUniqueArgs} args - Arguments to find a LeagueMatch
+     * @example
+     * // Get one LeagueMatch
+     * const leagueMatch = await prisma.leagueMatch.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends LeagueMatchFindUniqueArgs>(args: SelectSubset<T, LeagueMatchFindUniqueArgs<ExtArgs>>): Prisma__LeagueMatchClient<$Result.GetResult<Prisma.$LeagueMatchPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one LeagueMatch that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {LeagueMatchFindUniqueOrThrowArgs} args - Arguments to find a LeagueMatch
+     * @example
+     * // Get one LeagueMatch
+     * const leagueMatch = await prisma.leagueMatch.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends LeagueMatchFindUniqueOrThrowArgs>(args: SelectSubset<T, LeagueMatchFindUniqueOrThrowArgs<ExtArgs>>): Prisma__LeagueMatchClient<$Result.GetResult<Prisma.$LeagueMatchPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first LeagueMatch that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LeagueMatchFindFirstArgs} args - Arguments to find a LeagueMatch
+     * @example
+     * // Get one LeagueMatch
+     * const leagueMatch = await prisma.leagueMatch.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends LeagueMatchFindFirstArgs>(args?: SelectSubset<T, LeagueMatchFindFirstArgs<ExtArgs>>): Prisma__LeagueMatchClient<$Result.GetResult<Prisma.$LeagueMatchPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first LeagueMatch that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LeagueMatchFindFirstOrThrowArgs} args - Arguments to find a LeagueMatch
+     * @example
+     * // Get one LeagueMatch
+     * const leagueMatch = await prisma.leagueMatch.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends LeagueMatchFindFirstOrThrowArgs>(args?: SelectSubset<T, LeagueMatchFindFirstOrThrowArgs<ExtArgs>>): Prisma__LeagueMatchClient<$Result.GetResult<Prisma.$LeagueMatchPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more LeagueMatches that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LeagueMatchFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all LeagueMatches
+     * const leagueMatches = await prisma.leagueMatch.findMany()
+     * 
+     * // Get first 10 LeagueMatches
+     * const leagueMatches = await prisma.leagueMatch.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const leagueMatchWithIdOnly = await prisma.leagueMatch.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends LeagueMatchFindManyArgs>(args?: SelectSubset<T, LeagueMatchFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LeagueMatchPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a LeagueMatch.
+     * @param {LeagueMatchCreateArgs} args - Arguments to create a LeagueMatch.
+     * @example
+     * // Create one LeagueMatch
+     * const LeagueMatch = await prisma.leagueMatch.create({
+     *   data: {
+     *     // ... data to create a LeagueMatch
+     *   }
+     * })
+     * 
+     */
+    create<T extends LeagueMatchCreateArgs>(args: SelectSubset<T, LeagueMatchCreateArgs<ExtArgs>>): Prisma__LeagueMatchClient<$Result.GetResult<Prisma.$LeagueMatchPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many LeagueMatches.
+     * @param {LeagueMatchCreateManyArgs} args - Arguments to create many LeagueMatches.
+     * @example
+     * // Create many LeagueMatches
+     * const leagueMatch = await prisma.leagueMatch.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends LeagueMatchCreateManyArgs>(args?: SelectSubset<T, LeagueMatchCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many LeagueMatches and returns the data saved in the database.
+     * @param {LeagueMatchCreateManyAndReturnArgs} args - Arguments to create many LeagueMatches.
+     * @example
+     * // Create many LeagueMatches
+     * const leagueMatch = await prisma.leagueMatch.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many LeagueMatches and only return the `id`
+     * const leagueMatchWithIdOnly = await prisma.leagueMatch.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends LeagueMatchCreateManyAndReturnArgs>(args?: SelectSubset<T, LeagueMatchCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LeagueMatchPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a LeagueMatch.
+     * @param {LeagueMatchDeleteArgs} args - Arguments to delete one LeagueMatch.
+     * @example
+     * // Delete one LeagueMatch
+     * const LeagueMatch = await prisma.leagueMatch.delete({
+     *   where: {
+     *     // ... filter to delete one LeagueMatch
+     *   }
+     * })
+     * 
+     */
+    delete<T extends LeagueMatchDeleteArgs>(args: SelectSubset<T, LeagueMatchDeleteArgs<ExtArgs>>): Prisma__LeagueMatchClient<$Result.GetResult<Prisma.$LeagueMatchPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one LeagueMatch.
+     * @param {LeagueMatchUpdateArgs} args - Arguments to update one LeagueMatch.
+     * @example
+     * // Update one LeagueMatch
+     * const leagueMatch = await prisma.leagueMatch.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends LeagueMatchUpdateArgs>(args: SelectSubset<T, LeagueMatchUpdateArgs<ExtArgs>>): Prisma__LeagueMatchClient<$Result.GetResult<Prisma.$LeagueMatchPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more LeagueMatches.
+     * @param {LeagueMatchDeleteManyArgs} args - Arguments to filter LeagueMatches to delete.
+     * @example
+     * // Delete a few LeagueMatches
+     * const { count } = await prisma.leagueMatch.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends LeagueMatchDeleteManyArgs>(args?: SelectSubset<T, LeagueMatchDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more LeagueMatches.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LeagueMatchUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many LeagueMatches
+     * const leagueMatch = await prisma.leagueMatch.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends LeagueMatchUpdateManyArgs>(args: SelectSubset<T, LeagueMatchUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more LeagueMatches and returns the data updated in the database.
+     * @param {LeagueMatchUpdateManyAndReturnArgs} args - Arguments to update many LeagueMatches.
+     * @example
+     * // Update many LeagueMatches
+     * const leagueMatch = await prisma.leagueMatch.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more LeagueMatches and only return the `id`
+     * const leagueMatchWithIdOnly = await prisma.leagueMatch.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends LeagueMatchUpdateManyAndReturnArgs>(args: SelectSubset<T, LeagueMatchUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LeagueMatchPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one LeagueMatch.
+     * @param {LeagueMatchUpsertArgs} args - Arguments to update or create a LeagueMatch.
+     * @example
+     * // Update or create a LeagueMatch
+     * const leagueMatch = await prisma.leagueMatch.upsert({
+     *   create: {
+     *     // ... data to create a LeagueMatch
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the LeagueMatch we want to update
+     *   }
+     * })
+     */
+    upsert<T extends LeagueMatchUpsertArgs>(args: SelectSubset<T, LeagueMatchUpsertArgs<ExtArgs>>): Prisma__LeagueMatchClient<$Result.GetResult<Prisma.$LeagueMatchPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of LeagueMatches.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LeagueMatchCountArgs} args - Arguments to filter LeagueMatches to count.
+     * @example
+     * // Count the number of LeagueMatches
+     * const count = await prisma.leagueMatch.count({
+     *   where: {
+     *     // ... the filter for the LeagueMatches we want to count
+     *   }
+     * })
+    **/
+    count<T extends LeagueMatchCountArgs>(
+      args?: Subset<T, LeagueMatchCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], LeagueMatchCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a LeagueMatch.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LeagueMatchAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends LeagueMatchAggregateArgs>(args: Subset<T, LeagueMatchAggregateArgs>): Prisma.PrismaPromise<GetLeagueMatchAggregateType<T>>
+
+    /**
+     * Group by LeagueMatch.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LeagueMatchGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends LeagueMatchGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: LeagueMatchGroupByArgs['orderBy'] }
+        : { orderBy?: LeagueMatchGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, LeagueMatchGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetLeagueMatchGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the LeagueMatch model
+   */
+  readonly fields: LeagueMatchFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for LeagueMatch.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__LeagueMatchClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    event<T extends EventDefaultArgs<ExtArgs> = {}>(args?: Subset<T, EventDefaultArgs<ExtArgs>>): Prisma__EventClient<$Result.GetResult<Prisma.$EventPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    teamA<T extends LeagueMatch$teamAArgs<ExtArgs> = {}>(args?: Subset<T, LeagueMatch$teamAArgs<ExtArgs>>): Prisma__LeagueTeamClient<$Result.GetResult<Prisma.$LeagueTeamPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    teamB<T extends LeagueMatch$teamBArgs<ExtArgs> = {}>(args?: Subset<T, LeagueMatch$teamBArgs<ExtArgs>>): Prisma__LeagueTeamClient<$Result.GetResult<Prisma.$LeagueTeamPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the LeagueMatch model
+   */
+  interface LeagueMatchFieldRefs {
+    readonly id: FieldRef<"LeagueMatch", 'String'>
+    readonly eventId: FieldRef<"LeagueMatch", 'String'>
+    readonly matchNumber: FieldRef<"LeagueMatch", 'Int'>
+    readonly stage: FieldRef<"LeagueMatch", 'LeagueStage'>
+    readonly teamAId: FieldRef<"LeagueMatch", 'String'>
+    readonly teamBId: FieldRef<"LeagueMatch", 'String'>
+    readonly scheduledAt: FieldRef<"LeagueMatch", 'DateTime'>
+    readonly overs: FieldRef<"LeagueMatch", 'Int'>
+    readonly status: FieldRef<"LeagueMatch", 'LeagueMatchStatus'>
+    readonly battingFirst: FieldRef<"LeagueMatch", 'String'>
+    readonly aRuns: FieldRef<"LeagueMatch", 'Int'>
+    readonly aWickets: FieldRef<"LeagueMatch", 'Int'>
+    readonly aBalls: FieldRef<"LeagueMatch", 'Int'>
+    readonly bRuns: FieldRef<"LeagueMatch", 'Int'>
+    readonly bWickets: FieldRef<"LeagueMatch", 'Int'>
+    readonly bBalls: FieldRef<"LeagueMatch", 'Int'>
+    readonly ballLog: FieldRef<"LeagueMatch", 'Json'>
+    readonly winnerTeamId: FieldRef<"LeagueMatch", 'String'>
+    readonly resultText: FieldRef<"LeagueMatch", 'String'>
+    readonly youtubeUrl: FieldRef<"LeagueMatch", 'String'>
+    readonly createdAt: FieldRef<"LeagueMatch", 'DateTime'>
+    readonly updatedAt: FieldRef<"LeagueMatch", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * LeagueMatch findUnique
+   */
+  export type LeagueMatchFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeagueMatch
+     */
+    select?: LeagueMatchSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeagueMatch
+     */
+    omit?: LeagueMatchOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LeagueMatchInclude<ExtArgs> | null
+    /**
+     * Filter, which LeagueMatch to fetch.
+     */
+    where: LeagueMatchWhereUniqueInput
+  }
+
+  /**
+   * LeagueMatch findUniqueOrThrow
+   */
+  export type LeagueMatchFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeagueMatch
+     */
+    select?: LeagueMatchSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeagueMatch
+     */
+    omit?: LeagueMatchOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LeagueMatchInclude<ExtArgs> | null
+    /**
+     * Filter, which LeagueMatch to fetch.
+     */
+    where: LeagueMatchWhereUniqueInput
+  }
+
+  /**
+   * LeagueMatch findFirst
+   */
+  export type LeagueMatchFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeagueMatch
+     */
+    select?: LeagueMatchSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeagueMatch
+     */
+    omit?: LeagueMatchOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LeagueMatchInclude<ExtArgs> | null
+    /**
+     * Filter, which LeagueMatch to fetch.
+     */
+    where?: LeagueMatchWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of LeagueMatches to fetch.
+     */
+    orderBy?: LeagueMatchOrderByWithRelationInput | LeagueMatchOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for LeagueMatches.
+     */
+    cursor?: LeagueMatchWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` LeagueMatches from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` LeagueMatches.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of LeagueMatches.
+     */
+    distinct?: LeagueMatchScalarFieldEnum | LeagueMatchScalarFieldEnum[]
+  }
+
+  /**
+   * LeagueMatch findFirstOrThrow
+   */
+  export type LeagueMatchFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeagueMatch
+     */
+    select?: LeagueMatchSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeagueMatch
+     */
+    omit?: LeagueMatchOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LeagueMatchInclude<ExtArgs> | null
+    /**
+     * Filter, which LeagueMatch to fetch.
+     */
+    where?: LeagueMatchWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of LeagueMatches to fetch.
+     */
+    orderBy?: LeagueMatchOrderByWithRelationInput | LeagueMatchOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for LeagueMatches.
+     */
+    cursor?: LeagueMatchWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` LeagueMatches from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` LeagueMatches.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of LeagueMatches.
+     */
+    distinct?: LeagueMatchScalarFieldEnum | LeagueMatchScalarFieldEnum[]
+  }
+
+  /**
+   * LeagueMatch findMany
+   */
+  export type LeagueMatchFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeagueMatch
+     */
+    select?: LeagueMatchSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeagueMatch
+     */
+    omit?: LeagueMatchOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LeagueMatchInclude<ExtArgs> | null
+    /**
+     * Filter, which LeagueMatches to fetch.
+     */
+    where?: LeagueMatchWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of LeagueMatches to fetch.
+     */
+    orderBy?: LeagueMatchOrderByWithRelationInput | LeagueMatchOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing LeagueMatches.
+     */
+    cursor?: LeagueMatchWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` LeagueMatches from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` LeagueMatches.
+     */
+    skip?: number
+    distinct?: LeagueMatchScalarFieldEnum | LeagueMatchScalarFieldEnum[]
+  }
+
+  /**
+   * LeagueMatch create
+   */
+  export type LeagueMatchCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeagueMatch
+     */
+    select?: LeagueMatchSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeagueMatch
+     */
+    omit?: LeagueMatchOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LeagueMatchInclude<ExtArgs> | null
+    /**
+     * The data needed to create a LeagueMatch.
+     */
+    data: XOR<LeagueMatchCreateInput, LeagueMatchUncheckedCreateInput>
+  }
+
+  /**
+   * LeagueMatch createMany
+   */
+  export type LeagueMatchCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many LeagueMatches.
+     */
+    data: LeagueMatchCreateManyInput | LeagueMatchCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * LeagueMatch createManyAndReturn
+   */
+  export type LeagueMatchCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeagueMatch
+     */
+    select?: LeagueMatchSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeagueMatch
+     */
+    omit?: LeagueMatchOmit<ExtArgs> | null
+    /**
+     * The data used to create many LeagueMatches.
+     */
+    data: LeagueMatchCreateManyInput | LeagueMatchCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LeagueMatchIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * LeagueMatch update
+   */
+  export type LeagueMatchUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeagueMatch
+     */
+    select?: LeagueMatchSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeagueMatch
+     */
+    omit?: LeagueMatchOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LeagueMatchInclude<ExtArgs> | null
+    /**
+     * The data needed to update a LeagueMatch.
+     */
+    data: XOR<LeagueMatchUpdateInput, LeagueMatchUncheckedUpdateInput>
+    /**
+     * Choose, which LeagueMatch to update.
+     */
+    where: LeagueMatchWhereUniqueInput
+  }
+
+  /**
+   * LeagueMatch updateMany
+   */
+  export type LeagueMatchUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update LeagueMatches.
+     */
+    data: XOR<LeagueMatchUpdateManyMutationInput, LeagueMatchUncheckedUpdateManyInput>
+    /**
+     * Filter which LeagueMatches to update
+     */
+    where?: LeagueMatchWhereInput
+    /**
+     * Limit how many LeagueMatches to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * LeagueMatch updateManyAndReturn
+   */
+  export type LeagueMatchUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeagueMatch
+     */
+    select?: LeagueMatchSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeagueMatch
+     */
+    omit?: LeagueMatchOmit<ExtArgs> | null
+    /**
+     * The data used to update LeagueMatches.
+     */
+    data: XOR<LeagueMatchUpdateManyMutationInput, LeagueMatchUncheckedUpdateManyInput>
+    /**
+     * Filter which LeagueMatches to update
+     */
+    where?: LeagueMatchWhereInput
+    /**
+     * Limit how many LeagueMatches to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LeagueMatchIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * LeagueMatch upsert
+   */
+  export type LeagueMatchUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeagueMatch
+     */
+    select?: LeagueMatchSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeagueMatch
+     */
+    omit?: LeagueMatchOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LeagueMatchInclude<ExtArgs> | null
+    /**
+     * The filter to search for the LeagueMatch to update in case it exists.
+     */
+    where: LeagueMatchWhereUniqueInput
+    /**
+     * In case the LeagueMatch found by the `where` argument doesn't exist, create a new LeagueMatch with this data.
+     */
+    create: XOR<LeagueMatchCreateInput, LeagueMatchUncheckedCreateInput>
+    /**
+     * In case the LeagueMatch was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<LeagueMatchUpdateInput, LeagueMatchUncheckedUpdateInput>
+  }
+
+  /**
+   * LeagueMatch delete
+   */
+  export type LeagueMatchDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeagueMatch
+     */
+    select?: LeagueMatchSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeagueMatch
+     */
+    omit?: LeagueMatchOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LeagueMatchInclude<ExtArgs> | null
+    /**
+     * Filter which LeagueMatch to delete.
+     */
+    where: LeagueMatchWhereUniqueInput
+  }
+
+  /**
+   * LeagueMatch deleteMany
+   */
+  export type LeagueMatchDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which LeagueMatches to delete
+     */
+    where?: LeagueMatchWhereInput
+    /**
+     * Limit how many LeagueMatches to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * LeagueMatch.teamA
+   */
+  export type LeagueMatch$teamAArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeagueTeam
+     */
+    select?: LeagueTeamSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeagueTeam
+     */
+    omit?: LeagueTeamOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LeagueTeamInclude<ExtArgs> | null
+    where?: LeagueTeamWhereInput
+  }
+
+  /**
+   * LeagueMatch.teamB
+   */
+  export type LeagueMatch$teamBArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeagueTeam
+     */
+    select?: LeagueTeamSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeagueTeam
+     */
+    omit?: LeagueTeamOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LeagueTeamInclude<ExtArgs> | null
+    where?: LeagueTeamWhereInput
+  }
+
+  /**
+   * LeagueMatch without action
+   */
+  export type LeagueMatchDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeagueMatch
+     */
+    select?: LeagueMatchSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeagueMatch
+     */
+    omit?: LeagueMatchOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LeagueMatchInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model LeagueVideo
+   */
+
+  export type AggregateLeagueVideo = {
+    _count: LeagueVideoCountAggregateOutputType | null
+    _avg: LeagueVideoAvgAggregateOutputType | null
+    _sum: LeagueVideoSumAggregateOutputType | null
+    _min: LeagueVideoMinAggregateOutputType | null
+    _max: LeagueVideoMaxAggregateOutputType | null
+  }
+
+  export type LeagueVideoAvgAggregateOutputType = {
+    sortOrder: number | null
+  }
+
+  export type LeagueVideoSumAggregateOutputType = {
+    sortOrder: number | null
+  }
+
+  export type LeagueVideoMinAggregateOutputType = {
+    id: string | null
+    eventId: string | null
+    kind: $Enums.LeagueVideoKind | null
+    title: string | null
+    youtubeId: string | null
+    registrationId: string | null
+    teamId: string | null
+    sortOrder: number | null
+    createdAt: Date | null
+  }
+
+  export type LeagueVideoMaxAggregateOutputType = {
+    id: string | null
+    eventId: string | null
+    kind: $Enums.LeagueVideoKind | null
+    title: string | null
+    youtubeId: string | null
+    registrationId: string | null
+    teamId: string | null
+    sortOrder: number | null
+    createdAt: Date | null
+  }
+
+  export type LeagueVideoCountAggregateOutputType = {
+    id: number
+    eventId: number
+    kind: number
+    title: number
+    youtubeId: number
+    registrationId: number
+    teamId: number
+    sortOrder: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type LeagueVideoAvgAggregateInputType = {
+    sortOrder?: true
+  }
+
+  export type LeagueVideoSumAggregateInputType = {
+    sortOrder?: true
+  }
+
+  export type LeagueVideoMinAggregateInputType = {
+    id?: true
+    eventId?: true
+    kind?: true
+    title?: true
+    youtubeId?: true
+    registrationId?: true
+    teamId?: true
+    sortOrder?: true
+    createdAt?: true
+  }
+
+  export type LeagueVideoMaxAggregateInputType = {
+    id?: true
+    eventId?: true
+    kind?: true
+    title?: true
+    youtubeId?: true
+    registrationId?: true
+    teamId?: true
+    sortOrder?: true
+    createdAt?: true
+  }
+
+  export type LeagueVideoCountAggregateInputType = {
+    id?: true
+    eventId?: true
+    kind?: true
+    title?: true
+    youtubeId?: true
+    registrationId?: true
+    teamId?: true
+    sortOrder?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type LeagueVideoAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which LeagueVideo to aggregate.
+     */
+    where?: LeagueVideoWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of LeagueVideos to fetch.
+     */
+    orderBy?: LeagueVideoOrderByWithRelationInput | LeagueVideoOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: LeagueVideoWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` LeagueVideos from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` LeagueVideos.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned LeagueVideos
+    **/
+    _count?: true | LeagueVideoCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: LeagueVideoAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: LeagueVideoSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: LeagueVideoMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: LeagueVideoMaxAggregateInputType
+  }
+
+  export type GetLeagueVideoAggregateType<T extends LeagueVideoAggregateArgs> = {
+        [P in keyof T & keyof AggregateLeagueVideo]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateLeagueVideo[P]>
+      : GetScalarType<T[P], AggregateLeagueVideo[P]>
+  }
+
+
+
+
+  export type LeagueVideoGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: LeagueVideoWhereInput
+    orderBy?: LeagueVideoOrderByWithAggregationInput | LeagueVideoOrderByWithAggregationInput[]
+    by: LeagueVideoScalarFieldEnum[] | LeagueVideoScalarFieldEnum
+    having?: LeagueVideoScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: LeagueVideoCountAggregateInputType | true
+    _avg?: LeagueVideoAvgAggregateInputType
+    _sum?: LeagueVideoSumAggregateInputType
+    _min?: LeagueVideoMinAggregateInputType
+    _max?: LeagueVideoMaxAggregateInputType
+  }
+
+  export type LeagueVideoGroupByOutputType = {
+    id: string
+    eventId: string
+    kind: $Enums.LeagueVideoKind
+    title: string
+    youtubeId: string
+    registrationId: string | null
+    teamId: string | null
+    sortOrder: number
+    createdAt: Date
+    _count: LeagueVideoCountAggregateOutputType | null
+    _avg: LeagueVideoAvgAggregateOutputType | null
+    _sum: LeagueVideoSumAggregateOutputType | null
+    _min: LeagueVideoMinAggregateOutputType | null
+    _max: LeagueVideoMaxAggregateOutputType | null
+  }
+
+  type GetLeagueVideoGroupByPayload<T extends LeagueVideoGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<LeagueVideoGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof LeagueVideoGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], LeagueVideoGroupByOutputType[P]>
+            : GetScalarType<T[P], LeagueVideoGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type LeagueVideoSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    eventId?: boolean
+    kind?: boolean
+    title?: boolean
+    youtubeId?: boolean
+    registrationId?: boolean
+    teamId?: boolean
+    sortOrder?: boolean
+    createdAt?: boolean
+    event?: boolean | EventDefaultArgs<ExtArgs>
+    registration?: boolean | LeagueVideo$registrationArgs<ExtArgs>
+    team?: boolean | LeagueVideo$teamArgs<ExtArgs>
+  }, ExtArgs["result"]["leagueVideo"]>
+
+  export type LeagueVideoSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    eventId?: boolean
+    kind?: boolean
+    title?: boolean
+    youtubeId?: boolean
+    registrationId?: boolean
+    teamId?: boolean
+    sortOrder?: boolean
+    createdAt?: boolean
+    event?: boolean | EventDefaultArgs<ExtArgs>
+    registration?: boolean | LeagueVideo$registrationArgs<ExtArgs>
+    team?: boolean | LeagueVideo$teamArgs<ExtArgs>
+  }, ExtArgs["result"]["leagueVideo"]>
+
+  export type LeagueVideoSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    eventId?: boolean
+    kind?: boolean
+    title?: boolean
+    youtubeId?: boolean
+    registrationId?: boolean
+    teamId?: boolean
+    sortOrder?: boolean
+    createdAt?: boolean
+    event?: boolean | EventDefaultArgs<ExtArgs>
+    registration?: boolean | LeagueVideo$registrationArgs<ExtArgs>
+    team?: boolean | LeagueVideo$teamArgs<ExtArgs>
+  }, ExtArgs["result"]["leagueVideo"]>
+
+  export type LeagueVideoSelectScalar = {
+    id?: boolean
+    eventId?: boolean
+    kind?: boolean
+    title?: boolean
+    youtubeId?: boolean
+    registrationId?: boolean
+    teamId?: boolean
+    sortOrder?: boolean
+    createdAt?: boolean
+  }
+
+  export type LeagueVideoOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "eventId" | "kind" | "title" | "youtubeId" | "registrationId" | "teamId" | "sortOrder" | "createdAt", ExtArgs["result"]["leagueVideo"]>
+  export type LeagueVideoInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    event?: boolean | EventDefaultArgs<ExtArgs>
+    registration?: boolean | LeagueVideo$registrationArgs<ExtArgs>
+    team?: boolean | LeagueVideo$teamArgs<ExtArgs>
+  }
+  export type LeagueVideoIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    event?: boolean | EventDefaultArgs<ExtArgs>
+    registration?: boolean | LeagueVideo$registrationArgs<ExtArgs>
+    team?: boolean | LeagueVideo$teamArgs<ExtArgs>
+  }
+  export type LeagueVideoIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    event?: boolean | EventDefaultArgs<ExtArgs>
+    registration?: boolean | LeagueVideo$registrationArgs<ExtArgs>
+    team?: boolean | LeagueVideo$teamArgs<ExtArgs>
+  }
+
+  export type $LeagueVideoPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "LeagueVideo"
+    objects: {
+      event: Prisma.$EventPayload<ExtArgs>
+      registration: Prisma.$RegistrationPayload<ExtArgs> | null
+      team: Prisma.$LeagueTeamPayload<ExtArgs> | null
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      eventId: string
+      kind: $Enums.LeagueVideoKind
+      title: string
+      youtubeId: string
+      registrationId: string | null
+      teamId: string | null
+      sortOrder: number
+      createdAt: Date
+    }, ExtArgs["result"]["leagueVideo"]>
+    composites: {}
+  }
+
+  type LeagueVideoGetPayload<S extends boolean | null | undefined | LeagueVideoDefaultArgs> = $Result.GetResult<Prisma.$LeagueVideoPayload, S>
+
+  type LeagueVideoCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<LeagueVideoFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: LeagueVideoCountAggregateInputType | true
+    }
+
+  export interface LeagueVideoDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['LeagueVideo'], meta: { name: 'LeagueVideo' } }
+    /**
+     * Find zero or one LeagueVideo that matches the filter.
+     * @param {LeagueVideoFindUniqueArgs} args - Arguments to find a LeagueVideo
+     * @example
+     * // Get one LeagueVideo
+     * const leagueVideo = await prisma.leagueVideo.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends LeagueVideoFindUniqueArgs>(args: SelectSubset<T, LeagueVideoFindUniqueArgs<ExtArgs>>): Prisma__LeagueVideoClient<$Result.GetResult<Prisma.$LeagueVideoPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one LeagueVideo that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {LeagueVideoFindUniqueOrThrowArgs} args - Arguments to find a LeagueVideo
+     * @example
+     * // Get one LeagueVideo
+     * const leagueVideo = await prisma.leagueVideo.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends LeagueVideoFindUniqueOrThrowArgs>(args: SelectSubset<T, LeagueVideoFindUniqueOrThrowArgs<ExtArgs>>): Prisma__LeagueVideoClient<$Result.GetResult<Prisma.$LeagueVideoPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first LeagueVideo that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LeagueVideoFindFirstArgs} args - Arguments to find a LeagueVideo
+     * @example
+     * // Get one LeagueVideo
+     * const leagueVideo = await prisma.leagueVideo.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends LeagueVideoFindFirstArgs>(args?: SelectSubset<T, LeagueVideoFindFirstArgs<ExtArgs>>): Prisma__LeagueVideoClient<$Result.GetResult<Prisma.$LeagueVideoPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first LeagueVideo that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LeagueVideoFindFirstOrThrowArgs} args - Arguments to find a LeagueVideo
+     * @example
+     * // Get one LeagueVideo
+     * const leagueVideo = await prisma.leagueVideo.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends LeagueVideoFindFirstOrThrowArgs>(args?: SelectSubset<T, LeagueVideoFindFirstOrThrowArgs<ExtArgs>>): Prisma__LeagueVideoClient<$Result.GetResult<Prisma.$LeagueVideoPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more LeagueVideos that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LeagueVideoFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all LeagueVideos
+     * const leagueVideos = await prisma.leagueVideo.findMany()
+     * 
+     * // Get first 10 LeagueVideos
+     * const leagueVideos = await prisma.leagueVideo.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const leagueVideoWithIdOnly = await prisma.leagueVideo.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends LeagueVideoFindManyArgs>(args?: SelectSubset<T, LeagueVideoFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LeagueVideoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a LeagueVideo.
+     * @param {LeagueVideoCreateArgs} args - Arguments to create a LeagueVideo.
+     * @example
+     * // Create one LeagueVideo
+     * const LeagueVideo = await prisma.leagueVideo.create({
+     *   data: {
+     *     // ... data to create a LeagueVideo
+     *   }
+     * })
+     * 
+     */
+    create<T extends LeagueVideoCreateArgs>(args: SelectSubset<T, LeagueVideoCreateArgs<ExtArgs>>): Prisma__LeagueVideoClient<$Result.GetResult<Prisma.$LeagueVideoPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many LeagueVideos.
+     * @param {LeagueVideoCreateManyArgs} args - Arguments to create many LeagueVideos.
+     * @example
+     * // Create many LeagueVideos
+     * const leagueVideo = await prisma.leagueVideo.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends LeagueVideoCreateManyArgs>(args?: SelectSubset<T, LeagueVideoCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many LeagueVideos and returns the data saved in the database.
+     * @param {LeagueVideoCreateManyAndReturnArgs} args - Arguments to create many LeagueVideos.
+     * @example
+     * // Create many LeagueVideos
+     * const leagueVideo = await prisma.leagueVideo.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many LeagueVideos and only return the `id`
+     * const leagueVideoWithIdOnly = await prisma.leagueVideo.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends LeagueVideoCreateManyAndReturnArgs>(args?: SelectSubset<T, LeagueVideoCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LeagueVideoPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a LeagueVideo.
+     * @param {LeagueVideoDeleteArgs} args - Arguments to delete one LeagueVideo.
+     * @example
+     * // Delete one LeagueVideo
+     * const LeagueVideo = await prisma.leagueVideo.delete({
+     *   where: {
+     *     // ... filter to delete one LeagueVideo
+     *   }
+     * })
+     * 
+     */
+    delete<T extends LeagueVideoDeleteArgs>(args: SelectSubset<T, LeagueVideoDeleteArgs<ExtArgs>>): Prisma__LeagueVideoClient<$Result.GetResult<Prisma.$LeagueVideoPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one LeagueVideo.
+     * @param {LeagueVideoUpdateArgs} args - Arguments to update one LeagueVideo.
+     * @example
+     * // Update one LeagueVideo
+     * const leagueVideo = await prisma.leagueVideo.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends LeagueVideoUpdateArgs>(args: SelectSubset<T, LeagueVideoUpdateArgs<ExtArgs>>): Prisma__LeagueVideoClient<$Result.GetResult<Prisma.$LeagueVideoPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more LeagueVideos.
+     * @param {LeagueVideoDeleteManyArgs} args - Arguments to filter LeagueVideos to delete.
+     * @example
+     * // Delete a few LeagueVideos
+     * const { count } = await prisma.leagueVideo.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends LeagueVideoDeleteManyArgs>(args?: SelectSubset<T, LeagueVideoDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more LeagueVideos.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LeagueVideoUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many LeagueVideos
+     * const leagueVideo = await prisma.leagueVideo.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends LeagueVideoUpdateManyArgs>(args: SelectSubset<T, LeagueVideoUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more LeagueVideos and returns the data updated in the database.
+     * @param {LeagueVideoUpdateManyAndReturnArgs} args - Arguments to update many LeagueVideos.
+     * @example
+     * // Update many LeagueVideos
+     * const leagueVideo = await prisma.leagueVideo.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more LeagueVideos and only return the `id`
+     * const leagueVideoWithIdOnly = await prisma.leagueVideo.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends LeagueVideoUpdateManyAndReturnArgs>(args: SelectSubset<T, LeagueVideoUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LeagueVideoPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one LeagueVideo.
+     * @param {LeagueVideoUpsertArgs} args - Arguments to update or create a LeagueVideo.
+     * @example
+     * // Update or create a LeagueVideo
+     * const leagueVideo = await prisma.leagueVideo.upsert({
+     *   create: {
+     *     // ... data to create a LeagueVideo
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the LeagueVideo we want to update
+     *   }
+     * })
+     */
+    upsert<T extends LeagueVideoUpsertArgs>(args: SelectSubset<T, LeagueVideoUpsertArgs<ExtArgs>>): Prisma__LeagueVideoClient<$Result.GetResult<Prisma.$LeagueVideoPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of LeagueVideos.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LeagueVideoCountArgs} args - Arguments to filter LeagueVideos to count.
+     * @example
+     * // Count the number of LeagueVideos
+     * const count = await prisma.leagueVideo.count({
+     *   where: {
+     *     // ... the filter for the LeagueVideos we want to count
+     *   }
+     * })
+    **/
+    count<T extends LeagueVideoCountArgs>(
+      args?: Subset<T, LeagueVideoCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], LeagueVideoCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a LeagueVideo.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LeagueVideoAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends LeagueVideoAggregateArgs>(args: Subset<T, LeagueVideoAggregateArgs>): Prisma.PrismaPromise<GetLeagueVideoAggregateType<T>>
+
+    /**
+     * Group by LeagueVideo.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LeagueVideoGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends LeagueVideoGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: LeagueVideoGroupByArgs['orderBy'] }
+        : { orderBy?: LeagueVideoGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, LeagueVideoGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetLeagueVideoGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the LeagueVideo model
+   */
+  readonly fields: LeagueVideoFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for LeagueVideo.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__LeagueVideoClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    event<T extends EventDefaultArgs<ExtArgs> = {}>(args?: Subset<T, EventDefaultArgs<ExtArgs>>): Prisma__EventClient<$Result.GetResult<Prisma.$EventPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    registration<T extends LeagueVideo$registrationArgs<ExtArgs> = {}>(args?: Subset<T, LeagueVideo$registrationArgs<ExtArgs>>): Prisma__RegistrationClient<$Result.GetResult<Prisma.$RegistrationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    team<T extends LeagueVideo$teamArgs<ExtArgs> = {}>(args?: Subset<T, LeagueVideo$teamArgs<ExtArgs>>): Prisma__LeagueTeamClient<$Result.GetResult<Prisma.$LeagueTeamPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the LeagueVideo model
+   */
+  interface LeagueVideoFieldRefs {
+    readonly id: FieldRef<"LeagueVideo", 'String'>
+    readonly eventId: FieldRef<"LeagueVideo", 'String'>
+    readonly kind: FieldRef<"LeagueVideo", 'LeagueVideoKind'>
+    readonly title: FieldRef<"LeagueVideo", 'String'>
+    readonly youtubeId: FieldRef<"LeagueVideo", 'String'>
+    readonly registrationId: FieldRef<"LeagueVideo", 'String'>
+    readonly teamId: FieldRef<"LeagueVideo", 'String'>
+    readonly sortOrder: FieldRef<"LeagueVideo", 'Int'>
+    readonly createdAt: FieldRef<"LeagueVideo", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * LeagueVideo findUnique
+   */
+  export type LeagueVideoFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeagueVideo
+     */
+    select?: LeagueVideoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeagueVideo
+     */
+    omit?: LeagueVideoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LeagueVideoInclude<ExtArgs> | null
+    /**
+     * Filter, which LeagueVideo to fetch.
+     */
+    where: LeagueVideoWhereUniqueInput
+  }
+
+  /**
+   * LeagueVideo findUniqueOrThrow
+   */
+  export type LeagueVideoFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeagueVideo
+     */
+    select?: LeagueVideoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeagueVideo
+     */
+    omit?: LeagueVideoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LeagueVideoInclude<ExtArgs> | null
+    /**
+     * Filter, which LeagueVideo to fetch.
+     */
+    where: LeagueVideoWhereUniqueInput
+  }
+
+  /**
+   * LeagueVideo findFirst
+   */
+  export type LeagueVideoFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeagueVideo
+     */
+    select?: LeagueVideoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeagueVideo
+     */
+    omit?: LeagueVideoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LeagueVideoInclude<ExtArgs> | null
+    /**
+     * Filter, which LeagueVideo to fetch.
+     */
+    where?: LeagueVideoWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of LeagueVideos to fetch.
+     */
+    orderBy?: LeagueVideoOrderByWithRelationInput | LeagueVideoOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for LeagueVideos.
+     */
+    cursor?: LeagueVideoWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` LeagueVideos from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` LeagueVideos.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of LeagueVideos.
+     */
+    distinct?: LeagueVideoScalarFieldEnum | LeagueVideoScalarFieldEnum[]
+  }
+
+  /**
+   * LeagueVideo findFirstOrThrow
+   */
+  export type LeagueVideoFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeagueVideo
+     */
+    select?: LeagueVideoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeagueVideo
+     */
+    omit?: LeagueVideoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LeagueVideoInclude<ExtArgs> | null
+    /**
+     * Filter, which LeagueVideo to fetch.
+     */
+    where?: LeagueVideoWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of LeagueVideos to fetch.
+     */
+    orderBy?: LeagueVideoOrderByWithRelationInput | LeagueVideoOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for LeagueVideos.
+     */
+    cursor?: LeagueVideoWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` LeagueVideos from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` LeagueVideos.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of LeagueVideos.
+     */
+    distinct?: LeagueVideoScalarFieldEnum | LeagueVideoScalarFieldEnum[]
+  }
+
+  /**
+   * LeagueVideo findMany
+   */
+  export type LeagueVideoFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeagueVideo
+     */
+    select?: LeagueVideoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeagueVideo
+     */
+    omit?: LeagueVideoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LeagueVideoInclude<ExtArgs> | null
+    /**
+     * Filter, which LeagueVideos to fetch.
+     */
+    where?: LeagueVideoWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of LeagueVideos to fetch.
+     */
+    orderBy?: LeagueVideoOrderByWithRelationInput | LeagueVideoOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing LeagueVideos.
+     */
+    cursor?: LeagueVideoWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` LeagueVideos from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` LeagueVideos.
+     */
+    skip?: number
+    distinct?: LeagueVideoScalarFieldEnum | LeagueVideoScalarFieldEnum[]
+  }
+
+  /**
+   * LeagueVideo create
+   */
+  export type LeagueVideoCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeagueVideo
+     */
+    select?: LeagueVideoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeagueVideo
+     */
+    omit?: LeagueVideoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LeagueVideoInclude<ExtArgs> | null
+    /**
+     * The data needed to create a LeagueVideo.
+     */
+    data: XOR<LeagueVideoCreateInput, LeagueVideoUncheckedCreateInput>
+  }
+
+  /**
+   * LeagueVideo createMany
+   */
+  export type LeagueVideoCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many LeagueVideos.
+     */
+    data: LeagueVideoCreateManyInput | LeagueVideoCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * LeagueVideo createManyAndReturn
+   */
+  export type LeagueVideoCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeagueVideo
+     */
+    select?: LeagueVideoSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeagueVideo
+     */
+    omit?: LeagueVideoOmit<ExtArgs> | null
+    /**
+     * The data used to create many LeagueVideos.
+     */
+    data: LeagueVideoCreateManyInput | LeagueVideoCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LeagueVideoIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * LeagueVideo update
+   */
+  export type LeagueVideoUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeagueVideo
+     */
+    select?: LeagueVideoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeagueVideo
+     */
+    omit?: LeagueVideoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LeagueVideoInclude<ExtArgs> | null
+    /**
+     * The data needed to update a LeagueVideo.
+     */
+    data: XOR<LeagueVideoUpdateInput, LeagueVideoUncheckedUpdateInput>
+    /**
+     * Choose, which LeagueVideo to update.
+     */
+    where: LeagueVideoWhereUniqueInput
+  }
+
+  /**
+   * LeagueVideo updateMany
+   */
+  export type LeagueVideoUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update LeagueVideos.
+     */
+    data: XOR<LeagueVideoUpdateManyMutationInput, LeagueVideoUncheckedUpdateManyInput>
+    /**
+     * Filter which LeagueVideos to update
+     */
+    where?: LeagueVideoWhereInput
+    /**
+     * Limit how many LeagueVideos to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * LeagueVideo updateManyAndReturn
+   */
+  export type LeagueVideoUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeagueVideo
+     */
+    select?: LeagueVideoSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeagueVideo
+     */
+    omit?: LeagueVideoOmit<ExtArgs> | null
+    /**
+     * The data used to update LeagueVideos.
+     */
+    data: XOR<LeagueVideoUpdateManyMutationInput, LeagueVideoUncheckedUpdateManyInput>
+    /**
+     * Filter which LeagueVideos to update
+     */
+    where?: LeagueVideoWhereInput
+    /**
+     * Limit how many LeagueVideos to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LeagueVideoIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * LeagueVideo upsert
+   */
+  export type LeagueVideoUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeagueVideo
+     */
+    select?: LeagueVideoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeagueVideo
+     */
+    omit?: LeagueVideoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LeagueVideoInclude<ExtArgs> | null
+    /**
+     * The filter to search for the LeagueVideo to update in case it exists.
+     */
+    where: LeagueVideoWhereUniqueInput
+    /**
+     * In case the LeagueVideo found by the `where` argument doesn't exist, create a new LeagueVideo with this data.
+     */
+    create: XOR<LeagueVideoCreateInput, LeagueVideoUncheckedCreateInput>
+    /**
+     * In case the LeagueVideo was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<LeagueVideoUpdateInput, LeagueVideoUncheckedUpdateInput>
+  }
+
+  /**
+   * LeagueVideo delete
+   */
+  export type LeagueVideoDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeagueVideo
+     */
+    select?: LeagueVideoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeagueVideo
+     */
+    omit?: LeagueVideoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LeagueVideoInclude<ExtArgs> | null
+    /**
+     * Filter which LeagueVideo to delete.
+     */
+    where: LeagueVideoWhereUniqueInput
+  }
+
+  /**
+   * LeagueVideo deleteMany
+   */
+  export type LeagueVideoDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which LeagueVideos to delete
+     */
+    where?: LeagueVideoWhereInput
+    /**
+     * Limit how many LeagueVideos to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * LeagueVideo.registration
+   */
+  export type LeagueVideo$registrationArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Registration
+     */
+    select?: RegistrationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Registration
+     */
+    omit?: RegistrationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RegistrationInclude<ExtArgs> | null
+    where?: RegistrationWhereInput
+  }
+
+  /**
+   * LeagueVideo.team
+   */
+  export type LeagueVideo$teamArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeagueTeam
+     */
+    select?: LeagueTeamSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeagueTeam
+     */
+    omit?: LeagueTeamOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LeagueTeamInclude<ExtArgs> | null
+    where?: LeagueTeamWhereInput
+  }
+
+  /**
+   * LeagueVideo without action
+   */
+  export type LeagueVideoDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeagueVideo
+     */
+    select?: LeagueVideoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeagueVideo
+     */
+    omit?: LeagueVideoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LeagueVideoInclude<ExtArgs> | null
   }
 
 
@@ -35605,11 +41416,94 @@ export namespace Prisma {
     formAnswers: 'formAnswers',
     photoUrl: 'photoUrl',
     referenceCode: 'referenceCode',
+    leagueTeamId: 'leagueTeamId',
+    auctionPoints: 'auctionPoints',
+    isCaptain: 'isCaptain',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
   };
 
   export type RegistrationScalarFieldEnum = (typeof RegistrationScalarFieldEnum)[keyof typeof RegistrationScalarFieldEnum]
+
+
+  export const LeagueConfigScalarFieldEnum: {
+    id: 'id',
+    eventId: 'eventId',
+    name: 'name',
+    tagline: 'tagline',
+    teamCount: 'teamCount',
+    pointsPerTeam: 'pointsPerTeam',
+    auctionAt: 'auctionAt',
+    squadsPublished: 'squadsPublished',
+    liveStreamUrl: 'liveStreamUrl',
+    scorerEmails: 'scorerEmails',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type LeagueConfigScalarFieldEnum = (typeof LeagueConfigScalarFieldEnum)[keyof typeof LeagueConfigScalarFieldEnum]
+
+
+  export const LeagueTeamScalarFieldEnum: {
+    id: 'id',
+    eventId: 'eventId',
+    name: 'name',
+    shortName: 'shortName',
+    color: 'color',
+    logoUrl: 'logoUrl',
+    ownerName: 'ownerName',
+    ownerPhotoUrl: 'ownerPhotoUrl',
+    ownerBio: 'ownerBio',
+    revealed: 'revealed',
+    sortOrder: 'sortOrder',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type LeagueTeamScalarFieldEnum = (typeof LeagueTeamScalarFieldEnum)[keyof typeof LeagueTeamScalarFieldEnum]
+
+
+  export const LeagueMatchScalarFieldEnum: {
+    id: 'id',
+    eventId: 'eventId',
+    matchNumber: 'matchNumber',
+    stage: 'stage',
+    teamAId: 'teamAId',
+    teamBId: 'teamBId',
+    scheduledAt: 'scheduledAt',
+    overs: 'overs',
+    status: 'status',
+    battingFirst: 'battingFirst',
+    aRuns: 'aRuns',
+    aWickets: 'aWickets',
+    aBalls: 'aBalls',
+    bRuns: 'bRuns',
+    bWickets: 'bWickets',
+    bBalls: 'bBalls',
+    ballLog: 'ballLog',
+    winnerTeamId: 'winnerTeamId',
+    resultText: 'resultText',
+    youtubeUrl: 'youtubeUrl',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type LeagueMatchScalarFieldEnum = (typeof LeagueMatchScalarFieldEnum)[keyof typeof LeagueMatchScalarFieldEnum]
+
+
+  export const LeagueVideoScalarFieldEnum: {
+    id: 'id',
+    eventId: 'eventId',
+    kind: 'kind',
+    title: 'title',
+    youtubeId: 'youtubeId',
+    registrationId: 'registrationId',
+    teamId: 'teamId',
+    sortOrder: 'sortOrder',
+    createdAt: 'createdAt'
+  };
+
+  export type LeagueVideoScalarFieldEnum = (typeof LeagueVideoScalarFieldEnum)[keyof typeof LeagueVideoScalarFieldEnum]
 
 
   export const PaymentScalarFieldEnum: {
@@ -36184,6 +42078,48 @@ export namespace Prisma {
 
 
   /**
+   * Reference to a field of type 'LeagueStage'
+   */
+  export type EnumLeagueStageFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'LeagueStage'>
+    
+
+
+  /**
+   * Reference to a field of type 'LeagueStage[]'
+   */
+  export type ListEnumLeagueStageFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'LeagueStage[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'LeagueMatchStatus'
+   */
+  export type EnumLeagueMatchStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'LeagueMatchStatus'>
+    
+
+
+  /**
+   * Reference to a field of type 'LeagueMatchStatus[]'
+   */
+  export type ListEnumLeagueMatchStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'LeagueMatchStatus[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'LeagueVideoKind'
+   */
+  export type EnumLeagueVideoKindFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'LeagueVideoKind'>
+    
+
+
+  /**
+   * Reference to a field of type 'LeagueVideoKind[]'
+   */
+  export type ListEnumLeagueVideoKindFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'LeagueVideoKind[]'>
+    
+
+
+  /**
    * Reference to a field of type 'PaymentStatus'
    */
   export type EnumPaymentStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PaymentStatus'>
@@ -36627,6 +42563,10 @@ export namespace Prisma {
     discountCodes?: DiscountCodeListRelationFilter
     reviews?: EventReviewListRelationFilter
     pendingChanges?: PendingChangeListRelationFilter
+    league?: XOR<LeagueConfigNullableScalarRelationFilter, LeagueConfigWhereInput> | null
+    leagueTeams?: LeagueTeamListRelationFilter
+    leagueMatches?: LeagueMatchListRelationFilter
+    leagueVideos?: LeagueVideoListRelationFilter
   }
 
   export type EventOrderByWithRelationInput = {
@@ -36678,6 +42618,10 @@ export namespace Prisma {
     discountCodes?: DiscountCodeOrderByRelationAggregateInput
     reviews?: EventReviewOrderByRelationAggregateInput
     pendingChanges?: PendingChangeOrderByRelationAggregateInput
+    league?: LeagueConfigOrderByWithRelationInput
+    leagueTeams?: LeagueTeamOrderByRelationAggregateInput
+    leagueMatches?: LeagueMatchOrderByRelationAggregateInput
+    leagueVideos?: LeagueVideoOrderByRelationAggregateInput
   }
 
   export type EventWhereUniqueInput = Prisma.AtLeast<{
@@ -36732,6 +42676,10 @@ export namespace Prisma {
     discountCodes?: DiscountCodeListRelationFilter
     reviews?: EventReviewListRelationFilter
     pendingChanges?: PendingChangeListRelationFilter
+    league?: XOR<LeagueConfigNullableScalarRelationFilter, LeagueConfigWhereInput> | null
+    leagueTeams?: LeagueTeamListRelationFilter
+    leagueMatches?: LeagueMatchListRelationFilter
+    leagueVideos?: LeagueVideoListRelationFilter
   }, "id" | "slug" | "sourceId">
 
   export type EventOrderByWithAggregationInput = {
@@ -37270,8 +43218,13 @@ export namespace Prisma {
     formAnswers?: JsonNullableFilter<"Registration">
     photoUrl?: StringNullableFilter<"Registration"> | string | null
     referenceCode?: StringNullableFilter<"Registration"> | string | null
+    leagueTeamId?: StringNullableFilter<"Registration"> | string | null
+    auctionPoints?: IntNullableFilter<"Registration"> | number | null
+    isCaptain?: BoolFilter<"Registration"> | boolean
     createdAt?: DateTimeFilter<"Registration"> | Date | string
     updatedAt?: DateTimeFilter<"Registration"> | Date | string
+    leagueTeam?: XOR<LeagueTeamNullableScalarRelationFilter, LeagueTeamWhereInput> | null
+    leagueVideos?: LeagueVideoListRelationFilter
     payment?: XOR<PaymentNullableScalarRelationFilter, PaymentWhereInput> | null
     discountCode?: XOR<DiscountCodeNullableScalarRelationFilter, DiscountCodeWhereInput> | null
     event?: XOR<EventScalarRelationFilter, EventWhereInput>
@@ -37298,8 +43251,13 @@ export namespace Prisma {
     formAnswers?: SortOrderInput | SortOrder
     photoUrl?: SortOrderInput | SortOrder
     referenceCode?: SortOrderInput | SortOrder
+    leagueTeamId?: SortOrderInput | SortOrder
+    auctionPoints?: SortOrderInput | SortOrder
+    isCaptain?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    leagueTeam?: LeagueTeamOrderByWithRelationInput
+    leagueVideos?: LeagueVideoOrderByRelationAggregateInput
     payment?: PaymentOrderByWithRelationInput
     discountCode?: DiscountCodeOrderByWithRelationInput
     event?: EventOrderByWithRelationInput
@@ -37330,8 +43288,13 @@ export namespace Prisma {
     discountAmount?: FloatNullableFilter<"Registration"> | number | null
     formAnswers?: JsonNullableFilter<"Registration">
     photoUrl?: StringNullableFilter<"Registration"> | string | null
+    leagueTeamId?: StringNullableFilter<"Registration"> | string | null
+    auctionPoints?: IntNullableFilter<"Registration"> | number | null
+    isCaptain?: BoolFilter<"Registration"> | boolean
     createdAt?: DateTimeFilter<"Registration"> | Date | string
     updatedAt?: DateTimeFilter<"Registration"> | Date | string
+    leagueTeam?: XOR<LeagueTeamNullableScalarRelationFilter, LeagueTeamWhereInput> | null
+    leagueVideos?: LeagueVideoListRelationFilter
     payment?: XOR<PaymentNullableScalarRelationFilter, PaymentWhereInput> | null
     discountCode?: XOR<DiscountCodeNullableScalarRelationFilter, DiscountCodeWhereInput> | null
     event?: XOR<EventScalarRelationFilter, EventWhereInput>
@@ -37358,6 +43321,9 @@ export namespace Prisma {
     formAnswers?: SortOrderInput | SortOrder
     photoUrl?: SortOrderInput | SortOrder
     referenceCode?: SortOrderInput | SortOrder
+    leagueTeamId?: SortOrderInput | SortOrder
+    auctionPoints?: SortOrderInput | SortOrder
+    isCaptain?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     _count?: RegistrationCountOrderByAggregateInput
@@ -37389,8 +43355,444 @@ export namespace Prisma {
     formAnswers?: JsonNullableWithAggregatesFilter<"Registration">
     photoUrl?: StringNullableWithAggregatesFilter<"Registration"> | string | null
     referenceCode?: StringNullableWithAggregatesFilter<"Registration"> | string | null
+    leagueTeamId?: StringNullableWithAggregatesFilter<"Registration"> | string | null
+    auctionPoints?: IntNullableWithAggregatesFilter<"Registration"> | number | null
+    isCaptain?: BoolWithAggregatesFilter<"Registration"> | boolean
     createdAt?: DateTimeWithAggregatesFilter<"Registration"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"Registration"> | Date | string
+  }
+
+  export type LeagueConfigWhereInput = {
+    AND?: LeagueConfigWhereInput | LeagueConfigWhereInput[]
+    OR?: LeagueConfigWhereInput[]
+    NOT?: LeagueConfigWhereInput | LeagueConfigWhereInput[]
+    id?: StringFilter<"LeagueConfig"> | string
+    eventId?: StringFilter<"LeagueConfig"> | string
+    name?: StringFilter<"LeagueConfig"> | string
+    tagline?: StringNullableFilter<"LeagueConfig"> | string | null
+    teamCount?: IntFilter<"LeagueConfig"> | number
+    pointsPerTeam?: IntFilter<"LeagueConfig"> | number
+    auctionAt?: DateTimeNullableFilter<"LeagueConfig"> | Date | string | null
+    squadsPublished?: BoolFilter<"LeagueConfig"> | boolean
+    liveStreamUrl?: StringNullableFilter<"LeagueConfig"> | string | null
+    scorerEmails?: StringNullableListFilter<"LeagueConfig">
+    createdAt?: DateTimeFilter<"LeagueConfig"> | Date | string
+    updatedAt?: DateTimeFilter<"LeagueConfig"> | Date | string
+    event?: XOR<EventScalarRelationFilter, EventWhereInput>
+  }
+
+  export type LeagueConfigOrderByWithRelationInput = {
+    id?: SortOrder
+    eventId?: SortOrder
+    name?: SortOrder
+    tagline?: SortOrderInput | SortOrder
+    teamCount?: SortOrder
+    pointsPerTeam?: SortOrder
+    auctionAt?: SortOrderInput | SortOrder
+    squadsPublished?: SortOrder
+    liveStreamUrl?: SortOrderInput | SortOrder
+    scorerEmails?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    event?: EventOrderByWithRelationInput
+  }
+
+  export type LeagueConfigWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    eventId?: string
+    AND?: LeagueConfigWhereInput | LeagueConfigWhereInput[]
+    OR?: LeagueConfigWhereInput[]
+    NOT?: LeagueConfigWhereInput | LeagueConfigWhereInput[]
+    name?: StringFilter<"LeagueConfig"> | string
+    tagline?: StringNullableFilter<"LeagueConfig"> | string | null
+    teamCount?: IntFilter<"LeagueConfig"> | number
+    pointsPerTeam?: IntFilter<"LeagueConfig"> | number
+    auctionAt?: DateTimeNullableFilter<"LeagueConfig"> | Date | string | null
+    squadsPublished?: BoolFilter<"LeagueConfig"> | boolean
+    liveStreamUrl?: StringNullableFilter<"LeagueConfig"> | string | null
+    scorerEmails?: StringNullableListFilter<"LeagueConfig">
+    createdAt?: DateTimeFilter<"LeagueConfig"> | Date | string
+    updatedAt?: DateTimeFilter<"LeagueConfig"> | Date | string
+    event?: XOR<EventScalarRelationFilter, EventWhereInput>
+  }, "id" | "eventId">
+
+  export type LeagueConfigOrderByWithAggregationInput = {
+    id?: SortOrder
+    eventId?: SortOrder
+    name?: SortOrder
+    tagline?: SortOrderInput | SortOrder
+    teamCount?: SortOrder
+    pointsPerTeam?: SortOrder
+    auctionAt?: SortOrderInput | SortOrder
+    squadsPublished?: SortOrder
+    liveStreamUrl?: SortOrderInput | SortOrder
+    scorerEmails?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: LeagueConfigCountOrderByAggregateInput
+    _avg?: LeagueConfigAvgOrderByAggregateInput
+    _max?: LeagueConfigMaxOrderByAggregateInput
+    _min?: LeagueConfigMinOrderByAggregateInput
+    _sum?: LeagueConfigSumOrderByAggregateInput
+  }
+
+  export type LeagueConfigScalarWhereWithAggregatesInput = {
+    AND?: LeagueConfigScalarWhereWithAggregatesInput | LeagueConfigScalarWhereWithAggregatesInput[]
+    OR?: LeagueConfigScalarWhereWithAggregatesInput[]
+    NOT?: LeagueConfigScalarWhereWithAggregatesInput | LeagueConfigScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"LeagueConfig"> | string
+    eventId?: StringWithAggregatesFilter<"LeagueConfig"> | string
+    name?: StringWithAggregatesFilter<"LeagueConfig"> | string
+    tagline?: StringNullableWithAggregatesFilter<"LeagueConfig"> | string | null
+    teamCount?: IntWithAggregatesFilter<"LeagueConfig"> | number
+    pointsPerTeam?: IntWithAggregatesFilter<"LeagueConfig"> | number
+    auctionAt?: DateTimeNullableWithAggregatesFilter<"LeagueConfig"> | Date | string | null
+    squadsPublished?: BoolWithAggregatesFilter<"LeagueConfig"> | boolean
+    liveStreamUrl?: StringNullableWithAggregatesFilter<"LeagueConfig"> | string | null
+    scorerEmails?: StringNullableListFilter<"LeagueConfig">
+    createdAt?: DateTimeWithAggregatesFilter<"LeagueConfig"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"LeagueConfig"> | Date | string
+  }
+
+  export type LeagueTeamWhereInput = {
+    AND?: LeagueTeamWhereInput | LeagueTeamWhereInput[]
+    OR?: LeagueTeamWhereInput[]
+    NOT?: LeagueTeamWhereInput | LeagueTeamWhereInput[]
+    id?: StringFilter<"LeagueTeam"> | string
+    eventId?: StringFilter<"LeagueTeam"> | string
+    name?: StringFilter<"LeagueTeam"> | string
+    shortName?: StringNullableFilter<"LeagueTeam"> | string | null
+    color?: StringFilter<"LeagueTeam"> | string
+    logoUrl?: StringNullableFilter<"LeagueTeam"> | string | null
+    ownerName?: StringNullableFilter<"LeagueTeam"> | string | null
+    ownerPhotoUrl?: StringNullableFilter<"LeagueTeam"> | string | null
+    ownerBio?: StringNullableFilter<"LeagueTeam"> | string | null
+    revealed?: BoolFilter<"LeagueTeam"> | boolean
+    sortOrder?: IntFilter<"LeagueTeam"> | number
+    createdAt?: DateTimeFilter<"LeagueTeam"> | Date | string
+    updatedAt?: DateTimeFilter<"LeagueTeam"> | Date | string
+    event?: XOR<EventScalarRelationFilter, EventWhereInput>
+    players?: RegistrationListRelationFilter
+    matchesAsA?: LeagueMatchListRelationFilter
+    matchesAsB?: LeagueMatchListRelationFilter
+    videos?: LeagueVideoListRelationFilter
+  }
+
+  export type LeagueTeamOrderByWithRelationInput = {
+    id?: SortOrder
+    eventId?: SortOrder
+    name?: SortOrder
+    shortName?: SortOrderInput | SortOrder
+    color?: SortOrder
+    logoUrl?: SortOrderInput | SortOrder
+    ownerName?: SortOrderInput | SortOrder
+    ownerPhotoUrl?: SortOrderInput | SortOrder
+    ownerBio?: SortOrderInput | SortOrder
+    revealed?: SortOrder
+    sortOrder?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    event?: EventOrderByWithRelationInput
+    players?: RegistrationOrderByRelationAggregateInput
+    matchesAsA?: LeagueMatchOrderByRelationAggregateInput
+    matchesAsB?: LeagueMatchOrderByRelationAggregateInput
+    videos?: LeagueVideoOrderByRelationAggregateInput
+  }
+
+  export type LeagueTeamWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: LeagueTeamWhereInput | LeagueTeamWhereInput[]
+    OR?: LeagueTeamWhereInput[]
+    NOT?: LeagueTeamWhereInput | LeagueTeamWhereInput[]
+    eventId?: StringFilter<"LeagueTeam"> | string
+    name?: StringFilter<"LeagueTeam"> | string
+    shortName?: StringNullableFilter<"LeagueTeam"> | string | null
+    color?: StringFilter<"LeagueTeam"> | string
+    logoUrl?: StringNullableFilter<"LeagueTeam"> | string | null
+    ownerName?: StringNullableFilter<"LeagueTeam"> | string | null
+    ownerPhotoUrl?: StringNullableFilter<"LeagueTeam"> | string | null
+    ownerBio?: StringNullableFilter<"LeagueTeam"> | string | null
+    revealed?: BoolFilter<"LeagueTeam"> | boolean
+    sortOrder?: IntFilter<"LeagueTeam"> | number
+    createdAt?: DateTimeFilter<"LeagueTeam"> | Date | string
+    updatedAt?: DateTimeFilter<"LeagueTeam"> | Date | string
+    event?: XOR<EventScalarRelationFilter, EventWhereInput>
+    players?: RegistrationListRelationFilter
+    matchesAsA?: LeagueMatchListRelationFilter
+    matchesAsB?: LeagueMatchListRelationFilter
+    videos?: LeagueVideoListRelationFilter
+  }, "id">
+
+  export type LeagueTeamOrderByWithAggregationInput = {
+    id?: SortOrder
+    eventId?: SortOrder
+    name?: SortOrder
+    shortName?: SortOrderInput | SortOrder
+    color?: SortOrder
+    logoUrl?: SortOrderInput | SortOrder
+    ownerName?: SortOrderInput | SortOrder
+    ownerPhotoUrl?: SortOrderInput | SortOrder
+    ownerBio?: SortOrderInput | SortOrder
+    revealed?: SortOrder
+    sortOrder?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: LeagueTeamCountOrderByAggregateInput
+    _avg?: LeagueTeamAvgOrderByAggregateInput
+    _max?: LeagueTeamMaxOrderByAggregateInput
+    _min?: LeagueTeamMinOrderByAggregateInput
+    _sum?: LeagueTeamSumOrderByAggregateInput
+  }
+
+  export type LeagueTeamScalarWhereWithAggregatesInput = {
+    AND?: LeagueTeamScalarWhereWithAggregatesInput | LeagueTeamScalarWhereWithAggregatesInput[]
+    OR?: LeagueTeamScalarWhereWithAggregatesInput[]
+    NOT?: LeagueTeamScalarWhereWithAggregatesInput | LeagueTeamScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"LeagueTeam"> | string
+    eventId?: StringWithAggregatesFilter<"LeagueTeam"> | string
+    name?: StringWithAggregatesFilter<"LeagueTeam"> | string
+    shortName?: StringNullableWithAggregatesFilter<"LeagueTeam"> | string | null
+    color?: StringWithAggregatesFilter<"LeagueTeam"> | string
+    logoUrl?: StringNullableWithAggregatesFilter<"LeagueTeam"> | string | null
+    ownerName?: StringNullableWithAggregatesFilter<"LeagueTeam"> | string | null
+    ownerPhotoUrl?: StringNullableWithAggregatesFilter<"LeagueTeam"> | string | null
+    ownerBio?: StringNullableWithAggregatesFilter<"LeagueTeam"> | string | null
+    revealed?: BoolWithAggregatesFilter<"LeagueTeam"> | boolean
+    sortOrder?: IntWithAggregatesFilter<"LeagueTeam"> | number
+    createdAt?: DateTimeWithAggregatesFilter<"LeagueTeam"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"LeagueTeam"> | Date | string
+  }
+
+  export type LeagueMatchWhereInput = {
+    AND?: LeagueMatchWhereInput | LeagueMatchWhereInput[]
+    OR?: LeagueMatchWhereInput[]
+    NOT?: LeagueMatchWhereInput | LeagueMatchWhereInput[]
+    id?: StringFilter<"LeagueMatch"> | string
+    eventId?: StringFilter<"LeagueMatch"> | string
+    matchNumber?: IntFilter<"LeagueMatch"> | number
+    stage?: EnumLeagueStageFilter<"LeagueMatch"> | $Enums.LeagueStage
+    teamAId?: StringNullableFilter<"LeagueMatch"> | string | null
+    teamBId?: StringNullableFilter<"LeagueMatch"> | string | null
+    scheduledAt?: DateTimeNullableFilter<"LeagueMatch"> | Date | string | null
+    overs?: IntFilter<"LeagueMatch"> | number
+    status?: EnumLeagueMatchStatusFilter<"LeagueMatch"> | $Enums.LeagueMatchStatus
+    battingFirst?: StringNullableFilter<"LeagueMatch"> | string | null
+    aRuns?: IntFilter<"LeagueMatch"> | number
+    aWickets?: IntFilter<"LeagueMatch"> | number
+    aBalls?: IntFilter<"LeagueMatch"> | number
+    bRuns?: IntFilter<"LeagueMatch"> | number
+    bWickets?: IntFilter<"LeagueMatch"> | number
+    bBalls?: IntFilter<"LeagueMatch"> | number
+    ballLog?: JsonFilter<"LeagueMatch">
+    winnerTeamId?: StringNullableFilter<"LeagueMatch"> | string | null
+    resultText?: StringNullableFilter<"LeagueMatch"> | string | null
+    youtubeUrl?: StringNullableFilter<"LeagueMatch"> | string | null
+    createdAt?: DateTimeFilter<"LeagueMatch"> | Date | string
+    updatedAt?: DateTimeFilter<"LeagueMatch"> | Date | string
+    event?: XOR<EventScalarRelationFilter, EventWhereInput>
+    teamA?: XOR<LeagueTeamNullableScalarRelationFilter, LeagueTeamWhereInput> | null
+    teamB?: XOR<LeagueTeamNullableScalarRelationFilter, LeagueTeamWhereInput> | null
+  }
+
+  export type LeagueMatchOrderByWithRelationInput = {
+    id?: SortOrder
+    eventId?: SortOrder
+    matchNumber?: SortOrder
+    stage?: SortOrder
+    teamAId?: SortOrderInput | SortOrder
+    teamBId?: SortOrderInput | SortOrder
+    scheduledAt?: SortOrderInput | SortOrder
+    overs?: SortOrder
+    status?: SortOrder
+    battingFirst?: SortOrderInput | SortOrder
+    aRuns?: SortOrder
+    aWickets?: SortOrder
+    aBalls?: SortOrder
+    bRuns?: SortOrder
+    bWickets?: SortOrder
+    bBalls?: SortOrder
+    ballLog?: SortOrder
+    winnerTeamId?: SortOrderInput | SortOrder
+    resultText?: SortOrderInput | SortOrder
+    youtubeUrl?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    event?: EventOrderByWithRelationInput
+    teamA?: LeagueTeamOrderByWithRelationInput
+    teamB?: LeagueTeamOrderByWithRelationInput
+  }
+
+  export type LeagueMatchWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    eventId_matchNumber?: LeagueMatchEventIdMatchNumberCompoundUniqueInput
+    AND?: LeagueMatchWhereInput | LeagueMatchWhereInput[]
+    OR?: LeagueMatchWhereInput[]
+    NOT?: LeagueMatchWhereInput | LeagueMatchWhereInput[]
+    eventId?: StringFilter<"LeagueMatch"> | string
+    matchNumber?: IntFilter<"LeagueMatch"> | number
+    stage?: EnumLeagueStageFilter<"LeagueMatch"> | $Enums.LeagueStage
+    teamAId?: StringNullableFilter<"LeagueMatch"> | string | null
+    teamBId?: StringNullableFilter<"LeagueMatch"> | string | null
+    scheduledAt?: DateTimeNullableFilter<"LeagueMatch"> | Date | string | null
+    overs?: IntFilter<"LeagueMatch"> | number
+    status?: EnumLeagueMatchStatusFilter<"LeagueMatch"> | $Enums.LeagueMatchStatus
+    battingFirst?: StringNullableFilter<"LeagueMatch"> | string | null
+    aRuns?: IntFilter<"LeagueMatch"> | number
+    aWickets?: IntFilter<"LeagueMatch"> | number
+    aBalls?: IntFilter<"LeagueMatch"> | number
+    bRuns?: IntFilter<"LeagueMatch"> | number
+    bWickets?: IntFilter<"LeagueMatch"> | number
+    bBalls?: IntFilter<"LeagueMatch"> | number
+    ballLog?: JsonFilter<"LeagueMatch">
+    winnerTeamId?: StringNullableFilter<"LeagueMatch"> | string | null
+    resultText?: StringNullableFilter<"LeagueMatch"> | string | null
+    youtubeUrl?: StringNullableFilter<"LeagueMatch"> | string | null
+    createdAt?: DateTimeFilter<"LeagueMatch"> | Date | string
+    updatedAt?: DateTimeFilter<"LeagueMatch"> | Date | string
+    event?: XOR<EventScalarRelationFilter, EventWhereInput>
+    teamA?: XOR<LeagueTeamNullableScalarRelationFilter, LeagueTeamWhereInput> | null
+    teamB?: XOR<LeagueTeamNullableScalarRelationFilter, LeagueTeamWhereInput> | null
+  }, "id" | "eventId_matchNumber">
+
+  export type LeagueMatchOrderByWithAggregationInput = {
+    id?: SortOrder
+    eventId?: SortOrder
+    matchNumber?: SortOrder
+    stage?: SortOrder
+    teamAId?: SortOrderInput | SortOrder
+    teamBId?: SortOrderInput | SortOrder
+    scheduledAt?: SortOrderInput | SortOrder
+    overs?: SortOrder
+    status?: SortOrder
+    battingFirst?: SortOrderInput | SortOrder
+    aRuns?: SortOrder
+    aWickets?: SortOrder
+    aBalls?: SortOrder
+    bRuns?: SortOrder
+    bWickets?: SortOrder
+    bBalls?: SortOrder
+    ballLog?: SortOrder
+    winnerTeamId?: SortOrderInput | SortOrder
+    resultText?: SortOrderInput | SortOrder
+    youtubeUrl?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: LeagueMatchCountOrderByAggregateInput
+    _avg?: LeagueMatchAvgOrderByAggregateInput
+    _max?: LeagueMatchMaxOrderByAggregateInput
+    _min?: LeagueMatchMinOrderByAggregateInput
+    _sum?: LeagueMatchSumOrderByAggregateInput
+  }
+
+  export type LeagueMatchScalarWhereWithAggregatesInput = {
+    AND?: LeagueMatchScalarWhereWithAggregatesInput | LeagueMatchScalarWhereWithAggregatesInput[]
+    OR?: LeagueMatchScalarWhereWithAggregatesInput[]
+    NOT?: LeagueMatchScalarWhereWithAggregatesInput | LeagueMatchScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"LeagueMatch"> | string
+    eventId?: StringWithAggregatesFilter<"LeagueMatch"> | string
+    matchNumber?: IntWithAggregatesFilter<"LeagueMatch"> | number
+    stage?: EnumLeagueStageWithAggregatesFilter<"LeagueMatch"> | $Enums.LeagueStage
+    teamAId?: StringNullableWithAggregatesFilter<"LeagueMatch"> | string | null
+    teamBId?: StringNullableWithAggregatesFilter<"LeagueMatch"> | string | null
+    scheduledAt?: DateTimeNullableWithAggregatesFilter<"LeagueMatch"> | Date | string | null
+    overs?: IntWithAggregatesFilter<"LeagueMatch"> | number
+    status?: EnumLeagueMatchStatusWithAggregatesFilter<"LeagueMatch"> | $Enums.LeagueMatchStatus
+    battingFirst?: StringNullableWithAggregatesFilter<"LeagueMatch"> | string | null
+    aRuns?: IntWithAggregatesFilter<"LeagueMatch"> | number
+    aWickets?: IntWithAggregatesFilter<"LeagueMatch"> | number
+    aBalls?: IntWithAggregatesFilter<"LeagueMatch"> | number
+    bRuns?: IntWithAggregatesFilter<"LeagueMatch"> | number
+    bWickets?: IntWithAggregatesFilter<"LeagueMatch"> | number
+    bBalls?: IntWithAggregatesFilter<"LeagueMatch"> | number
+    ballLog?: JsonWithAggregatesFilter<"LeagueMatch">
+    winnerTeamId?: StringNullableWithAggregatesFilter<"LeagueMatch"> | string | null
+    resultText?: StringNullableWithAggregatesFilter<"LeagueMatch"> | string | null
+    youtubeUrl?: StringNullableWithAggregatesFilter<"LeagueMatch"> | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"LeagueMatch"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"LeagueMatch"> | Date | string
+  }
+
+  export type LeagueVideoWhereInput = {
+    AND?: LeagueVideoWhereInput | LeagueVideoWhereInput[]
+    OR?: LeagueVideoWhereInput[]
+    NOT?: LeagueVideoWhereInput | LeagueVideoWhereInput[]
+    id?: StringFilter<"LeagueVideo"> | string
+    eventId?: StringFilter<"LeagueVideo"> | string
+    kind?: EnumLeagueVideoKindFilter<"LeagueVideo"> | $Enums.LeagueVideoKind
+    title?: StringFilter<"LeagueVideo"> | string
+    youtubeId?: StringFilter<"LeagueVideo"> | string
+    registrationId?: StringNullableFilter<"LeagueVideo"> | string | null
+    teamId?: StringNullableFilter<"LeagueVideo"> | string | null
+    sortOrder?: IntFilter<"LeagueVideo"> | number
+    createdAt?: DateTimeFilter<"LeagueVideo"> | Date | string
+    event?: XOR<EventScalarRelationFilter, EventWhereInput>
+    registration?: XOR<RegistrationNullableScalarRelationFilter, RegistrationWhereInput> | null
+    team?: XOR<LeagueTeamNullableScalarRelationFilter, LeagueTeamWhereInput> | null
+  }
+
+  export type LeagueVideoOrderByWithRelationInput = {
+    id?: SortOrder
+    eventId?: SortOrder
+    kind?: SortOrder
+    title?: SortOrder
+    youtubeId?: SortOrder
+    registrationId?: SortOrderInput | SortOrder
+    teamId?: SortOrderInput | SortOrder
+    sortOrder?: SortOrder
+    createdAt?: SortOrder
+    event?: EventOrderByWithRelationInput
+    registration?: RegistrationOrderByWithRelationInput
+    team?: LeagueTeamOrderByWithRelationInput
+  }
+
+  export type LeagueVideoWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: LeagueVideoWhereInput | LeagueVideoWhereInput[]
+    OR?: LeagueVideoWhereInput[]
+    NOT?: LeagueVideoWhereInput | LeagueVideoWhereInput[]
+    eventId?: StringFilter<"LeagueVideo"> | string
+    kind?: EnumLeagueVideoKindFilter<"LeagueVideo"> | $Enums.LeagueVideoKind
+    title?: StringFilter<"LeagueVideo"> | string
+    youtubeId?: StringFilter<"LeagueVideo"> | string
+    registrationId?: StringNullableFilter<"LeagueVideo"> | string | null
+    teamId?: StringNullableFilter<"LeagueVideo"> | string | null
+    sortOrder?: IntFilter<"LeagueVideo"> | number
+    createdAt?: DateTimeFilter<"LeagueVideo"> | Date | string
+    event?: XOR<EventScalarRelationFilter, EventWhereInput>
+    registration?: XOR<RegistrationNullableScalarRelationFilter, RegistrationWhereInput> | null
+    team?: XOR<LeagueTeamNullableScalarRelationFilter, LeagueTeamWhereInput> | null
+  }, "id">
+
+  export type LeagueVideoOrderByWithAggregationInput = {
+    id?: SortOrder
+    eventId?: SortOrder
+    kind?: SortOrder
+    title?: SortOrder
+    youtubeId?: SortOrder
+    registrationId?: SortOrderInput | SortOrder
+    teamId?: SortOrderInput | SortOrder
+    sortOrder?: SortOrder
+    createdAt?: SortOrder
+    _count?: LeagueVideoCountOrderByAggregateInput
+    _avg?: LeagueVideoAvgOrderByAggregateInput
+    _max?: LeagueVideoMaxOrderByAggregateInput
+    _min?: LeagueVideoMinOrderByAggregateInput
+    _sum?: LeagueVideoSumOrderByAggregateInput
+  }
+
+  export type LeagueVideoScalarWhereWithAggregatesInput = {
+    AND?: LeagueVideoScalarWhereWithAggregatesInput | LeagueVideoScalarWhereWithAggregatesInput[]
+    OR?: LeagueVideoScalarWhereWithAggregatesInput[]
+    NOT?: LeagueVideoScalarWhereWithAggregatesInput | LeagueVideoScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"LeagueVideo"> | string
+    eventId?: StringWithAggregatesFilter<"LeagueVideo"> | string
+    kind?: EnumLeagueVideoKindWithAggregatesFilter<"LeagueVideo"> | $Enums.LeagueVideoKind
+    title?: StringWithAggregatesFilter<"LeagueVideo"> | string
+    youtubeId?: StringWithAggregatesFilter<"LeagueVideo"> | string
+    registrationId?: StringNullableWithAggregatesFilter<"LeagueVideo"> | string | null
+    teamId?: StringNullableWithAggregatesFilter<"LeagueVideo"> | string | null
+    sortOrder?: IntWithAggregatesFilter<"LeagueVideo"> | number
+    createdAt?: DateTimeWithAggregatesFilter<"LeagueVideo"> | Date | string
   }
 
   export type PaymentWhereInput = {
@@ -39394,6 +45796,10 @@ export namespace Prisma {
     discountCodes?: DiscountCodeCreateNestedManyWithoutApplicableEventsInput
     reviews?: EventReviewCreateNestedManyWithoutEventInput
     pendingChanges?: PendingChangeCreateNestedManyWithoutEventInput
+    league?: LeagueConfigCreateNestedOneWithoutEventInput
+    leagueTeams?: LeagueTeamCreateNestedManyWithoutEventInput
+    leagueMatches?: LeagueMatchCreateNestedManyWithoutEventInput
+    leagueVideos?: LeagueVideoCreateNestedManyWithoutEventInput
   }
 
   export type EventUncheckedCreateInput = {
@@ -39444,6 +45850,10 @@ export namespace Prisma {
     discountCodes?: DiscountCodeUncheckedCreateNestedManyWithoutApplicableEventsInput
     reviews?: EventReviewUncheckedCreateNestedManyWithoutEventInput
     pendingChanges?: PendingChangeUncheckedCreateNestedManyWithoutEventInput
+    league?: LeagueConfigUncheckedCreateNestedOneWithoutEventInput
+    leagueTeams?: LeagueTeamUncheckedCreateNestedManyWithoutEventInput
+    leagueMatches?: LeagueMatchUncheckedCreateNestedManyWithoutEventInput
+    leagueVideos?: LeagueVideoUncheckedCreateNestedManyWithoutEventInput
   }
 
   export type EventUpdateInput = {
@@ -39494,6 +45904,10 @@ export namespace Prisma {
     discountCodes?: DiscountCodeUpdateManyWithoutApplicableEventsNestedInput
     reviews?: EventReviewUpdateManyWithoutEventNestedInput
     pendingChanges?: PendingChangeUpdateManyWithoutEventNestedInput
+    league?: LeagueConfigUpdateOneWithoutEventNestedInput
+    leagueTeams?: LeagueTeamUpdateManyWithoutEventNestedInput
+    leagueMatches?: LeagueMatchUpdateManyWithoutEventNestedInput
+    leagueVideos?: LeagueVideoUpdateManyWithoutEventNestedInput
   }
 
   export type EventUncheckedUpdateInput = {
@@ -39544,6 +45958,10 @@ export namespace Prisma {
     discountCodes?: DiscountCodeUncheckedUpdateManyWithoutApplicableEventsNestedInput
     reviews?: EventReviewUncheckedUpdateManyWithoutEventNestedInput
     pendingChanges?: PendingChangeUncheckedUpdateManyWithoutEventNestedInput
+    league?: LeagueConfigUncheckedUpdateOneWithoutEventNestedInput
+    leagueTeams?: LeagueTeamUncheckedUpdateManyWithoutEventNestedInput
+    leagueMatches?: LeagueMatchUncheckedUpdateManyWithoutEventNestedInput
+    leagueVideos?: LeagueVideoUncheckedUpdateManyWithoutEventNestedInput
   }
 
   export type EventCreateManyInput = {
@@ -40162,8 +46580,12 @@ export namespace Prisma {
     formAnswers?: NullableJsonNullValueInput | InputJsonValue
     photoUrl?: string | null
     referenceCode?: string | null
+    auctionPoints?: number | null
+    isCaptain?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
+    leagueTeam?: LeagueTeamCreateNestedOneWithoutPlayersInput
+    leagueVideos?: LeagueVideoCreateNestedManyWithoutRegistrationInput
     payment?: PaymentCreateNestedOneWithoutRegistrationInput
     discountCode?: DiscountCodeCreateNestedOneWithoutRegistrationsInput
     event: EventCreateNestedOneWithoutRegistrationsInput
@@ -40190,8 +46612,12 @@ export namespace Prisma {
     formAnswers?: NullableJsonNullValueInput | InputJsonValue
     photoUrl?: string | null
     referenceCode?: string | null
+    leagueTeamId?: string | null
+    auctionPoints?: number | null
+    isCaptain?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
+    leagueVideos?: LeagueVideoUncheckedCreateNestedManyWithoutRegistrationInput
     payment?: PaymentUncheckedCreateNestedOneWithoutRegistrationInput
   }
 
@@ -40210,8 +46636,12 @@ export namespace Prisma {
     formAnswers?: NullableJsonNullValueInput | InputJsonValue
     photoUrl?: NullableStringFieldUpdateOperationsInput | string | null
     referenceCode?: NullableStringFieldUpdateOperationsInput | string | null
+    auctionPoints?: NullableIntFieldUpdateOperationsInput | number | null
+    isCaptain?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    leagueTeam?: LeagueTeamUpdateOneWithoutPlayersNestedInput
+    leagueVideos?: LeagueVideoUpdateManyWithoutRegistrationNestedInput
     payment?: PaymentUpdateOneWithoutRegistrationNestedInput
     discountCode?: DiscountCodeUpdateOneWithoutRegistrationsNestedInput
     event?: EventUpdateOneRequiredWithoutRegistrationsNestedInput
@@ -40238,8 +46668,12 @@ export namespace Prisma {
     formAnswers?: NullableJsonNullValueInput | InputJsonValue
     photoUrl?: NullableStringFieldUpdateOperationsInput | string | null
     referenceCode?: NullableStringFieldUpdateOperationsInput | string | null
+    leagueTeamId?: NullableStringFieldUpdateOperationsInput | string | null
+    auctionPoints?: NullableIntFieldUpdateOperationsInput | number | null
+    isCaptain?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    leagueVideos?: LeagueVideoUncheckedUpdateManyWithoutRegistrationNestedInput
     payment?: PaymentUncheckedUpdateOneWithoutRegistrationNestedInput
   }
 
@@ -40262,6 +46696,9 @@ export namespace Prisma {
     formAnswers?: NullableJsonNullValueInput | InputJsonValue
     photoUrl?: string | null
     referenceCode?: string | null
+    leagueTeamId?: string | null
+    auctionPoints?: number | null
+    isCaptain?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -40281,6 +46718,8 @@ export namespace Prisma {
     formAnswers?: NullableJsonNullValueInput | InputJsonValue
     photoUrl?: NullableStringFieldUpdateOperationsInput | string | null
     referenceCode?: NullableStringFieldUpdateOperationsInput | string | null
+    auctionPoints?: NullableIntFieldUpdateOperationsInput | number | null
+    isCaptain?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -40304,8 +46743,495 @@ export namespace Prisma {
     formAnswers?: NullableJsonNullValueInput | InputJsonValue
     photoUrl?: NullableStringFieldUpdateOperationsInput | string | null
     referenceCode?: NullableStringFieldUpdateOperationsInput | string | null
+    leagueTeamId?: NullableStringFieldUpdateOperationsInput | string | null
+    auctionPoints?: NullableIntFieldUpdateOperationsInput | number | null
+    isCaptain?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type LeagueConfigCreateInput = {
+    id?: string
+    name: string
+    tagline?: string | null
+    teamCount?: number
+    pointsPerTeam?: number
+    auctionAt?: Date | string | null
+    squadsPublished?: boolean
+    liveStreamUrl?: string | null
+    scorerEmails?: LeagueConfigCreatescorerEmailsInput | string[]
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    event: EventCreateNestedOneWithoutLeagueInput
+  }
+
+  export type LeagueConfigUncheckedCreateInput = {
+    id?: string
+    eventId: string
+    name: string
+    tagline?: string | null
+    teamCount?: number
+    pointsPerTeam?: number
+    auctionAt?: Date | string | null
+    squadsPublished?: boolean
+    liveStreamUrl?: string | null
+    scorerEmails?: LeagueConfigCreatescorerEmailsInput | string[]
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type LeagueConfigUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    tagline?: NullableStringFieldUpdateOperationsInput | string | null
+    teamCount?: IntFieldUpdateOperationsInput | number
+    pointsPerTeam?: IntFieldUpdateOperationsInput | number
+    auctionAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    squadsPublished?: BoolFieldUpdateOperationsInput | boolean
+    liveStreamUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    scorerEmails?: LeagueConfigUpdatescorerEmailsInput | string[]
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    event?: EventUpdateOneRequiredWithoutLeagueNestedInput
+  }
+
+  export type LeagueConfigUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    eventId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    tagline?: NullableStringFieldUpdateOperationsInput | string | null
+    teamCount?: IntFieldUpdateOperationsInput | number
+    pointsPerTeam?: IntFieldUpdateOperationsInput | number
+    auctionAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    squadsPublished?: BoolFieldUpdateOperationsInput | boolean
+    liveStreamUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    scorerEmails?: LeagueConfigUpdatescorerEmailsInput | string[]
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type LeagueConfigCreateManyInput = {
+    id?: string
+    eventId: string
+    name: string
+    tagline?: string | null
+    teamCount?: number
+    pointsPerTeam?: number
+    auctionAt?: Date | string | null
+    squadsPublished?: boolean
+    liveStreamUrl?: string | null
+    scorerEmails?: LeagueConfigCreatescorerEmailsInput | string[]
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type LeagueConfigUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    tagline?: NullableStringFieldUpdateOperationsInput | string | null
+    teamCount?: IntFieldUpdateOperationsInput | number
+    pointsPerTeam?: IntFieldUpdateOperationsInput | number
+    auctionAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    squadsPublished?: BoolFieldUpdateOperationsInput | boolean
+    liveStreamUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    scorerEmails?: LeagueConfigUpdatescorerEmailsInput | string[]
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type LeagueConfigUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    eventId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    tagline?: NullableStringFieldUpdateOperationsInput | string | null
+    teamCount?: IntFieldUpdateOperationsInput | number
+    pointsPerTeam?: IntFieldUpdateOperationsInput | number
+    auctionAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    squadsPublished?: BoolFieldUpdateOperationsInput | boolean
+    liveStreamUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    scorerEmails?: LeagueConfigUpdatescorerEmailsInput | string[]
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type LeagueTeamCreateInput = {
+    id?: string
+    name: string
+    shortName?: string | null
+    color?: string
+    logoUrl?: string | null
+    ownerName?: string | null
+    ownerPhotoUrl?: string | null
+    ownerBio?: string | null
+    revealed?: boolean
+    sortOrder?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    event: EventCreateNestedOneWithoutLeagueTeamsInput
+    players?: RegistrationCreateNestedManyWithoutLeagueTeamInput
+    matchesAsA?: LeagueMatchCreateNestedManyWithoutTeamAInput
+    matchesAsB?: LeagueMatchCreateNestedManyWithoutTeamBInput
+    videos?: LeagueVideoCreateNestedManyWithoutTeamInput
+  }
+
+  export type LeagueTeamUncheckedCreateInput = {
+    id?: string
+    eventId: string
+    name: string
+    shortName?: string | null
+    color?: string
+    logoUrl?: string | null
+    ownerName?: string | null
+    ownerPhotoUrl?: string | null
+    ownerBio?: string | null
+    revealed?: boolean
+    sortOrder?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    players?: RegistrationUncheckedCreateNestedManyWithoutLeagueTeamInput
+    matchesAsA?: LeagueMatchUncheckedCreateNestedManyWithoutTeamAInput
+    matchesAsB?: LeagueMatchUncheckedCreateNestedManyWithoutTeamBInput
+    videos?: LeagueVideoUncheckedCreateNestedManyWithoutTeamInput
+  }
+
+  export type LeagueTeamUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    shortName?: NullableStringFieldUpdateOperationsInput | string | null
+    color?: StringFieldUpdateOperationsInput | string
+    logoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    ownerName?: NullableStringFieldUpdateOperationsInput | string | null
+    ownerPhotoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    ownerBio?: NullableStringFieldUpdateOperationsInput | string | null
+    revealed?: BoolFieldUpdateOperationsInput | boolean
+    sortOrder?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    event?: EventUpdateOneRequiredWithoutLeagueTeamsNestedInput
+    players?: RegistrationUpdateManyWithoutLeagueTeamNestedInput
+    matchesAsA?: LeagueMatchUpdateManyWithoutTeamANestedInput
+    matchesAsB?: LeagueMatchUpdateManyWithoutTeamBNestedInput
+    videos?: LeagueVideoUpdateManyWithoutTeamNestedInput
+  }
+
+  export type LeagueTeamUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    eventId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    shortName?: NullableStringFieldUpdateOperationsInput | string | null
+    color?: StringFieldUpdateOperationsInput | string
+    logoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    ownerName?: NullableStringFieldUpdateOperationsInput | string | null
+    ownerPhotoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    ownerBio?: NullableStringFieldUpdateOperationsInput | string | null
+    revealed?: BoolFieldUpdateOperationsInput | boolean
+    sortOrder?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    players?: RegistrationUncheckedUpdateManyWithoutLeagueTeamNestedInput
+    matchesAsA?: LeagueMatchUncheckedUpdateManyWithoutTeamANestedInput
+    matchesAsB?: LeagueMatchUncheckedUpdateManyWithoutTeamBNestedInput
+    videos?: LeagueVideoUncheckedUpdateManyWithoutTeamNestedInput
+  }
+
+  export type LeagueTeamCreateManyInput = {
+    id?: string
+    eventId: string
+    name: string
+    shortName?: string | null
+    color?: string
+    logoUrl?: string | null
+    ownerName?: string | null
+    ownerPhotoUrl?: string | null
+    ownerBio?: string | null
+    revealed?: boolean
+    sortOrder?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type LeagueTeamUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    shortName?: NullableStringFieldUpdateOperationsInput | string | null
+    color?: StringFieldUpdateOperationsInput | string
+    logoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    ownerName?: NullableStringFieldUpdateOperationsInput | string | null
+    ownerPhotoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    ownerBio?: NullableStringFieldUpdateOperationsInput | string | null
+    revealed?: BoolFieldUpdateOperationsInput | boolean
+    sortOrder?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type LeagueTeamUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    eventId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    shortName?: NullableStringFieldUpdateOperationsInput | string | null
+    color?: StringFieldUpdateOperationsInput | string
+    logoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    ownerName?: NullableStringFieldUpdateOperationsInput | string | null
+    ownerPhotoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    ownerBio?: NullableStringFieldUpdateOperationsInput | string | null
+    revealed?: BoolFieldUpdateOperationsInput | boolean
+    sortOrder?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type LeagueMatchCreateInput = {
+    id?: string
+    matchNumber: number
+    stage?: $Enums.LeagueStage
+    scheduledAt?: Date | string | null
+    overs?: number
+    status?: $Enums.LeagueMatchStatus
+    battingFirst?: string | null
+    aRuns?: number
+    aWickets?: number
+    aBalls?: number
+    bRuns?: number
+    bWickets?: number
+    bBalls?: number
+    ballLog?: JsonNullValueInput | InputJsonValue
+    winnerTeamId?: string | null
+    resultText?: string | null
+    youtubeUrl?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    event: EventCreateNestedOneWithoutLeagueMatchesInput
+    teamA?: LeagueTeamCreateNestedOneWithoutMatchesAsAInput
+    teamB?: LeagueTeamCreateNestedOneWithoutMatchesAsBInput
+  }
+
+  export type LeagueMatchUncheckedCreateInput = {
+    id?: string
+    eventId: string
+    matchNumber: number
+    stage?: $Enums.LeagueStage
+    teamAId?: string | null
+    teamBId?: string | null
+    scheduledAt?: Date | string | null
+    overs?: number
+    status?: $Enums.LeagueMatchStatus
+    battingFirst?: string | null
+    aRuns?: number
+    aWickets?: number
+    aBalls?: number
+    bRuns?: number
+    bWickets?: number
+    bBalls?: number
+    ballLog?: JsonNullValueInput | InputJsonValue
+    winnerTeamId?: string | null
+    resultText?: string | null
+    youtubeUrl?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type LeagueMatchUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    matchNumber?: IntFieldUpdateOperationsInput | number
+    stage?: EnumLeagueStageFieldUpdateOperationsInput | $Enums.LeagueStage
+    scheduledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    overs?: IntFieldUpdateOperationsInput | number
+    status?: EnumLeagueMatchStatusFieldUpdateOperationsInput | $Enums.LeagueMatchStatus
+    battingFirst?: NullableStringFieldUpdateOperationsInput | string | null
+    aRuns?: IntFieldUpdateOperationsInput | number
+    aWickets?: IntFieldUpdateOperationsInput | number
+    aBalls?: IntFieldUpdateOperationsInput | number
+    bRuns?: IntFieldUpdateOperationsInput | number
+    bWickets?: IntFieldUpdateOperationsInput | number
+    bBalls?: IntFieldUpdateOperationsInput | number
+    ballLog?: JsonNullValueInput | InputJsonValue
+    winnerTeamId?: NullableStringFieldUpdateOperationsInput | string | null
+    resultText?: NullableStringFieldUpdateOperationsInput | string | null
+    youtubeUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    event?: EventUpdateOneRequiredWithoutLeagueMatchesNestedInput
+    teamA?: LeagueTeamUpdateOneWithoutMatchesAsANestedInput
+    teamB?: LeagueTeamUpdateOneWithoutMatchesAsBNestedInput
+  }
+
+  export type LeagueMatchUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    eventId?: StringFieldUpdateOperationsInput | string
+    matchNumber?: IntFieldUpdateOperationsInput | number
+    stage?: EnumLeagueStageFieldUpdateOperationsInput | $Enums.LeagueStage
+    teamAId?: NullableStringFieldUpdateOperationsInput | string | null
+    teamBId?: NullableStringFieldUpdateOperationsInput | string | null
+    scheduledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    overs?: IntFieldUpdateOperationsInput | number
+    status?: EnumLeagueMatchStatusFieldUpdateOperationsInput | $Enums.LeagueMatchStatus
+    battingFirst?: NullableStringFieldUpdateOperationsInput | string | null
+    aRuns?: IntFieldUpdateOperationsInput | number
+    aWickets?: IntFieldUpdateOperationsInput | number
+    aBalls?: IntFieldUpdateOperationsInput | number
+    bRuns?: IntFieldUpdateOperationsInput | number
+    bWickets?: IntFieldUpdateOperationsInput | number
+    bBalls?: IntFieldUpdateOperationsInput | number
+    ballLog?: JsonNullValueInput | InputJsonValue
+    winnerTeamId?: NullableStringFieldUpdateOperationsInput | string | null
+    resultText?: NullableStringFieldUpdateOperationsInput | string | null
+    youtubeUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type LeagueMatchCreateManyInput = {
+    id?: string
+    eventId: string
+    matchNumber: number
+    stage?: $Enums.LeagueStage
+    teamAId?: string | null
+    teamBId?: string | null
+    scheduledAt?: Date | string | null
+    overs?: number
+    status?: $Enums.LeagueMatchStatus
+    battingFirst?: string | null
+    aRuns?: number
+    aWickets?: number
+    aBalls?: number
+    bRuns?: number
+    bWickets?: number
+    bBalls?: number
+    ballLog?: JsonNullValueInput | InputJsonValue
+    winnerTeamId?: string | null
+    resultText?: string | null
+    youtubeUrl?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type LeagueMatchUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    matchNumber?: IntFieldUpdateOperationsInput | number
+    stage?: EnumLeagueStageFieldUpdateOperationsInput | $Enums.LeagueStage
+    scheduledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    overs?: IntFieldUpdateOperationsInput | number
+    status?: EnumLeagueMatchStatusFieldUpdateOperationsInput | $Enums.LeagueMatchStatus
+    battingFirst?: NullableStringFieldUpdateOperationsInput | string | null
+    aRuns?: IntFieldUpdateOperationsInput | number
+    aWickets?: IntFieldUpdateOperationsInput | number
+    aBalls?: IntFieldUpdateOperationsInput | number
+    bRuns?: IntFieldUpdateOperationsInput | number
+    bWickets?: IntFieldUpdateOperationsInput | number
+    bBalls?: IntFieldUpdateOperationsInput | number
+    ballLog?: JsonNullValueInput | InputJsonValue
+    winnerTeamId?: NullableStringFieldUpdateOperationsInput | string | null
+    resultText?: NullableStringFieldUpdateOperationsInput | string | null
+    youtubeUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type LeagueMatchUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    eventId?: StringFieldUpdateOperationsInput | string
+    matchNumber?: IntFieldUpdateOperationsInput | number
+    stage?: EnumLeagueStageFieldUpdateOperationsInput | $Enums.LeagueStage
+    teamAId?: NullableStringFieldUpdateOperationsInput | string | null
+    teamBId?: NullableStringFieldUpdateOperationsInput | string | null
+    scheduledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    overs?: IntFieldUpdateOperationsInput | number
+    status?: EnumLeagueMatchStatusFieldUpdateOperationsInput | $Enums.LeagueMatchStatus
+    battingFirst?: NullableStringFieldUpdateOperationsInput | string | null
+    aRuns?: IntFieldUpdateOperationsInput | number
+    aWickets?: IntFieldUpdateOperationsInput | number
+    aBalls?: IntFieldUpdateOperationsInput | number
+    bRuns?: IntFieldUpdateOperationsInput | number
+    bWickets?: IntFieldUpdateOperationsInput | number
+    bBalls?: IntFieldUpdateOperationsInput | number
+    ballLog?: JsonNullValueInput | InputJsonValue
+    winnerTeamId?: NullableStringFieldUpdateOperationsInput | string | null
+    resultText?: NullableStringFieldUpdateOperationsInput | string | null
+    youtubeUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type LeagueVideoCreateInput = {
+    id?: string
+    kind?: $Enums.LeagueVideoKind
+    title: string
+    youtubeId: string
+    sortOrder?: number
+    createdAt?: Date | string
+    event: EventCreateNestedOneWithoutLeagueVideosInput
+    registration?: RegistrationCreateNestedOneWithoutLeagueVideosInput
+    team?: LeagueTeamCreateNestedOneWithoutVideosInput
+  }
+
+  export type LeagueVideoUncheckedCreateInput = {
+    id?: string
+    eventId: string
+    kind?: $Enums.LeagueVideoKind
+    title: string
+    youtubeId: string
+    registrationId?: string | null
+    teamId?: string | null
+    sortOrder?: number
+    createdAt?: Date | string
+  }
+
+  export type LeagueVideoUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    kind?: EnumLeagueVideoKindFieldUpdateOperationsInput | $Enums.LeagueVideoKind
+    title?: StringFieldUpdateOperationsInput | string
+    youtubeId?: StringFieldUpdateOperationsInput | string
+    sortOrder?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    event?: EventUpdateOneRequiredWithoutLeagueVideosNestedInput
+    registration?: RegistrationUpdateOneWithoutLeagueVideosNestedInput
+    team?: LeagueTeamUpdateOneWithoutVideosNestedInput
+  }
+
+  export type LeagueVideoUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    eventId?: StringFieldUpdateOperationsInput | string
+    kind?: EnumLeagueVideoKindFieldUpdateOperationsInput | $Enums.LeagueVideoKind
+    title?: StringFieldUpdateOperationsInput | string
+    youtubeId?: StringFieldUpdateOperationsInput | string
+    registrationId?: NullableStringFieldUpdateOperationsInput | string | null
+    teamId?: NullableStringFieldUpdateOperationsInput | string | null
+    sortOrder?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type LeagueVideoCreateManyInput = {
+    id?: string
+    eventId: string
+    kind?: $Enums.LeagueVideoKind
+    title: string
+    youtubeId: string
+    registrationId?: string | null
+    teamId?: string | null
+    sortOrder?: number
+    createdAt?: Date | string
+  }
+
+  export type LeagueVideoUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    kind?: EnumLeagueVideoKindFieldUpdateOperationsInput | $Enums.LeagueVideoKind
+    title?: StringFieldUpdateOperationsInput | string
+    youtubeId?: StringFieldUpdateOperationsInput | string
+    sortOrder?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type LeagueVideoUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    eventId?: StringFieldUpdateOperationsInput | string
+    kind?: EnumLeagueVideoKindFieldUpdateOperationsInput | $Enums.LeagueVideoKind
+    title?: StringFieldUpdateOperationsInput | string
+    youtubeId?: StringFieldUpdateOperationsInput | string
+    registrationId?: NullableStringFieldUpdateOperationsInput | string | null
+    teamId?: NullableStringFieldUpdateOperationsInput | string | null
+    sortOrder?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type PaymentCreateInput = {
@@ -42595,6 +49521,29 @@ export namespace Prisma {
     none?: PendingChangeWhereInput
   }
 
+  export type LeagueConfigNullableScalarRelationFilter = {
+    is?: LeagueConfigWhereInput | null
+    isNot?: LeagueConfigWhereInput | null
+  }
+
+  export type LeagueTeamListRelationFilter = {
+    every?: LeagueTeamWhereInput
+    some?: LeagueTeamWhereInput
+    none?: LeagueTeamWhereInput
+  }
+
+  export type LeagueMatchListRelationFilter = {
+    every?: LeagueMatchWhereInput
+    some?: LeagueMatchWhereInput
+    none?: LeagueMatchWhereInput
+  }
+
+  export type LeagueVideoListRelationFilter = {
+    every?: LeagueVideoWhereInput
+    some?: LeagueVideoWhereInput
+    none?: LeagueVideoWhereInput
+  }
+
   export type RegistrationTypeOptionOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
@@ -42604,6 +49553,18 @@ export namespace Prisma {
   }
 
   export type PendingChangeOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type LeagueTeamOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type LeagueMatchOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type LeagueVideoOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -43248,6 +50209,11 @@ export namespace Prisma {
     not?: NestedEnumRegStatusFilter<$PrismaModel> | $Enums.RegStatus
   }
 
+  export type LeagueTeamNullableScalarRelationFilter = {
+    is?: LeagueTeamWhereInput | null
+    isNot?: LeagueTeamWhereInput | null
+  }
+
   export type PaymentNullableScalarRelationFilter = {
     is?: PaymentWhereInput | null
     isNot?: PaymentWhereInput | null
@@ -43287,6 +50253,9 @@ export namespace Prisma {
     formAnswers?: SortOrder
     photoUrl?: SortOrder
     referenceCode?: SortOrder
+    leagueTeamId?: SortOrder
+    auctionPoints?: SortOrder
+    isCaptain?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -43294,6 +50263,7 @@ export namespace Prisma {
   export type RegistrationAvgOrderByAggregateInput = {
     age?: SortOrder
     discountAmount?: SortOrder
+    auctionPoints?: SortOrder
   }
 
   export type RegistrationMaxOrderByAggregateInput = {
@@ -43314,6 +50284,9 @@ export namespace Prisma {
     discountAmount?: SortOrder
     photoUrl?: SortOrder
     referenceCode?: SortOrder
+    leagueTeamId?: SortOrder
+    auctionPoints?: SortOrder
+    isCaptain?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -43336,6 +50309,9 @@ export namespace Prisma {
     discountAmount?: SortOrder
     photoUrl?: SortOrder
     referenceCode?: SortOrder
+    leagueTeamId?: SortOrder
+    auctionPoints?: SortOrder
+    isCaptain?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -43343,6 +50319,7 @@ export namespace Prisma {
   export type RegistrationSumOrderByAggregateInput = {
     age?: SortOrder
     discountAmount?: SortOrder
+    auctionPoints?: SortOrder
   }
 
   export type EnumRegStatusWithAggregatesFilter<$PrismaModel = never> = {
@@ -43353,6 +50330,315 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumRegStatusFilter<$PrismaModel>
     _max?: NestedEnumRegStatusFilter<$PrismaModel>
+  }
+
+  export type LeagueConfigCountOrderByAggregateInput = {
+    id?: SortOrder
+    eventId?: SortOrder
+    name?: SortOrder
+    tagline?: SortOrder
+    teamCount?: SortOrder
+    pointsPerTeam?: SortOrder
+    auctionAt?: SortOrder
+    squadsPublished?: SortOrder
+    liveStreamUrl?: SortOrder
+    scorerEmails?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type LeagueConfigAvgOrderByAggregateInput = {
+    teamCount?: SortOrder
+    pointsPerTeam?: SortOrder
+  }
+
+  export type LeagueConfigMaxOrderByAggregateInput = {
+    id?: SortOrder
+    eventId?: SortOrder
+    name?: SortOrder
+    tagline?: SortOrder
+    teamCount?: SortOrder
+    pointsPerTeam?: SortOrder
+    auctionAt?: SortOrder
+    squadsPublished?: SortOrder
+    liveStreamUrl?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type LeagueConfigMinOrderByAggregateInput = {
+    id?: SortOrder
+    eventId?: SortOrder
+    name?: SortOrder
+    tagline?: SortOrder
+    teamCount?: SortOrder
+    pointsPerTeam?: SortOrder
+    auctionAt?: SortOrder
+    squadsPublished?: SortOrder
+    liveStreamUrl?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type LeagueConfigSumOrderByAggregateInput = {
+    teamCount?: SortOrder
+    pointsPerTeam?: SortOrder
+  }
+
+  export type LeagueTeamCountOrderByAggregateInput = {
+    id?: SortOrder
+    eventId?: SortOrder
+    name?: SortOrder
+    shortName?: SortOrder
+    color?: SortOrder
+    logoUrl?: SortOrder
+    ownerName?: SortOrder
+    ownerPhotoUrl?: SortOrder
+    ownerBio?: SortOrder
+    revealed?: SortOrder
+    sortOrder?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type LeagueTeamAvgOrderByAggregateInput = {
+    sortOrder?: SortOrder
+  }
+
+  export type LeagueTeamMaxOrderByAggregateInput = {
+    id?: SortOrder
+    eventId?: SortOrder
+    name?: SortOrder
+    shortName?: SortOrder
+    color?: SortOrder
+    logoUrl?: SortOrder
+    ownerName?: SortOrder
+    ownerPhotoUrl?: SortOrder
+    ownerBio?: SortOrder
+    revealed?: SortOrder
+    sortOrder?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type LeagueTeamMinOrderByAggregateInput = {
+    id?: SortOrder
+    eventId?: SortOrder
+    name?: SortOrder
+    shortName?: SortOrder
+    color?: SortOrder
+    logoUrl?: SortOrder
+    ownerName?: SortOrder
+    ownerPhotoUrl?: SortOrder
+    ownerBio?: SortOrder
+    revealed?: SortOrder
+    sortOrder?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type LeagueTeamSumOrderByAggregateInput = {
+    sortOrder?: SortOrder
+  }
+
+  export type EnumLeagueStageFilter<$PrismaModel = never> = {
+    equals?: $Enums.LeagueStage | EnumLeagueStageFieldRefInput<$PrismaModel>
+    in?: $Enums.LeagueStage[] | ListEnumLeagueStageFieldRefInput<$PrismaModel>
+    notIn?: $Enums.LeagueStage[] | ListEnumLeagueStageFieldRefInput<$PrismaModel>
+    not?: NestedEnumLeagueStageFilter<$PrismaModel> | $Enums.LeagueStage
+  }
+
+  export type EnumLeagueMatchStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.LeagueMatchStatus | EnumLeagueMatchStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.LeagueMatchStatus[] | ListEnumLeagueMatchStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.LeagueMatchStatus[] | ListEnumLeagueMatchStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumLeagueMatchStatusFilter<$PrismaModel> | $Enums.LeagueMatchStatus
+  }
+
+  export type LeagueMatchEventIdMatchNumberCompoundUniqueInput = {
+    eventId: string
+    matchNumber: number
+  }
+
+  export type LeagueMatchCountOrderByAggregateInput = {
+    id?: SortOrder
+    eventId?: SortOrder
+    matchNumber?: SortOrder
+    stage?: SortOrder
+    teamAId?: SortOrder
+    teamBId?: SortOrder
+    scheduledAt?: SortOrder
+    overs?: SortOrder
+    status?: SortOrder
+    battingFirst?: SortOrder
+    aRuns?: SortOrder
+    aWickets?: SortOrder
+    aBalls?: SortOrder
+    bRuns?: SortOrder
+    bWickets?: SortOrder
+    bBalls?: SortOrder
+    ballLog?: SortOrder
+    winnerTeamId?: SortOrder
+    resultText?: SortOrder
+    youtubeUrl?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type LeagueMatchAvgOrderByAggregateInput = {
+    matchNumber?: SortOrder
+    overs?: SortOrder
+    aRuns?: SortOrder
+    aWickets?: SortOrder
+    aBalls?: SortOrder
+    bRuns?: SortOrder
+    bWickets?: SortOrder
+    bBalls?: SortOrder
+  }
+
+  export type LeagueMatchMaxOrderByAggregateInput = {
+    id?: SortOrder
+    eventId?: SortOrder
+    matchNumber?: SortOrder
+    stage?: SortOrder
+    teamAId?: SortOrder
+    teamBId?: SortOrder
+    scheduledAt?: SortOrder
+    overs?: SortOrder
+    status?: SortOrder
+    battingFirst?: SortOrder
+    aRuns?: SortOrder
+    aWickets?: SortOrder
+    aBalls?: SortOrder
+    bRuns?: SortOrder
+    bWickets?: SortOrder
+    bBalls?: SortOrder
+    winnerTeamId?: SortOrder
+    resultText?: SortOrder
+    youtubeUrl?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type LeagueMatchMinOrderByAggregateInput = {
+    id?: SortOrder
+    eventId?: SortOrder
+    matchNumber?: SortOrder
+    stage?: SortOrder
+    teamAId?: SortOrder
+    teamBId?: SortOrder
+    scheduledAt?: SortOrder
+    overs?: SortOrder
+    status?: SortOrder
+    battingFirst?: SortOrder
+    aRuns?: SortOrder
+    aWickets?: SortOrder
+    aBalls?: SortOrder
+    bRuns?: SortOrder
+    bWickets?: SortOrder
+    bBalls?: SortOrder
+    winnerTeamId?: SortOrder
+    resultText?: SortOrder
+    youtubeUrl?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type LeagueMatchSumOrderByAggregateInput = {
+    matchNumber?: SortOrder
+    overs?: SortOrder
+    aRuns?: SortOrder
+    aWickets?: SortOrder
+    aBalls?: SortOrder
+    bRuns?: SortOrder
+    bWickets?: SortOrder
+    bBalls?: SortOrder
+  }
+
+  export type EnumLeagueStageWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.LeagueStage | EnumLeagueStageFieldRefInput<$PrismaModel>
+    in?: $Enums.LeagueStage[] | ListEnumLeagueStageFieldRefInput<$PrismaModel>
+    notIn?: $Enums.LeagueStage[] | ListEnumLeagueStageFieldRefInput<$PrismaModel>
+    not?: NestedEnumLeagueStageWithAggregatesFilter<$PrismaModel> | $Enums.LeagueStage
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumLeagueStageFilter<$PrismaModel>
+    _max?: NestedEnumLeagueStageFilter<$PrismaModel>
+  }
+
+  export type EnumLeagueMatchStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.LeagueMatchStatus | EnumLeagueMatchStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.LeagueMatchStatus[] | ListEnumLeagueMatchStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.LeagueMatchStatus[] | ListEnumLeagueMatchStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumLeagueMatchStatusWithAggregatesFilter<$PrismaModel> | $Enums.LeagueMatchStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumLeagueMatchStatusFilter<$PrismaModel>
+    _max?: NestedEnumLeagueMatchStatusFilter<$PrismaModel>
+  }
+
+  export type EnumLeagueVideoKindFilter<$PrismaModel = never> = {
+    equals?: $Enums.LeagueVideoKind | EnumLeagueVideoKindFieldRefInput<$PrismaModel>
+    in?: $Enums.LeagueVideoKind[] | ListEnumLeagueVideoKindFieldRefInput<$PrismaModel>
+    notIn?: $Enums.LeagueVideoKind[] | ListEnumLeagueVideoKindFieldRefInput<$PrismaModel>
+    not?: NestedEnumLeagueVideoKindFilter<$PrismaModel> | $Enums.LeagueVideoKind
+  }
+
+  export type RegistrationNullableScalarRelationFilter = {
+    is?: RegistrationWhereInput | null
+    isNot?: RegistrationWhereInput | null
+  }
+
+  export type LeagueVideoCountOrderByAggregateInput = {
+    id?: SortOrder
+    eventId?: SortOrder
+    kind?: SortOrder
+    title?: SortOrder
+    youtubeId?: SortOrder
+    registrationId?: SortOrder
+    teamId?: SortOrder
+    sortOrder?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type LeagueVideoAvgOrderByAggregateInput = {
+    sortOrder?: SortOrder
+  }
+
+  export type LeagueVideoMaxOrderByAggregateInput = {
+    id?: SortOrder
+    eventId?: SortOrder
+    kind?: SortOrder
+    title?: SortOrder
+    youtubeId?: SortOrder
+    registrationId?: SortOrder
+    teamId?: SortOrder
+    sortOrder?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type LeagueVideoMinOrderByAggregateInput = {
+    id?: SortOrder
+    eventId?: SortOrder
+    kind?: SortOrder
+    title?: SortOrder
+    youtubeId?: SortOrder
+    registrationId?: SortOrder
+    teamId?: SortOrder
+    sortOrder?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type LeagueVideoSumOrderByAggregateInput = {
+    sortOrder?: SortOrder
+  }
+
+  export type EnumLeagueVideoKindWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.LeagueVideoKind | EnumLeagueVideoKindFieldRefInput<$PrismaModel>
+    in?: $Enums.LeagueVideoKind[] | ListEnumLeagueVideoKindFieldRefInput<$PrismaModel>
+    notIn?: $Enums.LeagueVideoKind[] | ListEnumLeagueVideoKindFieldRefInput<$PrismaModel>
+    not?: NestedEnumLeagueVideoKindWithAggregatesFilter<$PrismaModel> | $Enums.LeagueVideoKind
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumLeagueVideoKindFilter<$PrismaModel>
+    _max?: NestedEnumLeagueVideoKindFilter<$PrismaModel>
   }
 
   export type EnumPaymentStatusFilter<$PrismaModel = never> = {
@@ -44949,6 +52235,33 @@ export namespace Prisma {
     connect?: PendingChangeWhereUniqueInput | PendingChangeWhereUniqueInput[]
   }
 
+  export type LeagueConfigCreateNestedOneWithoutEventInput = {
+    create?: XOR<LeagueConfigCreateWithoutEventInput, LeagueConfigUncheckedCreateWithoutEventInput>
+    connectOrCreate?: LeagueConfigCreateOrConnectWithoutEventInput
+    connect?: LeagueConfigWhereUniqueInput
+  }
+
+  export type LeagueTeamCreateNestedManyWithoutEventInput = {
+    create?: XOR<LeagueTeamCreateWithoutEventInput, LeagueTeamUncheckedCreateWithoutEventInput> | LeagueTeamCreateWithoutEventInput[] | LeagueTeamUncheckedCreateWithoutEventInput[]
+    connectOrCreate?: LeagueTeamCreateOrConnectWithoutEventInput | LeagueTeamCreateOrConnectWithoutEventInput[]
+    createMany?: LeagueTeamCreateManyEventInputEnvelope
+    connect?: LeagueTeamWhereUniqueInput | LeagueTeamWhereUniqueInput[]
+  }
+
+  export type LeagueMatchCreateNestedManyWithoutEventInput = {
+    create?: XOR<LeagueMatchCreateWithoutEventInput, LeagueMatchUncheckedCreateWithoutEventInput> | LeagueMatchCreateWithoutEventInput[] | LeagueMatchUncheckedCreateWithoutEventInput[]
+    connectOrCreate?: LeagueMatchCreateOrConnectWithoutEventInput | LeagueMatchCreateOrConnectWithoutEventInput[]
+    createMany?: LeagueMatchCreateManyEventInputEnvelope
+    connect?: LeagueMatchWhereUniqueInput | LeagueMatchWhereUniqueInput[]
+  }
+
+  export type LeagueVideoCreateNestedManyWithoutEventInput = {
+    create?: XOR<LeagueVideoCreateWithoutEventInput, LeagueVideoUncheckedCreateWithoutEventInput> | LeagueVideoCreateWithoutEventInput[] | LeagueVideoUncheckedCreateWithoutEventInput[]
+    connectOrCreate?: LeagueVideoCreateOrConnectWithoutEventInput | LeagueVideoCreateOrConnectWithoutEventInput[]
+    createMany?: LeagueVideoCreateManyEventInputEnvelope
+    connect?: LeagueVideoWhereUniqueInput | LeagueVideoWhereUniqueInput[]
+  }
+
   export type RegistrationUncheckedCreateNestedManyWithoutEventInput = {
     create?: XOR<RegistrationCreateWithoutEventInput, RegistrationUncheckedCreateWithoutEventInput> | RegistrationCreateWithoutEventInput[] | RegistrationUncheckedCreateWithoutEventInput[]
     connectOrCreate?: RegistrationCreateOrConnectWithoutEventInput | RegistrationCreateOrConnectWithoutEventInput[]
@@ -44988,6 +52301,33 @@ export namespace Prisma {
     connectOrCreate?: PendingChangeCreateOrConnectWithoutEventInput | PendingChangeCreateOrConnectWithoutEventInput[]
     createMany?: PendingChangeCreateManyEventInputEnvelope
     connect?: PendingChangeWhereUniqueInput | PendingChangeWhereUniqueInput[]
+  }
+
+  export type LeagueConfigUncheckedCreateNestedOneWithoutEventInput = {
+    create?: XOR<LeagueConfigCreateWithoutEventInput, LeagueConfigUncheckedCreateWithoutEventInput>
+    connectOrCreate?: LeagueConfigCreateOrConnectWithoutEventInput
+    connect?: LeagueConfigWhereUniqueInput
+  }
+
+  export type LeagueTeamUncheckedCreateNestedManyWithoutEventInput = {
+    create?: XOR<LeagueTeamCreateWithoutEventInput, LeagueTeamUncheckedCreateWithoutEventInput> | LeagueTeamCreateWithoutEventInput[] | LeagueTeamUncheckedCreateWithoutEventInput[]
+    connectOrCreate?: LeagueTeamCreateOrConnectWithoutEventInput | LeagueTeamCreateOrConnectWithoutEventInput[]
+    createMany?: LeagueTeamCreateManyEventInputEnvelope
+    connect?: LeagueTeamWhereUniqueInput | LeagueTeamWhereUniqueInput[]
+  }
+
+  export type LeagueMatchUncheckedCreateNestedManyWithoutEventInput = {
+    create?: XOR<LeagueMatchCreateWithoutEventInput, LeagueMatchUncheckedCreateWithoutEventInput> | LeagueMatchCreateWithoutEventInput[] | LeagueMatchUncheckedCreateWithoutEventInput[]
+    connectOrCreate?: LeagueMatchCreateOrConnectWithoutEventInput | LeagueMatchCreateOrConnectWithoutEventInput[]
+    createMany?: LeagueMatchCreateManyEventInputEnvelope
+    connect?: LeagueMatchWhereUniqueInput | LeagueMatchWhereUniqueInput[]
+  }
+
+  export type LeagueVideoUncheckedCreateNestedManyWithoutEventInput = {
+    create?: XOR<LeagueVideoCreateWithoutEventInput, LeagueVideoUncheckedCreateWithoutEventInput> | LeagueVideoCreateWithoutEventInput[] | LeagueVideoUncheckedCreateWithoutEventInput[]
+    connectOrCreate?: LeagueVideoCreateOrConnectWithoutEventInput | LeagueVideoCreateOrConnectWithoutEventInput[]
+    createMany?: LeagueVideoCreateManyEventInputEnvelope
+    connect?: LeagueVideoWhereUniqueInput | LeagueVideoWhereUniqueInput[]
   }
 
   export type EnumSportFieldUpdateOperationsInput = {
@@ -45133,6 +52473,58 @@ export namespace Prisma {
     deleteMany?: PendingChangeScalarWhereInput | PendingChangeScalarWhereInput[]
   }
 
+  export type LeagueConfigUpdateOneWithoutEventNestedInput = {
+    create?: XOR<LeagueConfigCreateWithoutEventInput, LeagueConfigUncheckedCreateWithoutEventInput>
+    connectOrCreate?: LeagueConfigCreateOrConnectWithoutEventInput
+    upsert?: LeagueConfigUpsertWithoutEventInput
+    disconnect?: LeagueConfigWhereInput | boolean
+    delete?: LeagueConfigWhereInput | boolean
+    connect?: LeagueConfigWhereUniqueInput
+    update?: XOR<XOR<LeagueConfigUpdateToOneWithWhereWithoutEventInput, LeagueConfigUpdateWithoutEventInput>, LeagueConfigUncheckedUpdateWithoutEventInput>
+  }
+
+  export type LeagueTeamUpdateManyWithoutEventNestedInput = {
+    create?: XOR<LeagueTeamCreateWithoutEventInput, LeagueTeamUncheckedCreateWithoutEventInput> | LeagueTeamCreateWithoutEventInput[] | LeagueTeamUncheckedCreateWithoutEventInput[]
+    connectOrCreate?: LeagueTeamCreateOrConnectWithoutEventInput | LeagueTeamCreateOrConnectWithoutEventInput[]
+    upsert?: LeagueTeamUpsertWithWhereUniqueWithoutEventInput | LeagueTeamUpsertWithWhereUniqueWithoutEventInput[]
+    createMany?: LeagueTeamCreateManyEventInputEnvelope
+    set?: LeagueTeamWhereUniqueInput | LeagueTeamWhereUniqueInput[]
+    disconnect?: LeagueTeamWhereUniqueInput | LeagueTeamWhereUniqueInput[]
+    delete?: LeagueTeamWhereUniqueInput | LeagueTeamWhereUniqueInput[]
+    connect?: LeagueTeamWhereUniqueInput | LeagueTeamWhereUniqueInput[]
+    update?: LeagueTeamUpdateWithWhereUniqueWithoutEventInput | LeagueTeamUpdateWithWhereUniqueWithoutEventInput[]
+    updateMany?: LeagueTeamUpdateManyWithWhereWithoutEventInput | LeagueTeamUpdateManyWithWhereWithoutEventInput[]
+    deleteMany?: LeagueTeamScalarWhereInput | LeagueTeamScalarWhereInput[]
+  }
+
+  export type LeagueMatchUpdateManyWithoutEventNestedInput = {
+    create?: XOR<LeagueMatchCreateWithoutEventInput, LeagueMatchUncheckedCreateWithoutEventInput> | LeagueMatchCreateWithoutEventInput[] | LeagueMatchUncheckedCreateWithoutEventInput[]
+    connectOrCreate?: LeagueMatchCreateOrConnectWithoutEventInput | LeagueMatchCreateOrConnectWithoutEventInput[]
+    upsert?: LeagueMatchUpsertWithWhereUniqueWithoutEventInput | LeagueMatchUpsertWithWhereUniqueWithoutEventInput[]
+    createMany?: LeagueMatchCreateManyEventInputEnvelope
+    set?: LeagueMatchWhereUniqueInput | LeagueMatchWhereUniqueInput[]
+    disconnect?: LeagueMatchWhereUniqueInput | LeagueMatchWhereUniqueInput[]
+    delete?: LeagueMatchWhereUniqueInput | LeagueMatchWhereUniqueInput[]
+    connect?: LeagueMatchWhereUniqueInput | LeagueMatchWhereUniqueInput[]
+    update?: LeagueMatchUpdateWithWhereUniqueWithoutEventInput | LeagueMatchUpdateWithWhereUniqueWithoutEventInput[]
+    updateMany?: LeagueMatchUpdateManyWithWhereWithoutEventInput | LeagueMatchUpdateManyWithWhereWithoutEventInput[]
+    deleteMany?: LeagueMatchScalarWhereInput | LeagueMatchScalarWhereInput[]
+  }
+
+  export type LeagueVideoUpdateManyWithoutEventNestedInput = {
+    create?: XOR<LeagueVideoCreateWithoutEventInput, LeagueVideoUncheckedCreateWithoutEventInput> | LeagueVideoCreateWithoutEventInput[] | LeagueVideoUncheckedCreateWithoutEventInput[]
+    connectOrCreate?: LeagueVideoCreateOrConnectWithoutEventInput | LeagueVideoCreateOrConnectWithoutEventInput[]
+    upsert?: LeagueVideoUpsertWithWhereUniqueWithoutEventInput | LeagueVideoUpsertWithWhereUniqueWithoutEventInput[]
+    createMany?: LeagueVideoCreateManyEventInputEnvelope
+    set?: LeagueVideoWhereUniqueInput | LeagueVideoWhereUniqueInput[]
+    disconnect?: LeagueVideoWhereUniqueInput | LeagueVideoWhereUniqueInput[]
+    delete?: LeagueVideoWhereUniqueInput | LeagueVideoWhereUniqueInput[]
+    connect?: LeagueVideoWhereUniqueInput | LeagueVideoWhereUniqueInput[]
+    update?: LeagueVideoUpdateWithWhereUniqueWithoutEventInput | LeagueVideoUpdateWithWhereUniqueWithoutEventInput[]
+    updateMany?: LeagueVideoUpdateManyWithWhereWithoutEventInput | LeagueVideoUpdateManyWithWhereWithoutEventInput[]
+    deleteMany?: LeagueVideoScalarWhereInput | LeagueVideoScalarWhereInput[]
+  }
+
   export type RegistrationUncheckedUpdateManyWithoutEventNestedInput = {
     create?: XOR<RegistrationCreateWithoutEventInput, RegistrationUncheckedCreateWithoutEventInput> | RegistrationCreateWithoutEventInput[] | RegistrationUncheckedCreateWithoutEventInput[]
     connectOrCreate?: RegistrationCreateOrConnectWithoutEventInput | RegistrationCreateOrConnectWithoutEventInput[]
@@ -45214,6 +52606,58 @@ export namespace Prisma {
     update?: PendingChangeUpdateWithWhereUniqueWithoutEventInput | PendingChangeUpdateWithWhereUniqueWithoutEventInput[]
     updateMany?: PendingChangeUpdateManyWithWhereWithoutEventInput | PendingChangeUpdateManyWithWhereWithoutEventInput[]
     deleteMany?: PendingChangeScalarWhereInput | PendingChangeScalarWhereInput[]
+  }
+
+  export type LeagueConfigUncheckedUpdateOneWithoutEventNestedInput = {
+    create?: XOR<LeagueConfigCreateWithoutEventInput, LeagueConfigUncheckedCreateWithoutEventInput>
+    connectOrCreate?: LeagueConfigCreateOrConnectWithoutEventInput
+    upsert?: LeagueConfigUpsertWithoutEventInput
+    disconnect?: LeagueConfigWhereInput | boolean
+    delete?: LeagueConfigWhereInput | boolean
+    connect?: LeagueConfigWhereUniqueInput
+    update?: XOR<XOR<LeagueConfigUpdateToOneWithWhereWithoutEventInput, LeagueConfigUpdateWithoutEventInput>, LeagueConfigUncheckedUpdateWithoutEventInput>
+  }
+
+  export type LeagueTeamUncheckedUpdateManyWithoutEventNestedInput = {
+    create?: XOR<LeagueTeamCreateWithoutEventInput, LeagueTeamUncheckedCreateWithoutEventInput> | LeagueTeamCreateWithoutEventInput[] | LeagueTeamUncheckedCreateWithoutEventInput[]
+    connectOrCreate?: LeagueTeamCreateOrConnectWithoutEventInput | LeagueTeamCreateOrConnectWithoutEventInput[]
+    upsert?: LeagueTeamUpsertWithWhereUniqueWithoutEventInput | LeagueTeamUpsertWithWhereUniqueWithoutEventInput[]
+    createMany?: LeagueTeamCreateManyEventInputEnvelope
+    set?: LeagueTeamWhereUniqueInput | LeagueTeamWhereUniqueInput[]
+    disconnect?: LeagueTeamWhereUniqueInput | LeagueTeamWhereUniqueInput[]
+    delete?: LeagueTeamWhereUniqueInput | LeagueTeamWhereUniqueInput[]
+    connect?: LeagueTeamWhereUniqueInput | LeagueTeamWhereUniqueInput[]
+    update?: LeagueTeamUpdateWithWhereUniqueWithoutEventInput | LeagueTeamUpdateWithWhereUniqueWithoutEventInput[]
+    updateMany?: LeagueTeamUpdateManyWithWhereWithoutEventInput | LeagueTeamUpdateManyWithWhereWithoutEventInput[]
+    deleteMany?: LeagueTeamScalarWhereInput | LeagueTeamScalarWhereInput[]
+  }
+
+  export type LeagueMatchUncheckedUpdateManyWithoutEventNestedInput = {
+    create?: XOR<LeagueMatchCreateWithoutEventInput, LeagueMatchUncheckedCreateWithoutEventInput> | LeagueMatchCreateWithoutEventInput[] | LeagueMatchUncheckedCreateWithoutEventInput[]
+    connectOrCreate?: LeagueMatchCreateOrConnectWithoutEventInput | LeagueMatchCreateOrConnectWithoutEventInput[]
+    upsert?: LeagueMatchUpsertWithWhereUniqueWithoutEventInput | LeagueMatchUpsertWithWhereUniqueWithoutEventInput[]
+    createMany?: LeagueMatchCreateManyEventInputEnvelope
+    set?: LeagueMatchWhereUniqueInput | LeagueMatchWhereUniqueInput[]
+    disconnect?: LeagueMatchWhereUniqueInput | LeagueMatchWhereUniqueInput[]
+    delete?: LeagueMatchWhereUniqueInput | LeagueMatchWhereUniqueInput[]
+    connect?: LeagueMatchWhereUniqueInput | LeagueMatchWhereUniqueInput[]
+    update?: LeagueMatchUpdateWithWhereUniqueWithoutEventInput | LeagueMatchUpdateWithWhereUniqueWithoutEventInput[]
+    updateMany?: LeagueMatchUpdateManyWithWhereWithoutEventInput | LeagueMatchUpdateManyWithWhereWithoutEventInput[]
+    deleteMany?: LeagueMatchScalarWhereInput | LeagueMatchScalarWhereInput[]
+  }
+
+  export type LeagueVideoUncheckedUpdateManyWithoutEventNestedInput = {
+    create?: XOR<LeagueVideoCreateWithoutEventInput, LeagueVideoUncheckedCreateWithoutEventInput> | LeagueVideoCreateWithoutEventInput[] | LeagueVideoUncheckedCreateWithoutEventInput[]
+    connectOrCreate?: LeagueVideoCreateOrConnectWithoutEventInput | LeagueVideoCreateOrConnectWithoutEventInput[]
+    upsert?: LeagueVideoUpsertWithWhereUniqueWithoutEventInput | LeagueVideoUpsertWithWhereUniqueWithoutEventInput[]
+    createMany?: LeagueVideoCreateManyEventInputEnvelope
+    set?: LeagueVideoWhereUniqueInput | LeagueVideoWhereUniqueInput[]
+    disconnect?: LeagueVideoWhereUniqueInput | LeagueVideoWhereUniqueInput[]
+    delete?: LeagueVideoWhereUniqueInput | LeagueVideoWhereUniqueInput[]
+    connect?: LeagueVideoWhereUniqueInput | LeagueVideoWhereUniqueInput[]
+    update?: LeagueVideoUpdateWithWhereUniqueWithoutEventInput | LeagueVideoUpdateWithWhereUniqueWithoutEventInput[]
+    updateMany?: LeagueVideoUpdateManyWithWhereWithoutEventInput | LeagueVideoUpdateManyWithWhereWithoutEventInput[]
+    deleteMany?: LeagueVideoScalarWhereInput | LeagueVideoScalarWhereInput[]
   }
 
   export type ScrapeRunCreateNestedOneWithoutStagingInput = {
@@ -45410,6 +52854,19 @@ export namespace Prisma {
     deleteMany?: RegistrationScalarWhereInput | RegistrationScalarWhereInput[]
   }
 
+  export type LeagueTeamCreateNestedOneWithoutPlayersInput = {
+    create?: XOR<LeagueTeamCreateWithoutPlayersInput, LeagueTeamUncheckedCreateWithoutPlayersInput>
+    connectOrCreate?: LeagueTeamCreateOrConnectWithoutPlayersInput
+    connect?: LeagueTeamWhereUniqueInput
+  }
+
+  export type LeagueVideoCreateNestedManyWithoutRegistrationInput = {
+    create?: XOR<LeagueVideoCreateWithoutRegistrationInput, LeagueVideoUncheckedCreateWithoutRegistrationInput> | LeagueVideoCreateWithoutRegistrationInput[] | LeagueVideoUncheckedCreateWithoutRegistrationInput[]
+    connectOrCreate?: LeagueVideoCreateOrConnectWithoutRegistrationInput | LeagueVideoCreateOrConnectWithoutRegistrationInput[]
+    createMany?: LeagueVideoCreateManyRegistrationInputEnvelope
+    connect?: LeagueVideoWhereUniqueInput | LeagueVideoWhereUniqueInput[]
+  }
+
   export type PaymentCreateNestedOneWithoutRegistrationInput = {
     create?: XOR<PaymentCreateWithoutRegistrationInput, PaymentUncheckedCreateWithoutRegistrationInput>
     connectOrCreate?: PaymentCreateOrConnectWithoutRegistrationInput
@@ -45440,6 +52897,13 @@ export namespace Prisma {
     connect?: UserWhereUniqueInput
   }
 
+  export type LeagueVideoUncheckedCreateNestedManyWithoutRegistrationInput = {
+    create?: XOR<LeagueVideoCreateWithoutRegistrationInput, LeagueVideoUncheckedCreateWithoutRegistrationInput> | LeagueVideoCreateWithoutRegistrationInput[] | LeagueVideoUncheckedCreateWithoutRegistrationInput[]
+    connectOrCreate?: LeagueVideoCreateOrConnectWithoutRegistrationInput | LeagueVideoCreateOrConnectWithoutRegistrationInput[]
+    createMany?: LeagueVideoCreateManyRegistrationInputEnvelope
+    connect?: LeagueVideoWhereUniqueInput | LeagueVideoWhereUniqueInput[]
+  }
+
   export type PaymentUncheckedCreateNestedOneWithoutRegistrationInput = {
     create?: XOR<PaymentCreateWithoutRegistrationInput, PaymentUncheckedCreateWithoutRegistrationInput>
     connectOrCreate?: PaymentCreateOrConnectWithoutRegistrationInput
@@ -45448,6 +52912,30 @@ export namespace Prisma {
 
   export type EnumRegStatusFieldUpdateOperationsInput = {
     set?: $Enums.RegStatus
+  }
+
+  export type LeagueTeamUpdateOneWithoutPlayersNestedInput = {
+    create?: XOR<LeagueTeamCreateWithoutPlayersInput, LeagueTeamUncheckedCreateWithoutPlayersInput>
+    connectOrCreate?: LeagueTeamCreateOrConnectWithoutPlayersInput
+    upsert?: LeagueTeamUpsertWithoutPlayersInput
+    disconnect?: LeagueTeamWhereInput | boolean
+    delete?: LeagueTeamWhereInput | boolean
+    connect?: LeagueTeamWhereUniqueInput
+    update?: XOR<XOR<LeagueTeamUpdateToOneWithWhereWithoutPlayersInput, LeagueTeamUpdateWithoutPlayersInput>, LeagueTeamUncheckedUpdateWithoutPlayersInput>
+  }
+
+  export type LeagueVideoUpdateManyWithoutRegistrationNestedInput = {
+    create?: XOR<LeagueVideoCreateWithoutRegistrationInput, LeagueVideoUncheckedCreateWithoutRegistrationInput> | LeagueVideoCreateWithoutRegistrationInput[] | LeagueVideoUncheckedCreateWithoutRegistrationInput[]
+    connectOrCreate?: LeagueVideoCreateOrConnectWithoutRegistrationInput | LeagueVideoCreateOrConnectWithoutRegistrationInput[]
+    upsert?: LeagueVideoUpsertWithWhereUniqueWithoutRegistrationInput | LeagueVideoUpsertWithWhereUniqueWithoutRegistrationInput[]
+    createMany?: LeagueVideoCreateManyRegistrationInputEnvelope
+    set?: LeagueVideoWhereUniqueInput | LeagueVideoWhereUniqueInput[]
+    disconnect?: LeagueVideoWhereUniqueInput | LeagueVideoWhereUniqueInput[]
+    delete?: LeagueVideoWhereUniqueInput | LeagueVideoWhereUniqueInput[]
+    connect?: LeagueVideoWhereUniqueInput | LeagueVideoWhereUniqueInput[]
+    update?: LeagueVideoUpdateWithWhereUniqueWithoutRegistrationInput | LeagueVideoUpdateWithWhereUniqueWithoutRegistrationInput[]
+    updateMany?: LeagueVideoUpdateManyWithWhereWithoutRegistrationInput | LeagueVideoUpdateManyWithWhereWithoutRegistrationInput[]
+    deleteMany?: LeagueVideoScalarWhereInput | LeagueVideoScalarWhereInput[]
   }
 
   export type PaymentUpdateOneWithoutRegistrationNestedInput = {
@@ -45498,6 +52986,20 @@ export namespace Prisma {
     update?: XOR<XOR<UserUpdateToOneWithWhereWithoutRegistrationsInput, UserUpdateWithoutRegistrationsInput>, UserUncheckedUpdateWithoutRegistrationsInput>
   }
 
+  export type LeagueVideoUncheckedUpdateManyWithoutRegistrationNestedInput = {
+    create?: XOR<LeagueVideoCreateWithoutRegistrationInput, LeagueVideoUncheckedCreateWithoutRegistrationInput> | LeagueVideoCreateWithoutRegistrationInput[] | LeagueVideoUncheckedCreateWithoutRegistrationInput[]
+    connectOrCreate?: LeagueVideoCreateOrConnectWithoutRegistrationInput | LeagueVideoCreateOrConnectWithoutRegistrationInput[]
+    upsert?: LeagueVideoUpsertWithWhereUniqueWithoutRegistrationInput | LeagueVideoUpsertWithWhereUniqueWithoutRegistrationInput[]
+    createMany?: LeagueVideoCreateManyRegistrationInputEnvelope
+    set?: LeagueVideoWhereUniqueInput | LeagueVideoWhereUniqueInput[]
+    disconnect?: LeagueVideoWhereUniqueInput | LeagueVideoWhereUniqueInput[]
+    delete?: LeagueVideoWhereUniqueInput | LeagueVideoWhereUniqueInput[]
+    connect?: LeagueVideoWhereUniqueInput | LeagueVideoWhereUniqueInput[]
+    update?: LeagueVideoUpdateWithWhereUniqueWithoutRegistrationInput | LeagueVideoUpdateWithWhereUniqueWithoutRegistrationInput[]
+    updateMany?: LeagueVideoUpdateManyWithWhereWithoutRegistrationInput | LeagueVideoUpdateManyWithWhereWithoutRegistrationInput[]
+    deleteMany?: LeagueVideoScalarWhereInput | LeagueVideoScalarWhereInput[]
+  }
+
   export type PaymentUncheckedUpdateOneWithoutRegistrationNestedInput = {
     create?: XOR<PaymentCreateWithoutRegistrationInput, PaymentUncheckedCreateWithoutRegistrationInput>
     connectOrCreate?: PaymentCreateOrConnectWithoutRegistrationInput
@@ -45506,6 +53008,315 @@ export namespace Prisma {
     delete?: PaymentWhereInput | boolean
     connect?: PaymentWhereUniqueInput
     update?: XOR<XOR<PaymentUpdateToOneWithWhereWithoutRegistrationInput, PaymentUpdateWithoutRegistrationInput>, PaymentUncheckedUpdateWithoutRegistrationInput>
+  }
+
+  export type LeagueConfigCreatescorerEmailsInput = {
+    set: string[]
+  }
+
+  export type EventCreateNestedOneWithoutLeagueInput = {
+    create?: XOR<EventCreateWithoutLeagueInput, EventUncheckedCreateWithoutLeagueInput>
+    connectOrCreate?: EventCreateOrConnectWithoutLeagueInput
+    connect?: EventWhereUniqueInput
+  }
+
+  export type LeagueConfigUpdatescorerEmailsInput = {
+    set?: string[]
+    push?: string | string[]
+  }
+
+  export type EventUpdateOneRequiredWithoutLeagueNestedInput = {
+    create?: XOR<EventCreateWithoutLeagueInput, EventUncheckedCreateWithoutLeagueInput>
+    connectOrCreate?: EventCreateOrConnectWithoutLeagueInput
+    upsert?: EventUpsertWithoutLeagueInput
+    connect?: EventWhereUniqueInput
+    update?: XOR<XOR<EventUpdateToOneWithWhereWithoutLeagueInput, EventUpdateWithoutLeagueInput>, EventUncheckedUpdateWithoutLeagueInput>
+  }
+
+  export type EventCreateNestedOneWithoutLeagueTeamsInput = {
+    create?: XOR<EventCreateWithoutLeagueTeamsInput, EventUncheckedCreateWithoutLeagueTeamsInput>
+    connectOrCreate?: EventCreateOrConnectWithoutLeagueTeamsInput
+    connect?: EventWhereUniqueInput
+  }
+
+  export type RegistrationCreateNestedManyWithoutLeagueTeamInput = {
+    create?: XOR<RegistrationCreateWithoutLeagueTeamInput, RegistrationUncheckedCreateWithoutLeagueTeamInput> | RegistrationCreateWithoutLeagueTeamInput[] | RegistrationUncheckedCreateWithoutLeagueTeamInput[]
+    connectOrCreate?: RegistrationCreateOrConnectWithoutLeagueTeamInput | RegistrationCreateOrConnectWithoutLeagueTeamInput[]
+    createMany?: RegistrationCreateManyLeagueTeamInputEnvelope
+    connect?: RegistrationWhereUniqueInput | RegistrationWhereUniqueInput[]
+  }
+
+  export type LeagueMatchCreateNestedManyWithoutTeamAInput = {
+    create?: XOR<LeagueMatchCreateWithoutTeamAInput, LeagueMatchUncheckedCreateWithoutTeamAInput> | LeagueMatchCreateWithoutTeamAInput[] | LeagueMatchUncheckedCreateWithoutTeamAInput[]
+    connectOrCreate?: LeagueMatchCreateOrConnectWithoutTeamAInput | LeagueMatchCreateOrConnectWithoutTeamAInput[]
+    createMany?: LeagueMatchCreateManyTeamAInputEnvelope
+    connect?: LeagueMatchWhereUniqueInput | LeagueMatchWhereUniqueInput[]
+  }
+
+  export type LeagueMatchCreateNestedManyWithoutTeamBInput = {
+    create?: XOR<LeagueMatchCreateWithoutTeamBInput, LeagueMatchUncheckedCreateWithoutTeamBInput> | LeagueMatchCreateWithoutTeamBInput[] | LeagueMatchUncheckedCreateWithoutTeamBInput[]
+    connectOrCreate?: LeagueMatchCreateOrConnectWithoutTeamBInput | LeagueMatchCreateOrConnectWithoutTeamBInput[]
+    createMany?: LeagueMatchCreateManyTeamBInputEnvelope
+    connect?: LeagueMatchWhereUniqueInput | LeagueMatchWhereUniqueInput[]
+  }
+
+  export type LeagueVideoCreateNestedManyWithoutTeamInput = {
+    create?: XOR<LeagueVideoCreateWithoutTeamInput, LeagueVideoUncheckedCreateWithoutTeamInput> | LeagueVideoCreateWithoutTeamInput[] | LeagueVideoUncheckedCreateWithoutTeamInput[]
+    connectOrCreate?: LeagueVideoCreateOrConnectWithoutTeamInput | LeagueVideoCreateOrConnectWithoutTeamInput[]
+    createMany?: LeagueVideoCreateManyTeamInputEnvelope
+    connect?: LeagueVideoWhereUniqueInput | LeagueVideoWhereUniqueInput[]
+  }
+
+  export type RegistrationUncheckedCreateNestedManyWithoutLeagueTeamInput = {
+    create?: XOR<RegistrationCreateWithoutLeagueTeamInput, RegistrationUncheckedCreateWithoutLeagueTeamInput> | RegistrationCreateWithoutLeagueTeamInput[] | RegistrationUncheckedCreateWithoutLeagueTeamInput[]
+    connectOrCreate?: RegistrationCreateOrConnectWithoutLeagueTeamInput | RegistrationCreateOrConnectWithoutLeagueTeamInput[]
+    createMany?: RegistrationCreateManyLeagueTeamInputEnvelope
+    connect?: RegistrationWhereUniqueInput | RegistrationWhereUniqueInput[]
+  }
+
+  export type LeagueMatchUncheckedCreateNestedManyWithoutTeamAInput = {
+    create?: XOR<LeagueMatchCreateWithoutTeamAInput, LeagueMatchUncheckedCreateWithoutTeamAInput> | LeagueMatchCreateWithoutTeamAInput[] | LeagueMatchUncheckedCreateWithoutTeamAInput[]
+    connectOrCreate?: LeagueMatchCreateOrConnectWithoutTeamAInput | LeagueMatchCreateOrConnectWithoutTeamAInput[]
+    createMany?: LeagueMatchCreateManyTeamAInputEnvelope
+    connect?: LeagueMatchWhereUniqueInput | LeagueMatchWhereUniqueInput[]
+  }
+
+  export type LeagueMatchUncheckedCreateNestedManyWithoutTeamBInput = {
+    create?: XOR<LeagueMatchCreateWithoutTeamBInput, LeagueMatchUncheckedCreateWithoutTeamBInput> | LeagueMatchCreateWithoutTeamBInput[] | LeagueMatchUncheckedCreateWithoutTeamBInput[]
+    connectOrCreate?: LeagueMatchCreateOrConnectWithoutTeamBInput | LeagueMatchCreateOrConnectWithoutTeamBInput[]
+    createMany?: LeagueMatchCreateManyTeamBInputEnvelope
+    connect?: LeagueMatchWhereUniqueInput | LeagueMatchWhereUniqueInput[]
+  }
+
+  export type LeagueVideoUncheckedCreateNestedManyWithoutTeamInput = {
+    create?: XOR<LeagueVideoCreateWithoutTeamInput, LeagueVideoUncheckedCreateWithoutTeamInput> | LeagueVideoCreateWithoutTeamInput[] | LeagueVideoUncheckedCreateWithoutTeamInput[]
+    connectOrCreate?: LeagueVideoCreateOrConnectWithoutTeamInput | LeagueVideoCreateOrConnectWithoutTeamInput[]
+    createMany?: LeagueVideoCreateManyTeamInputEnvelope
+    connect?: LeagueVideoWhereUniqueInput | LeagueVideoWhereUniqueInput[]
+  }
+
+  export type EventUpdateOneRequiredWithoutLeagueTeamsNestedInput = {
+    create?: XOR<EventCreateWithoutLeagueTeamsInput, EventUncheckedCreateWithoutLeagueTeamsInput>
+    connectOrCreate?: EventCreateOrConnectWithoutLeagueTeamsInput
+    upsert?: EventUpsertWithoutLeagueTeamsInput
+    connect?: EventWhereUniqueInput
+    update?: XOR<XOR<EventUpdateToOneWithWhereWithoutLeagueTeamsInput, EventUpdateWithoutLeagueTeamsInput>, EventUncheckedUpdateWithoutLeagueTeamsInput>
+  }
+
+  export type RegistrationUpdateManyWithoutLeagueTeamNestedInput = {
+    create?: XOR<RegistrationCreateWithoutLeagueTeamInput, RegistrationUncheckedCreateWithoutLeagueTeamInput> | RegistrationCreateWithoutLeagueTeamInput[] | RegistrationUncheckedCreateWithoutLeagueTeamInput[]
+    connectOrCreate?: RegistrationCreateOrConnectWithoutLeagueTeamInput | RegistrationCreateOrConnectWithoutLeagueTeamInput[]
+    upsert?: RegistrationUpsertWithWhereUniqueWithoutLeagueTeamInput | RegistrationUpsertWithWhereUniqueWithoutLeagueTeamInput[]
+    createMany?: RegistrationCreateManyLeagueTeamInputEnvelope
+    set?: RegistrationWhereUniqueInput | RegistrationWhereUniqueInput[]
+    disconnect?: RegistrationWhereUniqueInput | RegistrationWhereUniqueInput[]
+    delete?: RegistrationWhereUniqueInput | RegistrationWhereUniqueInput[]
+    connect?: RegistrationWhereUniqueInput | RegistrationWhereUniqueInput[]
+    update?: RegistrationUpdateWithWhereUniqueWithoutLeagueTeamInput | RegistrationUpdateWithWhereUniqueWithoutLeagueTeamInput[]
+    updateMany?: RegistrationUpdateManyWithWhereWithoutLeagueTeamInput | RegistrationUpdateManyWithWhereWithoutLeagueTeamInput[]
+    deleteMany?: RegistrationScalarWhereInput | RegistrationScalarWhereInput[]
+  }
+
+  export type LeagueMatchUpdateManyWithoutTeamANestedInput = {
+    create?: XOR<LeagueMatchCreateWithoutTeamAInput, LeagueMatchUncheckedCreateWithoutTeamAInput> | LeagueMatchCreateWithoutTeamAInput[] | LeagueMatchUncheckedCreateWithoutTeamAInput[]
+    connectOrCreate?: LeagueMatchCreateOrConnectWithoutTeamAInput | LeagueMatchCreateOrConnectWithoutTeamAInput[]
+    upsert?: LeagueMatchUpsertWithWhereUniqueWithoutTeamAInput | LeagueMatchUpsertWithWhereUniqueWithoutTeamAInput[]
+    createMany?: LeagueMatchCreateManyTeamAInputEnvelope
+    set?: LeagueMatchWhereUniqueInput | LeagueMatchWhereUniqueInput[]
+    disconnect?: LeagueMatchWhereUniqueInput | LeagueMatchWhereUniqueInput[]
+    delete?: LeagueMatchWhereUniqueInput | LeagueMatchWhereUniqueInput[]
+    connect?: LeagueMatchWhereUniqueInput | LeagueMatchWhereUniqueInput[]
+    update?: LeagueMatchUpdateWithWhereUniqueWithoutTeamAInput | LeagueMatchUpdateWithWhereUniqueWithoutTeamAInput[]
+    updateMany?: LeagueMatchUpdateManyWithWhereWithoutTeamAInput | LeagueMatchUpdateManyWithWhereWithoutTeamAInput[]
+    deleteMany?: LeagueMatchScalarWhereInput | LeagueMatchScalarWhereInput[]
+  }
+
+  export type LeagueMatchUpdateManyWithoutTeamBNestedInput = {
+    create?: XOR<LeagueMatchCreateWithoutTeamBInput, LeagueMatchUncheckedCreateWithoutTeamBInput> | LeagueMatchCreateWithoutTeamBInput[] | LeagueMatchUncheckedCreateWithoutTeamBInput[]
+    connectOrCreate?: LeagueMatchCreateOrConnectWithoutTeamBInput | LeagueMatchCreateOrConnectWithoutTeamBInput[]
+    upsert?: LeagueMatchUpsertWithWhereUniqueWithoutTeamBInput | LeagueMatchUpsertWithWhereUniqueWithoutTeamBInput[]
+    createMany?: LeagueMatchCreateManyTeamBInputEnvelope
+    set?: LeagueMatchWhereUniqueInput | LeagueMatchWhereUniqueInput[]
+    disconnect?: LeagueMatchWhereUniqueInput | LeagueMatchWhereUniqueInput[]
+    delete?: LeagueMatchWhereUniqueInput | LeagueMatchWhereUniqueInput[]
+    connect?: LeagueMatchWhereUniqueInput | LeagueMatchWhereUniqueInput[]
+    update?: LeagueMatchUpdateWithWhereUniqueWithoutTeamBInput | LeagueMatchUpdateWithWhereUniqueWithoutTeamBInput[]
+    updateMany?: LeagueMatchUpdateManyWithWhereWithoutTeamBInput | LeagueMatchUpdateManyWithWhereWithoutTeamBInput[]
+    deleteMany?: LeagueMatchScalarWhereInput | LeagueMatchScalarWhereInput[]
+  }
+
+  export type LeagueVideoUpdateManyWithoutTeamNestedInput = {
+    create?: XOR<LeagueVideoCreateWithoutTeamInput, LeagueVideoUncheckedCreateWithoutTeamInput> | LeagueVideoCreateWithoutTeamInput[] | LeagueVideoUncheckedCreateWithoutTeamInput[]
+    connectOrCreate?: LeagueVideoCreateOrConnectWithoutTeamInput | LeagueVideoCreateOrConnectWithoutTeamInput[]
+    upsert?: LeagueVideoUpsertWithWhereUniqueWithoutTeamInput | LeagueVideoUpsertWithWhereUniqueWithoutTeamInput[]
+    createMany?: LeagueVideoCreateManyTeamInputEnvelope
+    set?: LeagueVideoWhereUniqueInput | LeagueVideoWhereUniqueInput[]
+    disconnect?: LeagueVideoWhereUniqueInput | LeagueVideoWhereUniqueInput[]
+    delete?: LeagueVideoWhereUniqueInput | LeagueVideoWhereUniqueInput[]
+    connect?: LeagueVideoWhereUniqueInput | LeagueVideoWhereUniqueInput[]
+    update?: LeagueVideoUpdateWithWhereUniqueWithoutTeamInput | LeagueVideoUpdateWithWhereUniqueWithoutTeamInput[]
+    updateMany?: LeagueVideoUpdateManyWithWhereWithoutTeamInput | LeagueVideoUpdateManyWithWhereWithoutTeamInput[]
+    deleteMany?: LeagueVideoScalarWhereInput | LeagueVideoScalarWhereInput[]
+  }
+
+  export type RegistrationUncheckedUpdateManyWithoutLeagueTeamNestedInput = {
+    create?: XOR<RegistrationCreateWithoutLeagueTeamInput, RegistrationUncheckedCreateWithoutLeagueTeamInput> | RegistrationCreateWithoutLeagueTeamInput[] | RegistrationUncheckedCreateWithoutLeagueTeamInput[]
+    connectOrCreate?: RegistrationCreateOrConnectWithoutLeagueTeamInput | RegistrationCreateOrConnectWithoutLeagueTeamInput[]
+    upsert?: RegistrationUpsertWithWhereUniqueWithoutLeagueTeamInput | RegistrationUpsertWithWhereUniqueWithoutLeagueTeamInput[]
+    createMany?: RegistrationCreateManyLeagueTeamInputEnvelope
+    set?: RegistrationWhereUniqueInput | RegistrationWhereUniqueInput[]
+    disconnect?: RegistrationWhereUniqueInput | RegistrationWhereUniqueInput[]
+    delete?: RegistrationWhereUniqueInput | RegistrationWhereUniqueInput[]
+    connect?: RegistrationWhereUniqueInput | RegistrationWhereUniqueInput[]
+    update?: RegistrationUpdateWithWhereUniqueWithoutLeagueTeamInput | RegistrationUpdateWithWhereUniqueWithoutLeagueTeamInput[]
+    updateMany?: RegistrationUpdateManyWithWhereWithoutLeagueTeamInput | RegistrationUpdateManyWithWhereWithoutLeagueTeamInput[]
+    deleteMany?: RegistrationScalarWhereInput | RegistrationScalarWhereInput[]
+  }
+
+  export type LeagueMatchUncheckedUpdateManyWithoutTeamANestedInput = {
+    create?: XOR<LeagueMatchCreateWithoutTeamAInput, LeagueMatchUncheckedCreateWithoutTeamAInput> | LeagueMatchCreateWithoutTeamAInput[] | LeagueMatchUncheckedCreateWithoutTeamAInput[]
+    connectOrCreate?: LeagueMatchCreateOrConnectWithoutTeamAInput | LeagueMatchCreateOrConnectWithoutTeamAInput[]
+    upsert?: LeagueMatchUpsertWithWhereUniqueWithoutTeamAInput | LeagueMatchUpsertWithWhereUniqueWithoutTeamAInput[]
+    createMany?: LeagueMatchCreateManyTeamAInputEnvelope
+    set?: LeagueMatchWhereUniqueInput | LeagueMatchWhereUniqueInput[]
+    disconnect?: LeagueMatchWhereUniqueInput | LeagueMatchWhereUniqueInput[]
+    delete?: LeagueMatchWhereUniqueInput | LeagueMatchWhereUniqueInput[]
+    connect?: LeagueMatchWhereUniqueInput | LeagueMatchWhereUniqueInput[]
+    update?: LeagueMatchUpdateWithWhereUniqueWithoutTeamAInput | LeagueMatchUpdateWithWhereUniqueWithoutTeamAInput[]
+    updateMany?: LeagueMatchUpdateManyWithWhereWithoutTeamAInput | LeagueMatchUpdateManyWithWhereWithoutTeamAInput[]
+    deleteMany?: LeagueMatchScalarWhereInput | LeagueMatchScalarWhereInput[]
+  }
+
+  export type LeagueMatchUncheckedUpdateManyWithoutTeamBNestedInput = {
+    create?: XOR<LeagueMatchCreateWithoutTeamBInput, LeagueMatchUncheckedCreateWithoutTeamBInput> | LeagueMatchCreateWithoutTeamBInput[] | LeagueMatchUncheckedCreateWithoutTeamBInput[]
+    connectOrCreate?: LeagueMatchCreateOrConnectWithoutTeamBInput | LeagueMatchCreateOrConnectWithoutTeamBInput[]
+    upsert?: LeagueMatchUpsertWithWhereUniqueWithoutTeamBInput | LeagueMatchUpsertWithWhereUniqueWithoutTeamBInput[]
+    createMany?: LeagueMatchCreateManyTeamBInputEnvelope
+    set?: LeagueMatchWhereUniqueInput | LeagueMatchWhereUniqueInput[]
+    disconnect?: LeagueMatchWhereUniqueInput | LeagueMatchWhereUniqueInput[]
+    delete?: LeagueMatchWhereUniqueInput | LeagueMatchWhereUniqueInput[]
+    connect?: LeagueMatchWhereUniqueInput | LeagueMatchWhereUniqueInput[]
+    update?: LeagueMatchUpdateWithWhereUniqueWithoutTeamBInput | LeagueMatchUpdateWithWhereUniqueWithoutTeamBInput[]
+    updateMany?: LeagueMatchUpdateManyWithWhereWithoutTeamBInput | LeagueMatchUpdateManyWithWhereWithoutTeamBInput[]
+    deleteMany?: LeagueMatchScalarWhereInput | LeagueMatchScalarWhereInput[]
+  }
+
+  export type LeagueVideoUncheckedUpdateManyWithoutTeamNestedInput = {
+    create?: XOR<LeagueVideoCreateWithoutTeamInput, LeagueVideoUncheckedCreateWithoutTeamInput> | LeagueVideoCreateWithoutTeamInput[] | LeagueVideoUncheckedCreateWithoutTeamInput[]
+    connectOrCreate?: LeagueVideoCreateOrConnectWithoutTeamInput | LeagueVideoCreateOrConnectWithoutTeamInput[]
+    upsert?: LeagueVideoUpsertWithWhereUniqueWithoutTeamInput | LeagueVideoUpsertWithWhereUniqueWithoutTeamInput[]
+    createMany?: LeagueVideoCreateManyTeamInputEnvelope
+    set?: LeagueVideoWhereUniqueInput | LeagueVideoWhereUniqueInput[]
+    disconnect?: LeagueVideoWhereUniqueInput | LeagueVideoWhereUniqueInput[]
+    delete?: LeagueVideoWhereUniqueInput | LeagueVideoWhereUniqueInput[]
+    connect?: LeagueVideoWhereUniqueInput | LeagueVideoWhereUniqueInput[]
+    update?: LeagueVideoUpdateWithWhereUniqueWithoutTeamInput | LeagueVideoUpdateWithWhereUniqueWithoutTeamInput[]
+    updateMany?: LeagueVideoUpdateManyWithWhereWithoutTeamInput | LeagueVideoUpdateManyWithWhereWithoutTeamInput[]
+    deleteMany?: LeagueVideoScalarWhereInput | LeagueVideoScalarWhereInput[]
+  }
+
+  export type EventCreateNestedOneWithoutLeagueMatchesInput = {
+    create?: XOR<EventCreateWithoutLeagueMatchesInput, EventUncheckedCreateWithoutLeagueMatchesInput>
+    connectOrCreate?: EventCreateOrConnectWithoutLeagueMatchesInput
+    connect?: EventWhereUniqueInput
+  }
+
+  export type LeagueTeamCreateNestedOneWithoutMatchesAsAInput = {
+    create?: XOR<LeagueTeamCreateWithoutMatchesAsAInput, LeagueTeamUncheckedCreateWithoutMatchesAsAInput>
+    connectOrCreate?: LeagueTeamCreateOrConnectWithoutMatchesAsAInput
+    connect?: LeagueTeamWhereUniqueInput
+  }
+
+  export type LeagueTeamCreateNestedOneWithoutMatchesAsBInput = {
+    create?: XOR<LeagueTeamCreateWithoutMatchesAsBInput, LeagueTeamUncheckedCreateWithoutMatchesAsBInput>
+    connectOrCreate?: LeagueTeamCreateOrConnectWithoutMatchesAsBInput
+    connect?: LeagueTeamWhereUniqueInput
+  }
+
+  export type EnumLeagueStageFieldUpdateOperationsInput = {
+    set?: $Enums.LeagueStage
+  }
+
+  export type EnumLeagueMatchStatusFieldUpdateOperationsInput = {
+    set?: $Enums.LeagueMatchStatus
+  }
+
+  export type EventUpdateOneRequiredWithoutLeagueMatchesNestedInput = {
+    create?: XOR<EventCreateWithoutLeagueMatchesInput, EventUncheckedCreateWithoutLeagueMatchesInput>
+    connectOrCreate?: EventCreateOrConnectWithoutLeagueMatchesInput
+    upsert?: EventUpsertWithoutLeagueMatchesInput
+    connect?: EventWhereUniqueInput
+    update?: XOR<XOR<EventUpdateToOneWithWhereWithoutLeagueMatchesInput, EventUpdateWithoutLeagueMatchesInput>, EventUncheckedUpdateWithoutLeagueMatchesInput>
+  }
+
+  export type LeagueTeamUpdateOneWithoutMatchesAsANestedInput = {
+    create?: XOR<LeagueTeamCreateWithoutMatchesAsAInput, LeagueTeamUncheckedCreateWithoutMatchesAsAInput>
+    connectOrCreate?: LeagueTeamCreateOrConnectWithoutMatchesAsAInput
+    upsert?: LeagueTeamUpsertWithoutMatchesAsAInput
+    disconnect?: LeagueTeamWhereInput | boolean
+    delete?: LeagueTeamWhereInput | boolean
+    connect?: LeagueTeamWhereUniqueInput
+    update?: XOR<XOR<LeagueTeamUpdateToOneWithWhereWithoutMatchesAsAInput, LeagueTeamUpdateWithoutMatchesAsAInput>, LeagueTeamUncheckedUpdateWithoutMatchesAsAInput>
+  }
+
+  export type LeagueTeamUpdateOneWithoutMatchesAsBNestedInput = {
+    create?: XOR<LeagueTeamCreateWithoutMatchesAsBInput, LeagueTeamUncheckedCreateWithoutMatchesAsBInput>
+    connectOrCreate?: LeagueTeamCreateOrConnectWithoutMatchesAsBInput
+    upsert?: LeagueTeamUpsertWithoutMatchesAsBInput
+    disconnect?: LeagueTeamWhereInput | boolean
+    delete?: LeagueTeamWhereInput | boolean
+    connect?: LeagueTeamWhereUniqueInput
+    update?: XOR<XOR<LeagueTeamUpdateToOneWithWhereWithoutMatchesAsBInput, LeagueTeamUpdateWithoutMatchesAsBInput>, LeagueTeamUncheckedUpdateWithoutMatchesAsBInput>
+  }
+
+  export type EventCreateNestedOneWithoutLeagueVideosInput = {
+    create?: XOR<EventCreateWithoutLeagueVideosInput, EventUncheckedCreateWithoutLeagueVideosInput>
+    connectOrCreate?: EventCreateOrConnectWithoutLeagueVideosInput
+    connect?: EventWhereUniqueInput
+  }
+
+  export type RegistrationCreateNestedOneWithoutLeagueVideosInput = {
+    create?: XOR<RegistrationCreateWithoutLeagueVideosInput, RegistrationUncheckedCreateWithoutLeagueVideosInput>
+    connectOrCreate?: RegistrationCreateOrConnectWithoutLeagueVideosInput
+    connect?: RegistrationWhereUniqueInput
+  }
+
+  export type LeagueTeamCreateNestedOneWithoutVideosInput = {
+    create?: XOR<LeagueTeamCreateWithoutVideosInput, LeagueTeamUncheckedCreateWithoutVideosInput>
+    connectOrCreate?: LeagueTeamCreateOrConnectWithoutVideosInput
+    connect?: LeagueTeamWhereUniqueInput
+  }
+
+  export type EnumLeagueVideoKindFieldUpdateOperationsInput = {
+    set?: $Enums.LeagueVideoKind
+  }
+
+  export type EventUpdateOneRequiredWithoutLeagueVideosNestedInput = {
+    create?: XOR<EventCreateWithoutLeagueVideosInput, EventUncheckedCreateWithoutLeagueVideosInput>
+    connectOrCreate?: EventCreateOrConnectWithoutLeagueVideosInput
+    upsert?: EventUpsertWithoutLeagueVideosInput
+    connect?: EventWhereUniqueInput
+    update?: XOR<XOR<EventUpdateToOneWithWhereWithoutLeagueVideosInput, EventUpdateWithoutLeagueVideosInput>, EventUncheckedUpdateWithoutLeagueVideosInput>
+  }
+
+  export type RegistrationUpdateOneWithoutLeagueVideosNestedInput = {
+    create?: XOR<RegistrationCreateWithoutLeagueVideosInput, RegistrationUncheckedCreateWithoutLeagueVideosInput>
+    connectOrCreate?: RegistrationCreateOrConnectWithoutLeagueVideosInput
+    upsert?: RegistrationUpsertWithoutLeagueVideosInput
+    disconnect?: RegistrationWhereInput | boolean
+    delete?: RegistrationWhereInput | boolean
+    connect?: RegistrationWhereUniqueInput
+    update?: XOR<XOR<RegistrationUpdateToOneWithWhereWithoutLeagueVideosInput, RegistrationUpdateWithoutLeagueVideosInput>, RegistrationUncheckedUpdateWithoutLeagueVideosInput>
+  }
+
+  export type LeagueTeamUpdateOneWithoutVideosNestedInput = {
+    create?: XOR<LeagueTeamCreateWithoutVideosInput, LeagueTeamUncheckedCreateWithoutVideosInput>
+    connectOrCreate?: LeagueTeamCreateOrConnectWithoutVideosInput
+    upsert?: LeagueTeamUpsertWithoutVideosInput
+    disconnect?: LeagueTeamWhereInput | boolean
+    delete?: LeagueTeamWhereInput | boolean
+    connect?: LeagueTeamWhereUniqueInput
+    update?: XOR<XOR<LeagueTeamUpdateToOneWithWhereWithoutVideosInput, LeagueTeamUpdateWithoutVideosInput>, LeagueTeamUncheckedUpdateWithoutVideosInput>
   }
 
   export type RegistrationCreateNestedOneWithoutPaymentInput = {
@@ -46582,6 +54393,57 @@ export namespace Prisma {
     _max?: NestedEnumRegStatusFilter<$PrismaModel>
   }
 
+  export type NestedEnumLeagueStageFilter<$PrismaModel = never> = {
+    equals?: $Enums.LeagueStage | EnumLeagueStageFieldRefInput<$PrismaModel>
+    in?: $Enums.LeagueStage[] | ListEnumLeagueStageFieldRefInput<$PrismaModel>
+    notIn?: $Enums.LeagueStage[] | ListEnumLeagueStageFieldRefInput<$PrismaModel>
+    not?: NestedEnumLeagueStageFilter<$PrismaModel> | $Enums.LeagueStage
+  }
+
+  export type NestedEnumLeagueMatchStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.LeagueMatchStatus | EnumLeagueMatchStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.LeagueMatchStatus[] | ListEnumLeagueMatchStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.LeagueMatchStatus[] | ListEnumLeagueMatchStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumLeagueMatchStatusFilter<$PrismaModel> | $Enums.LeagueMatchStatus
+  }
+
+  export type NestedEnumLeagueStageWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.LeagueStage | EnumLeagueStageFieldRefInput<$PrismaModel>
+    in?: $Enums.LeagueStage[] | ListEnumLeagueStageFieldRefInput<$PrismaModel>
+    notIn?: $Enums.LeagueStage[] | ListEnumLeagueStageFieldRefInput<$PrismaModel>
+    not?: NestedEnumLeagueStageWithAggregatesFilter<$PrismaModel> | $Enums.LeagueStage
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumLeagueStageFilter<$PrismaModel>
+    _max?: NestedEnumLeagueStageFilter<$PrismaModel>
+  }
+
+  export type NestedEnumLeagueMatchStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.LeagueMatchStatus | EnumLeagueMatchStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.LeagueMatchStatus[] | ListEnumLeagueMatchStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.LeagueMatchStatus[] | ListEnumLeagueMatchStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumLeagueMatchStatusWithAggregatesFilter<$PrismaModel> | $Enums.LeagueMatchStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumLeagueMatchStatusFilter<$PrismaModel>
+    _max?: NestedEnumLeagueMatchStatusFilter<$PrismaModel>
+  }
+
+  export type NestedEnumLeagueVideoKindFilter<$PrismaModel = never> = {
+    equals?: $Enums.LeagueVideoKind | EnumLeagueVideoKindFieldRefInput<$PrismaModel>
+    in?: $Enums.LeagueVideoKind[] | ListEnumLeagueVideoKindFieldRefInput<$PrismaModel>
+    notIn?: $Enums.LeagueVideoKind[] | ListEnumLeagueVideoKindFieldRefInput<$PrismaModel>
+    not?: NestedEnumLeagueVideoKindFilter<$PrismaModel> | $Enums.LeagueVideoKind
+  }
+
+  export type NestedEnumLeagueVideoKindWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.LeagueVideoKind | EnumLeagueVideoKindFieldRefInput<$PrismaModel>
+    in?: $Enums.LeagueVideoKind[] | ListEnumLeagueVideoKindFieldRefInput<$PrismaModel>
+    notIn?: $Enums.LeagueVideoKind[] | ListEnumLeagueVideoKindFieldRefInput<$PrismaModel>
+    not?: NestedEnumLeagueVideoKindWithAggregatesFilter<$PrismaModel> | $Enums.LeagueVideoKind
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumLeagueVideoKindFilter<$PrismaModel>
+    _max?: NestedEnumLeagueVideoKindFilter<$PrismaModel>
+  }
+
   export type NestedEnumPaymentStatusFilter<$PrismaModel = never> = {
     equals?: $Enums.PaymentStatus | EnumPaymentStatusFieldRefInput<$PrismaModel>
     in?: $Enums.PaymentStatus[] | ListEnumPaymentStatusFieldRefInput<$PrismaModel>
@@ -46815,6 +54677,10 @@ export namespace Prisma {
     discountCodes?: DiscountCodeCreateNestedManyWithoutApplicableEventsInput
     reviews?: EventReviewCreateNestedManyWithoutEventInput
     pendingChanges?: PendingChangeCreateNestedManyWithoutEventInput
+    league?: LeagueConfigCreateNestedOneWithoutEventInput
+    leagueTeams?: LeagueTeamCreateNestedManyWithoutEventInput
+    leagueMatches?: LeagueMatchCreateNestedManyWithoutEventInput
+    leagueVideos?: LeagueVideoCreateNestedManyWithoutEventInput
   }
 
   export type EventUncheckedCreateWithoutOrganizerInput = {
@@ -46864,6 +54730,10 @@ export namespace Prisma {
     discountCodes?: DiscountCodeUncheckedCreateNestedManyWithoutApplicableEventsInput
     reviews?: EventReviewUncheckedCreateNestedManyWithoutEventInput
     pendingChanges?: PendingChangeUncheckedCreateNestedManyWithoutEventInput
+    league?: LeagueConfigUncheckedCreateNestedOneWithoutEventInput
+    leagueTeams?: LeagueTeamUncheckedCreateNestedManyWithoutEventInput
+    leagueMatches?: LeagueMatchUncheckedCreateNestedManyWithoutEventInput
+    leagueVideos?: LeagueVideoUncheckedCreateNestedManyWithoutEventInput
   }
 
   export type EventCreateOrConnectWithoutOrganizerInput = {
@@ -46945,8 +54815,12 @@ export namespace Prisma {
     formAnswers?: NullableJsonNullValueInput | InputJsonValue
     photoUrl?: string | null
     referenceCode?: string | null
+    auctionPoints?: number | null
+    isCaptain?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
+    leagueTeam?: LeagueTeamCreateNestedOneWithoutPlayersInput
+    leagueVideos?: LeagueVideoCreateNestedManyWithoutRegistrationInput
     payment?: PaymentCreateNestedOneWithoutRegistrationInput
     discountCode?: DiscountCodeCreateNestedOneWithoutRegistrationsInput
     event: EventCreateNestedOneWithoutRegistrationsInput
@@ -46971,8 +54845,12 @@ export namespace Prisma {
     formAnswers?: NullableJsonNullValueInput | InputJsonValue
     photoUrl?: string | null
     referenceCode?: string | null
+    leagueTeamId?: string | null
+    auctionPoints?: number | null
+    isCaptain?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
+    leagueVideos?: LeagueVideoUncheckedCreateNestedManyWithoutRegistrationInput
     payment?: PaymentUncheckedCreateNestedOneWithoutRegistrationInput
   }
 
@@ -47308,6 +55186,9 @@ export namespace Prisma {
     formAnswers?: JsonNullableFilter<"Registration">
     photoUrl?: StringNullableFilter<"Registration"> | string | null
     referenceCode?: StringNullableFilter<"Registration"> | string | null
+    leagueTeamId?: StringNullableFilter<"Registration"> | string | null
+    auctionPoints?: IntNullableFilter<"Registration"> | number | null
+    isCaptain?: BoolFilter<"Registration"> | boolean
     createdAt?: DateTimeFilter<"Registration"> | Date | string
     updatedAt?: DateTimeFilter<"Registration"> | Date | string
   }
@@ -47597,8 +55478,12 @@ export namespace Prisma {
     formAnswers?: NullableJsonNullValueInput | InputJsonValue
     photoUrl?: string | null
     referenceCode?: string | null
+    auctionPoints?: number | null
+    isCaptain?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
+    leagueTeam?: LeagueTeamCreateNestedOneWithoutPlayersInput
+    leagueVideos?: LeagueVideoCreateNestedManyWithoutRegistrationInput
     payment?: PaymentCreateNestedOneWithoutRegistrationInput
     discountCode?: DiscountCodeCreateNestedOneWithoutRegistrationsInput
     registrationOption?: RegistrationTypeOptionCreateNestedOneWithoutRegistrationsInput
@@ -47623,8 +55508,12 @@ export namespace Prisma {
     formAnswers?: NullableJsonNullValueInput | InputJsonValue
     photoUrl?: string | null
     referenceCode?: string | null
+    leagueTeamId?: string | null
+    auctionPoints?: number | null
+    isCaptain?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
+    leagueVideos?: LeagueVideoUncheckedCreateNestedManyWithoutRegistrationInput
     payment?: PaymentUncheckedCreateNestedOneWithoutRegistrationInput
   }
 
@@ -47806,6 +55695,177 @@ export namespace Prisma {
 
   export type PendingChangeCreateManyEventInputEnvelope = {
     data: PendingChangeCreateManyEventInput | PendingChangeCreateManyEventInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type LeagueConfigCreateWithoutEventInput = {
+    id?: string
+    name: string
+    tagline?: string | null
+    teamCount?: number
+    pointsPerTeam?: number
+    auctionAt?: Date | string | null
+    squadsPublished?: boolean
+    liveStreamUrl?: string | null
+    scorerEmails?: LeagueConfigCreatescorerEmailsInput | string[]
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type LeagueConfigUncheckedCreateWithoutEventInput = {
+    id?: string
+    name: string
+    tagline?: string | null
+    teamCount?: number
+    pointsPerTeam?: number
+    auctionAt?: Date | string | null
+    squadsPublished?: boolean
+    liveStreamUrl?: string | null
+    scorerEmails?: LeagueConfigCreatescorerEmailsInput | string[]
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type LeagueConfigCreateOrConnectWithoutEventInput = {
+    where: LeagueConfigWhereUniqueInput
+    create: XOR<LeagueConfigCreateWithoutEventInput, LeagueConfigUncheckedCreateWithoutEventInput>
+  }
+
+  export type LeagueTeamCreateWithoutEventInput = {
+    id?: string
+    name: string
+    shortName?: string | null
+    color?: string
+    logoUrl?: string | null
+    ownerName?: string | null
+    ownerPhotoUrl?: string | null
+    ownerBio?: string | null
+    revealed?: boolean
+    sortOrder?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    players?: RegistrationCreateNestedManyWithoutLeagueTeamInput
+    matchesAsA?: LeagueMatchCreateNestedManyWithoutTeamAInput
+    matchesAsB?: LeagueMatchCreateNestedManyWithoutTeamBInput
+    videos?: LeagueVideoCreateNestedManyWithoutTeamInput
+  }
+
+  export type LeagueTeamUncheckedCreateWithoutEventInput = {
+    id?: string
+    name: string
+    shortName?: string | null
+    color?: string
+    logoUrl?: string | null
+    ownerName?: string | null
+    ownerPhotoUrl?: string | null
+    ownerBio?: string | null
+    revealed?: boolean
+    sortOrder?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    players?: RegistrationUncheckedCreateNestedManyWithoutLeagueTeamInput
+    matchesAsA?: LeagueMatchUncheckedCreateNestedManyWithoutTeamAInput
+    matchesAsB?: LeagueMatchUncheckedCreateNestedManyWithoutTeamBInput
+    videos?: LeagueVideoUncheckedCreateNestedManyWithoutTeamInput
+  }
+
+  export type LeagueTeamCreateOrConnectWithoutEventInput = {
+    where: LeagueTeamWhereUniqueInput
+    create: XOR<LeagueTeamCreateWithoutEventInput, LeagueTeamUncheckedCreateWithoutEventInput>
+  }
+
+  export type LeagueTeamCreateManyEventInputEnvelope = {
+    data: LeagueTeamCreateManyEventInput | LeagueTeamCreateManyEventInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type LeagueMatchCreateWithoutEventInput = {
+    id?: string
+    matchNumber: number
+    stage?: $Enums.LeagueStage
+    scheduledAt?: Date | string | null
+    overs?: number
+    status?: $Enums.LeagueMatchStatus
+    battingFirst?: string | null
+    aRuns?: number
+    aWickets?: number
+    aBalls?: number
+    bRuns?: number
+    bWickets?: number
+    bBalls?: number
+    ballLog?: JsonNullValueInput | InputJsonValue
+    winnerTeamId?: string | null
+    resultText?: string | null
+    youtubeUrl?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    teamA?: LeagueTeamCreateNestedOneWithoutMatchesAsAInput
+    teamB?: LeagueTeamCreateNestedOneWithoutMatchesAsBInput
+  }
+
+  export type LeagueMatchUncheckedCreateWithoutEventInput = {
+    id?: string
+    matchNumber: number
+    stage?: $Enums.LeagueStage
+    teamAId?: string | null
+    teamBId?: string | null
+    scheduledAt?: Date | string | null
+    overs?: number
+    status?: $Enums.LeagueMatchStatus
+    battingFirst?: string | null
+    aRuns?: number
+    aWickets?: number
+    aBalls?: number
+    bRuns?: number
+    bWickets?: number
+    bBalls?: number
+    ballLog?: JsonNullValueInput | InputJsonValue
+    winnerTeamId?: string | null
+    resultText?: string | null
+    youtubeUrl?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type LeagueMatchCreateOrConnectWithoutEventInput = {
+    where: LeagueMatchWhereUniqueInput
+    create: XOR<LeagueMatchCreateWithoutEventInput, LeagueMatchUncheckedCreateWithoutEventInput>
+  }
+
+  export type LeagueMatchCreateManyEventInputEnvelope = {
+    data: LeagueMatchCreateManyEventInput | LeagueMatchCreateManyEventInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type LeagueVideoCreateWithoutEventInput = {
+    id?: string
+    kind?: $Enums.LeagueVideoKind
+    title: string
+    youtubeId: string
+    sortOrder?: number
+    createdAt?: Date | string
+    registration?: RegistrationCreateNestedOneWithoutLeagueVideosInput
+    team?: LeagueTeamCreateNestedOneWithoutVideosInput
+  }
+
+  export type LeagueVideoUncheckedCreateWithoutEventInput = {
+    id?: string
+    kind?: $Enums.LeagueVideoKind
+    title: string
+    youtubeId: string
+    registrationId?: string | null
+    teamId?: string | null
+    sortOrder?: number
+    createdAt?: Date | string
+  }
+
+  export type LeagueVideoCreateOrConnectWithoutEventInput = {
+    where: LeagueVideoWhereUniqueInput
+    create: XOR<LeagueVideoCreateWithoutEventInput, LeagueVideoUncheckedCreateWithoutEventInput>
+  }
+
+  export type LeagueVideoCreateManyEventInputEnvelope = {
+    data: LeagueVideoCreateManyEventInput | LeagueVideoCreateManyEventInput[]
     skipDuplicates?: boolean
   }
 
@@ -48070,6 +56130,155 @@ export namespace Prisma {
     reviewedBy?: StringNullableFilter<"PendingChange"> | string | null
   }
 
+  export type LeagueConfigUpsertWithoutEventInput = {
+    update: XOR<LeagueConfigUpdateWithoutEventInput, LeagueConfigUncheckedUpdateWithoutEventInput>
+    create: XOR<LeagueConfigCreateWithoutEventInput, LeagueConfigUncheckedCreateWithoutEventInput>
+    where?: LeagueConfigWhereInput
+  }
+
+  export type LeagueConfigUpdateToOneWithWhereWithoutEventInput = {
+    where?: LeagueConfigWhereInput
+    data: XOR<LeagueConfigUpdateWithoutEventInput, LeagueConfigUncheckedUpdateWithoutEventInput>
+  }
+
+  export type LeagueConfigUpdateWithoutEventInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    tagline?: NullableStringFieldUpdateOperationsInput | string | null
+    teamCount?: IntFieldUpdateOperationsInput | number
+    pointsPerTeam?: IntFieldUpdateOperationsInput | number
+    auctionAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    squadsPublished?: BoolFieldUpdateOperationsInput | boolean
+    liveStreamUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    scorerEmails?: LeagueConfigUpdatescorerEmailsInput | string[]
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type LeagueConfigUncheckedUpdateWithoutEventInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    tagline?: NullableStringFieldUpdateOperationsInput | string | null
+    teamCount?: IntFieldUpdateOperationsInput | number
+    pointsPerTeam?: IntFieldUpdateOperationsInput | number
+    auctionAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    squadsPublished?: BoolFieldUpdateOperationsInput | boolean
+    liveStreamUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    scorerEmails?: LeagueConfigUpdatescorerEmailsInput | string[]
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type LeagueTeamUpsertWithWhereUniqueWithoutEventInput = {
+    where: LeagueTeamWhereUniqueInput
+    update: XOR<LeagueTeamUpdateWithoutEventInput, LeagueTeamUncheckedUpdateWithoutEventInput>
+    create: XOR<LeagueTeamCreateWithoutEventInput, LeagueTeamUncheckedCreateWithoutEventInput>
+  }
+
+  export type LeagueTeamUpdateWithWhereUniqueWithoutEventInput = {
+    where: LeagueTeamWhereUniqueInput
+    data: XOR<LeagueTeamUpdateWithoutEventInput, LeagueTeamUncheckedUpdateWithoutEventInput>
+  }
+
+  export type LeagueTeamUpdateManyWithWhereWithoutEventInput = {
+    where: LeagueTeamScalarWhereInput
+    data: XOR<LeagueTeamUpdateManyMutationInput, LeagueTeamUncheckedUpdateManyWithoutEventInput>
+  }
+
+  export type LeagueTeamScalarWhereInput = {
+    AND?: LeagueTeamScalarWhereInput | LeagueTeamScalarWhereInput[]
+    OR?: LeagueTeamScalarWhereInput[]
+    NOT?: LeagueTeamScalarWhereInput | LeagueTeamScalarWhereInput[]
+    id?: StringFilter<"LeagueTeam"> | string
+    eventId?: StringFilter<"LeagueTeam"> | string
+    name?: StringFilter<"LeagueTeam"> | string
+    shortName?: StringNullableFilter<"LeagueTeam"> | string | null
+    color?: StringFilter<"LeagueTeam"> | string
+    logoUrl?: StringNullableFilter<"LeagueTeam"> | string | null
+    ownerName?: StringNullableFilter<"LeagueTeam"> | string | null
+    ownerPhotoUrl?: StringNullableFilter<"LeagueTeam"> | string | null
+    ownerBio?: StringNullableFilter<"LeagueTeam"> | string | null
+    revealed?: BoolFilter<"LeagueTeam"> | boolean
+    sortOrder?: IntFilter<"LeagueTeam"> | number
+    createdAt?: DateTimeFilter<"LeagueTeam"> | Date | string
+    updatedAt?: DateTimeFilter<"LeagueTeam"> | Date | string
+  }
+
+  export type LeagueMatchUpsertWithWhereUniqueWithoutEventInput = {
+    where: LeagueMatchWhereUniqueInput
+    update: XOR<LeagueMatchUpdateWithoutEventInput, LeagueMatchUncheckedUpdateWithoutEventInput>
+    create: XOR<LeagueMatchCreateWithoutEventInput, LeagueMatchUncheckedCreateWithoutEventInput>
+  }
+
+  export type LeagueMatchUpdateWithWhereUniqueWithoutEventInput = {
+    where: LeagueMatchWhereUniqueInput
+    data: XOR<LeagueMatchUpdateWithoutEventInput, LeagueMatchUncheckedUpdateWithoutEventInput>
+  }
+
+  export type LeagueMatchUpdateManyWithWhereWithoutEventInput = {
+    where: LeagueMatchScalarWhereInput
+    data: XOR<LeagueMatchUpdateManyMutationInput, LeagueMatchUncheckedUpdateManyWithoutEventInput>
+  }
+
+  export type LeagueMatchScalarWhereInput = {
+    AND?: LeagueMatchScalarWhereInput | LeagueMatchScalarWhereInput[]
+    OR?: LeagueMatchScalarWhereInput[]
+    NOT?: LeagueMatchScalarWhereInput | LeagueMatchScalarWhereInput[]
+    id?: StringFilter<"LeagueMatch"> | string
+    eventId?: StringFilter<"LeagueMatch"> | string
+    matchNumber?: IntFilter<"LeagueMatch"> | number
+    stage?: EnumLeagueStageFilter<"LeagueMatch"> | $Enums.LeagueStage
+    teamAId?: StringNullableFilter<"LeagueMatch"> | string | null
+    teamBId?: StringNullableFilter<"LeagueMatch"> | string | null
+    scheduledAt?: DateTimeNullableFilter<"LeagueMatch"> | Date | string | null
+    overs?: IntFilter<"LeagueMatch"> | number
+    status?: EnumLeagueMatchStatusFilter<"LeagueMatch"> | $Enums.LeagueMatchStatus
+    battingFirst?: StringNullableFilter<"LeagueMatch"> | string | null
+    aRuns?: IntFilter<"LeagueMatch"> | number
+    aWickets?: IntFilter<"LeagueMatch"> | number
+    aBalls?: IntFilter<"LeagueMatch"> | number
+    bRuns?: IntFilter<"LeagueMatch"> | number
+    bWickets?: IntFilter<"LeagueMatch"> | number
+    bBalls?: IntFilter<"LeagueMatch"> | number
+    ballLog?: JsonFilter<"LeagueMatch">
+    winnerTeamId?: StringNullableFilter<"LeagueMatch"> | string | null
+    resultText?: StringNullableFilter<"LeagueMatch"> | string | null
+    youtubeUrl?: StringNullableFilter<"LeagueMatch"> | string | null
+    createdAt?: DateTimeFilter<"LeagueMatch"> | Date | string
+    updatedAt?: DateTimeFilter<"LeagueMatch"> | Date | string
+  }
+
+  export type LeagueVideoUpsertWithWhereUniqueWithoutEventInput = {
+    where: LeagueVideoWhereUniqueInput
+    update: XOR<LeagueVideoUpdateWithoutEventInput, LeagueVideoUncheckedUpdateWithoutEventInput>
+    create: XOR<LeagueVideoCreateWithoutEventInput, LeagueVideoUncheckedCreateWithoutEventInput>
+  }
+
+  export type LeagueVideoUpdateWithWhereUniqueWithoutEventInput = {
+    where: LeagueVideoWhereUniqueInput
+    data: XOR<LeagueVideoUpdateWithoutEventInput, LeagueVideoUncheckedUpdateWithoutEventInput>
+  }
+
+  export type LeagueVideoUpdateManyWithWhereWithoutEventInput = {
+    where: LeagueVideoScalarWhereInput
+    data: XOR<LeagueVideoUpdateManyMutationInput, LeagueVideoUncheckedUpdateManyWithoutEventInput>
+  }
+
+  export type LeagueVideoScalarWhereInput = {
+    AND?: LeagueVideoScalarWhereInput | LeagueVideoScalarWhereInput[]
+    OR?: LeagueVideoScalarWhereInput[]
+    NOT?: LeagueVideoScalarWhereInput | LeagueVideoScalarWhereInput[]
+    id?: StringFilter<"LeagueVideo"> | string
+    eventId?: StringFilter<"LeagueVideo"> | string
+    kind?: EnumLeagueVideoKindFilter<"LeagueVideo"> | $Enums.LeagueVideoKind
+    title?: StringFilter<"LeagueVideo"> | string
+    youtubeId?: StringFilter<"LeagueVideo"> | string
+    registrationId?: StringNullableFilter<"LeagueVideo"> | string | null
+    teamId?: StringNullableFilter<"LeagueVideo"> | string | null
+    sortOrder?: IntFilter<"LeagueVideo"> | number
+    createdAt?: DateTimeFilter<"LeagueVideo"> | Date | string
+  }
+
   export type ScrapeRunCreateWithoutStagingInput = {
     id?: string
     source: string
@@ -48314,6 +56523,10 @@ export namespace Prisma {
     savedBy?: SavedEventCreateNestedManyWithoutEventInput
     discountCodes?: DiscountCodeCreateNestedManyWithoutApplicableEventsInput
     reviews?: EventReviewCreateNestedManyWithoutEventInput
+    league?: LeagueConfigCreateNestedOneWithoutEventInput
+    leagueTeams?: LeagueTeamCreateNestedManyWithoutEventInput
+    leagueMatches?: LeagueMatchCreateNestedManyWithoutEventInput
+    leagueVideos?: LeagueVideoCreateNestedManyWithoutEventInput
   }
 
   export type EventUncheckedCreateWithoutPendingChangesInput = {
@@ -48363,6 +56576,10 @@ export namespace Prisma {
     savedBy?: SavedEventUncheckedCreateNestedManyWithoutEventInput
     discountCodes?: DiscountCodeUncheckedCreateNestedManyWithoutApplicableEventsInput
     reviews?: EventReviewUncheckedCreateNestedManyWithoutEventInput
+    league?: LeagueConfigUncheckedCreateNestedOneWithoutEventInput
+    leagueTeams?: LeagueTeamUncheckedCreateNestedManyWithoutEventInput
+    leagueMatches?: LeagueMatchUncheckedCreateNestedManyWithoutEventInput
+    leagueVideos?: LeagueVideoUncheckedCreateNestedManyWithoutEventInput
   }
 
   export type EventCreateOrConnectWithoutPendingChangesInput = {
@@ -48469,6 +56686,10 @@ export namespace Prisma {
     savedBy?: SavedEventUpdateManyWithoutEventNestedInput
     discountCodes?: DiscountCodeUpdateManyWithoutApplicableEventsNestedInput
     reviews?: EventReviewUpdateManyWithoutEventNestedInput
+    league?: LeagueConfigUpdateOneWithoutEventNestedInput
+    leagueTeams?: LeagueTeamUpdateManyWithoutEventNestedInput
+    leagueMatches?: LeagueMatchUpdateManyWithoutEventNestedInput
+    leagueVideos?: LeagueVideoUpdateManyWithoutEventNestedInput
   }
 
   export type EventUncheckedUpdateWithoutPendingChangesInput = {
@@ -48518,6 +56739,10 @@ export namespace Prisma {
     savedBy?: SavedEventUncheckedUpdateManyWithoutEventNestedInput
     discountCodes?: DiscountCodeUncheckedUpdateManyWithoutApplicableEventsNestedInput
     reviews?: EventReviewUncheckedUpdateManyWithoutEventNestedInput
+    league?: LeagueConfigUncheckedUpdateOneWithoutEventNestedInput
+    leagueTeams?: LeagueTeamUncheckedUpdateManyWithoutEventNestedInput
+    leagueMatches?: LeagueMatchUncheckedUpdateManyWithoutEventNestedInput
+    leagueVideos?: LeagueVideoUncheckedUpdateManyWithoutEventNestedInput
   }
 
   export type ScrapeRunUpsertWithoutPendingChangesInput = {
@@ -48582,8 +56807,12 @@ export namespace Prisma {
     formAnswers?: NullableJsonNullValueInput | InputJsonValue
     photoUrl?: string | null
     referenceCode?: string | null
+    auctionPoints?: number | null
+    isCaptain?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
+    leagueTeam?: LeagueTeamCreateNestedOneWithoutPlayersInput
+    leagueVideos?: LeagueVideoCreateNestedManyWithoutRegistrationInput
     payment?: PaymentCreateNestedOneWithoutRegistrationInput
     discountCode?: DiscountCodeCreateNestedOneWithoutRegistrationsInput
     event: EventCreateNestedOneWithoutRegistrationsInput
@@ -48608,8 +56837,12 @@ export namespace Prisma {
     formAnswers?: NullableJsonNullValueInput | InputJsonValue
     photoUrl?: string | null
     referenceCode?: string | null
+    leagueTeamId?: string | null
+    auctionPoints?: number | null
+    isCaptain?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
+    leagueVideos?: LeagueVideoUncheckedCreateNestedManyWithoutRegistrationInput
     payment?: PaymentUncheckedCreateNestedOneWithoutRegistrationInput
   }
 
@@ -48670,6 +56903,10 @@ export namespace Prisma {
     discountCodes?: DiscountCodeCreateNestedManyWithoutApplicableEventsInput
     reviews?: EventReviewCreateNestedManyWithoutEventInput
     pendingChanges?: PendingChangeCreateNestedManyWithoutEventInput
+    league?: LeagueConfigCreateNestedOneWithoutEventInput
+    leagueTeams?: LeagueTeamCreateNestedManyWithoutEventInput
+    leagueMatches?: LeagueMatchCreateNestedManyWithoutEventInput
+    leagueVideos?: LeagueVideoCreateNestedManyWithoutEventInput
   }
 
   export type EventUncheckedCreateWithoutRegistrationTypesInput = {
@@ -48719,6 +56956,10 @@ export namespace Prisma {
     discountCodes?: DiscountCodeUncheckedCreateNestedManyWithoutApplicableEventsInput
     reviews?: EventReviewUncheckedCreateNestedManyWithoutEventInput
     pendingChanges?: PendingChangeUncheckedCreateNestedManyWithoutEventInput
+    league?: LeagueConfigUncheckedCreateNestedOneWithoutEventInput
+    leagueTeams?: LeagueTeamUncheckedCreateNestedManyWithoutEventInput
+    leagueMatches?: LeagueMatchUncheckedCreateNestedManyWithoutEventInput
+    leagueVideos?: LeagueVideoUncheckedCreateNestedManyWithoutEventInput
   }
 
   export type EventCreateOrConnectWithoutRegistrationTypesInput = {
@@ -48800,6 +57041,10 @@ export namespace Prisma {
     discountCodes?: DiscountCodeUpdateManyWithoutApplicableEventsNestedInput
     reviews?: EventReviewUpdateManyWithoutEventNestedInput
     pendingChanges?: PendingChangeUpdateManyWithoutEventNestedInput
+    league?: LeagueConfigUpdateOneWithoutEventNestedInput
+    leagueTeams?: LeagueTeamUpdateManyWithoutEventNestedInput
+    leagueMatches?: LeagueMatchUpdateManyWithoutEventNestedInput
+    leagueVideos?: LeagueVideoUpdateManyWithoutEventNestedInput
   }
 
   export type EventUncheckedUpdateWithoutRegistrationTypesInput = {
@@ -48849,6 +57094,85 @@ export namespace Prisma {
     discountCodes?: DiscountCodeUncheckedUpdateManyWithoutApplicableEventsNestedInput
     reviews?: EventReviewUncheckedUpdateManyWithoutEventNestedInput
     pendingChanges?: PendingChangeUncheckedUpdateManyWithoutEventNestedInput
+    league?: LeagueConfigUncheckedUpdateOneWithoutEventNestedInput
+    leagueTeams?: LeagueTeamUncheckedUpdateManyWithoutEventNestedInput
+    leagueMatches?: LeagueMatchUncheckedUpdateManyWithoutEventNestedInput
+    leagueVideos?: LeagueVideoUncheckedUpdateManyWithoutEventNestedInput
+  }
+
+  export type LeagueTeamCreateWithoutPlayersInput = {
+    id?: string
+    name: string
+    shortName?: string | null
+    color?: string
+    logoUrl?: string | null
+    ownerName?: string | null
+    ownerPhotoUrl?: string | null
+    ownerBio?: string | null
+    revealed?: boolean
+    sortOrder?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    event: EventCreateNestedOneWithoutLeagueTeamsInput
+    matchesAsA?: LeagueMatchCreateNestedManyWithoutTeamAInput
+    matchesAsB?: LeagueMatchCreateNestedManyWithoutTeamBInput
+    videos?: LeagueVideoCreateNestedManyWithoutTeamInput
+  }
+
+  export type LeagueTeamUncheckedCreateWithoutPlayersInput = {
+    id?: string
+    eventId: string
+    name: string
+    shortName?: string | null
+    color?: string
+    logoUrl?: string | null
+    ownerName?: string | null
+    ownerPhotoUrl?: string | null
+    ownerBio?: string | null
+    revealed?: boolean
+    sortOrder?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    matchesAsA?: LeagueMatchUncheckedCreateNestedManyWithoutTeamAInput
+    matchesAsB?: LeagueMatchUncheckedCreateNestedManyWithoutTeamBInput
+    videos?: LeagueVideoUncheckedCreateNestedManyWithoutTeamInput
+  }
+
+  export type LeagueTeamCreateOrConnectWithoutPlayersInput = {
+    where: LeagueTeamWhereUniqueInput
+    create: XOR<LeagueTeamCreateWithoutPlayersInput, LeagueTeamUncheckedCreateWithoutPlayersInput>
+  }
+
+  export type LeagueVideoCreateWithoutRegistrationInput = {
+    id?: string
+    kind?: $Enums.LeagueVideoKind
+    title: string
+    youtubeId: string
+    sortOrder?: number
+    createdAt?: Date | string
+    event: EventCreateNestedOneWithoutLeagueVideosInput
+    team?: LeagueTeamCreateNestedOneWithoutVideosInput
+  }
+
+  export type LeagueVideoUncheckedCreateWithoutRegistrationInput = {
+    id?: string
+    eventId: string
+    kind?: $Enums.LeagueVideoKind
+    title: string
+    youtubeId: string
+    teamId?: string | null
+    sortOrder?: number
+    createdAt?: Date | string
+  }
+
+  export type LeagueVideoCreateOrConnectWithoutRegistrationInput = {
+    where: LeagueVideoWhereUniqueInput
+    create: XOR<LeagueVideoCreateWithoutRegistrationInput, LeagueVideoUncheckedCreateWithoutRegistrationInput>
+  }
+
+  export type LeagueVideoCreateManyRegistrationInputEnvelope = {
+    data: LeagueVideoCreateManyRegistrationInput | LeagueVideoCreateManyRegistrationInput[]
+    skipDuplicates?: boolean
   }
 
   export type PaymentCreateWithoutRegistrationInput = {
@@ -48988,6 +57312,10 @@ export namespace Prisma {
     discountCodes?: DiscountCodeCreateNestedManyWithoutApplicableEventsInput
     reviews?: EventReviewCreateNestedManyWithoutEventInput
     pendingChanges?: PendingChangeCreateNestedManyWithoutEventInput
+    league?: LeagueConfigCreateNestedOneWithoutEventInput
+    leagueTeams?: LeagueTeamCreateNestedManyWithoutEventInput
+    leagueMatches?: LeagueMatchCreateNestedManyWithoutEventInput
+    leagueVideos?: LeagueVideoCreateNestedManyWithoutEventInput
   }
 
   export type EventUncheckedCreateWithoutRegistrationsInput = {
@@ -49037,6 +57365,10 @@ export namespace Prisma {
     discountCodes?: DiscountCodeUncheckedCreateNestedManyWithoutApplicableEventsInput
     reviews?: EventReviewUncheckedCreateNestedManyWithoutEventInput
     pendingChanges?: PendingChangeUncheckedCreateNestedManyWithoutEventInput
+    league?: LeagueConfigUncheckedCreateNestedOneWithoutEventInput
+    leagueTeams?: LeagueTeamUncheckedCreateNestedManyWithoutEventInput
+    leagueMatches?: LeagueMatchUncheckedCreateNestedManyWithoutEventInput
+    leagueVideos?: LeagueVideoUncheckedCreateNestedManyWithoutEventInput
   }
 
   export type EventCreateOrConnectWithoutRegistrationsInput = {
@@ -49174,6 +57506,71 @@ export namespace Prisma {
   export type UserCreateOrConnectWithoutRegistrationsInput = {
     where: UserWhereUniqueInput
     create: XOR<UserCreateWithoutRegistrationsInput, UserUncheckedCreateWithoutRegistrationsInput>
+  }
+
+  export type LeagueTeamUpsertWithoutPlayersInput = {
+    update: XOR<LeagueTeamUpdateWithoutPlayersInput, LeagueTeamUncheckedUpdateWithoutPlayersInput>
+    create: XOR<LeagueTeamCreateWithoutPlayersInput, LeagueTeamUncheckedCreateWithoutPlayersInput>
+    where?: LeagueTeamWhereInput
+  }
+
+  export type LeagueTeamUpdateToOneWithWhereWithoutPlayersInput = {
+    where?: LeagueTeamWhereInput
+    data: XOR<LeagueTeamUpdateWithoutPlayersInput, LeagueTeamUncheckedUpdateWithoutPlayersInput>
+  }
+
+  export type LeagueTeamUpdateWithoutPlayersInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    shortName?: NullableStringFieldUpdateOperationsInput | string | null
+    color?: StringFieldUpdateOperationsInput | string
+    logoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    ownerName?: NullableStringFieldUpdateOperationsInput | string | null
+    ownerPhotoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    ownerBio?: NullableStringFieldUpdateOperationsInput | string | null
+    revealed?: BoolFieldUpdateOperationsInput | boolean
+    sortOrder?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    event?: EventUpdateOneRequiredWithoutLeagueTeamsNestedInput
+    matchesAsA?: LeagueMatchUpdateManyWithoutTeamANestedInput
+    matchesAsB?: LeagueMatchUpdateManyWithoutTeamBNestedInput
+    videos?: LeagueVideoUpdateManyWithoutTeamNestedInput
+  }
+
+  export type LeagueTeamUncheckedUpdateWithoutPlayersInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    eventId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    shortName?: NullableStringFieldUpdateOperationsInput | string | null
+    color?: StringFieldUpdateOperationsInput | string
+    logoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    ownerName?: NullableStringFieldUpdateOperationsInput | string | null
+    ownerPhotoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    ownerBio?: NullableStringFieldUpdateOperationsInput | string | null
+    revealed?: BoolFieldUpdateOperationsInput | boolean
+    sortOrder?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    matchesAsA?: LeagueMatchUncheckedUpdateManyWithoutTeamANestedInput
+    matchesAsB?: LeagueMatchUncheckedUpdateManyWithoutTeamBNestedInput
+    videos?: LeagueVideoUncheckedUpdateManyWithoutTeamNestedInput
+  }
+
+  export type LeagueVideoUpsertWithWhereUniqueWithoutRegistrationInput = {
+    where: LeagueVideoWhereUniqueInput
+    update: XOR<LeagueVideoUpdateWithoutRegistrationInput, LeagueVideoUncheckedUpdateWithoutRegistrationInput>
+    create: XOR<LeagueVideoCreateWithoutRegistrationInput, LeagueVideoUncheckedCreateWithoutRegistrationInput>
+  }
+
+  export type LeagueVideoUpdateWithWhereUniqueWithoutRegistrationInput = {
+    where: LeagueVideoWhereUniqueInput
+    data: XOR<LeagueVideoUpdateWithoutRegistrationInput, LeagueVideoUncheckedUpdateWithoutRegistrationInput>
+  }
+
+  export type LeagueVideoUpdateManyWithWhereWithoutRegistrationInput = {
+    where: LeagueVideoScalarWhereInput
+    data: XOR<LeagueVideoUpdateManyMutationInput, LeagueVideoUncheckedUpdateManyWithoutRegistrationInput>
   }
 
   export type PaymentUpsertWithoutRegistrationInput = {
@@ -49336,6 +57733,10 @@ export namespace Prisma {
     discountCodes?: DiscountCodeUpdateManyWithoutApplicableEventsNestedInput
     reviews?: EventReviewUpdateManyWithoutEventNestedInput
     pendingChanges?: PendingChangeUpdateManyWithoutEventNestedInput
+    league?: LeagueConfigUpdateOneWithoutEventNestedInput
+    leagueTeams?: LeagueTeamUpdateManyWithoutEventNestedInput
+    leagueMatches?: LeagueMatchUpdateManyWithoutEventNestedInput
+    leagueVideos?: LeagueVideoUpdateManyWithoutEventNestedInput
   }
 
   export type EventUncheckedUpdateWithoutRegistrationsInput = {
@@ -49385,6 +57786,10 @@ export namespace Prisma {
     discountCodes?: DiscountCodeUncheckedUpdateManyWithoutApplicableEventsNestedInput
     reviews?: EventReviewUncheckedUpdateManyWithoutEventNestedInput
     pendingChanges?: PendingChangeUncheckedUpdateManyWithoutEventNestedInput
+    league?: LeagueConfigUncheckedUpdateOneWithoutEventNestedInput
+    leagueTeams?: LeagueTeamUncheckedUpdateManyWithoutEventNestedInput
+    leagueMatches?: LeagueMatchUncheckedUpdateManyWithoutEventNestedInput
+    leagueVideos?: LeagueVideoUncheckedUpdateManyWithoutEventNestedInput
   }
 
   export type RegistrationTypeOptionUpsertWithoutRegistrationsInput = {
@@ -49531,6 +57936,1594 @@ export namespace Prisma {
     eventReviews?: EventReviewUncheckedUpdateManyWithoutUserNestedInput
   }
 
+  export type EventCreateWithoutLeagueInput = {
+    id?: string
+    slug: string
+    title: string
+    description: string
+    sport: $Enums.Sport
+    startDate: Date | string
+    endDate?: Date | string | null
+    registrationDeadline?: Date | string | null
+    location: string
+    city?: string | null
+    state?: string | null
+    venue?: string | null
+    mapUrl?: string | null
+    coverImage?: string | null
+    images?: EventCreateimagesInput | string[]
+    currency?: string
+    capacity?: number | null
+    featured?: boolean
+    status?: $Enums.EventStatus
+    tags?: EventCreatetagsInput | string[]
+    rating?: number | null
+    reviewCount?: number
+    deletedAt?: Date | string | null
+    updatedById?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    externalRegistrationUrl?: string | null
+    registrationMode?: $Enums.RegistrationType
+    upiId?: string | null
+    upiPayeeName?: string | null
+    organizerName?: string | null
+    organizerUrl?: string | null
+    source?: $Enums.EventSource
+    scrapedFromUrl?: string | null
+    lastScrapedAt?: Date | string | null
+    sourceId?: string | null
+    contentHash?: string | null
+    missedRunCount?: number
+    lastSeenAt?: Date | string | null
+    lifecycleTransitionedAt?: Date | string | null
+    organizer?: UserCreateNestedOneWithoutOrganizedInput
+    registrations?: RegistrationCreateNestedManyWithoutEventInput
+    registrationTypes?: RegistrationTypeOptionCreateNestedManyWithoutEventInput
+    savedBy?: SavedEventCreateNestedManyWithoutEventInput
+    discountCodes?: DiscountCodeCreateNestedManyWithoutApplicableEventsInput
+    reviews?: EventReviewCreateNestedManyWithoutEventInput
+    pendingChanges?: PendingChangeCreateNestedManyWithoutEventInput
+    leagueTeams?: LeagueTeamCreateNestedManyWithoutEventInput
+    leagueMatches?: LeagueMatchCreateNestedManyWithoutEventInput
+    leagueVideos?: LeagueVideoCreateNestedManyWithoutEventInput
+  }
+
+  export type EventUncheckedCreateWithoutLeagueInput = {
+    id?: string
+    slug: string
+    title: string
+    description: string
+    sport: $Enums.Sport
+    startDate: Date | string
+    endDate?: Date | string | null
+    registrationDeadline?: Date | string | null
+    location: string
+    city?: string | null
+    state?: string | null
+    venue?: string | null
+    mapUrl?: string | null
+    coverImage?: string | null
+    images?: EventCreateimagesInput | string[]
+    currency?: string
+    capacity?: number | null
+    featured?: boolean
+    status?: $Enums.EventStatus
+    tags?: EventCreatetagsInput | string[]
+    rating?: number | null
+    reviewCount?: number
+    organizerId?: string | null
+    deletedAt?: Date | string | null
+    updatedById?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    externalRegistrationUrl?: string | null
+    registrationMode?: $Enums.RegistrationType
+    upiId?: string | null
+    upiPayeeName?: string | null
+    organizerName?: string | null
+    organizerUrl?: string | null
+    source?: $Enums.EventSource
+    scrapedFromUrl?: string | null
+    lastScrapedAt?: Date | string | null
+    sourceId?: string | null
+    contentHash?: string | null
+    missedRunCount?: number
+    lastSeenAt?: Date | string | null
+    lifecycleTransitionedAt?: Date | string | null
+    registrations?: RegistrationUncheckedCreateNestedManyWithoutEventInput
+    registrationTypes?: RegistrationTypeOptionUncheckedCreateNestedManyWithoutEventInput
+    savedBy?: SavedEventUncheckedCreateNestedManyWithoutEventInput
+    discountCodes?: DiscountCodeUncheckedCreateNestedManyWithoutApplicableEventsInput
+    reviews?: EventReviewUncheckedCreateNestedManyWithoutEventInput
+    pendingChanges?: PendingChangeUncheckedCreateNestedManyWithoutEventInput
+    leagueTeams?: LeagueTeamUncheckedCreateNestedManyWithoutEventInput
+    leagueMatches?: LeagueMatchUncheckedCreateNestedManyWithoutEventInput
+    leagueVideos?: LeagueVideoUncheckedCreateNestedManyWithoutEventInput
+  }
+
+  export type EventCreateOrConnectWithoutLeagueInput = {
+    where: EventWhereUniqueInput
+    create: XOR<EventCreateWithoutLeagueInput, EventUncheckedCreateWithoutLeagueInput>
+  }
+
+  export type EventUpsertWithoutLeagueInput = {
+    update: XOR<EventUpdateWithoutLeagueInput, EventUncheckedUpdateWithoutLeagueInput>
+    create: XOR<EventCreateWithoutLeagueInput, EventUncheckedCreateWithoutLeagueInput>
+    where?: EventWhereInput
+  }
+
+  export type EventUpdateToOneWithWhereWithoutLeagueInput = {
+    where?: EventWhereInput
+    data: XOR<EventUpdateWithoutLeagueInput, EventUncheckedUpdateWithoutLeagueInput>
+  }
+
+  export type EventUpdateWithoutLeagueInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    sport?: EnumSportFieldUpdateOperationsInput | $Enums.Sport
+    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    registrationDeadline?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    location?: StringFieldUpdateOperationsInput | string
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    state?: NullableStringFieldUpdateOperationsInput | string | null
+    venue?: NullableStringFieldUpdateOperationsInput | string | null
+    mapUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    coverImage?: NullableStringFieldUpdateOperationsInput | string | null
+    images?: EventUpdateimagesInput | string[]
+    currency?: StringFieldUpdateOperationsInput | string
+    capacity?: NullableIntFieldUpdateOperationsInput | number | null
+    featured?: BoolFieldUpdateOperationsInput | boolean
+    status?: EnumEventStatusFieldUpdateOperationsInput | $Enums.EventStatus
+    tags?: EventUpdatetagsInput | string[]
+    rating?: NullableFloatFieldUpdateOperationsInput | number | null
+    reviewCount?: IntFieldUpdateOperationsInput | number
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updatedById?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    externalRegistrationUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    registrationMode?: EnumRegistrationTypeFieldUpdateOperationsInput | $Enums.RegistrationType
+    upiId?: NullableStringFieldUpdateOperationsInput | string | null
+    upiPayeeName?: NullableStringFieldUpdateOperationsInput | string | null
+    organizerName?: NullableStringFieldUpdateOperationsInput | string | null
+    organizerUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    source?: EnumEventSourceFieldUpdateOperationsInput | $Enums.EventSource
+    scrapedFromUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    lastScrapedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    sourceId?: NullableStringFieldUpdateOperationsInput | string | null
+    contentHash?: NullableStringFieldUpdateOperationsInput | string | null
+    missedRunCount?: IntFieldUpdateOperationsInput | number
+    lastSeenAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lifecycleTransitionedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    organizer?: UserUpdateOneWithoutOrganizedNestedInput
+    registrations?: RegistrationUpdateManyWithoutEventNestedInput
+    registrationTypes?: RegistrationTypeOptionUpdateManyWithoutEventNestedInput
+    savedBy?: SavedEventUpdateManyWithoutEventNestedInput
+    discountCodes?: DiscountCodeUpdateManyWithoutApplicableEventsNestedInput
+    reviews?: EventReviewUpdateManyWithoutEventNestedInput
+    pendingChanges?: PendingChangeUpdateManyWithoutEventNestedInput
+    leagueTeams?: LeagueTeamUpdateManyWithoutEventNestedInput
+    leagueMatches?: LeagueMatchUpdateManyWithoutEventNestedInput
+    leagueVideos?: LeagueVideoUpdateManyWithoutEventNestedInput
+  }
+
+  export type EventUncheckedUpdateWithoutLeagueInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    sport?: EnumSportFieldUpdateOperationsInput | $Enums.Sport
+    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    registrationDeadline?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    location?: StringFieldUpdateOperationsInput | string
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    state?: NullableStringFieldUpdateOperationsInput | string | null
+    venue?: NullableStringFieldUpdateOperationsInput | string | null
+    mapUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    coverImage?: NullableStringFieldUpdateOperationsInput | string | null
+    images?: EventUpdateimagesInput | string[]
+    currency?: StringFieldUpdateOperationsInput | string
+    capacity?: NullableIntFieldUpdateOperationsInput | number | null
+    featured?: BoolFieldUpdateOperationsInput | boolean
+    status?: EnumEventStatusFieldUpdateOperationsInput | $Enums.EventStatus
+    tags?: EventUpdatetagsInput | string[]
+    rating?: NullableFloatFieldUpdateOperationsInput | number | null
+    reviewCount?: IntFieldUpdateOperationsInput | number
+    organizerId?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updatedById?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    externalRegistrationUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    registrationMode?: EnumRegistrationTypeFieldUpdateOperationsInput | $Enums.RegistrationType
+    upiId?: NullableStringFieldUpdateOperationsInput | string | null
+    upiPayeeName?: NullableStringFieldUpdateOperationsInput | string | null
+    organizerName?: NullableStringFieldUpdateOperationsInput | string | null
+    organizerUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    source?: EnumEventSourceFieldUpdateOperationsInput | $Enums.EventSource
+    scrapedFromUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    lastScrapedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    sourceId?: NullableStringFieldUpdateOperationsInput | string | null
+    contentHash?: NullableStringFieldUpdateOperationsInput | string | null
+    missedRunCount?: IntFieldUpdateOperationsInput | number
+    lastSeenAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lifecycleTransitionedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    registrations?: RegistrationUncheckedUpdateManyWithoutEventNestedInput
+    registrationTypes?: RegistrationTypeOptionUncheckedUpdateManyWithoutEventNestedInput
+    savedBy?: SavedEventUncheckedUpdateManyWithoutEventNestedInput
+    discountCodes?: DiscountCodeUncheckedUpdateManyWithoutApplicableEventsNestedInput
+    reviews?: EventReviewUncheckedUpdateManyWithoutEventNestedInput
+    pendingChanges?: PendingChangeUncheckedUpdateManyWithoutEventNestedInput
+    leagueTeams?: LeagueTeamUncheckedUpdateManyWithoutEventNestedInput
+    leagueMatches?: LeagueMatchUncheckedUpdateManyWithoutEventNestedInput
+    leagueVideos?: LeagueVideoUncheckedUpdateManyWithoutEventNestedInput
+  }
+
+  export type EventCreateWithoutLeagueTeamsInput = {
+    id?: string
+    slug: string
+    title: string
+    description: string
+    sport: $Enums.Sport
+    startDate: Date | string
+    endDate?: Date | string | null
+    registrationDeadline?: Date | string | null
+    location: string
+    city?: string | null
+    state?: string | null
+    venue?: string | null
+    mapUrl?: string | null
+    coverImage?: string | null
+    images?: EventCreateimagesInput | string[]
+    currency?: string
+    capacity?: number | null
+    featured?: boolean
+    status?: $Enums.EventStatus
+    tags?: EventCreatetagsInput | string[]
+    rating?: number | null
+    reviewCount?: number
+    deletedAt?: Date | string | null
+    updatedById?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    externalRegistrationUrl?: string | null
+    registrationMode?: $Enums.RegistrationType
+    upiId?: string | null
+    upiPayeeName?: string | null
+    organizerName?: string | null
+    organizerUrl?: string | null
+    source?: $Enums.EventSource
+    scrapedFromUrl?: string | null
+    lastScrapedAt?: Date | string | null
+    sourceId?: string | null
+    contentHash?: string | null
+    missedRunCount?: number
+    lastSeenAt?: Date | string | null
+    lifecycleTransitionedAt?: Date | string | null
+    organizer?: UserCreateNestedOneWithoutOrganizedInput
+    registrations?: RegistrationCreateNestedManyWithoutEventInput
+    registrationTypes?: RegistrationTypeOptionCreateNestedManyWithoutEventInput
+    savedBy?: SavedEventCreateNestedManyWithoutEventInput
+    discountCodes?: DiscountCodeCreateNestedManyWithoutApplicableEventsInput
+    reviews?: EventReviewCreateNestedManyWithoutEventInput
+    pendingChanges?: PendingChangeCreateNestedManyWithoutEventInput
+    league?: LeagueConfigCreateNestedOneWithoutEventInput
+    leagueMatches?: LeagueMatchCreateNestedManyWithoutEventInput
+    leagueVideos?: LeagueVideoCreateNestedManyWithoutEventInput
+  }
+
+  export type EventUncheckedCreateWithoutLeagueTeamsInput = {
+    id?: string
+    slug: string
+    title: string
+    description: string
+    sport: $Enums.Sport
+    startDate: Date | string
+    endDate?: Date | string | null
+    registrationDeadline?: Date | string | null
+    location: string
+    city?: string | null
+    state?: string | null
+    venue?: string | null
+    mapUrl?: string | null
+    coverImage?: string | null
+    images?: EventCreateimagesInput | string[]
+    currency?: string
+    capacity?: number | null
+    featured?: boolean
+    status?: $Enums.EventStatus
+    tags?: EventCreatetagsInput | string[]
+    rating?: number | null
+    reviewCount?: number
+    organizerId?: string | null
+    deletedAt?: Date | string | null
+    updatedById?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    externalRegistrationUrl?: string | null
+    registrationMode?: $Enums.RegistrationType
+    upiId?: string | null
+    upiPayeeName?: string | null
+    organizerName?: string | null
+    organizerUrl?: string | null
+    source?: $Enums.EventSource
+    scrapedFromUrl?: string | null
+    lastScrapedAt?: Date | string | null
+    sourceId?: string | null
+    contentHash?: string | null
+    missedRunCount?: number
+    lastSeenAt?: Date | string | null
+    lifecycleTransitionedAt?: Date | string | null
+    registrations?: RegistrationUncheckedCreateNestedManyWithoutEventInput
+    registrationTypes?: RegistrationTypeOptionUncheckedCreateNestedManyWithoutEventInput
+    savedBy?: SavedEventUncheckedCreateNestedManyWithoutEventInput
+    discountCodes?: DiscountCodeUncheckedCreateNestedManyWithoutApplicableEventsInput
+    reviews?: EventReviewUncheckedCreateNestedManyWithoutEventInput
+    pendingChanges?: PendingChangeUncheckedCreateNestedManyWithoutEventInput
+    league?: LeagueConfigUncheckedCreateNestedOneWithoutEventInput
+    leagueMatches?: LeagueMatchUncheckedCreateNestedManyWithoutEventInput
+    leagueVideos?: LeagueVideoUncheckedCreateNestedManyWithoutEventInput
+  }
+
+  export type EventCreateOrConnectWithoutLeagueTeamsInput = {
+    where: EventWhereUniqueInput
+    create: XOR<EventCreateWithoutLeagueTeamsInput, EventUncheckedCreateWithoutLeagueTeamsInput>
+  }
+
+  export type RegistrationCreateWithoutLeagueTeamInput = {
+    id?: string
+    name: string
+    email: string
+    phone: string
+    age?: number | null
+    gender?: string | null
+    city?: string | null
+    emergencyContact?: string | null
+    status?: $Enums.RegStatus
+    bibNumber?: string | null
+    discountAmount?: number | null
+    formAnswers?: NullableJsonNullValueInput | InputJsonValue
+    photoUrl?: string | null
+    referenceCode?: string | null
+    auctionPoints?: number | null
+    isCaptain?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    leagueVideos?: LeagueVideoCreateNestedManyWithoutRegistrationInput
+    payment?: PaymentCreateNestedOneWithoutRegistrationInput
+    discountCode?: DiscountCodeCreateNestedOneWithoutRegistrationsInput
+    event: EventCreateNestedOneWithoutRegistrationsInput
+    registrationOption?: RegistrationTypeOptionCreateNestedOneWithoutRegistrationsInput
+    user?: UserCreateNestedOneWithoutRegistrationsInput
+  }
+
+  export type RegistrationUncheckedCreateWithoutLeagueTeamInput = {
+    id?: string
+    userId?: string | null
+    eventId: string
+    name: string
+    email: string
+    phone: string
+    age?: number | null
+    gender?: string | null
+    city?: string | null
+    emergencyContact?: string | null
+    registrationTypeId?: string | null
+    status?: $Enums.RegStatus
+    bibNumber?: string | null
+    discountCodeId?: string | null
+    discountAmount?: number | null
+    formAnswers?: NullableJsonNullValueInput | InputJsonValue
+    photoUrl?: string | null
+    referenceCode?: string | null
+    auctionPoints?: number | null
+    isCaptain?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    leagueVideos?: LeagueVideoUncheckedCreateNestedManyWithoutRegistrationInput
+    payment?: PaymentUncheckedCreateNestedOneWithoutRegistrationInput
+  }
+
+  export type RegistrationCreateOrConnectWithoutLeagueTeamInput = {
+    where: RegistrationWhereUniqueInput
+    create: XOR<RegistrationCreateWithoutLeagueTeamInput, RegistrationUncheckedCreateWithoutLeagueTeamInput>
+  }
+
+  export type RegistrationCreateManyLeagueTeamInputEnvelope = {
+    data: RegistrationCreateManyLeagueTeamInput | RegistrationCreateManyLeagueTeamInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type LeagueMatchCreateWithoutTeamAInput = {
+    id?: string
+    matchNumber: number
+    stage?: $Enums.LeagueStage
+    scheduledAt?: Date | string | null
+    overs?: number
+    status?: $Enums.LeagueMatchStatus
+    battingFirst?: string | null
+    aRuns?: number
+    aWickets?: number
+    aBalls?: number
+    bRuns?: number
+    bWickets?: number
+    bBalls?: number
+    ballLog?: JsonNullValueInput | InputJsonValue
+    winnerTeamId?: string | null
+    resultText?: string | null
+    youtubeUrl?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    event: EventCreateNestedOneWithoutLeagueMatchesInput
+    teamB?: LeagueTeamCreateNestedOneWithoutMatchesAsBInput
+  }
+
+  export type LeagueMatchUncheckedCreateWithoutTeamAInput = {
+    id?: string
+    eventId: string
+    matchNumber: number
+    stage?: $Enums.LeagueStage
+    teamBId?: string | null
+    scheduledAt?: Date | string | null
+    overs?: number
+    status?: $Enums.LeagueMatchStatus
+    battingFirst?: string | null
+    aRuns?: number
+    aWickets?: number
+    aBalls?: number
+    bRuns?: number
+    bWickets?: number
+    bBalls?: number
+    ballLog?: JsonNullValueInput | InputJsonValue
+    winnerTeamId?: string | null
+    resultText?: string | null
+    youtubeUrl?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type LeagueMatchCreateOrConnectWithoutTeamAInput = {
+    where: LeagueMatchWhereUniqueInput
+    create: XOR<LeagueMatchCreateWithoutTeamAInput, LeagueMatchUncheckedCreateWithoutTeamAInput>
+  }
+
+  export type LeagueMatchCreateManyTeamAInputEnvelope = {
+    data: LeagueMatchCreateManyTeamAInput | LeagueMatchCreateManyTeamAInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type LeagueMatchCreateWithoutTeamBInput = {
+    id?: string
+    matchNumber: number
+    stage?: $Enums.LeagueStage
+    scheduledAt?: Date | string | null
+    overs?: number
+    status?: $Enums.LeagueMatchStatus
+    battingFirst?: string | null
+    aRuns?: number
+    aWickets?: number
+    aBalls?: number
+    bRuns?: number
+    bWickets?: number
+    bBalls?: number
+    ballLog?: JsonNullValueInput | InputJsonValue
+    winnerTeamId?: string | null
+    resultText?: string | null
+    youtubeUrl?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    event: EventCreateNestedOneWithoutLeagueMatchesInput
+    teamA?: LeagueTeamCreateNestedOneWithoutMatchesAsAInput
+  }
+
+  export type LeagueMatchUncheckedCreateWithoutTeamBInput = {
+    id?: string
+    eventId: string
+    matchNumber: number
+    stage?: $Enums.LeagueStage
+    teamAId?: string | null
+    scheduledAt?: Date | string | null
+    overs?: number
+    status?: $Enums.LeagueMatchStatus
+    battingFirst?: string | null
+    aRuns?: number
+    aWickets?: number
+    aBalls?: number
+    bRuns?: number
+    bWickets?: number
+    bBalls?: number
+    ballLog?: JsonNullValueInput | InputJsonValue
+    winnerTeamId?: string | null
+    resultText?: string | null
+    youtubeUrl?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type LeagueMatchCreateOrConnectWithoutTeamBInput = {
+    where: LeagueMatchWhereUniqueInput
+    create: XOR<LeagueMatchCreateWithoutTeamBInput, LeagueMatchUncheckedCreateWithoutTeamBInput>
+  }
+
+  export type LeagueMatchCreateManyTeamBInputEnvelope = {
+    data: LeagueMatchCreateManyTeamBInput | LeagueMatchCreateManyTeamBInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type LeagueVideoCreateWithoutTeamInput = {
+    id?: string
+    kind?: $Enums.LeagueVideoKind
+    title: string
+    youtubeId: string
+    sortOrder?: number
+    createdAt?: Date | string
+    event: EventCreateNestedOneWithoutLeagueVideosInput
+    registration?: RegistrationCreateNestedOneWithoutLeagueVideosInput
+  }
+
+  export type LeagueVideoUncheckedCreateWithoutTeamInput = {
+    id?: string
+    eventId: string
+    kind?: $Enums.LeagueVideoKind
+    title: string
+    youtubeId: string
+    registrationId?: string | null
+    sortOrder?: number
+    createdAt?: Date | string
+  }
+
+  export type LeagueVideoCreateOrConnectWithoutTeamInput = {
+    where: LeagueVideoWhereUniqueInput
+    create: XOR<LeagueVideoCreateWithoutTeamInput, LeagueVideoUncheckedCreateWithoutTeamInput>
+  }
+
+  export type LeagueVideoCreateManyTeamInputEnvelope = {
+    data: LeagueVideoCreateManyTeamInput | LeagueVideoCreateManyTeamInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type EventUpsertWithoutLeagueTeamsInput = {
+    update: XOR<EventUpdateWithoutLeagueTeamsInput, EventUncheckedUpdateWithoutLeagueTeamsInput>
+    create: XOR<EventCreateWithoutLeagueTeamsInput, EventUncheckedCreateWithoutLeagueTeamsInput>
+    where?: EventWhereInput
+  }
+
+  export type EventUpdateToOneWithWhereWithoutLeagueTeamsInput = {
+    where?: EventWhereInput
+    data: XOR<EventUpdateWithoutLeagueTeamsInput, EventUncheckedUpdateWithoutLeagueTeamsInput>
+  }
+
+  export type EventUpdateWithoutLeagueTeamsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    sport?: EnumSportFieldUpdateOperationsInput | $Enums.Sport
+    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    registrationDeadline?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    location?: StringFieldUpdateOperationsInput | string
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    state?: NullableStringFieldUpdateOperationsInput | string | null
+    venue?: NullableStringFieldUpdateOperationsInput | string | null
+    mapUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    coverImage?: NullableStringFieldUpdateOperationsInput | string | null
+    images?: EventUpdateimagesInput | string[]
+    currency?: StringFieldUpdateOperationsInput | string
+    capacity?: NullableIntFieldUpdateOperationsInput | number | null
+    featured?: BoolFieldUpdateOperationsInput | boolean
+    status?: EnumEventStatusFieldUpdateOperationsInput | $Enums.EventStatus
+    tags?: EventUpdatetagsInput | string[]
+    rating?: NullableFloatFieldUpdateOperationsInput | number | null
+    reviewCount?: IntFieldUpdateOperationsInput | number
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updatedById?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    externalRegistrationUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    registrationMode?: EnumRegistrationTypeFieldUpdateOperationsInput | $Enums.RegistrationType
+    upiId?: NullableStringFieldUpdateOperationsInput | string | null
+    upiPayeeName?: NullableStringFieldUpdateOperationsInput | string | null
+    organizerName?: NullableStringFieldUpdateOperationsInput | string | null
+    organizerUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    source?: EnumEventSourceFieldUpdateOperationsInput | $Enums.EventSource
+    scrapedFromUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    lastScrapedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    sourceId?: NullableStringFieldUpdateOperationsInput | string | null
+    contentHash?: NullableStringFieldUpdateOperationsInput | string | null
+    missedRunCount?: IntFieldUpdateOperationsInput | number
+    lastSeenAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lifecycleTransitionedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    organizer?: UserUpdateOneWithoutOrganizedNestedInput
+    registrations?: RegistrationUpdateManyWithoutEventNestedInput
+    registrationTypes?: RegistrationTypeOptionUpdateManyWithoutEventNestedInput
+    savedBy?: SavedEventUpdateManyWithoutEventNestedInput
+    discountCodes?: DiscountCodeUpdateManyWithoutApplicableEventsNestedInput
+    reviews?: EventReviewUpdateManyWithoutEventNestedInput
+    pendingChanges?: PendingChangeUpdateManyWithoutEventNestedInput
+    league?: LeagueConfigUpdateOneWithoutEventNestedInput
+    leagueMatches?: LeagueMatchUpdateManyWithoutEventNestedInput
+    leagueVideos?: LeagueVideoUpdateManyWithoutEventNestedInput
+  }
+
+  export type EventUncheckedUpdateWithoutLeagueTeamsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    sport?: EnumSportFieldUpdateOperationsInput | $Enums.Sport
+    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    registrationDeadline?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    location?: StringFieldUpdateOperationsInput | string
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    state?: NullableStringFieldUpdateOperationsInput | string | null
+    venue?: NullableStringFieldUpdateOperationsInput | string | null
+    mapUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    coverImage?: NullableStringFieldUpdateOperationsInput | string | null
+    images?: EventUpdateimagesInput | string[]
+    currency?: StringFieldUpdateOperationsInput | string
+    capacity?: NullableIntFieldUpdateOperationsInput | number | null
+    featured?: BoolFieldUpdateOperationsInput | boolean
+    status?: EnumEventStatusFieldUpdateOperationsInput | $Enums.EventStatus
+    tags?: EventUpdatetagsInput | string[]
+    rating?: NullableFloatFieldUpdateOperationsInput | number | null
+    reviewCount?: IntFieldUpdateOperationsInput | number
+    organizerId?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updatedById?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    externalRegistrationUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    registrationMode?: EnumRegistrationTypeFieldUpdateOperationsInput | $Enums.RegistrationType
+    upiId?: NullableStringFieldUpdateOperationsInput | string | null
+    upiPayeeName?: NullableStringFieldUpdateOperationsInput | string | null
+    organizerName?: NullableStringFieldUpdateOperationsInput | string | null
+    organizerUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    source?: EnumEventSourceFieldUpdateOperationsInput | $Enums.EventSource
+    scrapedFromUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    lastScrapedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    sourceId?: NullableStringFieldUpdateOperationsInput | string | null
+    contentHash?: NullableStringFieldUpdateOperationsInput | string | null
+    missedRunCount?: IntFieldUpdateOperationsInput | number
+    lastSeenAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lifecycleTransitionedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    registrations?: RegistrationUncheckedUpdateManyWithoutEventNestedInput
+    registrationTypes?: RegistrationTypeOptionUncheckedUpdateManyWithoutEventNestedInput
+    savedBy?: SavedEventUncheckedUpdateManyWithoutEventNestedInput
+    discountCodes?: DiscountCodeUncheckedUpdateManyWithoutApplicableEventsNestedInput
+    reviews?: EventReviewUncheckedUpdateManyWithoutEventNestedInput
+    pendingChanges?: PendingChangeUncheckedUpdateManyWithoutEventNestedInput
+    league?: LeagueConfigUncheckedUpdateOneWithoutEventNestedInput
+    leagueMatches?: LeagueMatchUncheckedUpdateManyWithoutEventNestedInput
+    leagueVideos?: LeagueVideoUncheckedUpdateManyWithoutEventNestedInput
+  }
+
+  export type RegistrationUpsertWithWhereUniqueWithoutLeagueTeamInput = {
+    where: RegistrationWhereUniqueInput
+    update: XOR<RegistrationUpdateWithoutLeagueTeamInput, RegistrationUncheckedUpdateWithoutLeagueTeamInput>
+    create: XOR<RegistrationCreateWithoutLeagueTeamInput, RegistrationUncheckedCreateWithoutLeagueTeamInput>
+  }
+
+  export type RegistrationUpdateWithWhereUniqueWithoutLeagueTeamInput = {
+    where: RegistrationWhereUniqueInput
+    data: XOR<RegistrationUpdateWithoutLeagueTeamInput, RegistrationUncheckedUpdateWithoutLeagueTeamInput>
+  }
+
+  export type RegistrationUpdateManyWithWhereWithoutLeagueTeamInput = {
+    where: RegistrationScalarWhereInput
+    data: XOR<RegistrationUpdateManyMutationInput, RegistrationUncheckedUpdateManyWithoutLeagueTeamInput>
+  }
+
+  export type LeagueMatchUpsertWithWhereUniqueWithoutTeamAInput = {
+    where: LeagueMatchWhereUniqueInput
+    update: XOR<LeagueMatchUpdateWithoutTeamAInput, LeagueMatchUncheckedUpdateWithoutTeamAInput>
+    create: XOR<LeagueMatchCreateWithoutTeamAInput, LeagueMatchUncheckedCreateWithoutTeamAInput>
+  }
+
+  export type LeagueMatchUpdateWithWhereUniqueWithoutTeamAInput = {
+    where: LeagueMatchWhereUniqueInput
+    data: XOR<LeagueMatchUpdateWithoutTeamAInput, LeagueMatchUncheckedUpdateWithoutTeamAInput>
+  }
+
+  export type LeagueMatchUpdateManyWithWhereWithoutTeamAInput = {
+    where: LeagueMatchScalarWhereInput
+    data: XOR<LeagueMatchUpdateManyMutationInput, LeagueMatchUncheckedUpdateManyWithoutTeamAInput>
+  }
+
+  export type LeagueMatchUpsertWithWhereUniqueWithoutTeamBInput = {
+    where: LeagueMatchWhereUniqueInput
+    update: XOR<LeagueMatchUpdateWithoutTeamBInput, LeagueMatchUncheckedUpdateWithoutTeamBInput>
+    create: XOR<LeagueMatchCreateWithoutTeamBInput, LeagueMatchUncheckedCreateWithoutTeamBInput>
+  }
+
+  export type LeagueMatchUpdateWithWhereUniqueWithoutTeamBInput = {
+    where: LeagueMatchWhereUniqueInput
+    data: XOR<LeagueMatchUpdateWithoutTeamBInput, LeagueMatchUncheckedUpdateWithoutTeamBInput>
+  }
+
+  export type LeagueMatchUpdateManyWithWhereWithoutTeamBInput = {
+    where: LeagueMatchScalarWhereInput
+    data: XOR<LeagueMatchUpdateManyMutationInput, LeagueMatchUncheckedUpdateManyWithoutTeamBInput>
+  }
+
+  export type LeagueVideoUpsertWithWhereUniqueWithoutTeamInput = {
+    where: LeagueVideoWhereUniqueInput
+    update: XOR<LeagueVideoUpdateWithoutTeamInput, LeagueVideoUncheckedUpdateWithoutTeamInput>
+    create: XOR<LeagueVideoCreateWithoutTeamInput, LeagueVideoUncheckedCreateWithoutTeamInput>
+  }
+
+  export type LeagueVideoUpdateWithWhereUniqueWithoutTeamInput = {
+    where: LeagueVideoWhereUniqueInput
+    data: XOR<LeagueVideoUpdateWithoutTeamInput, LeagueVideoUncheckedUpdateWithoutTeamInput>
+  }
+
+  export type LeagueVideoUpdateManyWithWhereWithoutTeamInput = {
+    where: LeagueVideoScalarWhereInput
+    data: XOR<LeagueVideoUpdateManyMutationInput, LeagueVideoUncheckedUpdateManyWithoutTeamInput>
+  }
+
+  export type EventCreateWithoutLeagueMatchesInput = {
+    id?: string
+    slug: string
+    title: string
+    description: string
+    sport: $Enums.Sport
+    startDate: Date | string
+    endDate?: Date | string | null
+    registrationDeadline?: Date | string | null
+    location: string
+    city?: string | null
+    state?: string | null
+    venue?: string | null
+    mapUrl?: string | null
+    coverImage?: string | null
+    images?: EventCreateimagesInput | string[]
+    currency?: string
+    capacity?: number | null
+    featured?: boolean
+    status?: $Enums.EventStatus
+    tags?: EventCreatetagsInput | string[]
+    rating?: number | null
+    reviewCount?: number
+    deletedAt?: Date | string | null
+    updatedById?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    externalRegistrationUrl?: string | null
+    registrationMode?: $Enums.RegistrationType
+    upiId?: string | null
+    upiPayeeName?: string | null
+    organizerName?: string | null
+    organizerUrl?: string | null
+    source?: $Enums.EventSource
+    scrapedFromUrl?: string | null
+    lastScrapedAt?: Date | string | null
+    sourceId?: string | null
+    contentHash?: string | null
+    missedRunCount?: number
+    lastSeenAt?: Date | string | null
+    lifecycleTransitionedAt?: Date | string | null
+    organizer?: UserCreateNestedOneWithoutOrganizedInput
+    registrations?: RegistrationCreateNestedManyWithoutEventInput
+    registrationTypes?: RegistrationTypeOptionCreateNestedManyWithoutEventInput
+    savedBy?: SavedEventCreateNestedManyWithoutEventInput
+    discountCodes?: DiscountCodeCreateNestedManyWithoutApplicableEventsInput
+    reviews?: EventReviewCreateNestedManyWithoutEventInput
+    pendingChanges?: PendingChangeCreateNestedManyWithoutEventInput
+    league?: LeagueConfigCreateNestedOneWithoutEventInput
+    leagueTeams?: LeagueTeamCreateNestedManyWithoutEventInput
+    leagueVideos?: LeagueVideoCreateNestedManyWithoutEventInput
+  }
+
+  export type EventUncheckedCreateWithoutLeagueMatchesInput = {
+    id?: string
+    slug: string
+    title: string
+    description: string
+    sport: $Enums.Sport
+    startDate: Date | string
+    endDate?: Date | string | null
+    registrationDeadline?: Date | string | null
+    location: string
+    city?: string | null
+    state?: string | null
+    venue?: string | null
+    mapUrl?: string | null
+    coverImage?: string | null
+    images?: EventCreateimagesInput | string[]
+    currency?: string
+    capacity?: number | null
+    featured?: boolean
+    status?: $Enums.EventStatus
+    tags?: EventCreatetagsInput | string[]
+    rating?: number | null
+    reviewCount?: number
+    organizerId?: string | null
+    deletedAt?: Date | string | null
+    updatedById?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    externalRegistrationUrl?: string | null
+    registrationMode?: $Enums.RegistrationType
+    upiId?: string | null
+    upiPayeeName?: string | null
+    organizerName?: string | null
+    organizerUrl?: string | null
+    source?: $Enums.EventSource
+    scrapedFromUrl?: string | null
+    lastScrapedAt?: Date | string | null
+    sourceId?: string | null
+    contentHash?: string | null
+    missedRunCount?: number
+    lastSeenAt?: Date | string | null
+    lifecycleTransitionedAt?: Date | string | null
+    registrations?: RegistrationUncheckedCreateNestedManyWithoutEventInput
+    registrationTypes?: RegistrationTypeOptionUncheckedCreateNestedManyWithoutEventInput
+    savedBy?: SavedEventUncheckedCreateNestedManyWithoutEventInput
+    discountCodes?: DiscountCodeUncheckedCreateNestedManyWithoutApplicableEventsInput
+    reviews?: EventReviewUncheckedCreateNestedManyWithoutEventInput
+    pendingChanges?: PendingChangeUncheckedCreateNestedManyWithoutEventInput
+    league?: LeagueConfigUncheckedCreateNestedOneWithoutEventInput
+    leagueTeams?: LeagueTeamUncheckedCreateNestedManyWithoutEventInput
+    leagueVideos?: LeagueVideoUncheckedCreateNestedManyWithoutEventInput
+  }
+
+  export type EventCreateOrConnectWithoutLeagueMatchesInput = {
+    where: EventWhereUniqueInput
+    create: XOR<EventCreateWithoutLeagueMatchesInput, EventUncheckedCreateWithoutLeagueMatchesInput>
+  }
+
+  export type LeagueTeamCreateWithoutMatchesAsAInput = {
+    id?: string
+    name: string
+    shortName?: string | null
+    color?: string
+    logoUrl?: string | null
+    ownerName?: string | null
+    ownerPhotoUrl?: string | null
+    ownerBio?: string | null
+    revealed?: boolean
+    sortOrder?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    event: EventCreateNestedOneWithoutLeagueTeamsInput
+    players?: RegistrationCreateNestedManyWithoutLeagueTeamInput
+    matchesAsB?: LeagueMatchCreateNestedManyWithoutTeamBInput
+    videos?: LeagueVideoCreateNestedManyWithoutTeamInput
+  }
+
+  export type LeagueTeamUncheckedCreateWithoutMatchesAsAInput = {
+    id?: string
+    eventId: string
+    name: string
+    shortName?: string | null
+    color?: string
+    logoUrl?: string | null
+    ownerName?: string | null
+    ownerPhotoUrl?: string | null
+    ownerBio?: string | null
+    revealed?: boolean
+    sortOrder?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    players?: RegistrationUncheckedCreateNestedManyWithoutLeagueTeamInput
+    matchesAsB?: LeagueMatchUncheckedCreateNestedManyWithoutTeamBInput
+    videos?: LeagueVideoUncheckedCreateNestedManyWithoutTeamInput
+  }
+
+  export type LeagueTeamCreateOrConnectWithoutMatchesAsAInput = {
+    where: LeagueTeamWhereUniqueInput
+    create: XOR<LeagueTeamCreateWithoutMatchesAsAInput, LeagueTeamUncheckedCreateWithoutMatchesAsAInput>
+  }
+
+  export type LeagueTeamCreateWithoutMatchesAsBInput = {
+    id?: string
+    name: string
+    shortName?: string | null
+    color?: string
+    logoUrl?: string | null
+    ownerName?: string | null
+    ownerPhotoUrl?: string | null
+    ownerBio?: string | null
+    revealed?: boolean
+    sortOrder?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    event: EventCreateNestedOneWithoutLeagueTeamsInput
+    players?: RegistrationCreateNestedManyWithoutLeagueTeamInput
+    matchesAsA?: LeagueMatchCreateNestedManyWithoutTeamAInput
+    videos?: LeagueVideoCreateNestedManyWithoutTeamInput
+  }
+
+  export type LeagueTeamUncheckedCreateWithoutMatchesAsBInput = {
+    id?: string
+    eventId: string
+    name: string
+    shortName?: string | null
+    color?: string
+    logoUrl?: string | null
+    ownerName?: string | null
+    ownerPhotoUrl?: string | null
+    ownerBio?: string | null
+    revealed?: boolean
+    sortOrder?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    players?: RegistrationUncheckedCreateNestedManyWithoutLeagueTeamInput
+    matchesAsA?: LeagueMatchUncheckedCreateNestedManyWithoutTeamAInput
+    videos?: LeagueVideoUncheckedCreateNestedManyWithoutTeamInput
+  }
+
+  export type LeagueTeamCreateOrConnectWithoutMatchesAsBInput = {
+    where: LeagueTeamWhereUniqueInput
+    create: XOR<LeagueTeamCreateWithoutMatchesAsBInput, LeagueTeamUncheckedCreateWithoutMatchesAsBInput>
+  }
+
+  export type EventUpsertWithoutLeagueMatchesInput = {
+    update: XOR<EventUpdateWithoutLeagueMatchesInput, EventUncheckedUpdateWithoutLeagueMatchesInput>
+    create: XOR<EventCreateWithoutLeagueMatchesInput, EventUncheckedCreateWithoutLeagueMatchesInput>
+    where?: EventWhereInput
+  }
+
+  export type EventUpdateToOneWithWhereWithoutLeagueMatchesInput = {
+    where?: EventWhereInput
+    data: XOR<EventUpdateWithoutLeagueMatchesInput, EventUncheckedUpdateWithoutLeagueMatchesInput>
+  }
+
+  export type EventUpdateWithoutLeagueMatchesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    sport?: EnumSportFieldUpdateOperationsInput | $Enums.Sport
+    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    registrationDeadline?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    location?: StringFieldUpdateOperationsInput | string
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    state?: NullableStringFieldUpdateOperationsInput | string | null
+    venue?: NullableStringFieldUpdateOperationsInput | string | null
+    mapUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    coverImage?: NullableStringFieldUpdateOperationsInput | string | null
+    images?: EventUpdateimagesInput | string[]
+    currency?: StringFieldUpdateOperationsInput | string
+    capacity?: NullableIntFieldUpdateOperationsInput | number | null
+    featured?: BoolFieldUpdateOperationsInput | boolean
+    status?: EnumEventStatusFieldUpdateOperationsInput | $Enums.EventStatus
+    tags?: EventUpdatetagsInput | string[]
+    rating?: NullableFloatFieldUpdateOperationsInput | number | null
+    reviewCount?: IntFieldUpdateOperationsInput | number
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updatedById?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    externalRegistrationUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    registrationMode?: EnumRegistrationTypeFieldUpdateOperationsInput | $Enums.RegistrationType
+    upiId?: NullableStringFieldUpdateOperationsInput | string | null
+    upiPayeeName?: NullableStringFieldUpdateOperationsInput | string | null
+    organizerName?: NullableStringFieldUpdateOperationsInput | string | null
+    organizerUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    source?: EnumEventSourceFieldUpdateOperationsInput | $Enums.EventSource
+    scrapedFromUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    lastScrapedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    sourceId?: NullableStringFieldUpdateOperationsInput | string | null
+    contentHash?: NullableStringFieldUpdateOperationsInput | string | null
+    missedRunCount?: IntFieldUpdateOperationsInput | number
+    lastSeenAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lifecycleTransitionedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    organizer?: UserUpdateOneWithoutOrganizedNestedInput
+    registrations?: RegistrationUpdateManyWithoutEventNestedInput
+    registrationTypes?: RegistrationTypeOptionUpdateManyWithoutEventNestedInput
+    savedBy?: SavedEventUpdateManyWithoutEventNestedInput
+    discountCodes?: DiscountCodeUpdateManyWithoutApplicableEventsNestedInput
+    reviews?: EventReviewUpdateManyWithoutEventNestedInput
+    pendingChanges?: PendingChangeUpdateManyWithoutEventNestedInput
+    league?: LeagueConfigUpdateOneWithoutEventNestedInput
+    leagueTeams?: LeagueTeamUpdateManyWithoutEventNestedInput
+    leagueVideos?: LeagueVideoUpdateManyWithoutEventNestedInput
+  }
+
+  export type EventUncheckedUpdateWithoutLeagueMatchesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    sport?: EnumSportFieldUpdateOperationsInput | $Enums.Sport
+    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    registrationDeadline?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    location?: StringFieldUpdateOperationsInput | string
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    state?: NullableStringFieldUpdateOperationsInput | string | null
+    venue?: NullableStringFieldUpdateOperationsInput | string | null
+    mapUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    coverImage?: NullableStringFieldUpdateOperationsInput | string | null
+    images?: EventUpdateimagesInput | string[]
+    currency?: StringFieldUpdateOperationsInput | string
+    capacity?: NullableIntFieldUpdateOperationsInput | number | null
+    featured?: BoolFieldUpdateOperationsInput | boolean
+    status?: EnumEventStatusFieldUpdateOperationsInput | $Enums.EventStatus
+    tags?: EventUpdatetagsInput | string[]
+    rating?: NullableFloatFieldUpdateOperationsInput | number | null
+    reviewCount?: IntFieldUpdateOperationsInput | number
+    organizerId?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updatedById?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    externalRegistrationUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    registrationMode?: EnumRegistrationTypeFieldUpdateOperationsInput | $Enums.RegistrationType
+    upiId?: NullableStringFieldUpdateOperationsInput | string | null
+    upiPayeeName?: NullableStringFieldUpdateOperationsInput | string | null
+    organizerName?: NullableStringFieldUpdateOperationsInput | string | null
+    organizerUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    source?: EnumEventSourceFieldUpdateOperationsInput | $Enums.EventSource
+    scrapedFromUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    lastScrapedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    sourceId?: NullableStringFieldUpdateOperationsInput | string | null
+    contentHash?: NullableStringFieldUpdateOperationsInput | string | null
+    missedRunCount?: IntFieldUpdateOperationsInput | number
+    lastSeenAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lifecycleTransitionedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    registrations?: RegistrationUncheckedUpdateManyWithoutEventNestedInput
+    registrationTypes?: RegistrationTypeOptionUncheckedUpdateManyWithoutEventNestedInput
+    savedBy?: SavedEventUncheckedUpdateManyWithoutEventNestedInput
+    discountCodes?: DiscountCodeUncheckedUpdateManyWithoutApplicableEventsNestedInput
+    reviews?: EventReviewUncheckedUpdateManyWithoutEventNestedInput
+    pendingChanges?: PendingChangeUncheckedUpdateManyWithoutEventNestedInput
+    league?: LeagueConfigUncheckedUpdateOneWithoutEventNestedInput
+    leagueTeams?: LeagueTeamUncheckedUpdateManyWithoutEventNestedInput
+    leagueVideos?: LeagueVideoUncheckedUpdateManyWithoutEventNestedInput
+  }
+
+  export type LeagueTeamUpsertWithoutMatchesAsAInput = {
+    update: XOR<LeagueTeamUpdateWithoutMatchesAsAInput, LeagueTeamUncheckedUpdateWithoutMatchesAsAInput>
+    create: XOR<LeagueTeamCreateWithoutMatchesAsAInput, LeagueTeamUncheckedCreateWithoutMatchesAsAInput>
+    where?: LeagueTeamWhereInput
+  }
+
+  export type LeagueTeamUpdateToOneWithWhereWithoutMatchesAsAInput = {
+    where?: LeagueTeamWhereInput
+    data: XOR<LeagueTeamUpdateWithoutMatchesAsAInput, LeagueTeamUncheckedUpdateWithoutMatchesAsAInput>
+  }
+
+  export type LeagueTeamUpdateWithoutMatchesAsAInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    shortName?: NullableStringFieldUpdateOperationsInput | string | null
+    color?: StringFieldUpdateOperationsInput | string
+    logoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    ownerName?: NullableStringFieldUpdateOperationsInput | string | null
+    ownerPhotoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    ownerBio?: NullableStringFieldUpdateOperationsInput | string | null
+    revealed?: BoolFieldUpdateOperationsInput | boolean
+    sortOrder?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    event?: EventUpdateOneRequiredWithoutLeagueTeamsNestedInput
+    players?: RegistrationUpdateManyWithoutLeagueTeamNestedInput
+    matchesAsB?: LeagueMatchUpdateManyWithoutTeamBNestedInput
+    videos?: LeagueVideoUpdateManyWithoutTeamNestedInput
+  }
+
+  export type LeagueTeamUncheckedUpdateWithoutMatchesAsAInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    eventId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    shortName?: NullableStringFieldUpdateOperationsInput | string | null
+    color?: StringFieldUpdateOperationsInput | string
+    logoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    ownerName?: NullableStringFieldUpdateOperationsInput | string | null
+    ownerPhotoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    ownerBio?: NullableStringFieldUpdateOperationsInput | string | null
+    revealed?: BoolFieldUpdateOperationsInput | boolean
+    sortOrder?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    players?: RegistrationUncheckedUpdateManyWithoutLeagueTeamNestedInput
+    matchesAsB?: LeagueMatchUncheckedUpdateManyWithoutTeamBNestedInput
+    videos?: LeagueVideoUncheckedUpdateManyWithoutTeamNestedInput
+  }
+
+  export type LeagueTeamUpsertWithoutMatchesAsBInput = {
+    update: XOR<LeagueTeamUpdateWithoutMatchesAsBInput, LeagueTeamUncheckedUpdateWithoutMatchesAsBInput>
+    create: XOR<LeagueTeamCreateWithoutMatchesAsBInput, LeagueTeamUncheckedCreateWithoutMatchesAsBInput>
+    where?: LeagueTeamWhereInput
+  }
+
+  export type LeagueTeamUpdateToOneWithWhereWithoutMatchesAsBInput = {
+    where?: LeagueTeamWhereInput
+    data: XOR<LeagueTeamUpdateWithoutMatchesAsBInput, LeagueTeamUncheckedUpdateWithoutMatchesAsBInput>
+  }
+
+  export type LeagueTeamUpdateWithoutMatchesAsBInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    shortName?: NullableStringFieldUpdateOperationsInput | string | null
+    color?: StringFieldUpdateOperationsInput | string
+    logoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    ownerName?: NullableStringFieldUpdateOperationsInput | string | null
+    ownerPhotoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    ownerBio?: NullableStringFieldUpdateOperationsInput | string | null
+    revealed?: BoolFieldUpdateOperationsInput | boolean
+    sortOrder?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    event?: EventUpdateOneRequiredWithoutLeagueTeamsNestedInput
+    players?: RegistrationUpdateManyWithoutLeagueTeamNestedInput
+    matchesAsA?: LeagueMatchUpdateManyWithoutTeamANestedInput
+    videos?: LeagueVideoUpdateManyWithoutTeamNestedInput
+  }
+
+  export type LeagueTeamUncheckedUpdateWithoutMatchesAsBInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    eventId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    shortName?: NullableStringFieldUpdateOperationsInput | string | null
+    color?: StringFieldUpdateOperationsInput | string
+    logoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    ownerName?: NullableStringFieldUpdateOperationsInput | string | null
+    ownerPhotoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    ownerBio?: NullableStringFieldUpdateOperationsInput | string | null
+    revealed?: BoolFieldUpdateOperationsInput | boolean
+    sortOrder?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    players?: RegistrationUncheckedUpdateManyWithoutLeagueTeamNestedInput
+    matchesAsA?: LeagueMatchUncheckedUpdateManyWithoutTeamANestedInput
+    videos?: LeagueVideoUncheckedUpdateManyWithoutTeamNestedInput
+  }
+
+  export type EventCreateWithoutLeagueVideosInput = {
+    id?: string
+    slug: string
+    title: string
+    description: string
+    sport: $Enums.Sport
+    startDate: Date | string
+    endDate?: Date | string | null
+    registrationDeadline?: Date | string | null
+    location: string
+    city?: string | null
+    state?: string | null
+    venue?: string | null
+    mapUrl?: string | null
+    coverImage?: string | null
+    images?: EventCreateimagesInput | string[]
+    currency?: string
+    capacity?: number | null
+    featured?: boolean
+    status?: $Enums.EventStatus
+    tags?: EventCreatetagsInput | string[]
+    rating?: number | null
+    reviewCount?: number
+    deletedAt?: Date | string | null
+    updatedById?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    externalRegistrationUrl?: string | null
+    registrationMode?: $Enums.RegistrationType
+    upiId?: string | null
+    upiPayeeName?: string | null
+    organizerName?: string | null
+    organizerUrl?: string | null
+    source?: $Enums.EventSource
+    scrapedFromUrl?: string | null
+    lastScrapedAt?: Date | string | null
+    sourceId?: string | null
+    contentHash?: string | null
+    missedRunCount?: number
+    lastSeenAt?: Date | string | null
+    lifecycleTransitionedAt?: Date | string | null
+    organizer?: UserCreateNestedOneWithoutOrganizedInput
+    registrations?: RegistrationCreateNestedManyWithoutEventInput
+    registrationTypes?: RegistrationTypeOptionCreateNestedManyWithoutEventInput
+    savedBy?: SavedEventCreateNestedManyWithoutEventInput
+    discountCodes?: DiscountCodeCreateNestedManyWithoutApplicableEventsInput
+    reviews?: EventReviewCreateNestedManyWithoutEventInput
+    pendingChanges?: PendingChangeCreateNestedManyWithoutEventInput
+    league?: LeagueConfigCreateNestedOneWithoutEventInput
+    leagueTeams?: LeagueTeamCreateNestedManyWithoutEventInput
+    leagueMatches?: LeagueMatchCreateNestedManyWithoutEventInput
+  }
+
+  export type EventUncheckedCreateWithoutLeagueVideosInput = {
+    id?: string
+    slug: string
+    title: string
+    description: string
+    sport: $Enums.Sport
+    startDate: Date | string
+    endDate?: Date | string | null
+    registrationDeadline?: Date | string | null
+    location: string
+    city?: string | null
+    state?: string | null
+    venue?: string | null
+    mapUrl?: string | null
+    coverImage?: string | null
+    images?: EventCreateimagesInput | string[]
+    currency?: string
+    capacity?: number | null
+    featured?: boolean
+    status?: $Enums.EventStatus
+    tags?: EventCreatetagsInput | string[]
+    rating?: number | null
+    reviewCount?: number
+    organizerId?: string | null
+    deletedAt?: Date | string | null
+    updatedById?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    externalRegistrationUrl?: string | null
+    registrationMode?: $Enums.RegistrationType
+    upiId?: string | null
+    upiPayeeName?: string | null
+    organizerName?: string | null
+    organizerUrl?: string | null
+    source?: $Enums.EventSource
+    scrapedFromUrl?: string | null
+    lastScrapedAt?: Date | string | null
+    sourceId?: string | null
+    contentHash?: string | null
+    missedRunCount?: number
+    lastSeenAt?: Date | string | null
+    lifecycleTransitionedAt?: Date | string | null
+    registrations?: RegistrationUncheckedCreateNestedManyWithoutEventInput
+    registrationTypes?: RegistrationTypeOptionUncheckedCreateNestedManyWithoutEventInput
+    savedBy?: SavedEventUncheckedCreateNestedManyWithoutEventInput
+    discountCodes?: DiscountCodeUncheckedCreateNestedManyWithoutApplicableEventsInput
+    reviews?: EventReviewUncheckedCreateNestedManyWithoutEventInput
+    pendingChanges?: PendingChangeUncheckedCreateNestedManyWithoutEventInput
+    league?: LeagueConfigUncheckedCreateNestedOneWithoutEventInput
+    leagueTeams?: LeagueTeamUncheckedCreateNestedManyWithoutEventInput
+    leagueMatches?: LeagueMatchUncheckedCreateNestedManyWithoutEventInput
+  }
+
+  export type EventCreateOrConnectWithoutLeagueVideosInput = {
+    where: EventWhereUniqueInput
+    create: XOR<EventCreateWithoutLeagueVideosInput, EventUncheckedCreateWithoutLeagueVideosInput>
+  }
+
+  export type RegistrationCreateWithoutLeagueVideosInput = {
+    id?: string
+    name: string
+    email: string
+    phone: string
+    age?: number | null
+    gender?: string | null
+    city?: string | null
+    emergencyContact?: string | null
+    status?: $Enums.RegStatus
+    bibNumber?: string | null
+    discountAmount?: number | null
+    formAnswers?: NullableJsonNullValueInput | InputJsonValue
+    photoUrl?: string | null
+    referenceCode?: string | null
+    auctionPoints?: number | null
+    isCaptain?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    leagueTeam?: LeagueTeamCreateNestedOneWithoutPlayersInput
+    payment?: PaymentCreateNestedOneWithoutRegistrationInput
+    discountCode?: DiscountCodeCreateNestedOneWithoutRegistrationsInput
+    event: EventCreateNestedOneWithoutRegistrationsInput
+    registrationOption?: RegistrationTypeOptionCreateNestedOneWithoutRegistrationsInput
+    user?: UserCreateNestedOneWithoutRegistrationsInput
+  }
+
+  export type RegistrationUncheckedCreateWithoutLeagueVideosInput = {
+    id?: string
+    userId?: string | null
+    eventId: string
+    name: string
+    email: string
+    phone: string
+    age?: number | null
+    gender?: string | null
+    city?: string | null
+    emergencyContact?: string | null
+    registrationTypeId?: string | null
+    status?: $Enums.RegStatus
+    bibNumber?: string | null
+    discountCodeId?: string | null
+    discountAmount?: number | null
+    formAnswers?: NullableJsonNullValueInput | InputJsonValue
+    photoUrl?: string | null
+    referenceCode?: string | null
+    leagueTeamId?: string | null
+    auctionPoints?: number | null
+    isCaptain?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    payment?: PaymentUncheckedCreateNestedOneWithoutRegistrationInput
+  }
+
+  export type RegistrationCreateOrConnectWithoutLeagueVideosInput = {
+    where: RegistrationWhereUniqueInput
+    create: XOR<RegistrationCreateWithoutLeagueVideosInput, RegistrationUncheckedCreateWithoutLeagueVideosInput>
+  }
+
+  export type LeagueTeamCreateWithoutVideosInput = {
+    id?: string
+    name: string
+    shortName?: string | null
+    color?: string
+    logoUrl?: string | null
+    ownerName?: string | null
+    ownerPhotoUrl?: string | null
+    ownerBio?: string | null
+    revealed?: boolean
+    sortOrder?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    event: EventCreateNestedOneWithoutLeagueTeamsInput
+    players?: RegistrationCreateNestedManyWithoutLeagueTeamInput
+    matchesAsA?: LeagueMatchCreateNestedManyWithoutTeamAInput
+    matchesAsB?: LeagueMatchCreateNestedManyWithoutTeamBInput
+  }
+
+  export type LeagueTeamUncheckedCreateWithoutVideosInput = {
+    id?: string
+    eventId: string
+    name: string
+    shortName?: string | null
+    color?: string
+    logoUrl?: string | null
+    ownerName?: string | null
+    ownerPhotoUrl?: string | null
+    ownerBio?: string | null
+    revealed?: boolean
+    sortOrder?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    players?: RegistrationUncheckedCreateNestedManyWithoutLeagueTeamInput
+    matchesAsA?: LeagueMatchUncheckedCreateNestedManyWithoutTeamAInput
+    matchesAsB?: LeagueMatchUncheckedCreateNestedManyWithoutTeamBInput
+  }
+
+  export type LeagueTeamCreateOrConnectWithoutVideosInput = {
+    where: LeagueTeamWhereUniqueInput
+    create: XOR<LeagueTeamCreateWithoutVideosInput, LeagueTeamUncheckedCreateWithoutVideosInput>
+  }
+
+  export type EventUpsertWithoutLeagueVideosInput = {
+    update: XOR<EventUpdateWithoutLeagueVideosInput, EventUncheckedUpdateWithoutLeagueVideosInput>
+    create: XOR<EventCreateWithoutLeagueVideosInput, EventUncheckedCreateWithoutLeagueVideosInput>
+    where?: EventWhereInput
+  }
+
+  export type EventUpdateToOneWithWhereWithoutLeagueVideosInput = {
+    where?: EventWhereInput
+    data: XOR<EventUpdateWithoutLeagueVideosInput, EventUncheckedUpdateWithoutLeagueVideosInput>
+  }
+
+  export type EventUpdateWithoutLeagueVideosInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    sport?: EnumSportFieldUpdateOperationsInput | $Enums.Sport
+    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    registrationDeadline?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    location?: StringFieldUpdateOperationsInput | string
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    state?: NullableStringFieldUpdateOperationsInput | string | null
+    venue?: NullableStringFieldUpdateOperationsInput | string | null
+    mapUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    coverImage?: NullableStringFieldUpdateOperationsInput | string | null
+    images?: EventUpdateimagesInput | string[]
+    currency?: StringFieldUpdateOperationsInput | string
+    capacity?: NullableIntFieldUpdateOperationsInput | number | null
+    featured?: BoolFieldUpdateOperationsInput | boolean
+    status?: EnumEventStatusFieldUpdateOperationsInput | $Enums.EventStatus
+    tags?: EventUpdatetagsInput | string[]
+    rating?: NullableFloatFieldUpdateOperationsInput | number | null
+    reviewCount?: IntFieldUpdateOperationsInput | number
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updatedById?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    externalRegistrationUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    registrationMode?: EnumRegistrationTypeFieldUpdateOperationsInput | $Enums.RegistrationType
+    upiId?: NullableStringFieldUpdateOperationsInput | string | null
+    upiPayeeName?: NullableStringFieldUpdateOperationsInput | string | null
+    organizerName?: NullableStringFieldUpdateOperationsInput | string | null
+    organizerUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    source?: EnumEventSourceFieldUpdateOperationsInput | $Enums.EventSource
+    scrapedFromUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    lastScrapedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    sourceId?: NullableStringFieldUpdateOperationsInput | string | null
+    contentHash?: NullableStringFieldUpdateOperationsInput | string | null
+    missedRunCount?: IntFieldUpdateOperationsInput | number
+    lastSeenAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lifecycleTransitionedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    organizer?: UserUpdateOneWithoutOrganizedNestedInput
+    registrations?: RegistrationUpdateManyWithoutEventNestedInput
+    registrationTypes?: RegistrationTypeOptionUpdateManyWithoutEventNestedInput
+    savedBy?: SavedEventUpdateManyWithoutEventNestedInput
+    discountCodes?: DiscountCodeUpdateManyWithoutApplicableEventsNestedInput
+    reviews?: EventReviewUpdateManyWithoutEventNestedInput
+    pendingChanges?: PendingChangeUpdateManyWithoutEventNestedInput
+    league?: LeagueConfigUpdateOneWithoutEventNestedInput
+    leagueTeams?: LeagueTeamUpdateManyWithoutEventNestedInput
+    leagueMatches?: LeagueMatchUpdateManyWithoutEventNestedInput
+  }
+
+  export type EventUncheckedUpdateWithoutLeagueVideosInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    sport?: EnumSportFieldUpdateOperationsInput | $Enums.Sport
+    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    registrationDeadline?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    location?: StringFieldUpdateOperationsInput | string
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    state?: NullableStringFieldUpdateOperationsInput | string | null
+    venue?: NullableStringFieldUpdateOperationsInput | string | null
+    mapUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    coverImage?: NullableStringFieldUpdateOperationsInput | string | null
+    images?: EventUpdateimagesInput | string[]
+    currency?: StringFieldUpdateOperationsInput | string
+    capacity?: NullableIntFieldUpdateOperationsInput | number | null
+    featured?: BoolFieldUpdateOperationsInput | boolean
+    status?: EnumEventStatusFieldUpdateOperationsInput | $Enums.EventStatus
+    tags?: EventUpdatetagsInput | string[]
+    rating?: NullableFloatFieldUpdateOperationsInput | number | null
+    reviewCount?: IntFieldUpdateOperationsInput | number
+    organizerId?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updatedById?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    externalRegistrationUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    registrationMode?: EnumRegistrationTypeFieldUpdateOperationsInput | $Enums.RegistrationType
+    upiId?: NullableStringFieldUpdateOperationsInput | string | null
+    upiPayeeName?: NullableStringFieldUpdateOperationsInput | string | null
+    organizerName?: NullableStringFieldUpdateOperationsInput | string | null
+    organizerUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    source?: EnumEventSourceFieldUpdateOperationsInput | $Enums.EventSource
+    scrapedFromUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    lastScrapedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    sourceId?: NullableStringFieldUpdateOperationsInput | string | null
+    contentHash?: NullableStringFieldUpdateOperationsInput | string | null
+    missedRunCount?: IntFieldUpdateOperationsInput | number
+    lastSeenAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lifecycleTransitionedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    registrations?: RegistrationUncheckedUpdateManyWithoutEventNestedInput
+    registrationTypes?: RegistrationTypeOptionUncheckedUpdateManyWithoutEventNestedInput
+    savedBy?: SavedEventUncheckedUpdateManyWithoutEventNestedInput
+    discountCodes?: DiscountCodeUncheckedUpdateManyWithoutApplicableEventsNestedInput
+    reviews?: EventReviewUncheckedUpdateManyWithoutEventNestedInput
+    pendingChanges?: PendingChangeUncheckedUpdateManyWithoutEventNestedInput
+    league?: LeagueConfigUncheckedUpdateOneWithoutEventNestedInput
+    leagueTeams?: LeagueTeamUncheckedUpdateManyWithoutEventNestedInput
+    leagueMatches?: LeagueMatchUncheckedUpdateManyWithoutEventNestedInput
+  }
+
+  export type RegistrationUpsertWithoutLeagueVideosInput = {
+    update: XOR<RegistrationUpdateWithoutLeagueVideosInput, RegistrationUncheckedUpdateWithoutLeagueVideosInput>
+    create: XOR<RegistrationCreateWithoutLeagueVideosInput, RegistrationUncheckedCreateWithoutLeagueVideosInput>
+    where?: RegistrationWhereInput
+  }
+
+  export type RegistrationUpdateToOneWithWhereWithoutLeagueVideosInput = {
+    where?: RegistrationWhereInput
+    data: XOR<RegistrationUpdateWithoutLeagueVideosInput, RegistrationUncheckedUpdateWithoutLeagueVideosInput>
+  }
+
+  export type RegistrationUpdateWithoutLeagueVideosInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    phone?: StringFieldUpdateOperationsInput | string
+    age?: NullableIntFieldUpdateOperationsInput | number | null
+    gender?: NullableStringFieldUpdateOperationsInput | string | null
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    emergencyContact?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumRegStatusFieldUpdateOperationsInput | $Enums.RegStatus
+    bibNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    discountAmount?: NullableFloatFieldUpdateOperationsInput | number | null
+    formAnswers?: NullableJsonNullValueInput | InputJsonValue
+    photoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    referenceCode?: NullableStringFieldUpdateOperationsInput | string | null
+    auctionPoints?: NullableIntFieldUpdateOperationsInput | number | null
+    isCaptain?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    leagueTeam?: LeagueTeamUpdateOneWithoutPlayersNestedInput
+    payment?: PaymentUpdateOneWithoutRegistrationNestedInput
+    discountCode?: DiscountCodeUpdateOneWithoutRegistrationsNestedInput
+    event?: EventUpdateOneRequiredWithoutRegistrationsNestedInput
+    registrationOption?: RegistrationTypeOptionUpdateOneWithoutRegistrationsNestedInput
+    user?: UserUpdateOneWithoutRegistrationsNestedInput
+  }
+
+  export type RegistrationUncheckedUpdateWithoutLeagueVideosInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: NullableStringFieldUpdateOperationsInput | string | null
+    eventId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    phone?: StringFieldUpdateOperationsInput | string
+    age?: NullableIntFieldUpdateOperationsInput | number | null
+    gender?: NullableStringFieldUpdateOperationsInput | string | null
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    emergencyContact?: NullableStringFieldUpdateOperationsInput | string | null
+    registrationTypeId?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumRegStatusFieldUpdateOperationsInput | $Enums.RegStatus
+    bibNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    discountCodeId?: NullableStringFieldUpdateOperationsInput | string | null
+    discountAmount?: NullableFloatFieldUpdateOperationsInput | number | null
+    formAnswers?: NullableJsonNullValueInput | InputJsonValue
+    photoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    referenceCode?: NullableStringFieldUpdateOperationsInput | string | null
+    leagueTeamId?: NullableStringFieldUpdateOperationsInput | string | null
+    auctionPoints?: NullableIntFieldUpdateOperationsInput | number | null
+    isCaptain?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    payment?: PaymentUncheckedUpdateOneWithoutRegistrationNestedInput
+  }
+
+  export type LeagueTeamUpsertWithoutVideosInput = {
+    update: XOR<LeagueTeamUpdateWithoutVideosInput, LeagueTeamUncheckedUpdateWithoutVideosInput>
+    create: XOR<LeagueTeamCreateWithoutVideosInput, LeagueTeamUncheckedCreateWithoutVideosInput>
+    where?: LeagueTeamWhereInput
+  }
+
+  export type LeagueTeamUpdateToOneWithWhereWithoutVideosInput = {
+    where?: LeagueTeamWhereInput
+    data: XOR<LeagueTeamUpdateWithoutVideosInput, LeagueTeamUncheckedUpdateWithoutVideosInput>
+  }
+
+  export type LeagueTeamUpdateWithoutVideosInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    shortName?: NullableStringFieldUpdateOperationsInput | string | null
+    color?: StringFieldUpdateOperationsInput | string
+    logoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    ownerName?: NullableStringFieldUpdateOperationsInput | string | null
+    ownerPhotoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    ownerBio?: NullableStringFieldUpdateOperationsInput | string | null
+    revealed?: BoolFieldUpdateOperationsInput | boolean
+    sortOrder?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    event?: EventUpdateOneRequiredWithoutLeagueTeamsNestedInput
+    players?: RegistrationUpdateManyWithoutLeagueTeamNestedInput
+    matchesAsA?: LeagueMatchUpdateManyWithoutTeamANestedInput
+    matchesAsB?: LeagueMatchUpdateManyWithoutTeamBNestedInput
+  }
+
+  export type LeagueTeamUncheckedUpdateWithoutVideosInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    eventId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    shortName?: NullableStringFieldUpdateOperationsInput | string | null
+    color?: StringFieldUpdateOperationsInput | string
+    logoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    ownerName?: NullableStringFieldUpdateOperationsInput | string | null
+    ownerPhotoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    ownerBio?: NullableStringFieldUpdateOperationsInput | string | null
+    revealed?: BoolFieldUpdateOperationsInput | boolean
+    sortOrder?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    players?: RegistrationUncheckedUpdateManyWithoutLeagueTeamNestedInput
+    matchesAsA?: LeagueMatchUncheckedUpdateManyWithoutTeamANestedInput
+    matchesAsB?: LeagueMatchUncheckedUpdateManyWithoutTeamBNestedInput
+  }
+
   export type RegistrationCreateWithoutPaymentInput = {
     id?: string
     name: string
@@ -49546,8 +59539,12 @@ export namespace Prisma {
     formAnswers?: NullableJsonNullValueInput | InputJsonValue
     photoUrl?: string | null
     referenceCode?: string | null
+    auctionPoints?: number | null
+    isCaptain?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
+    leagueTeam?: LeagueTeamCreateNestedOneWithoutPlayersInput
+    leagueVideos?: LeagueVideoCreateNestedManyWithoutRegistrationInput
     discountCode?: DiscountCodeCreateNestedOneWithoutRegistrationsInput
     event: EventCreateNestedOneWithoutRegistrationsInput
     registrationOption?: RegistrationTypeOptionCreateNestedOneWithoutRegistrationsInput
@@ -49573,8 +59570,12 @@ export namespace Prisma {
     formAnswers?: NullableJsonNullValueInput | InputJsonValue
     photoUrl?: string | null
     referenceCode?: string | null
+    leagueTeamId?: string | null
+    auctionPoints?: number | null
+    isCaptain?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
+    leagueVideos?: LeagueVideoUncheckedCreateNestedManyWithoutRegistrationInput
   }
 
   export type RegistrationCreateOrConnectWithoutPaymentInput = {
@@ -49608,8 +59609,12 @@ export namespace Prisma {
     formAnswers?: NullableJsonNullValueInput | InputJsonValue
     photoUrl?: NullableStringFieldUpdateOperationsInput | string | null
     referenceCode?: NullableStringFieldUpdateOperationsInput | string | null
+    auctionPoints?: NullableIntFieldUpdateOperationsInput | number | null
+    isCaptain?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    leagueTeam?: LeagueTeamUpdateOneWithoutPlayersNestedInput
+    leagueVideos?: LeagueVideoUpdateManyWithoutRegistrationNestedInput
     discountCode?: DiscountCodeUpdateOneWithoutRegistrationsNestedInput
     event?: EventUpdateOneRequiredWithoutRegistrationsNestedInput
     registrationOption?: RegistrationTypeOptionUpdateOneWithoutRegistrationsNestedInput
@@ -49635,8 +59640,12 @@ export namespace Prisma {
     formAnswers?: NullableJsonNullValueInput | InputJsonValue
     photoUrl?: NullableStringFieldUpdateOperationsInput | string | null
     referenceCode?: NullableStringFieldUpdateOperationsInput | string | null
+    leagueTeamId?: NullableStringFieldUpdateOperationsInput | string | null
+    auctionPoints?: NullableIntFieldUpdateOperationsInput | number | null
+    isCaptain?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    leagueVideos?: LeagueVideoUncheckedUpdateManyWithoutRegistrationNestedInput
   }
 
   export type RegistrationCreateWithoutDiscountCodeInput = {
@@ -49654,8 +59663,12 @@ export namespace Prisma {
     formAnswers?: NullableJsonNullValueInput | InputJsonValue
     photoUrl?: string | null
     referenceCode?: string | null
+    auctionPoints?: number | null
+    isCaptain?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
+    leagueTeam?: LeagueTeamCreateNestedOneWithoutPlayersInput
+    leagueVideos?: LeagueVideoCreateNestedManyWithoutRegistrationInput
     payment?: PaymentCreateNestedOneWithoutRegistrationInput
     event: EventCreateNestedOneWithoutRegistrationsInput
     registrationOption?: RegistrationTypeOptionCreateNestedOneWithoutRegistrationsInput
@@ -49680,8 +59693,12 @@ export namespace Prisma {
     formAnswers?: NullableJsonNullValueInput | InputJsonValue
     photoUrl?: string | null
     referenceCode?: string | null
+    leagueTeamId?: string | null
+    auctionPoints?: number | null
+    isCaptain?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
+    leagueVideos?: LeagueVideoUncheckedCreateNestedManyWithoutRegistrationInput
     payment?: PaymentUncheckedCreateNestedOneWithoutRegistrationInput
   }
 
@@ -49742,6 +59759,10 @@ export namespace Prisma {
     savedBy?: SavedEventCreateNestedManyWithoutEventInput
     reviews?: EventReviewCreateNestedManyWithoutEventInput
     pendingChanges?: PendingChangeCreateNestedManyWithoutEventInput
+    league?: LeagueConfigCreateNestedOneWithoutEventInput
+    leagueTeams?: LeagueTeamCreateNestedManyWithoutEventInput
+    leagueMatches?: LeagueMatchCreateNestedManyWithoutEventInput
+    leagueVideos?: LeagueVideoCreateNestedManyWithoutEventInput
   }
 
   export type EventUncheckedCreateWithoutDiscountCodesInput = {
@@ -49791,6 +59812,10 @@ export namespace Prisma {
     savedBy?: SavedEventUncheckedCreateNestedManyWithoutEventInput
     reviews?: EventReviewUncheckedCreateNestedManyWithoutEventInput
     pendingChanges?: PendingChangeUncheckedCreateNestedManyWithoutEventInput
+    league?: LeagueConfigUncheckedCreateNestedOneWithoutEventInput
+    leagueTeams?: LeagueTeamUncheckedCreateNestedManyWithoutEventInput
+    leagueMatches?: LeagueMatchUncheckedCreateNestedManyWithoutEventInput
+    leagueVideos?: LeagueVideoUncheckedCreateNestedManyWithoutEventInput
   }
 
   export type EventCreateOrConnectWithoutDiscountCodesInput = {
@@ -50093,6 +60118,10 @@ export namespace Prisma {
     discountCodes?: DiscountCodeCreateNestedManyWithoutApplicableEventsInput
     reviews?: EventReviewCreateNestedManyWithoutEventInput
     pendingChanges?: PendingChangeCreateNestedManyWithoutEventInput
+    league?: LeagueConfigCreateNestedOneWithoutEventInput
+    leagueTeams?: LeagueTeamCreateNestedManyWithoutEventInput
+    leagueMatches?: LeagueMatchCreateNestedManyWithoutEventInput
+    leagueVideos?: LeagueVideoCreateNestedManyWithoutEventInput
   }
 
   export type EventUncheckedCreateWithoutSavedByInput = {
@@ -50142,6 +60171,10 @@ export namespace Prisma {
     discountCodes?: DiscountCodeUncheckedCreateNestedManyWithoutApplicableEventsInput
     reviews?: EventReviewUncheckedCreateNestedManyWithoutEventInput
     pendingChanges?: PendingChangeUncheckedCreateNestedManyWithoutEventInput
+    league?: LeagueConfigUncheckedCreateNestedOneWithoutEventInput
+    leagueTeams?: LeagueTeamUncheckedCreateNestedManyWithoutEventInput
+    leagueMatches?: LeagueMatchUncheckedCreateNestedManyWithoutEventInput
+    leagueVideos?: LeagueVideoUncheckedCreateNestedManyWithoutEventInput
   }
 
   export type EventCreateOrConnectWithoutSavedByInput = {
@@ -50312,6 +60345,10 @@ export namespace Prisma {
     discountCodes?: DiscountCodeUpdateManyWithoutApplicableEventsNestedInput
     reviews?: EventReviewUpdateManyWithoutEventNestedInput
     pendingChanges?: PendingChangeUpdateManyWithoutEventNestedInput
+    league?: LeagueConfigUpdateOneWithoutEventNestedInput
+    leagueTeams?: LeagueTeamUpdateManyWithoutEventNestedInput
+    leagueMatches?: LeagueMatchUpdateManyWithoutEventNestedInput
+    leagueVideos?: LeagueVideoUpdateManyWithoutEventNestedInput
   }
 
   export type EventUncheckedUpdateWithoutSavedByInput = {
@@ -50361,6 +60398,10 @@ export namespace Prisma {
     discountCodes?: DiscountCodeUncheckedUpdateManyWithoutApplicableEventsNestedInput
     reviews?: EventReviewUncheckedUpdateManyWithoutEventNestedInput
     pendingChanges?: PendingChangeUncheckedUpdateManyWithoutEventNestedInput
+    league?: LeagueConfigUncheckedUpdateOneWithoutEventNestedInput
+    leagueTeams?: LeagueTeamUncheckedUpdateManyWithoutEventNestedInput
+    leagueMatches?: LeagueMatchUncheckedUpdateManyWithoutEventNestedInput
+    leagueVideos?: LeagueVideoUncheckedUpdateManyWithoutEventNestedInput
   }
 
   export type UserUpsertWithoutSavedEventsInput = {
@@ -52205,6 +62246,10 @@ export namespace Prisma {
     savedBy?: SavedEventCreateNestedManyWithoutEventInput
     discountCodes?: DiscountCodeCreateNestedManyWithoutApplicableEventsInput
     pendingChanges?: PendingChangeCreateNestedManyWithoutEventInput
+    league?: LeagueConfigCreateNestedOneWithoutEventInput
+    leagueTeams?: LeagueTeamCreateNestedManyWithoutEventInput
+    leagueMatches?: LeagueMatchCreateNestedManyWithoutEventInput
+    leagueVideos?: LeagueVideoCreateNestedManyWithoutEventInput
   }
 
   export type EventUncheckedCreateWithoutReviewsInput = {
@@ -52254,6 +62299,10 @@ export namespace Prisma {
     savedBy?: SavedEventUncheckedCreateNestedManyWithoutEventInput
     discountCodes?: DiscountCodeUncheckedCreateNestedManyWithoutApplicableEventsInput
     pendingChanges?: PendingChangeUncheckedCreateNestedManyWithoutEventInput
+    league?: LeagueConfigUncheckedCreateNestedOneWithoutEventInput
+    leagueTeams?: LeagueTeamUncheckedCreateNestedManyWithoutEventInput
+    leagueMatches?: LeagueMatchUncheckedCreateNestedManyWithoutEventInput
+    leagueVideos?: LeagueVideoUncheckedCreateNestedManyWithoutEventInput
   }
 
   export type EventCreateOrConnectWithoutReviewsInput = {
@@ -52424,6 +62473,10 @@ export namespace Prisma {
     savedBy?: SavedEventUpdateManyWithoutEventNestedInput
     discountCodes?: DiscountCodeUpdateManyWithoutApplicableEventsNestedInput
     pendingChanges?: PendingChangeUpdateManyWithoutEventNestedInput
+    league?: LeagueConfigUpdateOneWithoutEventNestedInput
+    leagueTeams?: LeagueTeamUpdateManyWithoutEventNestedInput
+    leagueMatches?: LeagueMatchUpdateManyWithoutEventNestedInput
+    leagueVideos?: LeagueVideoUpdateManyWithoutEventNestedInput
   }
 
   export type EventUncheckedUpdateWithoutReviewsInput = {
@@ -52473,6 +62526,10 @@ export namespace Prisma {
     savedBy?: SavedEventUncheckedUpdateManyWithoutEventNestedInput
     discountCodes?: DiscountCodeUncheckedUpdateManyWithoutApplicableEventsNestedInput
     pendingChanges?: PendingChangeUncheckedUpdateManyWithoutEventNestedInput
+    league?: LeagueConfigUncheckedUpdateOneWithoutEventNestedInput
+    leagueTeams?: LeagueTeamUncheckedUpdateManyWithoutEventNestedInput
+    leagueMatches?: LeagueMatchUncheckedUpdateManyWithoutEventNestedInput
+    leagueVideos?: LeagueVideoUncheckedUpdateManyWithoutEventNestedInput
   }
 
   export type UserUpsertWithoutEventReviewsInput = {
@@ -52647,6 +62704,9 @@ export namespace Prisma {
     formAnswers?: NullableJsonNullValueInput | InputJsonValue
     photoUrl?: string | null
     referenceCode?: string | null
+    leagueTeamId?: string | null
+    auctionPoints?: number | null
+    isCaptain?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -52734,6 +62794,10 @@ export namespace Prisma {
     discountCodes?: DiscountCodeUpdateManyWithoutApplicableEventsNestedInput
     reviews?: EventReviewUpdateManyWithoutEventNestedInput
     pendingChanges?: PendingChangeUpdateManyWithoutEventNestedInput
+    league?: LeagueConfigUpdateOneWithoutEventNestedInput
+    leagueTeams?: LeagueTeamUpdateManyWithoutEventNestedInput
+    leagueMatches?: LeagueMatchUpdateManyWithoutEventNestedInput
+    leagueVideos?: LeagueVideoUpdateManyWithoutEventNestedInput
   }
 
   export type EventUncheckedUpdateWithoutOrganizerInput = {
@@ -52783,6 +62847,10 @@ export namespace Prisma {
     discountCodes?: DiscountCodeUncheckedUpdateManyWithoutApplicableEventsNestedInput
     reviews?: EventReviewUncheckedUpdateManyWithoutEventNestedInput
     pendingChanges?: PendingChangeUncheckedUpdateManyWithoutEventNestedInput
+    league?: LeagueConfigUncheckedUpdateOneWithoutEventNestedInput
+    leagueTeams?: LeagueTeamUncheckedUpdateManyWithoutEventNestedInput
+    leagueMatches?: LeagueMatchUncheckedUpdateManyWithoutEventNestedInput
+    leagueVideos?: LeagueVideoUncheckedUpdateManyWithoutEventNestedInput
   }
 
   export type EventUncheckedUpdateManyWithoutOrganizerInput = {
@@ -52843,8 +62911,12 @@ export namespace Prisma {
     formAnswers?: NullableJsonNullValueInput | InputJsonValue
     photoUrl?: NullableStringFieldUpdateOperationsInput | string | null
     referenceCode?: NullableStringFieldUpdateOperationsInput | string | null
+    auctionPoints?: NullableIntFieldUpdateOperationsInput | number | null
+    isCaptain?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    leagueTeam?: LeagueTeamUpdateOneWithoutPlayersNestedInput
+    leagueVideos?: LeagueVideoUpdateManyWithoutRegistrationNestedInput
     payment?: PaymentUpdateOneWithoutRegistrationNestedInput
     discountCode?: DiscountCodeUpdateOneWithoutRegistrationsNestedInput
     event?: EventUpdateOneRequiredWithoutRegistrationsNestedInput
@@ -52869,8 +62941,12 @@ export namespace Prisma {
     formAnswers?: NullableJsonNullValueInput | InputJsonValue
     photoUrl?: NullableStringFieldUpdateOperationsInput | string | null
     referenceCode?: NullableStringFieldUpdateOperationsInput | string | null
+    leagueTeamId?: NullableStringFieldUpdateOperationsInput | string | null
+    auctionPoints?: NullableIntFieldUpdateOperationsInput | number | null
+    isCaptain?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    leagueVideos?: LeagueVideoUncheckedUpdateManyWithoutRegistrationNestedInput
     payment?: PaymentUncheckedUpdateOneWithoutRegistrationNestedInput
   }
 
@@ -52892,6 +62968,9 @@ export namespace Prisma {
     formAnswers?: NullableJsonNullValueInput | InputJsonValue
     photoUrl?: NullableStringFieldUpdateOperationsInput | string | null
     referenceCode?: NullableStringFieldUpdateOperationsInput | string | null
+    leagueTeamId?: NullableStringFieldUpdateOperationsInput | string | null
+    auctionPoints?: NullableIntFieldUpdateOperationsInput | number | null
+    isCaptain?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -53022,6 +63101,9 @@ export namespace Prisma {
     formAnswers?: NullableJsonNullValueInput | InputJsonValue
     photoUrl?: string | null
     referenceCode?: string | null
+    leagueTeamId?: string | null
+    auctionPoints?: number | null
+    isCaptain?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -53067,6 +63149,56 @@ export namespace Prisma {
     reviewedBy?: string | null
   }
 
+  export type LeagueTeamCreateManyEventInput = {
+    id?: string
+    name: string
+    shortName?: string | null
+    color?: string
+    logoUrl?: string | null
+    ownerName?: string | null
+    ownerPhotoUrl?: string | null
+    ownerBio?: string | null
+    revealed?: boolean
+    sortOrder?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type LeagueMatchCreateManyEventInput = {
+    id?: string
+    matchNumber: number
+    stage?: $Enums.LeagueStage
+    teamAId?: string | null
+    teamBId?: string | null
+    scheduledAt?: Date | string | null
+    overs?: number
+    status?: $Enums.LeagueMatchStatus
+    battingFirst?: string | null
+    aRuns?: number
+    aWickets?: number
+    aBalls?: number
+    bRuns?: number
+    bWickets?: number
+    bBalls?: number
+    ballLog?: JsonNullValueInput | InputJsonValue
+    winnerTeamId?: string | null
+    resultText?: string | null
+    youtubeUrl?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type LeagueVideoCreateManyEventInput = {
+    id?: string
+    kind?: $Enums.LeagueVideoKind
+    title: string
+    youtubeId: string
+    registrationId?: string | null
+    teamId?: string | null
+    sortOrder?: number
+    createdAt?: Date | string
+  }
+
   export type RegistrationUpdateWithoutEventInput = {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
@@ -53082,8 +63214,12 @@ export namespace Prisma {
     formAnswers?: NullableJsonNullValueInput | InputJsonValue
     photoUrl?: NullableStringFieldUpdateOperationsInput | string | null
     referenceCode?: NullableStringFieldUpdateOperationsInput | string | null
+    auctionPoints?: NullableIntFieldUpdateOperationsInput | number | null
+    isCaptain?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    leagueTeam?: LeagueTeamUpdateOneWithoutPlayersNestedInput
+    leagueVideos?: LeagueVideoUpdateManyWithoutRegistrationNestedInput
     payment?: PaymentUpdateOneWithoutRegistrationNestedInput
     discountCode?: DiscountCodeUpdateOneWithoutRegistrationsNestedInput
     registrationOption?: RegistrationTypeOptionUpdateOneWithoutRegistrationsNestedInput
@@ -53108,8 +63244,12 @@ export namespace Prisma {
     formAnswers?: NullableJsonNullValueInput | InputJsonValue
     photoUrl?: NullableStringFieldUpdateOperationsInput | string | null
     referenceCode?: NullableStringFieldUpdateOperationsInput | string | null
+    leagueTeamId?: NullableStringFieldUpdateOperationsInput | string | null
+    auctionPoints?: NullableIntFieldUpdateOperationsInput | number | null
+    isCaptain?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    leagueVideos?: LeagueVideoUncheckedUpdateManyWithoutRegistrationNestedInput
     payment?: PaymentUncheckedUpdateOneWithoutRegistrationNestedInput
   }
 
@@ -53131,6 +63271,9 @@ export namespace Prisma {
     formAnswers?: NullableJsonNullValueInput | InputJsonValue
     photoUrl?: NullableStringFieldUpdateOperationsInput | string | null
     referenceCode?: NullableStringFieldUpdateOperationsInput | string | null
+    leagueTeamId?: NullableStringFieldUpdateOperationsInput | string | null
+    auctionPoints?: NullableIntFieldUpdateOperationsInput | number | null
+    isCaptain?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -53322,6 +63465,164 @@ export namespace Prisma {
     reviewedBy?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
+  export type LeagueTeamUpdateWithoutEventInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    shortName?: NullableStringFieldUpdateOperationsInput | string | null
+    color?: StringFieldUpdateOperationsInput | string
+    logoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    ownerName?: NullableStringFieldUpdateOperationsInput | string | null
+    ownerPhotoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    ownerBio?: NullableStringFieldUpdateOperationsInput | string | null
+    revealed?: BoolFieldUpdateOperationsInput | boolean
+    sortOrder?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    players?: RegistrationUpdateManyWithoutLeagueTeamNestedInput
+    matchesAsA?: LeagueMatchUpdateManyWithoutTeamANestedInput
+    matchesAsB?: LeagueMatchUpdateManyWithoutTeamBNestedInput
+    videos?: LeagueVideoUpdateManyWithoutTeamNestedInput
+  }
+
+  export type LeagueTeamUncheckedUpdateWithoutEventInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    shortName?: NullableStringFieldUpdateOperationsInput | string | null
+    color?: StringFieldUpdateOperationsInput | string
+    logoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    ownerName?: NullableStringFieldUpdateOperationsInput | string | null
+    ownerPhotoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    ownerBio?: NullableStringFieldUpdateOperationsInput | string | null
+    revealed?: BoolFieldUpdateOperationsInput | boolean
+    sortOrder?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    players?: RegistrationUncheckedUpdateManyWithoutLeagueTeamNestedInput
+    matchesAsA?: LeagueMatchUncheckedUpdateManyWithoutTeamANestedInput
+    matchesAsB?: LeagueMatchUncheckedUpdateManyWithoutTeamBNestedInput
+    videos?: LeagueVideoUncheckedUpdateManyWithoutTeamNestedInput
+  }
+
+  export type LeagueTeamUncheckedUpdateManyWithoutEventInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    shortName?: NullableStringFieldUpdateOperationsInput | string | null
+    color?: StringFieldUpdateOperationsInput | string
+    logoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    ownerName?: NullableStringFieldUpdateOperationsInput | string | null
+    ownerPhotoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    ownerBio?: NullableStringFieldUpdateOperationsInput | string | null
+    revealed?: BoolFieldUpdateOperationsInput | boolean
+    sortOrder?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type LeagueMatchUpdateWithoutEventInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    matchNumber?: IntFieldUpdateOperationsInput | number
+    stage?: EnumLeagueStageFieldUpdateOperationsInput | $Enums.LeagueStage
+    scheduledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    overs?: IntFieldUpdateOperationsInput | number
+    status?: EnumLeagueMatchStatusFieldUpdateOperationsInput | $Enums.LeagueMatchStatus
+    battingFirst?: NullableStringFieldUpdateOperationsInput | string | null
+    aRuns?: IntFieldUpdateOperationsInput | number
+    aWickets?: IntFieldUpdateOperationsInput | number
+    aBalls?: IntFieldUpdateOperationsInput | number
+    bRuns?: IntFieldUpdateOperationsInput | number
+    bWickets?: IntFieldUpdateOperationsInput | number
+    bBalls?: IntFieldUpdateOperationsInput | number
+    ballLog?: JsonNullValueInput | InputJsonValue
+    winnerTeamId?: NullableStringFieldUpdateOperationsInput | string | null
+    resultText?: NullableStringFieldUpdateOperationsInput | string | null
+    youtubeUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    teamA?: LeagueTeamUpdateOneWithoutMatchesAsANestedInput
+    teamB?: LeagueTeamUpdateOneWithoutMatchesAsBNestedInput
+  }
+
+  export type LeagueMatchUncheckedUpdateWithoutEventInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    matchNumber?: IntFieldUpdateOperationsInput | number
+    stage?: EnumLeagueStageFieldUpdateOperationsInput | $Enums.LeagueStage
+    teamAId?: NullableStringFieldUpdateOperationsInput | string | null
+    teamBId?: NullableStringFieldUpdateOperationsInput | string | null
+    scheduledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    overs?: IntFieldUpdateOperationsInput | number
+    status?: EnumLeagueMatchStatusFieldUpdateOperationsInput | $Enums.LeagueMatchStatus
+    battingFirst?: NullableStringFieldUpdateOperationsInput | string | null
+    aRuns?: IntFieldUpdateOperationsInput | number
+    aWickets?: IntFieldUpdateOperationsInput | number
+    aBalls?: IntFieldUpdateOperationsInput | number
+    bRuns?: IntFieldUpdateOperationsInput | number
+    bWickets?: IntFieldUpdateOperationsInput | number
+    bBalls?: IntFieldUpdateOperationsInput | number
+    ballLog?: JsonNullValueInput | InputJsonValue
+    winnerTeamId?: NullableStringFieldUpdateOperationsInput | string | null
+    resultText?: NullableStringFieldUpdateOperationsInput | string | null
+    youtubeUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type LeagueMatchUncheckedUpdateManyWithoutEventInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    matchNumber?: IntFieldUpdateOperationsInput | number
+    stage?: EnumLeagueStageFieldUpdateOperationsInput | $Enums.LeagueStage
+    teamAId?: NullableStringFieldUpdateOperationsInput | string | null
+    teamBId?: NullableStringFieldUpdateOperationsInput | string | null
+    scheduledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    overs?: IntFieldUpdateOperationsInput | number
+    status?: EnumLeagueMatchStatusFieldUpdateOperationsInput | $Enums.LeagueMatchStatus
+    battingFirst?: NullableStringFieldUpdateOperationsInput | string | null
+    aRuns?: IntFieldUpdateOperationsInput | number
+    aWickets?: IntFieldUpdateOperationsInput | number
+    aBalls?: IntFieldUpdateOperationsInput | number
+    bRuns?: IntFieldUpdateOperationsInput | number
+    bWickets?: IntFieldUpdateOperationsInput | number
+    bBalls?: IntFieldUpdateOperationsInput | number
+    ballLog?: JsonNullValueInput | InputJsonValue
+    winnerTeamId?: NullableStringFieldUpdateOperationsInput | string | null
+    resultText?: NullableStringFieldUpdateOperationsInput | string | null
+    youtubeUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type LeagueVideoUpdateWithoutEventInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    kind?: EnumLeagueVideoKindFieldUpdateOperationsInput | $Enums.LeagueVideoKind
+    title?: StringFieldUpdateOperationsInput | string
+    youtubeId?: StringFieldUpdateOperationsInput | string
+    sortOrder?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    registration?: RegistrationUpdateOneWithoutLeagueVideosNestedInput
+    team?: LeagueTeamUpdateOneWithoutVideosNestedInput
+  }
+
+  export type LeagueVideoUncheckedUpdateWithoutEventInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    kind?: EnumLeagueVideoKindFieldUpdateOperationsInput | $Enums.LeagueVideoKind
+    title?: StringFieldUpdateOperationsInput | string
+    youtubeId?: StringFieldUpdateOperationsInput | string
+    registrationId?: NullableStringFieldUpdateOperationsInput | string | null
+    teamId?: NullableStringFieldUpdateOperationsInput | string | null
+    sortOrder?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type LeagueVideoUncheckedUpdateManyWithoutEventInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    kind?: EnumLeagueVideoKindFieldUpdateOperationsInput | $Enums.LeagueVideoKind
+    title?: StringFieldUpdateOperationsInput | string
+    youtubeId?: StringFieldUpdateOperationsInput | string
+    registrationId?: NullableStringFieldUpdateOperationsInput | string | null
+    teamId?: NullableStringFieldUpdateOperationsInput | string | null
+    sortOrder?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type ScrapedEventStagingCreateManyRunInput = {
     id?: string
     sourceId: string
@@ -53428,6 +63729,9 @@ export namespace Prisma {
     formAnswers?: NullableJsonNullValueInput | InputJsonValue
     photoUrl?: string | null
     referenceCode?: string | null
+    leagueTeamId?: string | null
+    auctionPoints?: number | null
+    isCaptain?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -53447,8 +63751,12 @@ export namespace Prisma {
     formAnswers?: NullableJsonNullValueInput | InputJsonValue
     photoUrl?: NullableStringFieldUpdateOperationsInput | string | null
     referenceCode?: NullableStringFieldUpdateOperationsInput | string | null
+    auctionPoints?: NullableIntFieldUpdateOperationsInput | number | null
+    isCaptain?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    leagueTeam?: LeagueTeamUpdateOneWithoutPlayersNestedInput
+    leagueVideos?: LeagueVideoUpdateManyWithoutRegistrationNestedInput
     payment?: PaymentUpdateOneWithoutRegistrationNestedInput
     discountCode?: DiscountCodeUpdateOneWithoutRegistrationsNestedInput
     event?: EventUpdateOneRequiredWithoutRegistrationsNestedInput
@@ -53473,8 +63781,12 @@ export namespace Prisma {
     formAnswers?: NullableJsonNullValueInput | InputJsonValue
     photoUrl?: NullableStringFieldUpdateOperationsInput | string | null
     referenceCode?: NullableStringFieldUpdateOperationsInput | string | null
+    leagueTeamId?: NullableStringFieldUpdateOperationsInput | string | null
+    auctionPoints?: NullableIntFieldUpdateOperationsInput | number | null
+    isCaptain?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    leagueVideos?: LeagueVideoUncheckedUpdateManyWithoutRegistrationNestedInput
     payment?: PaymentUncheckedUpdateOneWithoutRegistrationNestedInput
   }
 
@@ -53496,8 +63808,395 @@ export namespace Prisma {
     formAnswers?: NullableJsonNullValueInput | InputJsonValue
     photoUrl?: NullableStringFieldUpdateOperationsInput | string | null
     referenceCode?: NullableStringFieldUpdateOperationsInput | string | null
+    leagueTeamId?: NullableStringFieldUpdateOperationsInput | string | null
+    auctionPoints?: NullableIntFieldUpdateOperationsInput | number | null
+    isCaptain?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type LeagueVideoCreateManyRegistrationInput = {
+    id?: string
+    eventId: string
+    kind?: $Enums.LeagueVideoKind
+    title: string
+    youtubeId: string
+    teamId?: string | null
+    sortOrder?: number
+    createdAt?: Date | string
+  }
+
+  export type LeagueVideoUpdateWithoutRegistrationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    kind?: EnumLeagueVideoKindFieldUpdateOperationsInput | $Enums.LeagueVideoKind
+    title?: StringFieldUpdateOperationsInput | string
+    youtubeId?: StringFieldUpdateOperationsInput | string
+    sortOrder?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    event?: EventUpdateOneRequiredWithoutLeagueVideosNestedInput
+    team?: LeagueTeamUpdateOneWithoutVideosNestedInput
+  }
+
+  export type LeagueVideoUncheckedUpdateWithoutRegistrationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    eventId?: StringFieldUpdateOperationsInput | string
+    kind?: EnumLeagueVideoKindFieldUpdateOperationsInput | $Enums.LeagueVideoKind
+    title?: StringFieldUpdateOperationsInput | string
+    youtubeId?: StringFieldUpdateOperationsInput | string
+    teamId?: NullableStringFieldUpdateOperationsInput | string | null
+    sortOrder?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type LeagueVideoUncheckedUpdateManyWithoutRegistrationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    eventId?: StringFieldUpdateOperationsInput | string
+    kind?: EnumLeagueVideoKindFieldUpdateOperationsInput | $Enums.LeagueVideoKind
+    title?: StringFieldUpdateOperationsInput | string
+    youtubeId?: StringFieldUpdateOperationsInput | string
+    teamId?: NullableStringFieldUpdateOperationsInput | string | null
+    sortOrder?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type RegistrationCreateManyLeagueTeamInput = {
+    id?: string
+    userId?: string | null
+    eventId: string
+    name: string
+    email: string
+    phone: string
+    age?: number | null
+    gender?: string | null
+    city?: string | null
+    emergencyContact?: string | null
+    registrationTypeId?: string | null
+    status?: $Enums.RegStatus
+    bibNumber?: string | null
+    discountCodeId?: string | null
+    discountAmount?: number | null
+    formAnswers?: NullableJsonNullValueInput | InputJsonValue
+    photoUrl?: string | null
+    referenceCode?: string | null
+    auctionPoints?: number | null
+    isCaptain?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type LeagueMatchCreateManyTeamAInput = {
+    id?: string
+    eventId: string
+    matchNumber: number
+    stage?: $Enums.LeagueStage
+    teamBId?: string | null
+    scheduledAt?: Date | string | null
+    overs?: number
+    status?: $Enums.LeagueMatchStatus
+    battingFirst?: string | null
+    aRuns?: number
+    aWickets?: number
+    aBalls?: number
+    bRuns?: number
+    bWickets?: number
+    bBalls?: number
+    ballLog?: JsonNullValueInput | InputJsonValue
+    winnerTeamId?: string | null
+    resultText?: string | null
+    youtubeUrl?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type LeagueMatchCreateManyTeamBInput = {
+    id?: string
+    eventId: string
+    matchNumber: number
+    stage?: $Enums.LeagueStage
+    teamAId?: string | null
+    scheduledAt?: Date | string | null
+    overs?: number
+    status?: $Enums.LeagueMatchStatus
+    battingFirst?: string | null
+    aRuns?: number
+    aWickets?: number
+    aBalls?: number
+    bRuns?: number
+    bWickets?: number
+    bBalls?: number
+    ballLog?: JsonNullValueInput | InputJsonValue
+    winnerTeamId?: string | null
+    resultText?: string | null
+    youtubeUrl?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type LeagueVideoCreateManyTeamInput = {
+    id?: string
+    eventId: string
+    kind?: $Enums.LeagueVideoKind
+    title: string
+    youtubeId: string
+    registrationId?: string | null
+    sortOrder?: number
+    createdAt?: Date | string
+  }
+
+  export type RegistrationUpdateWithoutLeagueTeamInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    phone?: StringFieldUpdateOperationsInput | string
+    age?: NullableIntFieldUpdateOperationsInput | number | null
+    gender?: NullableStringFieldUpdateOperationsInput | string | null
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    emergencyContact?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumRegStatusFieldUpdateOperationsInput | $Enums.RegStatus
+    bibNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    discountAmount?: NullableFloatFieldUpdateOperationsInput | number | null
+    formAnswers?: NullableJsonNullValueInput | InputJsonValue
+    photoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    referenceCode?: NullableStringFieldUpdateOperationsInput | string | null
+    auctionPoints?: NullableIntFieldUpdateOperationsInput | number | null
+    isCaptain?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    leagueVideos?: LeagueVideoUpdateManyWithoutRegistrationNestedInput
+    payment?: PaymentUpdateOneWithoutRegistrationNestedInput
+    discountCode?: DiscountCodeUpdateOneWithoutRegistrationsNestedInput
+    event?: EventUpdateOneRequiredWithoutRegistrationsNestedInput
+    registrationOption?: RegistrationTypeOptionUpdateOneWithoutRegistrationsNestedInput
+    user?: UserUpdateOneWithoutRegistrationsNestedInput
+  }
+
+  export type RegistrationUncheckedUpdateWithoutLeagueTeamInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: NullableStringFieldUpdateOperationsInput | string | null
+    eventId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    phone?: StringFieldUpdateOperationsInput | string
+    age?: NullableIntFieldUpdateOperationsInput | number | null
+    gender?: NullableStringFieldUpdateOperationsInput | string | null
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    emergencyContact?: NullableStringFieldUpdateOperationsInput | string | null
+    registrationTypeId?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumRegStatusFieldUpdateOperationsInput | $Enums.RegStatus
+    bibNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    discountCodeId?: NullableStringFieldUpdateOperationsInput | string | null
+    discountAmount?: NullableFloatFieldUpdateOperationsInput | number | null
+    formAnswers?: NullableJsonNullValueInput | InputJsonValue
+    photoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    referenceCode?: NullableStringFieldUpdateOperationsInput | string | null
+    auctionPoints?: NullableIntFieldUpdateOperationsInput | number | null
+    isCaptain?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    leagueVideos?: LeagueVideoUncheckedUpdateManyWithoutRegistrationNestedInput
+    payment?: PaymentUncheckedUpdateOneWithoutRegistrationNestedInput
+  }
+
+  export type RegistrationUncheckedUpdateManyWithoutLeagueTeamInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: NullableStringFieldUpdateOperationsInput | string | null
+    eventId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    phone?: StringFieldUpdateOperationsInput | string
+    age?: NullableIntFieldUpdateOperationsInput | number | null
+    gender?: NullableStringFieldUpdateOperationsInput | string | null
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    emergencyContact?: NullableStringFieldUpdateOperationsInput | string | null
+    registrationTypeId?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumRegStatusFieldUpdateOperationsInput | $Enums.RegStatus
+    bibNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    discountCodeId?: NullableStringFieldUpdateOperationsInput | string | null
+    discountAmount?: NullableFloatFieldUpdateOperationsInput | number | null
+    formAnswers?: NullableJsonNullValueInput | InputJsonValue
+    photoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    referenceCode?: NullableStringFieldUpdateOperationsInput | string | null
+    auctionPoints?: NullableIntFieldUpdateOperationsInput | number | null
+    isCaptain?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type LeagueMatchUpdateWithoutTeamAInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    matchNumber?: IntFieldUpdateOperationsInput | number
+    stage?: EnumLeagueStageFieldUpdateOperationsInput | $Enums.LeagueStage
+    scheduledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    overs?: IntFieldUpdateOperationsInput | number
+    status?: EnumLeagueMatchStatusFieldUpdateOperationsInput | $Enums.LeagueMatchStatus
+    battingFirst?: NullableStringFieldUpdateOperationsInput | string | null
+    aRuns?: IntFieldUpdateOperationsInput | number
+    aWickets?: IntFieldUpdateOperationsInput | number
+    aBalls?: IntFieldUpdateOperationsInput | number
+    bRuns?: IntFieldUpdateOperationsInput | number
+    bWickets?: IntFieldUpdateOperationsInput | number
+    bBalls?: IntFieldUpdateOperationsInput | number
+    ballLog?: JsonNullValueInput | InputJsonValue
+    winnerTeamId?: NullableStringFieldUpdateOperationsInput | string | null
+    resultText?: NullableStringFieldUpdateOperationsInput | string | null
+    youtubeUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    event?: EventUpdateOneRequiredWithoutLeagueMatchesNestedInput
+    teamB?: LeagueTeamUpdateOneWithoutMatchesAsBNestedInput
+  }
+
+  export type LeagueMatchUncheckedUpdateWithoutTeamAInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    eventId?: StringFieldUpdateOperationsInput | string
+    matchNumber?: IntFieldUpdateOperationsInput | number
+    stage?: EnumLeagueStageFieldUpdateOperationsInput | $Enums.LeagueStage
+    teamBId?: NullableStringFieldUpdateOperationsInput | string | null
+    scheduledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    overs?: IntFieldUpdateOperationsInput | number
+    status?: EnumLeagueMatchStatusFieldUpdateOperationsInput | $Enums.LeagueMatchStatus
+    battingFirst?: NullableStringFieldUpdateOperationsInput | string | null
+    aRuns?: IntFieldUpdateOperationsInput | number
+    aWickets?: IntFieldUpdateOperationsInput | number
+    aBalls?: IntFieldUpdateOperationsInput | number
+    bRuns?: IntFieldUpdateOperationsInput | number
+    bWickets?: IntFieldUpdateOperationsInput | number
+    bBalls?: IntFieldUpdateOperationsInput | number
+    ballLog?: JsonNullValueInput | InputJsonValue
+    winnerTeamId?: NullableStringFieldUpdateOperationsInput | string | null
+    resultText?: NullableStringFieldUpdateOperationsInput | string | null
+    youtubeUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type LeagueMatchUncheckedUpdateManyWithoutTeamAInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    eventId?: StringFieldUpdateOperationsInput | string
+    matchNumber?: IntFieldUpdateOperationsInput | number
+    stage?: EnumLeagueStageFieldUpdateOperationsInput | $Enums.LeagueStage
+    teamBId?: NullableStringFieldUpdateOperationsInput | string | null
+    scheduledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    overs?: IntFieldUpdateOperationsInput | number
+    status?: EnumLeagueMatchStatusFieldUpdateOperationsInput | $Enums.LeagueMatchStatus
+    battingFirst?: NullableStringFieldUpdateOperationsInput | string | null
+    aRuns?: IntFieldUpdateOperationsInput | number
+    aWickets?: IntFieldUpdateOperationsInput | number
+    aBalls?: IntFieldUpdateOperationsInput | number
+    bRuns?: IntFieldUpdateOperationsInput | number
+    bWickets?: IntFieldUpdateOperationsInput | number
+    bBalls?: IntFieldUpdateOperationsInput | number
+    ballLog?: JsonNullValueInput | InputJsonValue
+    winnerTeamId?: NullableStringFieldUpdateOperationsInput | string | null
+    resultText?: NullableStringFieldUpdateOperationsInput | string | null
+    youtubeUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type LeagueMatchUpdateWithoutTeamBInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    matchNumber?: IntFieldUpdateOperationsInput | number
+    stage?: EnumLeagueStageFieldUpdateOperationsInput | $Enums.LeagueStage
+    scheduledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    overs?: IntFieldUpdateOperationsInput | number
+    status?: EnumLeagueMatchStatusFieldUpdateOperationsInput | $Enums.LeagueMatchStatus
+    battingFirst?: NullableStringFieldUpdateOperationsInput | string | null
+    aRuns?: IntFieldUpdateOperationsInput | number
+    aWickets?: IntFieldUpdateOperationsInput | number
+    aBalls?: IntFieldUpdateOperationsInput | number
+    bRuns?: IntFieldUpdateOperationsInput | number
+    bWickets?: IntFieldUpdateOperationsInput | number
+    bBalls?: IntFieldUpdateOperationsInput | number
+    ballLog?: JsonNullValueInput | InputJsonValue
+    winnerTeamId?: NullableStringFieldUpdateOperationsInput | string | null
+    resultText?: NullableStringFieldUpdateOperationsInput | string | null
+    youtubeUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    event?: EventUpdateOneRequiredWithoutLeagueMatchesNestedInput
+    teamA?: LeagueTeamUpdateOneWithoutMatchesAsANestedInput
+  }
+
+  export type LeagueMatchUncheckedUpdateWithoutTeamBInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    eventId?: StringFieldUpdateOperationsInput | string
+    matchNumber?: IntFieldUpdateOperationsInput | number
+    stage?: EnumLeagueStageFieldUpdateOperationsInput | $Enums.LeagueStage
+    teamAId?: NullableStringFieldUpdateOperationsInput | string | null
+    scheduledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    overs?: IntFieldUpdateOperationsInput | number
+    status?: EnumLeagueMatchStatusFieldUpdateOperationsInput | $Enums.LeagueMatchStatus
+    battingFirst?: NullableStringFieldUpdateOperationsInput | string | null
+    aRuns?: IntFieldUpdateOperationsInput | number
+    aWickets?: IntFieldUpdateOperationsInput | number
+    aBalls?: IntFieldUpdateOperationsInput | number
+    bRuns?: IntFieldUpdateOperationsInput | number
+    bWickets?: IntFieldUpdateOperationsInput | number
+    bBalls?: IntFieldUpdateOperationsInput | number
+    ballLog?: JsonNullValueInput | InputJsonValue
+    winnerTeamId?: NullableStringFieldUpdateOperationsInput | string | null
+    resultText?: NullableStringFieldUpdateOperationsInput | string | null
+    youtubeUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type LeagueMatchUncheckedUpdateManyWithoutTeamBInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    eventId?: StringFieldUpdateOperationsInput | string
+    matchNumber?: IntFieldUpdateOperationsInput | number
+    stage?: EnumLeagueStageFieldUpdateOperationsInput | $Enums.LeagueStage
+    teamAId?: NullableStringFieldUpdateOperationsInput | string | null
+    scheduledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    overs?: IntFieldUpdateOperationsInput | number
+    status?: EnumLeagueMatchStatusFieldUpdateOperationsInput | $Enums.LeagueMatchStatus
+    battingFirst?: NullableStringFieldUpdateOperationsInput | string | null
+    aRuns?: IntFieldUpdateOperationsInput | number
+    aWickets?: IntFieldUpdateOperationsInput | number
+    aBalls?: IntFieldUpdateOperationsInput | number
+    bRuns?: IntFieldUpdateOperationsInput | number
+    bWickets?: IntFieldUpdateOperationsInput | number
+    bBalls?: IntFieldUpdateOperationsInput | number
+    ballLog?: JsonNullValueInput | InputJsonValue
+    winnerTeamId?: NullableStringFieldUpdateOperationsInput | string | null
+    resultText?: NullableStringFieldUpdateOperationsInput | string | null
+    youtubeUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type LeagueVideoUpdateWithoutTeamInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    kind?: EnumLeagueVideoKindFieldUpdateOperationsInput | $Enums.LeagueVideoKind
+    title?: StringFieldUpdateOperationsInput | string
+    youtubeId?: StringFieldUpdateOperationsInput | string
+    sortOrder?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    event?: EventUpdateOneRequiredWithoutLeagueVideosNestedInput
+    registration?: RegistrationUpdateOneWithoutLeagueVideosNestedInput
+  }
+
+  export type LeagueVideoUncheckedUpdateWithoutTeamInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    eventId?: StringFieldUpdateOperationsInput | string
+    kind?: EnumLeagueVideoKindFieldUpdateOperationsInput | $Enums.LeagueVideoKind
+    title?: StringFieldUpdateOperationsInput | string
+    youtubeId?: StringFieldUpdateOperationsInput | string
+    registrationId?: NullableStringFieldUpdateOperationsInput | string | null
+    sortOrder?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type LeagueVideoUncheckedUpdateManyWithoutTeamInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    eventId?: StringFieldUpdateOperationsInput | string
+    kind?: EnumLeagueVideoKindFieldUpdateOperationsInput | $Enums.LeagueVideoKind
+    title?: StringFieldUpdateOperationsInput | string
+    youtubeId?: StringFieldUpdateOperationsInput | string
+    registrationId?: NullableStringFieldUpdateOperationsInput | string | null
+    sortOrder?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type RegistrationCreateManyDiscountCodeInput = {
@@ -53518,6 +64217,9 @@ export namespace Prisma {
     formAnswers?: NullableJsonNullValueInput | InputJsonValue
     photoUrl?: string | null
     referenceCode?: string | null
+    leagueTeamId?: string | null
+    auctionPoints?: number | null
+    isCaptain?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -53537,8 +64239,12 @@ export namespace Prisma {
     formAnswers?: NullableJsonNullValueInput | InputJsonValue
     photoUrl?: NullableStringFieldUpdateOperationsInput | string | null
     referenceCode?: NullableStringFieldUpdateOperationsInput | string | null
+    auctionPoints?: NullableIntFieldUpdateOperationsInput | number | null
+    isCaptain?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    leagueTeam?: LeagueTeamUpdateOneWithoutPlayersNestedInput
+    leagueVideos?: LeagueVideoUpdateManyWithoutRegistrationNestedInput
     payment?: PaymentUpdateOneWithoutRegistrationNestedInput
     event?: EventUpdateOneRequiredWithoutRegistrationsNestedInput
     registrationOption?: RegistrationTypeOptionUpdateOneWithoutRegistrationsNestedInput
@@ -53563,8 +64269,12 @@ export namespace Prisma {
     formAnswers?: NullableJsonNullValueInput | InputJsonValue
     photoUrl?: NullableStringFieldUpdateOperationsInput | string | null
     referenceCode?: NullableStringFieldUpdateOperationsInput | string | null
+    leagueTeamId?: NullableStringFieldUpdateOperationsInput | string | null
+    auctionPoints?: NullableIntFieldUpdateOperationsInput | number | null
+    isCaptain?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    leagueVideos?: LeagueVideoUncheckedUpdateManyWithoutRegistrationNestedInput
     payment?: PaymentUncheckedUpdateOneWithoutRegistrationNestedInput
   }
 
@@ -53586,6 +64296,9 @@ export namespace Prisma {
     formAnswers?: NullableJsonNullValueInput | InputJsonValue
     photoUrl?: NullableStringFieldUpdateOperationsInput | string | null
     referenceCode?: NullableStringFieldUpdateOperationsInput | string | null
+    leagueTeamId?: NullableStringFieldUpdateOperationsInput | string | null
+    auctionPoints?: NullableIntFieldUpdateOperationsInput | number | null
+    isCaptain?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -53637,6 +64350,10 @@ export namespace Prisma {
     savedBy?: SavedEventUpdateManyWithoutEventNestedInput
     reviews?: EventReviewUpdateManyWithoutEventNestedInput
     pendingChanges?: PendingChangeUpdateManyWithoutEventNestedInput
+    league?: LeagueConfigUpdateOneWithoutEventNestedInput
+    leagueTeams?: LeagueTeamUpdateManyWithoutEventNestedInput
+    leagueMatches?: LeagueMatchUpdateManyWithoutEventNestedInput
+    leagueVideos?: LeagueVideoUpdateManyWithoutEventNestedInput
   }
 
   export type EventUncheckedUpdateWithoutDiscountCodesInput = {
@@ -53686,6 +64403,10 @@ export namespace Prisma {
     savedBy?: SavedEventUncheckedUpdateManyWithoutEventNestedInput
     reviews?: EventReviewUncheckedUpdateManyWithoutEventNestedInput
     pendingChanges?: PendingChangeUncheckedUpdateManyWithoutEventNestedInput
+    league?: LeagueConfigUncheckedUpdateOneWithoutEventNestedInput
+    leagueTeams?: LeagueTeamUncheckedUpdateManyWithoutEventNestedInput
+    leagueMatches?: LeagueMatchUncheckedUpdateManyWithoutEventNestedInput
+    leagueVideos?: LeagueVideoUncheckedUpdateManyWithoutEventNestedInput
   }
 
   export type EventUncheckedUpdateManyWithoutDiscountCodesInput = {

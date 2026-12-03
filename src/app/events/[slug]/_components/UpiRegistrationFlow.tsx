@@ -11,6 +11,7 @@ import {
 import {
   PLAYER_ROLES, BATTING_HANDS, BOWLING_STYLES, TSHIRT_SIZES, ROLE_LABEL,
 } from '@/lib/cricket';
+import { uploadImage } from '@/lib/client-upload';
 
 export type UpiRegistrationState = {
   id: string;
@@ -46,31 +47,6 @@ type PayInfo = { registrationId: string; referenceCode: string; amount: number; 
 const inputCls =
   'w-full rounded-xl border border-charcoal/15 bg-white px-4 py-2.5 text-sm focus:border-charcoal focus:outline-none focus:ring-4 focus:ring-charcoal/5 transition-all';
 const labelCls = 'mb-1.5 block text-xs font-bold uppercase tracking-wider text-charcoal/55';
-
-/** Downscale a phone photo to a JPEG under the 2MB upload limit. */
-async function compressImage(file: File, maxDim = 1200): Promise<File> {
-  if (file.size < 600_000 && /image\/(jpeg|png|webp)/.test(file.type)) return file;
-  const bitmap = await createImageBitmap(file);
-  const scale = Math.min(1, maxDim / Math.max(bitmap.width, bitmap.height));
-  const canvas = document.createElement('canvas');
-  canvas.width = Math.round(bitmap.width * scale);
-  canvas.height = Math.round(bitmap.height * scale);
-  canvas.getContext('2d')!.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
-  const blob: Blob = await new Promise((res, rej) =>
-    canvas.toBlob((b) => (b ? res(b) : rej(new Error('Could not process image'))), 'image/jpeg', 0.85),
-  );
-  return new File([blob], file.name.replace(/\.\w+$/, '') + '.jpg', { type: 'image/jpeg' });
-}
-
-async function uploadImage(file: File, folder: 'players' | 'payments'): Promise<string> {
-  const fd = new FormData();
-  fd.append('file', await compressImage(file));
-  fd.append('folder', folder);
-  const res = await fetch('/api/upload', { method: 'POST', body: fd });
-  const data = await res.json().catch(() => ({}));
-  if (!res.ok || !data.url) throw new Error(data.error || 'Upload failed');
-  return data.url as string;
-}
 
 export function UpiRegistrationFlow({
   event, price, signedIn, registrationOpen, spotsLeft, prefill, existing, upiLink,

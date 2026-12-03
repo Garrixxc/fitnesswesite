@@ -11,6 +11,7 @@ import {
   Settings,
   ChevronRight,
   Activity,
+  Trophy,
 } from 'lucide-react';
 
 const navigation = [
@@ -18,6 +19,7 @@ const navigation = [
   { name: 'Events', href: '/admin/events', icon: Calendar },
   { name: 'Scrape Runs', href: '/admin/scrape-runs', icon: Activity },
   { name: 'Registrations', href: '/admin/registrations', icon: Users },
+  { name: 'League', href: '/admin/league', icon: Trophy },
   { name: 'Experts', href: '/admin/experts', icon: Award },
   { name: 'Clubs', href: '/admin/clubs', icon: Building2 },
   { name: 'Users', href: '/admin/users', icon: Users },

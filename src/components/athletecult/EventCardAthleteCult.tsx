@@ -38,9 +38,9 @@ export function EventCardAthleteCult({ event }: { event: EventForCard }) {
   const realPrices = (event.registrationTypes ?? []).map(rt => rt.price).filter(p => p > 0);
   const minPrice   = realPrices.length > 0 ? Math.min(...realPrices) : null;
 
-  const dayShort   = date.toLocaleDateString('en-US', { weekday: 'short' }).toUpperCase();
-  const dayNumber  = date.getDate();
-  const monthShort = date.toLocaleDateString('en-US', { month: 'short' }).toUpperCase();
+  const dayShort   = date.toLocaleDateString('en-US', { weekday: 'short', timeZone: 'Asia/Kolkata' }).toUpperCase();
+  const dayNumber  = Number(date.toLocaleDateString('en-US', { day: 'numeric', timeZone: 'Asia/Kolkata' }));
+  const monthShort = date.toLocaleDateString('en-US', { month: 'short', timeZone: 'Asia/Kolkata' }).toUpperCase();
   const cityLabel  = (event.city ?? event.location ?? 'INDIA').toUpperCase();
 
   const tint   = SPORT_TINT[event.sport] ?? SPORT_TINT.OTHER;

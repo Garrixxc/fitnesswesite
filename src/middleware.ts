@@ -19,11 +19,11 @@ const CSP = [
   // Styles: self + inline (Tailwind purge keeps this safe; no external stylesheets)
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
   // Images: self + S3 + Google avatars + Unsplash + Pexels images + data URIs
-  "img-src 'self' data: blob: https://fitnesshub-uploads.s3.us-west-2.amazonaws.com https://lh3.googleusercontent.com https://images.unsplash.com https://images.pexels.com",
+  "img-src 'self' data: blob: https://fitnesshub-uploads.s3.us-west-2.amazonaws.com https://lh3.googleusercontent.com https://images.unsplash.com https://images.pexels.com https://i.ytimg.com",
   // Media: Pexels video CDN
   "media-src 'self' https://videos.pexels.com",
-  // Frames: Cloudflare Turnstile iframe only
-  "frame-src https://challenges.cloudflare.com",
+  // Frames: Cloudflare Turnstile + YouTube embeds (league interviews / live matches)
+  "frame-src https://challenges.cloudflare.com https://www.youtube-nocookie.com https://www.youtube.com",
   // Clickjacking protection via CSP (frame-ancestors supersedes X-Frame-Options
   // in modern browsers; keep X-Frame-Options for legacy compat).
   "frame-ancestors 'self'",

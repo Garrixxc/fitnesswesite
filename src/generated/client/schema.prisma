@@ -112,6 +112,10 @@ model Event {
   discountCodes           DiscountCode[]           @relation("EventDiscounts")
   reviews                 EventReview[]
   pendingChanges          PendingChange[]
+  league                  LeagueConfig?
+  leagueTeams             LeagueTeam[]
+  leagueMatches           LeagueMatch[]
+  leagueVideos            LeagueVideo[]
 
   @@index([organizerId])
   @@index([status, deletedAt])
@@ -231,6 +235,11 @@ model Registration {
   formAnswers        Json? // sport-specific questionnaire (e.g. cricket role, batting hand)
   photoUrl           String? // player photo (shown in auction / player pool)
   referenceCode      String?                 @unique // short code put in the UPI payment note, e.g. AC-7K3M9Q
+  leagueTeamId       String? // auction: team that bought this player
+  auctionPoints      Int? // auction: points the team paid
+  isCaptain          Boolean                 @default(false)
+  leagueTeam         LeagueTeam?             @relation(fields: [leagueTeamId], references: [id], onDelete: SetNull)
+  leagueVideos       LeagueVideo[]
   createdAt          DateTime                @default(now())
   updatedAt          DateTime                @updatedAt
   payment            Payment?
@@ -243,6 +252,97 @@ model Registration {
   @@index([status])
   @@index([userId])
   @@index([eventId])
+  @@index([leagueTeamId])
+}
+
+// ── Auction league (box cricket etc.) ───────────────────────────────────────
+// One LeagueConfig per event turns on the league hub at /events/[slug]/league.
+
+model LeagueConfig {
+  id              String    @id @default(cuid())
+  eventId         String    @unique
+  name            String // e.g. "Borivali Box Cricket League"
+  tagline         String?
+  teamCount       Int       @default(4) // mystery owner cards shown before teams are created
+  pointsPerTeam   Int       @default(1000) // auction purse
+  auctionAt       DateTime?
+  squadsPublished Boolean   @default(false) // show auction results / squads publicly
+  liveStreamUrl   String? // YouTube channel or live URL for match day
+  scorerEmails    String[]  @default([]) // non-admins allowed to run the live scorer
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+  event           Event     @relation(fields: [eventId], references: [id], onDelete: Cascade)
+}
+
+model LeagueTeam {
+  id            String         @id @default(cuid())
+  eventId       String
+  name          String
+  shortName     String?
+  color         String         @default("#1e3a8a")
+  logoUrl       String?
+  ownerName     String?
+  ownerPhotoUrl String?
+  ownerBio      String?
+  revealed      Boolean        @default(false) // false → shown as a mystery owner card
+  sortOrder     Int            @default(0)
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+  event         Event          @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  players       Registration[]
+  matchesAsA    LeagueMatch[]  @relation("LeagueMatchTeamA")
+  matchesAsB    LeagueMatch[]  @relation("LeagueMatchTeamB")
+  videos        LeagueVideo[]
+
+  @@index([eventId])
+}
+
+model LeagueMatch {
+  id           String            @id @default(cuid())
+  eventId      String
+  matchNumber  Int
+  stage        LeagueStage       @default(LEAGUE)
+  teamAId      String?
+  teamBId      String?
+  scheduledAt  DateTime?
+  overs        Int               @default(6)
+  status       LeagueMatchStatus @default(SCHEDULED)
+  battingFirst String? // "A" | "B"
+  aRuns        Int               @default(0)
+  aWickets     Int               @default(0)
+  aBalls       Int               @default(0) // legal deliveries
+  bRuns        Int               @default(0)
+  bWickets     Int               @default(0)
+  bBalls       Int               @default(0)
+  ballLog      Json              @default("[]") // live scorer history, used for undo + recent balls
+  winnerTeamId String?
+  resultText   String?
+  youtubeUrl   String?
+  createdAt    DateTime          @default(now())
+  updatedAt    DateTime          @updatedAt
+  event        Event             @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  teamA        LeagueTeam?       @relation("LeagueMatchTeamA", fields: [teamAId], references: [id], onDelete: SetNull)
+  teamB        LeagueTeam?       @relation("LeagueMatchTeamB", fields: [teamBId], references: [id], onDelete: SetNull)
+
+  @@unique([eventId, matchNumber])
+  @@index([eventId, status])
+}
+
+model LeagueVideo {
+  id             String          @id @default(cuid())
+  eventId        String
+  kind           LeagueVideoKind @default(INTERVIEW)
+  title          String
+  youtubeId      String
+  registrationId String? // player featured in an interview
+  teamId         String?
+  sortOrder      Int             @default(0)
+  createdAt      DateTime        @default(now())
+  event          Event           @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  registration   Registration?   @relation(fields: [registrationId], references: [id], onDelete: SetNull)
+  team           LeagueTeam?     @relation(fields: [teamId], references: [id], onDelete: SetNull)
+
+  @@index([eventId, kind])
 }
 
 model Payment {
@@ -619,6 +719,27 @@ enum RegStatus {
   CONFIRMED
   CANCELLED
   WAITLISTED
+}
+
+enum LeagueStage {
+  LEAGUE
+  SEMI_FINAL
+  FINAL
+}
+
+enum LeagueMatchStatus {
+  SCHEDULED
+  LIVE
+  INNINGS_BREAK
+  COMPLETED
+  ABANDONED
+}
+
+enum LeagueVideoKind {
+  INTERVIEW
+  LIVE
+  HIGHLIGHT
+  OWNER_REVEAL
 }
 
 enum PaymentStatus {

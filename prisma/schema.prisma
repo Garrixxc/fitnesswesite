@@ -93,18 +93,18 @@ model Event {
   updatedAt               DateTime                 @updatedAt
   externalRegistrationUrl String?
   registrationMode        RegistrationType         @default(EXTERNAL)
-  upiId                   String?                           // set → INTERNAL events take manual UPI (GPay QR) payments
+  upiId                   String? // set → INTERNAL events take manual UPI (GPay QR) payments
   upiPayeeName            String?
   organizerName           String?
   organizerUrl            String?
-  source                  EventSource @default(manual)
+  source                  EventSource              @default(manual)
   scrapedFromUrl          String?
   lastScrapedAt           DateTime?
-  sourceId                String?                  @unique  // e.g. "indiarunning:<slug>" — namespaced, globally unique
-  contentHash             String?                           // sha256 of normalized scrape payload; skip no-op updates
-  missedRunCount          Int                      @default(0)  // consecutive runs this sourceId was absent
-  lastSeenAt              DateTime?                         // last cron run that observed this event
-  lifecycleTransitionedAt DateTime?                         // last time the lifecycle cron mutated this row's status
+  sourceId                String?                  @unique // e.g. "indiarunning:<slug>" — namespaced, globally unique
+  contentHash             String? // sha256 of normalized scrape payload; skip no-op updates
+  missedRunCount          Int                      @default(0) // consecutive runs this sourceId was absent
+  lastSeenAt              DateTime? // last cron run that observed this event
+  lifecycleTransitionedAt DateTime? // last time the lifecycle cron mutated this row's status
   organizer               User?                    @relation("OrganizerEvents", fields: [organizerId], references: [id])
   registrations           Registration[]
   registrationTypes       RegistrationTypeOption[]
@@ -112,6 +112,10 @@ model Event {
   discountCodes           DiscountCode[]           @relation("EventDiscounts")
   reviews                 EventReview[]
   pendingChanges          PendingChange[]
+  league                  LeagueConfig?
+  leagueTeams             LeagueTeam[]
+  leagueMatches           LeagueMatch[]
+  leagueVideos            LeagueVideo[]
 
   @@index([organizerId])
   @@index([status, deletedAt])
@@ -121,38 +125,38 @@ model Event {
   @@index([slug])
   @@index([source, sourceId])
   @@index([source, lastSeenAt])
-  @@index([status, startDate])  // lifecycle cron filters by status + startDate
+  @@index([status, startDate]) // lifecycle cron filters by status + startDate
 }
 
 model ScrapedEventStaging {
   id          String    @id @default(cuid())
   runId       String
-  sourceId    String              // e.g. "indiarunning:<slug>"
-  source      String              // "indiarunning" | "procam" | ...
-  payload     Json                // canonical ScrapedEvent JSON (debug + replay)
-  contentHash String              // sha256 of normalized payload
+  sourceId    String // e.g. "indiarunning:<slug>"
+  source      String // "indiarunning" | "procam" | ...
+  payload     Json // canonical ScrapedEvent JSON (debug + replay)
+  contentHash String // sha256 of normalized payload
   createdAt   DateTime  @default(now())
   run         ScrapeRun @relation(fields: [runId], references: [id], onDelete: Cascade)
 
-  @@unique([runId, sourceId])     // prevent accidental dupes within a single run
+  @@unique([runId, sourceId]) // prevent accidental dupes within a single run
   @@index([source, sourceId])
 }
 
 model ScrapeRun {
   id             String                @id @default(cuid())
-  source         String                // one row per source per run; String (not enum) so adding sources needs no migration
+  source         String // one row per source per run; String (not enum) so adding sources needs no migration
   startedAt      DateTime              @default(now())
   finishedAt     DateTime?
   status         ScrapeRunStatus       @default(RUNNING)
-  scrapedCount   Int                   @default(0)   // rows pushed to staging
+  scrapedCount   Int                   @default(0) // rows pushed to staging
   insertedCount  Int                   @default(0)
   updatedCount   Int                   @default(0)
-  unchangedCount Int                   @default(0)   // sourceId matched but contentHash unchanged
+  unchangedCount Int                   @default(0) // sourceId matched but contentHash unchanged
   archivedCount  Int                   @default(0)
-  missedCount    Int                   @default(0)   // sourceIds absent this run
-  abortReason    String?                             // sanity-check failure msg
+  missedCount    Int                   @default(0) // sourceIds absent this run
+  abortReason    String? // sanity-check failure msg
   dryRun         Boolean               @default(false)
-  log            Json?                               // structured audit log: {inserted, updated, archived, pendingChanges}
+  log            Json? // structured audit log: {inserted, updated, archived, pendingChanges}
   staging        ScrapedEventStaging[]
   pendingChanges PendingChange[]
 
@@ -166,31 +170,31 @@ model LifecycleRun {
   finishedAt           DateTime?
   status               LifecycleRunStatus @default(RUNNING)
   dryRun               Boolean            @default(false)
-  publishedToPastCount Int                @default(0)   // Transition 1
-  draftToArchivedCount Int                @default(0)   // Transition 2 (scraped only)
-  pastToArchivedCount  Int                @default(0)   // Transition 3 (90+ days)
-  capHit               Boolean            @default(false)  // any transition hit the 1000 cap
+  publishedToPastCount Int                @default(0) // Transition 1
+  draftToArchivedCount Int                @default(0) // Transition 2 (scraped only)
+  pastToArchivedCount  Int                @default(0) // Transition 3 (90+ days)
+  capHit               Boolean            @default(false) // any transition hit the 1000 cap
   errorMessage         String?
-  log                  Json?              // {publishedToPast: [ids], draftToArchived: [ids], pastToArchived: [ids]}
+  log                  Json? // {publishedToPast: [ids], draftToArchived: [ids], pastToArchived: [ids]}
 
   @@index([startedAt])
   @@index([status])
 }
 
 model PendingChange {
-  id          String              @id @default(cuid())
-  eventId     String
-  scraper     String              // e.g. "indiarunning", "procam"
-  runId       String
-  field       String              // "startDate" | "externalRegistrationUrl" | "price"
-  oldValue    Json                // previous value (or null)
-  newValue    Json                // proposed new value
-  detectedAt  DateTime            @default(now())
-  status      PendingChangeStatus @default(PENDING)
-  reviewedAt  DateTime?
-  reviewedBy  String?             // admin user ID who approved/rejected
-  event       Event               @relation(fields: [eventId], references: [id], onDelete: Cascade)
-  run         ScrapeRun           @relation(fields: [runId], references: [id], onDelete: Cascade)
+  id         String              @id @default(cuid())
+  eventId    String
+  scraper    String // e.g. "indiarunning", "procam"
+  runId      String
+  field      String // "startDate" | "externalRegistrationUrl" | "price"
+  oldValue   Json // previous value (or null)
+  newValue   Json // proposed new value
+  detectedAt DateTime            @default(now())
+  status     PendingChangeStatus @default(PENDING)
+  reviewedAt DateTime?
+  reviewedBy String? // admin user ID who approved/rejected
+  event      Event               @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  run        ScrapeRun           @relation(fields: [runId], references: [id], onDelete: Cascade)
 
   @@index([status])
   @@index([eventId])
@@ -228,9 +232,14 @@ model Registration {
   bibNumber          String?
   discountCodeId     String?
   discountAmount     Float?                  @default(0)
-  formAnswers        Json?                             // sport-specific questionnaire (e.g. cricket role, batting hand)
-  photoUrl           String?                           // player photo (shown in auction / player pool)
-  referenceCode      String?                 @unique   // short code put in the UPI payment note, e.g. AC-7K3M9Q
+  formAnswers        Json? // sport-specific questionnaire (e.g. cricket role, batting hand)
+  photoUrl           String? // player photo (shown in auction / player pool)
+  referenceCode      String?                 @unique // short code put in the UPI payment note, e.g. AC-7K3M9Q
+  leagueTeamId       String? // auction: team that bought this player
+  auctionPoints      Int? // auction: points the team paid
+  isCaptain          Boolean                 @default(false)
+  leagueTeam         LeagueTeam?             @relation(fields: [leagueTeamId], references: [id], onDelete: SetNull)
+  leagueVideos       LeagueVideo[]
   createdAt          DateTime                @default(now())
   updatedAt          DateTime                @updatedAt
   payment            Payment?
@@ -243,6 +252,97 @@ model Registration {
   @@index([status])
   @@index([userId])
   @@index([eventId])
+  @@index([leagueTeamId])
+}
+
+// ── Auction league (box cricket etc.) ───────────────────────────────────────
+// One LeagueConfig per event turns on the league hub at /events/[slug]/league.
+
+model LeagueConfig {
+  id              String    @id @default(cuid())
+  eventId         String    @unique
+  name            String // e.g. "Borivali Box Cricket League"
+  tagline         String?
+  teamCount       Int       @default(4) // mystery owner cards shown before teams are created
+  pointsPerTeam   Int       @default(1000) // auction purse
+  auctionAt       DateTime?
+  squadsPublished Boolean   @default(false) // show auction results / squads publicly
+  liveStreamUrl   String? // YouTube channel or live URL for match day
+  scorerEmails    String[]  @default([]) // non-admins allowed to run the live scorer
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+  event           Event     @relation(fields: [eventId], references: [id], onDelete: Cascade)
+}
+
+model LeagueTeam {
+  id            String         @id @default(cuid())
+  eventId       String
+  name          String
+  shortName     String?
+  color         String         @default("#1e3a8a")
+  logoUrl       String?
+  ownerName     String?
+  ownerPhotoUrl String?
+  ownerBio      String?
+  revealed      Boolean        @default(false) // false → shown as a mystery owner card
+  sortOrder     Int            @default(0)
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+  event         Event          @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  players       Registration[]
+  matchesAsA    LeagueMatch[]  @relation("LeagueMatchTeamA")
+  matchesAsB    LeagueMatch[]  @relation("LeagueMatchTeamB")
+  videos        LeagueVideo[]
+
+  @@index([eventId])
+}
+
+model LeagueMatch {
+  id           String            @id @default(cuid())
+  eventId      String
+  matchNumber  Int
+  stage        LeagueStage       @default(LEAGUE)
+  teamAId      String?
+  teamBId      String?
+  scheduledAt  DateTime?
+  overs        Int               @default(6)
+  status       LeagueMatchStatus @default(SCHEDULED)
+  battingFirst String? // "A" | "B"
+  aRuns        Int               @default(0)
+  aWickets     Int               @default(0)
+  aBalls       Int               @default(0) // legal deliveries
+  bRuns        Int               @default(0)
+  bWickets     Int               @default(0)
+  bBalls       Int               @default(0)
+  ballLog      Json              @default("[]") // live scorer history, used for undo + recent balls
+  winnerTeamId String?
+  resultText   String?
+  youtubeUrl   String?
+  createdAt    DateTime          @default(now())
+  updatedAt    DateTime          @updatedAt
+  event        Event             @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  teamA        LeagueTeam?       @relation("LeagueMatchTeamA", fields: [teamAId], references: [id], onDelete: SetNull)
+  teamB        LeagueTeam?       @relation("LeagueMatchTeamB", fields: [teamBId], references: [id], onDelete: SetNull)
+
+  @@unique([eventId, matchNumber])
+  @@index([eventId, status])
+}
+
+model LeagueVideo {
+  id             String          @id @default(cuid())
+  eventId        String
+  kind           LeagueVideoKind @default(INTERVIEW)
+  title          String
+  youtubeId      String
+  registrationId String? // player featured in an interview
+  teamId         String?
+  sortOrder      Int             @default(0)
+  createdAt      DateTime        @default(now())
+  event          Event           @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  registration   Registration?   @relation(fields: [registrationId], references: [id], onDelete: SetNull)
+  team           LeagueTeam?     @relation(fields: [teamId], references: [id], onDelete: SetNull)
+
+  @@index([eventId, kind])
 }
 
 model Payment {
@@ -256,8 +356,8 @@ model Payment {
   razorpaySignature String?
   paymentMethod     String?
   failureReason     String?
-  upiUtr            String?       @unique  // 12-digit UPI transaction ref submitted by the payer
-  proofUrl          String?                // payment screenshot
+  upiUtr            String?       @unique // 12-digit UPI transaction ref submitted by the payer
+  proofUrl          String? // payment screenshot
   submittedAt       DateTime?
   verifiedAt        DateTime?
   verifiedById      String?
@@ -308,11 +408,11 @@ model Club {
 model AdminAuditLog {
   id          String   @id @default(cuid())
   adminUserId String
-  action      String   // e.g. "event.create", "event.update", "event.delete", "club.update"
-  entityType  String   // e.g. "Event", "Club", "Expert"
+  action      String // e.g. "event.create", "event.update", "event.delete", "club.update"
+  entityType  String // e.g. "Event", "Club", "Expert"
   entityId    String
-  beforeJson  Json?    // redacted snapshot before mutation
-  afterJson   Json?    // redacted snapshot after mutation
+  beforeJson  Json? // redacted snapshot before mutation
+  afterJson   Json? // redacted snapshot after mutation
   ip          String?
   userAgent   String?
   createdAt   DateTime @default(now())
@@ -321,7 +421,6 @@ model AdminAuditLog {
   @@index([entityType, entityId])
   @@index([createdAt])
 }
-
 
 model Expert {
   id          String   @id @default(cuid())
@@ -563,7 +662,7 @@ model EventReview {
   id        String   @id @default(cuid())
   eventId   String
   userId    String
-  rating    Int      // 1–5
+  rating    Int // 1–5
   comment   String?
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -622,6 +721,27 @@ enum RegStatus {
   WAITLISTED
 }
 
+enum LeagueStage {
+  LEAGUE
+  SEMI_FINAL
+  FINAL
+}
+
+enum LeagueMatchStatus {
+  SCHEDULED
+  LIVE
+  INNINGS_BREAK
+  COMPLETED
+  ABANDONED
+}
+
+enum LeagueVideoKind {
+  INTERVIEW
+  LIVE
+  HIGHLIGHT
+  OWNER_REVEAL
+}
+
 enum PaymentStatus {
   PENDING
   UNDER_REVIEW
@@ -664,7 +784,7 @@ enum WorkoutIntensity {
 enum EventStatus {
   DRAFT
   PUBLISHED
-  PAST       // event start date has passed; visible to admin, hidden from public listing
+  PAST // event start date has passed; visible to admin, hidden from public listing
   ARCHIVED
 }
 
@@ -683,8 +803,8 @@ enum EventSource {
 enum ScrapeRunStatus {
   RUNNING
   SUCCESS
-  ABORTED   // sanity check failed; no DB writes performed
-  FAILED    // unhandled error
+  ABORTED // sanity check failed; no DB writes performed
+  FAILED // unhandled error
 }
 
 enum PendingChangeStatus {

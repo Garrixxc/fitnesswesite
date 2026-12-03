@@ -291,8 +291,79 @@ exports.Prisma.RegistrationScalarFieldEnum = {
   formAnswers: 'formAnswers',
   photoUrl: 'photoUrl',
   referenceCode: 'referenceCode',
+  leagueTeamId: 'leagueTeamId',
+  auctionPoints: 'auctionPoints',
+  isCaptain: 'isCaptain',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
+};
+
+exports.Prisma.LeagueConfigScalarFieldEnum = {
+  id: 'id',
+  eventId: 'eventId',
+  name: 'name',
+  tagline: 'tagline',
+  teamCount: 'teamCount',
+  pointsPerTeam: 'pointsPerTeam',
+  auctionAt: 'auctionAt',
+  squadsPublished: 'squadsPublished',
+  liveStreamUrl: 'liveStreamUrl',
+  scorerEmails: 'scorerEmails',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.LeagueTeamScalarFieldEnum = {
+  id: 'id',
+  eventId: 'eventId',
+  name: 'name',
+  shortName: 'shortName',
+  color: 'color',
+  logoUrl: 'logoUrl',
+  ownerName: 'ownerName',
+  ownerPhotoUrl: 'ownerPhotoUrl',
+  ownerBio: 'ownerBio',
+  revealed: 'revealed',
+  sortOrder: 'sortOrder',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.LeagueMatchScalarFieldEnum = {
+  id: 'id',
+  eventId: 'eventId',
+  matchNumber: 'matchNumber',
+  stage: 'stage',
+  teamAId: 'teamAId',
+  teamBId: 'teamBId',
+  scheduledAt: 'scheduledAt',
+  overs: 'overs',
+  status: 'status',
+  battingFirst: 'battingFirst',
+  aRuns: 'aRuns',
+  aWickets: 'aWickets',
+  aBalls: 'aBalls',
+  bRuns: 'bRuns',
+  bWickets: 'bWickets',
+  bBalls: 'bBalls',
+  ballLog: 'ballLog',
+  winnerTeamId: 'winnerTeamId',
+  resultText: 'resultText',
+  youtubeUrl: 'youtubeUrl',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.LeagueVideoScalarFieldEnum = {
+  id: 'id',
+  eventId: 'eventId',
+  kind: 'kind',
+  title: 'title',
+  youtubeId: 'youtubeId',
+  registrationId: 'registrationId',
+  teamId: 'teamId',
+  sortOrder: 'sortOrder',
+  createdAt: 'createdAt'
 };
 
 exports.Prisma.PaymentScalarFieldEnum = {
@@ -645,6 +716,27 @@ exports.RegStatus = exports.$Enums.RegStatus = {
   WAITLISTED: 'WAITLISTED'
 };
 
+exports.LeagueStage = exports.$Enums.LeagueStage = {
+  LEAGUE: 'LEAGUE',
+  SEMI_FINAL: 'SEMI_FINAL',
+  FINAL: 'FINAL'
+};
+
+exports.LeagueMatchStatus = exports.$Enums.LeagueMatchStatus = {
+  SCHEDULED: 'SCHEDULED',
+  LIVE: 'LIVE',
+  INNINGS_BREAK: 'INNINGS_BREAK',
+  COMPLETED: 'COMPLETED',
+  ABANDONED: 'ABANDONED'
+};
+
+exports.LeagueVideoKind = exports.$Enums.LeagueVideoKind = {
+  INTERVIEW: 'INTERVIEW',
+  LIVE: 'LIVE',
+  HIGHLIGHT: 'HIGHLIGHT',
+  OWNER_REVEAL: 'OWNER_REVEAL'
+};
+
 exports.PaymentStatus = exports.$Enums.PaymentStatus = {
   PENDING: 'PENDING',
   UNDER_REVIEW: 'UNDER_REVIEW',
@@ -727,6 +819,10 @@ exports.Prisma.ModelName = {
   PendingChange: 'PendingChange',
   RegistrationTypeOption: 'RegistrationTypeOption',
   Registration: 'Registration',
+  LeagueConfig: 'LeagueConfig',
+  LeagueTeam: 'LeagueTeam',
+  LeagueMatch: 'LeagueMatch',
+  LeagueVideo: 'LeagueVideo',
   Payment: 'Payment',
   Club: 'Club',
   AdminAuditLog: 'AdminAuditLog',

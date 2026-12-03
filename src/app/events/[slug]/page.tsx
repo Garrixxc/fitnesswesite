@@ -1,6 +1,7 @@
 import { prisma } from '@/lib/prisma';
 import { notFound } from 'next/navigation';
 import Image from 'next/image';
+import Link from 'next/link';
 import { Metadata, ResolvingMetadata } from 'next';
 import { Calendar, MapPin, Mail, User, ArrowUpRight } from 'lucide-react';
 import { SPORT_LABELS, SPORT_COLOR_HEX } from '@/lib/events-constants';
@@ -39,7 +40,7 @@ export async function generateMetadata(props: { params: Promise<{ slug: string }
 
   const sportLabel = SPORT_LABELS[event.sport as any as Sport] || event.sport;
   const dateStr = event.startDate.toLocaleDateString('en-IN', {
-    day: 'numeric', month: 'long', year: 'numeric',
+    day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Kolkata',
   });
   const where = [event.city, event.state].filter(Boolean).join(', ');
 
@@ -94,6 +95,7 @@ async function getEvent(slug: string) {
     include: {
       registrationTypes: { orderBy: [{ distanceKm: 'asc' }, { price: 'asc' }] },
       organizer: { select: { id: true, name: true, email: true, role: true } },
+      league: { select: { name: true, tagline: true } },
     },
   });
 }
@@ -240,10 +242,10 @@ export default async function EventDetailPage(props: PageProps) {
   const sportLabel = SPORT_LABELS[event.sport as any as Sport] ?? sport;
 
   const dateLong = eventDate.toLocaleDateString('en-IN', {
-    weekday: 'long', day: 'numeric', month: 'long', year: 'numeric',
+    weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Kolkata',
   });
   const timeShort = eventDate.toLocaleTimeString('en-IN', {
-    hour: '2-digit', minute: '2-digit',
+    hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Kolkata',
   });
 
   // Eyebrow chips — sport · primary registration type · city
@@ -437,6 +439,22 @@ export default async function EventDetailPage(props: PageProps) {
           <div className="mt-6">
             <EventImageCarousel images={extraImages} alt={event.title} />
           </div>
+        )}
+
+        {/* Auction league hub link */}
+        {event.league && (
+          <Link
+            href={`/events/${event.slug}/league`}
+            className="group mt-6 flex items-center gap-4 rounded-2xl bg-[#0b1530] p-5 text-white transition hover:bg-[#13214a]"
+          >
+            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-amber-400 text-2xl">🏆</span>
+            <span className="min-w-0 flex-1">
+              <span className="block text-xs font-bold uppercase tracking-[0.2em] text-amber-300">League hub</span>
+              <span className="block font-heading text-lg font-bold">{event.league.name}</span>
+              <span className="block text-sm text-white/65">Players, mystery owners, auction results, live scores & videos</span>
+            </span>
+            <ArrowUpRight className="h-5 w-5 shrink-0 text-white/60 transition group-hover:text-white" />
+          </Link>
         )}
 
         {/* Register CTA */}
