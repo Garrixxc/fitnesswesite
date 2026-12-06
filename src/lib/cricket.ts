@@ -36,7 +36,6 @@ export const CricketAnswersSchema = z.object({
   tshirtSize: z.enum(TSHIRT_SIZES),
   jerseyName: z.string().trim().min(1, 'Jersey name is required').max(14, 'Max 14 characters'),
   jerseyNumber: z.coerce.number().int().min(0).max(999),
-  society: z.string().trim().min(2, 'Society / wing is required').max(120),
   experience: z.string().trim().max(300).optional().default(''),
 });
 
@@ -49,7 +48,6 @@ export const CricketRegistrationSchema = z.object({
     .transform((v) => v.replace(/[\s-]/g, '').replace(/^\+?91/, ''))
     .pipe(z.string().regex(/^[6-9]\d{9}$/, 'Enter a valid 10-digit mobile number')),
   age: z.coerce.number().int().min(10, 'Minimum age is 10').max(80),
-  emergencyContact: z.string().trim().min(5, 'Emergency contact is required').max(120),
   photoUrl: z.string().url('Please upload your photo'),
   answers: CricketAnswersSchema,
 });

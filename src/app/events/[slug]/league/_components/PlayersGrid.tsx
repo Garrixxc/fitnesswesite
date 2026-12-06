@@ -16,7 +16,7 @@ export function PlayersGrid({ players, teams }: { players: Player[]; teams: Team
   }, [players]);
   const shown = players.filter((p) =>
     (role === 'ALL' || p.role === role) &&
-    (!q || `${p.name} ${p.jerseyName ?? ''} ${p.society ?? ''}`.toLowerCase().includes(q.toLowerCase())),
+    (!q || `${p.name} ${p.jerseyName ?? ''}`.toLowerCase().includes(q.toLowerCase())),
   );
 
   return (

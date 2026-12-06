@@ -38,11 +38,10 @@ describe('cricket registration schema', () => {
     name: 'Rohit Patil',
     phone: '+91 98765 43210',
     age: '27',
-    emergencyContact: 'Asha - 9876500000',
     photoUrl: 'https://example.com/p.jpg',
     answers: {
       role: 'ALL_ROUNDER', battingHand: 'RIGHT', bowlingStyle: 'RIGHT_ARM_SPIN',
-      tshirtSize: 'L', jerseyName: 'ROHIT', jerseyNumber: '45', society: 'Navjivan B-wing',
+      tshirtSize: 'L', jerseyName: 'ROHIT', jerseyNumber: '45',
     },
   };
 

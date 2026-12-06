@@ -85,7 +85,7 @@ export async function POST(req: Request, props: { params: Promise<{ slug: string
       name: data.name,
       phone: data.phone,
       age: data.age ?? null,
-      emergencyContact: data.emergencyContact ?? null,
+      emergencyContact: ('emergencyContact' in data ? data.emergencyContact : undefined) ?? null,
       photoUrl: data.photoUrl ?? null,
       formAnswers: (data.answers ?? {}) as object,
       registrationTypeId: option.id,

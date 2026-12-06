@@ -20,7 +20,6 @@ export type UpiRegistrationState = {
   name: string;
   phone: string;
   age: number | null;
-  emergencyContact: string | null;
   photoUrl: string | null;
   formAnswers: Record<string, any> | null;
   payment: {
@@ -159,14 +158,12 @@ function RegistrationFormStep({
     name: initial?.name || prefill.name,
     phone: initial?.phone || prefill.phone,
     age: initial?.age?.toString() ?? '',
-    emergencyContact: initial?.emergencyContact ?? '',
     role: a.role ?? '',
     battingHand: a.battingHand ?? 'RIGHT',
     bowlingStyle: a.bowlingStyle ?? '',
     tshirtSize: a.tshirtSize ?? '',
     jerseyName: a.jerseyName ?? '',
     jerseyNumber: a.jerseyNumber?.toString() ?? '',
-    society: a.society ?? '',
     experience: a.experience ?? '',
   });
   const [photoUrl, setPhotoUrl] = useState<string | null>(initial?.photoUrl ?? null);
@@ -200,13 +197,12 @@ function RegistrationFormStep({
         name: form.name,
         phone: form.phone,
         age: form.age,
-        emergencyContact: form.emergencyContact,
         photoUrl: photoUrl ?? undefined,
         answers: isCricket
           ? {
               role: form.role, battingHand: form.battingHand, bowlingStyle: form.bowlingStyle,
               tshirtSize: form.tshirtSize, jerseyName: form.jerseyName, jerseyNumber: form.jerseyNumber,
-              society: form.society, experience: form.experience,
+              experience: form.experience,
             }
           : undefined,
       };
@@ -269,7 +265,6 @@ function RegistrationFormStep({
           <div><label className={labelCls}>Full name *</label><input required className={inputCls} value={form.name} onChange={set('name')} /></div>
           <div><label className={labelCls}>Mobile (WhatsApp) *</label><input required type="tel" inputMode="tel" className={inputCls} value={form.phone} onChange={set('phone')} placeholder="98765 43210" /></div>
           <div><label className={labelCls}>Age *</label><input required type="number" min={10} max={80} className={inputCls} value={form.age} onChange={set('age')} /></div>
-          <div><label className={labelCls}>Emergency contact *</label><input required className={inputCls} value={form.emergencyContact} onChange={set('emergencyContact')} placeholder="Name – phone" /></div>
         </div>
 
         {isCricket && (
@@ -314,10 +309,6 @@ function RegistrationFormStep({
                     {TSHIRT_SIZES.map((s) => <option key={s} value={s}>{s}</option>)}
                   </select>
                 </div>
-              </div>
-              <div className="sm:col-span-2">
-                <label className={labelCls}>Society / wing *</label>
-                <input required className={inputCls} value={form.society} onChange={set('society')} placeholder="e.g. Navjivan Society, B-wing" />
               </div>
               <div className="sm:col-span-2">
                 <label className={labelCls}>Cricket experience (optional)</label>

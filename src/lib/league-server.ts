@@ -40,7 +40,6 @@ export type PlayerCard = {
   bowling: string | null;
   jerseyName: string | null;
   jerseyNumber: number | null;
-  society: string | null;
   teamId: string | null;
   points: number | null;
   isCaptain: boolean;
@@ -69,7 +68,6 @@ export async function getLeaguePlayers(eventId: string, revealSquads: boolean): 
       bowling,
       jerseyName: typeof a.jerseyName === 'string' ? a.jerseyName : null,
       jerseyNumber: Number.isFinite(Number(a.jerseyNumber)) && a.jerseyNumber !== undefined ? Number(a.jerseyNumber) : null,
-      society: typeof a.society === 'string' ? a.society : null,
       teamId: revealSquads ? r.leagueTeamId : null,
       points: revealSquads ? r.auctionPoints : null,
       isCaptain: revealSquads ? r.isCaptain : false,

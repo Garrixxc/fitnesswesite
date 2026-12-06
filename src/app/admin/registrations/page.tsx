@@ -143,12 +143,12 @@ export default function AdminRegistrationsPage() {
 
     const exportCsv = () => {
         const header = ['Name', 'Email', 'Phone', 'Age', 'Event', 'Status', 'Payment', 'Amount', 'UTR', 'Ref',
-            'Role', 'Batting', 'Bowling', 'Jersey name', 'Jersey #', 'T-shirt', 'Society', 'Experience', 'Photo'];
+            'Role', 'Batting', 'Bowling', 'Jersey name', 'Jersey #', 'T-shirt', 'Experience', 'Photo'];
         const rows = filteredRegistrations.map((r) => {
             const a = r.formAnswers ?? {};
             return [r.name, r.email, r.phone, r.age, r.event.title, r.status, r.payment?.status, r.payment?.amount,
                 r.payment?.upiUtr, r.referenceCode, ROLE_LABEL[a.role] ?? a.role, BATTING_LABEL[a.battingHand] ?? a.battingHand,
-                BOWLING_LABEL[a.bowlingStyle] ?? a.bowlingStyle, a.jerseyName, a.jerseyNumber, a.tshirtSize, a.society,
+                BOWLING_LABEL[a.bowlingStyle] ?? a.bowlingStyle, a.jerseyName, a.jerseyNumber, a.tshirtSize,
                 a.experience, r.photoUrl];
         });
         const csv = [header, ...rows].map((row) => row.map(csvCell).join(',')).join('\n');

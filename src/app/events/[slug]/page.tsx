@@ -115,7 +115,7 @@ async function getUpiRegistrationData(
           where: { email_eventId: { email: user.email, eventId: event.id } },
           select: {
             id: true, status: true, referenceCode: true, name: true, phone: true, age: true,
-            emergencyContact: true, photoUrl: true, formAnswers: true,
+            photoUrl: true, formAnswers: true,
             payment: { select: { status: true, amount: true, upiUtr: true, failureReason: true } },
           },
         })
