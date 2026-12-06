@@ -1,15 +1,13 @@
 import { notFound } from 'next/navigation';
 import { prisma } from '@/lib/prisma';
-import { getCurrentUser } from '@/lib/auth';
 import { ROLE_LABEL } from '@/lib/cricket';
 import { LeagueManager, type ManagerData } from './LeagueManager';
+import { requireAdminPage } from '@/lib/admin-page';
 
 export const dynamic = 'force-dynamic';
 
 export default async function AdminLeaguePage(props: { params: Promise<{ eventId: string }> }) {
-  // Layout redirects non-admins, but pages render in parallel — guard here so no data is streamed.
-  const user = await getCurrentUser();
-  if (user?.role !== 'ADMIN') notFound();
+  await requireAdminPage();
   const { eventId } = await props.params;
   const event = await prisma.event.findUnique({
     where: { id: eventId },

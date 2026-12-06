@@ -1,7 +1,9 @@
 import { prisma } from '@/lib/prisma';
 import AdminEventsList from './AdminEventsList';
+import { requireAdminPage } from '@/lib/admin-page';
 
 export default async function AdminEventsPage() {
+  await requireAdminPage();
   const events = await prisma.event.findMany({
     select: {
       id: true,

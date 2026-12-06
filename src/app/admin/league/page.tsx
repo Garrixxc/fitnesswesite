@@ -1,15 +1,12 @@
-import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { prisma } from '@/lib/prisma';
-import { getCurrentUser } from '@/lib/auth';
 import { Trophy } from 'lucide-react';
+import { requireAdminPage } from '@/lib/admin-page';
 
 export const dynamic = 'force-dynamic';
 
 export default async function AdminLeagueIndexPage() {
-  // Layout redirects non-admins, but pages render in parallel — guard here so no data is streamed.
-  const user = await getCurrentUser();
-  if (user?.role !== 'ADMIN') notFound();
+  await requireAdminPage();
   const events = await prisma.event.findMany({
     where: { deletedAt: null, OR: [{ sport: 'CRICKET' }, { league: { isNot: null } }] },
     orderBy: { startDate: 'desc' },

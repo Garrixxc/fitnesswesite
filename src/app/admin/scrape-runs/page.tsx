@@ -1,7 +1,9 @@
 import { prisma } from '@/lib/prisma';
 import ScrapeRunsList from './ScrapeRunsList';
+import { requireAdminPage } from '@/lib/admin-page';
 
 export default async function ScrapeRunsPage() {
+    await requireAdminPage();
     const twentyFourHoursAgo = new Date(Date.now() - 24 * 60 * 60 * 1000);
 
     // Parallel fetch: runs, 24h stats, last success per scraper, pending count

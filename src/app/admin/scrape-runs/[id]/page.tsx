@@ -1,12 +1,14 @@
 import { prisma } from '@/lib/prisma';
 import { notFound } from 'next/navigation';
 import ScrapeRunDetail from './ScrapeRunDetail';
+import { requireAdminPage } from '@/lib/admin-page';
 
 export default async function ScrapeRunDetailPage({
     params,
 }: {
     params: Promise<{ id: string }>;
 }) {
+    await requireAdminPage();
     const { id } = await params;
 
     const run = await prisma.scrapeRun.findUnique({
