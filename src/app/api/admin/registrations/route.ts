@@ -41,6 +41,7 @@ export async function GET(req: NextRequest) {
                         name: true,
                     }
                 },
+                discountCode: { select: { code: true } },
                 payment: {
                     select: {
                         amount: true,

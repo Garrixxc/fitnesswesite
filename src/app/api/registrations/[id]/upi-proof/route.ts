@@ -11,7 +11,9 @@ export const dynamic = 'force-dynamic';
 
 const ProofSchema = z.object({
   utr: z.string().min(1, 'Enter the UTR / transaction ID'),
-  proofUrl: z.string().url().optional().nullable(),
+  proofUrl: z.string({ error: 'Attach your payment screenshot' })
+    .url('Attach your payment screenshot')
+    .startsWith('https://', 'Attach your payment screenshot'),
 });
 
 /**
@@ -49,7 +51,7 @@ export async function POST(req: Request, props: { params: Promise<{ id: string }
         data: {
           status: 'UNDER_REVIEW',
           upiUtr: utr,
-          proofUrl: parsed.data.proofUrl ?? null,
+          proofUrl: parsed.data.proofUrl,
           submittedAt: new Date(),
           failureReason: null,
         },
