@@ -6,7 +6,7 @@ import Image from 'next/image';
 import { QRCodeSVG } from 'qrcode.react';
 import { toast } from 'sonner';
 import {
-  Loader2, CheckCircle2, Clock, Camera, Copy, Smartphone, AlertTriangle, ShieldCheck, Pencil,
+  Loader2, CheckCircle2, Clock, Camera, Copy, Smartphone, AlertTriangle, ShieldCheck, Pencil, Tag, X,
 } from 'lucide-react';
 import {
   PLAYER_ROLES, BATTING_HANDS, BOWLING_STYLES, TSHIRT_SIZES, ROLE_LABEL,
@@ -22,6 +22,8 @@ export type UpiRegistrationState = {
   age: number | null;
   photoUrl: string | null;
   formAnswers: Record<string, any> | null;
+  discountAmount?: number | null;
+  discountCode?: { code: string } | null;
   payment: {
     status: 'PENDING' | 'UNDER_REVIEW' | 'COMPLETED' | 'FAILED' | 'REFUNDED';
     amount: number;
@@ -42,6 +44,8 @@ interface Props {
 }
 
 type PayInfo = { registrationId: string; referenceCode: string; amount: number; upiLink: string };
+type SavedRegistration = PayInfo & { free?: boolean };
+type AppliedCoupon = { code: string; discountAmount: number; finalAmount: number };
 
 const inputCls =
   'w-full rounded-xl border border-charcoal/15 bg-white px-4 py-2.5 text-sm focus:border-charcoal focus:outline-none focus:ring-4 focus:ring-charcoal/5 transition-all';
@@ -77,11 +81,18 @@ export function UpiRegistrationFlow({
   if (paymentStatus === 'UNDER_REVIEW') {
     return (
       <StatusCard tone="info" icon={<Clock className="h-12 w-12 text-amber-600" />} title="Payment submitted — verifying">
-        <p className="text-sm text-charcoal/70">
-          We've received your UTR <strong className="font-mono">{existing!.payment!.upiUtr}</strong> for reference{' '}
-          <strong className="font-mono">{existing!.referenceCode}</strong>. We'll match it and confirm your spot, usually
-          within 24 hours. This page will show "Registered" once done.
-        </p>
+        {existing!.payment!.upiUtr ? (
+          <p className="text-sm text-charcoal/70">
+            We've received your UTR <strong className="font-mono">{existing!.payment!.upiUtr}</strong> for reference{' '}
+            <strong className="font-mono">{existing!.referenceCode}</strong>. We'll match it and confirm your spot, usually
+            within 24 hours. This page will show "Registered" once done.
+          </p>
+        ) : (
+          <p className="text-sm text-charcoal/70">
+            Your coupon covers the full fee, so there's nothing to pay. The organiser will confirm your spot
+            (reference <strong className="font-mono">{existing!.referenceCode}</strong>) shortly.
+          </p>
+        )}
       </StatusCard>
     );
   }
@@ -133,7 +144,7 @@ export function UpiRegistrationFlow({
       initial={existing}
       prefill={prefill}
       onSaved={(p) => {
-        setPay(p);
+        setPay(p.free ? null : p);
         setEditing(false);
         router.refresh();
       }}
@@ -151,9 +162,42 @@ function RegistrationFormStep({
   isCricket: boolean;
   initial: UpiRegistrationState | null;
   prefill: Props['prefill'];
-  onSaved: (p: PayInfo) => void;
+  onSaved: (p: SavedRegistration) => void;
 }) {
   const a = initial?.formAnswers ?? {};
+  const initialDiscount = initial?.discountCode && initial.discountAmount ? initial.discountAmount : 0;
+  const [couponInput, setCouponInput] = useState(initial?.discountCode?.code ?? '');
+  const [coupon, setCoupon] = useState<AppliedCoupon | null>(
+    initial?.discountCode && initialDiscount
+      ? { code: initial.discountCode.code, discountAmount: initialDiscount, finalAmount: Math.max(0, price - initialDiscount) }
+      : null,
+  );
+  const [checkingCoupon, setCheckingCoupon] = useState(false);
+  const total = coupon ? coupon.finalAmount : price;
+
+  const applyCoupon = async () => {
+    const code = couponInput.trim();
+    if (!code) return;
+    setCheckingCoupon(true);
+    try {
+      const res = await fetch(`/api/events/${event.slug}/coupon`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ code }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.message || data.error?.message || 'This coupon code is not valid');
+      setCoupon({ code: data.code, discountAmount: data.discountAmount, finalAmount: data.finalAmount });
+      setCouponInput(data.code);
+      toast.success(`Coupon applied — you save ₹${data.discountAmount.toLocaleString('en-IN')}`);
+    } catch (err: any) {
+      setCoupon(null);
+      toast.error(err.message);
+    } finally {
+      setCheckingCoupon(false);
+    }
+  };
+  const removeCoupon = () => { setCoupon(null); setCouponInput(''); };
   const [form, setForm] = useState({
     name: initial?.name || prefill.name,
     phone: initial?.phone || prefill.phone,
@@ -191,6 +235,10 @@ function RegistrationFormStep({
       toast.error('Please upload your photo — it is shown during the auction');
       return;
     }
+    if (couponInput.trim() && couponInput.trim().toUpperCase() !== coupon?.code) {
+      toast.error('Tap "Apply" to use your coupon code, or clear the field');
+      return;
+    }
     setSaving(true);
     try {
       const body = {
@@ -198,6 +246,7 @@ function RegistrationFormStep({
         phone: form.phone,
         age: form.age,
         photoUrl: photoUrl ?? undefined,
+        couponCode: coupon?.code,
         answers: isCricket
           ? {
               role: form.role, battingHand: form.battingHand, bowlingStyle: form.bowlingStyle,
@@ -214,7 +263,7 @@ function RegistrationFormStep({
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(data.message || data.error?.message || 'Could not save registration');
       onSaved(data);
-      toast.success('Details saved — complete your payment');
+      toast.success(data.free ? 'Registered — waiting for organiser approval' : 'Details saved — complete your payment');
     } catch (err: any) {
       toast.error(err.message);
     } finally {
@@ -230,7 +279,8 @@ function RegistrationFormStep({
           <h3 className="font-heading text-2xl font-bold text-charcoal">Player registration</h3>
         </div>
         <div className="text-right">
-          <div className="text-2xl font-bold text-charcoal">₹{price.toLocaleString('en-IN')}</div>
+          {coupon && <div className="text-sm text-charcoal/45 line-through">₹{price.toLocaleString('en-IN')}</div>}
+          <div className="text-2xl font-bold text-charcoal">₹{total.toLocaleString('en-IN')}</div>
           {spotsLeft != null && <div className="text-xs text-charcoal/55">{spotsLeft} spots left</div>}
         </div>
       </div>
@@ -319,9 +369,34 @@ function RegistrationFormStep({
           </>
         )}
 
-        <button type="submit" disabled={saving || uploading || (isCricket && !form.role)}
+        <div>
+          <label className={labelCls}>Coupon code (optional)</label>
+          {coupon ? (
+            <div className="flex items-center justify-between gap-3 rounded-xl border border-emerald-300 bg-emerald-50 px-4 py-2.5 text-sm">
+              <span className="flex items-center gap-2 font-semibold text-emerald-800">
+                <Tag className="h-4 w-4" /> <span className="font-mono">{coupon.code}</span> · −₹{coupon.discountAmount.toLocaleString('en-IN')}
+              </span>
+              <button type="button" onClick={removeCoupon} aria-label="Remove coupon" className="text-emerald-800/70 hover:text-emerald-900">
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+          ) : (
+            <div className="flex gap-2">
+              <input className={`${inputCls} font-mono uppercase`} value={couponInput} maxLength={40}
+                onChange={(e) => setCouponInput(e.target.value)}
+                onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); applyCoupon(); } }}
+                placeholder="Have a code?" />
+              <button type="button" onClick={applyCoupon} disabled={checkingCoupon || !couponInput.trim()}
+                className="shrink-0 rounded-xl border-2 border-charcoal px-4 text-sm font-bold text-charcoal transition hover:bg-charcoal hover:text-white disabled:opacity-40">
+                {checkingCoupon ? <Loader2 className="h-4 w-4 animate-spin" /> : 'Apply'}
+              </button>
+            </div>
+          )}
+        </div>
+
+        <button type="submit" disabled={saving || uploading || checkingCoupon || (isCricket && !form.role)}
           className="flex w-full items-center justify-center gap-2 rounded-2xl bg-charcoal px-6 py-4 font-bold text-white shadow-lg transition hover:opacity-90 disabled:opacity-50">
-          {saving ? <><Loader2 className="h-5 w-5 animate-spin" /> Saving…</> : `Continue to payment · ₹${price.toLocaleString('en-IN')}`}
+          {saving ? <><Loader2 className="h-5 w-5 animate-spin" /> Saving…</> : total > 0 ? `Continue to payment · ₹${total.toLocaleString('en-IN')}` : 'Register with coupon'}
         </button>
       </form>
     </div>
@@ -355,6 +430,10 @@ function PaymentStep({
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!proofUrl) {
+      toast.error('Please attach your payment screenshot');
+      return;
+    }
     setSubmitting(true);
     try {
       const res = await fetch(`/api/registrations/${pay.registrationId}/upi-proof`, {
@@ -431,10 +510,11 @@ function PaymentStep({
           </p>
         </div>
         <div>
-          <label className={labelCls}>Payment screenshot (optional)</label>
-          <label className="flex cursor-pointer items-center gap-2 rounded-xl border border-dashed border-charcoal/20 px-4 py-3 text-sm text-charcoal/70 hover:border-charcoal/40">
+          <label className={labelCls}>Payment screenshot *</label>
+          <label className={`flex cursor-pointer items-center gap-2 rounded-xl border border-dashed px-4 py-3 text-sm hover:border-charcoal/40 ${
+            proofUrl ? 'border-emerald-400 bg-emerald-50 text-emerald-800' : 'border-charcoal/25 text-charcoal/70'}`}>
             {uploading ? <Loader2 className="h-4 w-4 animate-spin" /> : proofUrl ? <CheckCircle2 className="h-4 w-4 text-emerald-600" /> : <Camera className="h-4 w-4" />}
-            {proofUrl ? 'Screenshot attached' : 'Attach screenshot'}
+            {proofUrl ? 'Screenshot attached — tap to change' : 'Attach screenshot of the successful payment'}
             <input type="file" accept="image/jpeg,image/png,image/webp" className="hidden"
               onChange={async (e) => {
                 const f = e.target.files?.[0];
@@ -446,7 +526,8 @@ function PaymentStep({
               }} />
           </label>
         </div>
-        <button type="submit" disabled={submitting || uploading}
+        <p className="-mt-2 text-xs text-charcoal/55">Required. It should show the amount, date and UPI transaction ID.</p>
+        <button type="submit" disabled={submitting || uploading || !proofUrl}
           className="flex w-full items-center justify-center gap-2 rounded-2xl bg-emerald-600 px-6 py-4 font-bold text-white shadow-lg transition hover:bg-emerald-700 disabled:opacity-50">
           {submitting ? <><Loader2 className="h-5 w-5 animate-spin" /> Submitting…</> : "I've paid — submit for verification"}
         </button>

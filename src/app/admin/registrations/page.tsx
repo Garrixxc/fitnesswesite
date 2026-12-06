@@ -17,7 +17,7 @@ import {
     Clock
 } from 'lucide-react';
 import { toast } from 'sonner';
-import { ROLE_LABEL, BATTING_LABEL, BOWLING_LABEL } from '@/lib/cricket';
+import { ROLE_LABEL, BOWLING_LABEL } from '@/lib/cricket';
 
 type PaymentStatus = 'PENDING' | 'UNDER_REVIEW' | 'COMPLETED' | 'FAILED' | 'REFUNDED';
 
@@ -40,6 +40,8 @@ interface Registration {
     photoUrl?: string | null;
     referenceCode?: string | null;
     formAnswers?: Record<string, any> | null;
+    discountAmount?: number | null;
+    discountCode?: { code: string } | null;
     payment?: {
         amount: number;
         status: PaymentStatus;
@@ -65,11 +67,6 @@ const PAYMENT_LABEL: Record<PaymentStatus, string> = {
     FAILED: 'Rejected',
     REFUNDED: 'Refunded',
 };
-
-function csvCell(v: unknown) {
-    const s = v == null ? '' : String(v);
-    return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
-}
 
 export default function AdminRegistrationsPage() {
     const [registrations, setRegistrations] = useState<Registration[]>([]);
@@ -121,7 +118,10 @@ export default function AdminRegistrationsPage() {
     const verifyPayment = async (reg: Registration, action: 'approve' | 'reject') => {
         let reason: string | null = null;
         if (action === 'approve') {
-            if (!confirm(`Confirm you received ₹${reg.payment?.amount} from ${reg.name}\nUTR ${reg.payment?.upiUtr} · Ref ${reg.referenceCode}?`)) return;
+            const question = reg.payment?.upiUtr
+                ? `Confirm you received ₹${reg.payment?.amount} from ${reg.name}\nUTR ${reg.payment?.upiUtr} · Ref ${reg.referenceCode}?`
+                : `Confirm ${reg.name}'s spot? Their coupon ${reg.discountCode?.code ?? ''} covers the full fee, so there is no payment.`;
+            if (!confirm(question)) return;
         } else {
             reason = prompt('Reason for rejecting (shown to the player):', 'UTR not found in our UPI history');
             if (!reason) return;
@@ -141,23 +141,13 @@ export default function AdminRegistrationsPage() {
         }
     };
 
-    const exportCsv = () => {
-        const header = ['Name', 'Email', 'Phone', 'Age', 'Event', 'Status', 'Payment', 'Amount', 'UTR', 'Ref',
-            'Role', 'Batting', 'Bowling', 'Jersey name', 'Jersey #', 'T-shirt', 'Experience', 'Photo'];
-        const rows = filteredRegistrations.map((r) => {
-            const a = r.formAnswers ?? {};
-            return [r.name, r.email, r.phone, r.age, r.event.title, r.status, r.payment?.status, r.payment?.amount,
-                r.payment?.upiUtr, r.referenceCode, ROLE_LABEL[a.role] ?? a.role, BATTING_LABEL[a.battingHand] ?? a.battingHand,
-                BOWLING_LABEL[a.bowlingStyle] ?? a.bowlingStyle, a.jerseyName, a.jerseyNumber, a.tshirtSize,
-                a.experience, r.photoUrl];
-        });
-        const csv = [header, ...rows].map((row) => row.map(csvCell).join(',')).join('\n');
-        const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
-        const link = document.createElement('a');
-        link.href = url;
-        link.download = `registrations-${new Date().toISOString().slice(0, 10)}.csv`;
-        link.click();
-        URL.revokeObjectURL(url);
+    // Excel is built on the server so it includes every detail (coupon, screenshot and photo links).
+    const downloadExcel = () => {
+        const url = new URL('/api/admin/registrations/export', window.location.origin);
+        if (statusFilter === 'PAYMENT_REVIEW') url.searchParams.append('paymentStatus', 'UNDER_REVIEW');
+        else if (statusFilter !== 'ALL') url.searchParams.append('status', statusFilter);
+        if (search) url.searchParams.append('search', search);
+        window.location.href = url.toString();
     };
 
     const deleteRegistration = async (id: string) => {
@@ -265,10 +255,10 @@ export default function AdminRegistrationsPage() {
                             </select>
                         </div>
                         <button
-                            onClick={exportCsv}
+                            onClick={downloadExcel}
                             className="flex items-center gap-2 rounded-xl border border-charcoal/10 bg-white px-4 py-2 text-sm font-medium text-charcoal hover:bg-light-grey/50"
                         >
-                            <Download className="h-4 w-4" /> Export CSV
+                            <Download className="h-4 w-4" /> Download Excel
                         </button>
                     </div>
                 </div>
@@ -353,6 +343,11 @@ export default function AdminRegistrationsPage() {
                                                         <span className={`inline-flex rounded-full px-2.5 py-1 font-semibold ${PAYMENT_BADGE[reg.payment.status]}`}>
                                                             {PAYMENT_LABEL[reg.payment.status]} · ₹{reg.payment.amount}
                                                         </span>
+                                                        {reg.discountCode && (
+                                                            <div className="text-emerald-700">
+                                                                Coupon <span className="font-mono">{reg.discountCode.code}</span> · −₹{reg.discountAmount ?? 0}
+                                                            </div>
+                                                        )}
                                                         {reg.payment.paymentMethod === 'UPI_MANUAL' && (
                                                             <div className="font-mono text-charcoal/70">
                                                                 {reg.referenceCode}

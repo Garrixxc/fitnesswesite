@@ -6,6 +6,7 @@ import { rateLimit } from '@/lib/rate-limit';
 import { logger } from '@/lib/logger';
 import { CricketRegistrationSchema } from '@/lib/cricket';
 import { buildUpiLink, generateReferenceCode } from '@/lib/upi';
+import { evaluateDiscount } from '@/lib/discount';
 
 export const dynamic = 'force-dynamic';
 
@@ -80,6 +81,21 @@ export async function POST(req: Request, props: { params: Promise<{ slug: string
       if (taken >= event.capacity) return errorResponse(409, 'FULL', 'Sorry, all slots are filled');
     }
 
+    // Coupon: re-checked here so the price can't be changed from the browser.
+    const couponCode = typeof body.couponCode === 'string' ? body.couponCode.trim() : '';
+    let discountCodeId: string | null = null;
+    let discountAmount = 0;
+    if (couponCode) {
+      const coupon = await evaluateDiscount(prisma, {
+        code: couponCode, eventId: event.id, amount: option.price, userId: user.id, excludeRegistrationId: existing?.id,
+      });
+      if (!coupon.ok) return errorResponse(400, 'INVALID_COUPON', coupon.error);
+      discountCodeId = coupon.discountCodeId;
+      discountAmount = coupon.discountAmount;
+    }
+    const amount = option.price - discountAmount;
+    const free = amount <= 0;
+
     const regData = {
       userId: user.id,
       name: data.name,
@@ -89,6 +105,8 @@ export async function POST(req: Request, props: { params: Promise<{ slug: string
       photoUrl: data.photoUrl ?? null,
       formAnswers: (data.answers ?? {}) as object,
       registrationTypeId: option.id,
+      discountCodeId,
+      discountAmount,
       status: 'PENDING' as const,
     };
 
@@ -101,10 +119,12 @@ export async function POST(req: Request, props: { params: Promise<{ slug: string
           data: { ...regData, eventId: event.id, email: user.email, referenceCode: generateReferenceCode() },
         });
 
+    // A 100% coupon needs no payment, but the organiser still approves the spot.
+    const freeFields = free ? { status: 'UNDER_REVIEW' as const, submittedAt: new Date(), failureReason: null } : {};
     await prisma.payment.upsert({
       where: { registrationId: registration.id },
-      create: { registrationId: registration.id, amount: option.price, currency: event.currency, status: 'PENDING', paymentMethod: 'UPI_MANUAL' },
-      update: { amount: option.price, paymentMethod: 'UPI_MANUAL' },
+      create: { registrationId: registration.id, amount, currency: event.currency, status: 'PENDING', paymentMethod: 'UPI_MANUAL', ...freeFields },
+      update: { amount, paymentMethod: 'UPI_MANUAL', ...freeFields },
     });
 
     logger.info('UPI registration saved', { registrationId: registration.id, eventId: event.id });
@@ -112,13 +132,16 @@ export async function POST(req: Request, props: { params: Promise<{ slug: string
     return NextResponse.json({
       registrationId: registration.id,
       referenceCode: registration.referenceCode,
-      amount: option.price,
+      amount,
+      free,
+      discountAmount,
+      couponCode: discountCodeId ? couponCode.toUpperCase() : null,
       upiId: event.upiId,
       payeeName: event.upiPayeeName,
       upiLink: buildUpiLink({
         upiId: event.upiId,
         payeeName: event.upiPayeeName,
-        amount: option.price,
+        amount,
         note: `${registration.referenceCode} ${event.title}`,
       }),
     });
