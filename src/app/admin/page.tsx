@@ -4,8 +4,10 @@ import { Calendar, Users, Building2, Award, Activity } from 'lucide-react';
 import { AdminHeader } from '@/components/admin/AdminHeader';
 import { StatCard } from '@/components/admin/StatCard';
 import Link from 'next/link';
+import { requireAdminPage } from '@/lib/admin-page';
 
 export default async function AdminDashboard() {
+  await requireAdminPage();
   const session = await auth();
 
   const [eventsCount, expertsCount, clubsCount, registrationsCount] = await Promise.all([

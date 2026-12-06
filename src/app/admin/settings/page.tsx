@@ -13,6 +13,7 @@ import {
     ExternalLink
 } from 'lucide-react';
 import Link from 'next/link';
+import { requireAdminPage } from '@/lib/admin-page';
 
 // Service status checker
 async function checkDatabaseConnection(): Promise<boolean> {
@@ -29,6 +30,7 @@ function checkEnvVar(name: string): boolean {
 }
 
 export default async function AdminSettingsPage() {
+    await requireAdminPage();
     const session = await auth();
 
     // Check service statuses
