@@ -12,13 +12,16 @@ export function leagueShareMetadata(opts: {
   dateLabel: string;
   venue: string;
   price?: number | null;
+  promo?: { code: string; finalAmount: number } | null;
 }): Pick<Metadata, 'openGraph' | 'twitter'> {
   const title = `${opts.name}${opts.season ? ` · Season ${opts.season}` : ''} — Register now`;
   const description = [
     'Box cricket auction league',
     opts.dateLabel,
     opts.venue,
-    opts.price ? `₹${opts.price} entry` : null,
+    opts.promo
+      ? `Early bird ₹${opts.promo.finalAmount} with code ${opts.promo.code}${opts.price ? ` (₹${opts.price} entry)` : ''}`
+      : opts.price ? `₹${opts.price} entry` : null,
   ].filter(Boolean).join(' · ') + '. Register, get auctioned, play for the trophy.';
   const image = {
     url: `${SITE}/api/og/league/${opts.slug}?v=${opts.season ?? 1}c`,

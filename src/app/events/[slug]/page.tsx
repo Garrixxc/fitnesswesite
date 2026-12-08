@@ -33,7 +33,7 @@ export async function generateMetadata(props: { params: Promise<{ slug: string }
   const event = await prisma.event.findUnique({
     where: { slug: params.slug },
     select: {
-      title: true, sport: true, city: true, state: true,
+      id: true, title: true, sport: true, city: true, state: true,
       coverImage: true, startDate: true, status: true, venue: true, location: true,
       league: { select: { name: true, season: true } },
       registrationTypes: { select: { price: true }, orderBy: { price: 'asc' }, take: 1 },
@@ -64,6 +64,7 @@ export async function generateMetadata(props: { params: Promise<{ slug: string }
         dateLabel: dateStr,
         venue: (event.venue || event.location || where).split(',').slice(0, 2).join(',').trim(),
         price: event.registrationTypes[0]?.price,
+        promo: await getEventPromo(prisma, event.id, event.registrationTypes[0]?.price ?? 0),
       }),
       robots: isPublished ? { index: true, follow: true } : { index: false, follow: false },
     };
