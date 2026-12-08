@@ -291,3 +291,124 @@
 @media (prefers-reduced-motion: reduce) {
   .rollBall { animation: none; }
 }
+
+/* ── Early bird ticket ───────────────────────────────────────────────── */
+.ticket {
+  position: relative;
+  background:
+    radial-gradient(120% 140% at 0% 0%, #ffe39a 0%, #f2c14e 45%, #d99a1e 100%);
+  color: #0b1530;
+  /* punched notches on both sides */
+  -webkit-mask:
+    radial-gradient(circle 13px at 0 50%, transparent 98%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle 13px at 100% 50%, transparent 98%, #000) right / 51% 100% no-repeat;
+  mask:
+    radial-gradient(circle 13px at 0 50%, transparent 98%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle 13px at 100% 50%, transparent 98%, #000) right / 51% 100% no-repeat;
+}
+.ticketGlow {
+  filter: drop-shadow(0 14px 30px rgba(242, 193, 78, 0.35));
+}
+.ticketShine {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.55) 48%, transparent 60%);
+  background-size: 250% 100%;
+  animation: sweep 3.6s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes sweep {
+  0% { background-position: 130% 0; }
+  55%, 100% { background-position: -30% 0; }
+}
+.codeBox {
+  border: 2px dashed rgba(11, 21, 48, 0.55);
+}
+.stamp {
+  animation: stampIn 0.55s cubic-bezier(0.3, 1.6, 0.5, 1) 0.2s both;
+}
+@keyframes stampIn {
+  0% { opacity: 0; transform: scale(2.2) rotate(-14deg); }
+  100% { opacity: 1; transform: scale(1) rotate(-8deg); }
+}
+.wiggle {
+  animation: wiggle 2.8s ease-in-out infinite;
+}
+@keyframes wiggle {
+  0%, 86%, 100% { transform: rotate(0); }
+  89% { transform: rotate(-4deg); }
+  92% { transform: rotate(4deg); }
+  95% { transform: rotate(-2deg); }
+}
+
+/* ── Perks ───────────────────────────────────────────────────────────── */
+.perk {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.02));
+}
+.perkGlow {
+  position: absolute;
+  width: 180px;
+  height: 180px;
+  right: -60px;
+  top: -60px;
+  border-radius: 50%;
+  filter: blur(40px);
+  opacity: 0.35;
+  pointer-events: none;
+}
+.jerseyText {
+  animation: jerseyIn 0.5s ease both;
+}
+@keyframes jerseyIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+.liquid {
+  animation: slosh 3s ease-in-out infinite;
+  transform-origin: center;
+}
+@keyframes slosh {
+  0%, 100% { transform: translateX(-6px); }
+  50% { transform: translateX(6px); }
+}
+.bubble {
+  animation: rise 2.4s ease-in infinite;
+  opacity: 0;
+}
+@keyframes rise {
+  0% { opacity: 0; transform: translateY(0); }
+  20% { opacity: 0.9; }
+  100% { opacity: 0; transform: translateY(-34px); }
+}
+.steam {
+  animation: steam 2.6s ease-out infinite;
+  opacity: 0;
+}
+@keyframes steam {
+  0% { opacity: 0; transform: translateY(6px) scaleX(1); }
+  30% { opacity: 0.7; }
+  100% { opacity: 0; transform: translateY(-22px) scaleX(1.6); }
+}
+.trophyShine {
+  animation: trophy 3.2s ease-in-out infinite;
+}
+@keyframes trophy {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  50% { transform: translateY(-4px) rotate(-3deg); }
+}
+.confetti {
+  animation: fall 2.8s linear infinite;
+  opacity: 0;
+}
+@keyframes fall {
+  0% { opacity: 0; transform: translateY(-10px) rotate(0); }
+  15% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(70px) rotate(300deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticketShine, .stamp, .wiggle, .liquid, .bubble, .steam, .trophyShine, .confetti, .jerseyText { animation: none; }
+  .bubble, .confetti, .steam { display: none; }
+}

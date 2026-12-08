@@ -4,6 +4,7 @@ import { ImageResponse } from 'next/og';
 import sharp from 'sharp';
 import { prisma } from '@/lib/prisma';
 import { formatPoints } from '@/lib/league';
+import { getEventPromo } from '@/lib/discount';
 
 export const runtime = 'nodejs';
 
@@ -45,19 +46,27 @@ export async function GET(_req: Request, props: { params: Promise<{ slug: string
   const event = await prisma.event.findUnique({
     where: { slug },
     select: {
-      title: true, startDate: true, venue: true, location: true, city: true, coverImage: true, status: true,
+      id: true, title: true, startDate: true, registrationDeadline: true, venue: true, location: true, city: true, coverImage: true, status: true,
       registrationTypes: { select: { price: true }, orderBy: { price: 'asc' }, take: 1 },
       league: { select: { name: true, season: true, pointsPerTeam: true } },
     },
   });
   if (!event || !event.league || event.status !== 'PUBLISHED') return new Response('Not found', { status: 404 });
 
-  const [fontList, logo] = await Promise.all([loadFonts(), logoDataUrl(event.coverImage)]);
+  const price = event.registrationTypes[0]?.price;
+  const open = (event.registrationDeadline ?? event.startDate) > new Date();
+  const [fontList, logo, promo] = await Promise.all([
+    loadFonts(),
+    logoDataUrl(event.coverImage),
+    open && price ? getEventPromo(prisma, event.id, price) : Promise.resolve(null),
+  ]);
+  const promoEnds = promo
+    ? new Date(promo.validUntil).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', timeZone: 'Asia/Kolkata' })
+    : null;
   const name = event.league.name;
   const season = event.league.season;
   const date = event.startDate.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Kolkata' });
   const venue = (event.venue || event.location || event.city || '').split(',').slice(0, 2).join(',');
-  const price = event.registrationTypes[0]?.price;
 
   const stripes = Array.from({ length: 12 }, (_, i) => (
     <div key={i} style={{ flex: 1, height: '100%', background: i % 2 ? '#2f7d3a' : '#378a43' }} />
@@ -79,6 +88,14 @@ export async function GET(_req: Request, props: { params: Promise<{ slug: string
         <div style={{ position: 'absolute', right: 70, bottom: 64, display: 'flex', gap: 9 }}>
           {[0, 1, 2].map((i) => <div key={i} style={{ width: 11, height: 96, borderRadius: 5, background: GOLD, display: 'flex' }} />)}
         </div>
+
+        {promo ? (
+          <div style={{ position: 'absolute', top: 76, right: -86, width: 460, display: 'flex', justifyContent: 'center', alignItems: 'center', transform: 'rotate(38deg)', background: '#d62828', padding: '10px 0', boxShadow: '0 10px 24px rgba(0,0,0,0.4)', borderTop: `3px solid ${GOLD}`, borderBottom: `3px solid ${GOLD}` }}>
+            <div style={{ display: 'flex', alignItems: 'center', fontFamily: 'Anton', fontSize: 28, letterSpacing: 2, color: '#fff' }}>
+              EARLY BIRD · <Rupee color="#fff" size={24} />{promo.discountAmount} OFF
+            </div>
+          </div>
+        ) : null}
 
         <div style={{ position: 'relative', display: 'flex', alignItems: 'center', width: '100%', height: 510, padding: '0 64px', gap: 56 }}>
           {/* logo badge */}
@@ -109,15 +126,24 @@ export async function GET(_req: Request, props: { params: Promise<{ slug: string
             {price ? (
               <>
                 Register now ·
-                {/* The fonts have no ₹ glyph: draw it (lucide "indian-rupee" paths) */}
-                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke={NAVY} strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" style={{ marginLeft: 10, marginRight: 1 }}>
-                  <path d="M6 3h12" /><path d="M6 8h12" /><path d="m6 13 8.5 8" /><path d="M6 13h3" /><path d="M9 13c6.667 0 6.667-10 0-10" />
-                </svg>
-                {price}
+                {promo ? (
+                  <div style={{ display: 'flex', alignItems: 'center', marginLeft: 10, opacity: 0.5, textDecoration: 'line-through' }}>
+                    <Rupee color={NAVY} size={22} />{price}
+                  </div>
+                ) : null}
+                <div style={{ display: 'flex', alignItems: 'center', marginLeft: 10 }}>
+                  <Rupee color={NAVY} size={26} />{promo ? promo.finalAmount : price}
+                </div>
               </>
             ) : 'Register now'}
           </div>
-          <div style={{ display: 'flex', fontSize: 24, fontWeight: 700, color: 'rgba(255,255,255,0.9)' }}>athletecult.com</div>
+          {promo ? (
+            <div style={{ display: 'flex', fontSize: 24, fontWeight: 700, color: '#fff' }}>
+              Code&nbsp;<span style={{ color: GOLD }}>{promo.code}</span>&nbsp;· till {promoEnds}
+            </div>
+          ) : (
+            <div style={{ display: 'flex', fontSize: 24, fontWeight: 700, color: 'rgba(255,255,255,0.9)' }}>athletecult.com</div>
+          )}
         </div>
       </div>
     ),
@@ -134,3 +160,11 @@ export async function GET(_req: Request, props: { params: Promise<{ slug: string
   });
 }
 
+/** The fonts have no ₹ glyph, so draw it (lucide "indian-rupee" paths). */
+function Rupee({ color, size }: { color: string; size: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" style={{ marginRight: 1 }}>
+      <path d="M6 3h12" /><path d="M6 8h12" /><path d="m6 13 8.5 8" /><path d="M6 13h3" /><path d="M9 13c6.667 0 6.667-10 0-10" />
+    </svg>
+  );
+}
