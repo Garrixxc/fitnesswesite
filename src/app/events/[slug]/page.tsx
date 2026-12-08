@@ -13,6 +13,7 @@ import { getCurrentUser, canManageEvent } from '@/lib/auth';
 import { ReviewsSection } from './_components/ReviewsSection';
 import { UpiRegistrationFlow, type UpiRegistrationState } from './_components/UpiRegistrationFlow';
 import { buildUpiLink } from '@/lib/upi';
+import { CricketHero } from '@/components/cricket/CricketHero';
 
 // Bold, energetic sport palette for the hero — saturated, white type on top.
 // Paired with a deeper accent for the gradient finish.
@@ -95,7 +96,7 @@ async function getEvent(slug: string) {
     include: {
       registrationTypes: { orderBy: [{ distanceKm: 'asc' }, { price: 'asc' }] },
       organizer: { select: { id: true, name: true, email: true, role: true } },
-      league: { select: { name: true, tagline: true } },
+      league: { select: { name: true, tagline: true, season: true } },
     },
   });
 }
@@ -347,7 +348,9 @@ export default async function EventDetailPage(props: PageProps) {
         <section className="relative mt-2 overflow-hidden rounded-3xl shadow-[0_24px_60px_-30px_rgba(0,0,0,0.35)]">
           {/* Clean cover image — no blend, no blur, full clarity. object-contain on a sport-tinted backdrop
               so posters with white margins (very common for Indian race posters) don't get cropped weirdly. */}
-          {event.coverImage ? (
+          {event.league ? (
+            <CricketHero logoUrl={event.coverImage} name={event.league.name} season={event.league.season} />
+          ) : event.coverImage ? (
             <div
               className="relative aspect-[16/9] w-full"
               style={{ backgroundColor: hero.bg }}

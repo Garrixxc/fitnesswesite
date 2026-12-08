@@ -15152,11 +15152,13 @@ export namespace Prisma {
   }
 
   export type LeagueConfigAvgAggregateOutputType = {
+    season: number | null
     teamCount: number | null
     pointsPerTeam: number | null
   }
 
   export type LeagueConfigSumAggregateOutputType = {
+    season: number | null
     teamCount: number | null
     pointsPerTeam: number | null
   }
@@ -15166,6 +15168,7 @@ export namespace Prisma {
     eventId: string | null
     name: string | null
     tagline: string | null
+    season: number | null
     teamCount: number | null
     pointsPerTeam: number | null
     auctionAt: Date | null
@@ -15180,6 +15183,7 @@ export namespace Prisma {
     eventId: string | null
     name: string | null
     tagline: string | null
+    season: number | null
     teamCount: number | null
     pointsPerTeam: number | null
     auctionAt: Date | null
@@ -15194,6 +15198,7 @@ export namespace Prisma {
     eventId: number
     name: number
     tagline: number
+    season: number
     teamCount: number
     pointsPerTeam: number
     auctionAt: number
@@ -15207,11 +15212,13 @@ export namespace Prisma {
 
 
   export type LeagueConfigAvgAggregateInputType = {
+    season?: true
     teamCount?: true
     pointsPerTeam?: true
   }
 
   export type LeagueConfigSumAggregateInputType = {
+    season?: true
     teamCount?: true
     pointsPerTeam?: true
   }
@@ -15221,6 +15228,7 @@ export namespace Prisma {
     eventId?: true
     name?: true
     tagline?: true
+    season?: true
     teamCount?: true
     pointsPerTeam?: true
     auctionAt?: true
@@ -15235,6 +15243,7 @@ export namespace Prisma {
     eventId?: true
     name?: true
     tagline?: true
+    season?: true
     teamCount?: true
     pointsPerTeam?: true
     auctionAt?: true
@@ -15249,6 +15258,7 @@ export namespace Prisma {
     eventId?: true
     name?: true
     tagline?: true
+    season?: true
     teamCount?: true
     pointsPerTeam?: true
     auctionAt?: true
@@ -15351,6 +15361,7 @@ export namespace Prisma {
     eventId: string
     name: string
     tagline: string | null
+    season: number | null
     teamCount: number
     pointsPerTeam: number
     auctionAt: Date | null
@@ -15385,6 +15396,7 @@ export namespace Prisma {
     eventId?: boolean
     name?: boolean
     tagline?: boolean
+    season?: boolean
     teamCount?: boolean
     pointsPerTeam?: boolean
     auctionAt?: boolean
@@ -15401,6 +15413,7 @@ export namespace Prisma {
     eventId?: boolean
     name?: boolean
     tagline?: boolean
+    season?: boolean
     teamCount?: boolean
     pointsPerTeam?: boolean
     auctionAt?: boolean
@@ -15417,6 +15430,7 @@ export namespace Prisma {
     eventId?: boolean
     name?: boolean
     tagline?: boolean
+    season?: boolean
     teamCount?: boolean
     pointsPerTeam?: boolean
     auctionAt?: boolean
@@ -15433,6 +15447,7 @@ export namespace Prisma {
     eventId?: boolean
     name?: boolean
     tagline?: boolean
+    season?: boolean
     teamCount?: boolean
     pointsPerTeam?: boolean
     auctionAt?: boolean
@@ -15443,7 +15458,7 @@ export namespace Prisma {
     updatedAt?: boolean
   }
 
-  export type LeagueConfigOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "eventId" | "name" | "tagline" | "teamCount" | "pointsPerTeam" | "auctionAt" | "squadsPublished" | "liveStreamUrl" | "scorerEmails" | "createdAt" | "updatedAt", ExtArgs["result"]["leagueConfig"]>
+  export type LeagueConfigOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "eventId" | "name" | "tagline" | "season" | "teamCount" | "pointsPerTeam" | "auctionAt" | "squadsPublished" | "liveStreamUrl" | "scorerEmails" | "createdAt" | "updatedAt", ExtArgs["result"]["leagueConfig"]>
   export type LeagueConfigInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     event?: boolean | EventDefaultArgs<ExtArgs>
   }
@@ -15464,6 +15479,7 @@ export namespace Prisma {
       eventId: string
       name: string
       tagline: string | null
+      season: number | null
       teamCount: number
       pointsPerTeam: number
       auctionAt: Date | null
@@ -15900,6 +15916,7 @@ export namespace Prisma {
     readonly eventId: FieldRef<"LeagueConfig", 'String'>
     readonly name: FieldRef<"LeagueConfig", 'String'>
     readonly tagline: FieldRef<"LeagueConfig", 'String'>
+    readonly season: FieldRef<"LeagueConfig", 'Int'>
     readonly teamCount: FieldRef<"LeagueConfig", 'Int'>
     readonly pointsPerTeam: FieldRef<"LeagueConfig", 'Int'>
     readonly auctionAt: FieldRef<"LeagueConfig", 'DateTime'>
@@ -41431,6 +41448,7 @@ export namespace Prisma {
     eventId: 'eventId',
     name: 'name',
     tagline: 'tagline',
+    season: 'season',
     teamCount: 'teamCount',
     pointsPerTeam: 'pointsPerTeam',
     auctionAt: 'auctionAt',
@@ -43370,6 +43388,7 @@ export namespace Prisma {
     eventId?: StringFilter<"LeagueConfig"> | string
     name?: StringFilter<"LeagueConfig"> | string
     tagline?: StringNullableFilter<"LeagueConfig"> | string | null
+    season?: IntNullableFilter<"LeagueConfig"> | number | null
     teamCount?: IntFilter<"LeagueConfig"> | number
     pointsPerTeam?: IntFilter<"LeagueConfig"> | number
     auctionAt?: DateTimeNullableFilter<"LeagueConfig"> | Date | string | null
@@ -43386,6 +43405,7 @@ export namespace Prisma {
     eventId?: SortOrder
     name?: SortOrder
     tagline?: SortOrderInput | SortOrder
+    season?: SortOrderInput | SortOrder
     teamCount?: SortOrder
     pointsPerTeam?: SortOrder
     auctionAt?: SortOrderInput | SortOrder
@@ -43405,6 +43425,7 @@ export namespace Prisma {
     NOT?: LeagueConfigWhereInput | LeagueConfigWhereInput[]
     name?: StringFilter<"LeagueConfig"> | string
     tagline?: StringNullableFilter<"LeagueConfig"> | string | null
+    season?: IntNullableFilter<"LeagueConfig"> | number | null
     teamCount?: IntFilter<"LeagueConfig"> | number
     pointsPerTeam?: IntFilter<"LeagueConfig"> | number
     auctionAt?: DateTimeNullableFilter<"LeagueConfig"> | Date | string | null
@@ -43421,6 +43442,7 @@ export namespace Prisma {
     eventId?: SortOrder
     name?: SortOrder
     tagline?: SortOrderInput | SortOrder
+    season?: SortOrderInput | SortOrder
     teamCount?: SortOrder
     pointsPerTeam?: SortOrder
     auctionAt?: SortOrderInput | SortOrder
@@ -43444,6 +43466,7 @@ export namespace Prisma {
     eventId?: StringWithAggregatesFilter<"LeagueConfig"> | string
     name?: StringWithAggregatesFilter<"LeagueConfig"> | string
     tagline?: StringNullableWithAggregatesFilter<"LeagueConfig"> | string | null
+    season?: IntNullableWithAggregatesFilter<"LeagueConfig"> | number | null
     teamCount?: IntWithAggregatesFilter<"LeagueConfig"> | number
     pointsPerTeam?: IntWithAggregatesFilter<"LeagueConfig"> | number
     auctionAt?: DateTimeNullableWithAggregatesFilter<"LeagueConfig"> | Date | string | null
@@ -46754,6 +46777,7 @@ export namespace Prisma {
     id?: string
     name: string
     tagline?: string | null
+    season?: number | null
     teamCount?: number
     pointsPerTeam?: number
     auctionAt?: Date | string | null
@@ -46770,6 +46794,7 @@ export namespace Prisma {
     eventId: string
     name: string
     tagline?: string | null
+    season?: number | null
     teamCount?: number
     pointsPerTeam?: number
     auctionAt?: Date | string | null
@@ -46784,6 +46809,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     tagline?: NullableStringFieldUpdateOperationsInput | string | null
+    season?: NullableIntFieldUpdateOperationsInput | number | null
     teamCount?: IntFieldUpdateOperationsInput | number
     pointsPerTeam?: IntFieldUpdateOperationsInput | number
     auctionAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -46800,6 +46826,7 @@ export namespace Prisma {
     eventId?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     tagline?: NullableStringFieldUpdateOperationsInput | string | null
+    season?: NullableIntFieldUpdateOperationsInput | number | null
     teamCount?: IntFieldUpdateOperationsInput | number
     pointsPerTeam?: IntFieldUpdateOperationsInput | number
     auctionAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -46815,6 +46842,7 @@ export namespace Prisma {
     eventId: string
     name: string
     tagline?: string | null
+    season?: number | null
     teamCount?: number
     pointsPerTeam?: number
     auctionAt?: Date | string | null
@@ -46829,6 +46857,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     tagline?: NullableStringFieldUpdateOperationsInput | string | null
+    season?: NullableIntFieldUpdateOperationsInput | number | null
     teamCount?: IntFieldUpdateOperationsInput | number
     pointsPerTeam?: IntFieldUpdateOperationsInput | number
     auctionAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -46844,6 +46873,7 @@ export namespace Prisma {
     eventId?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     tagline?: NullableStringFieldUpdateOperationsInput | string | null
+    season?: NullableIntFieldUpdateOperationsInput | number | null
     teamCount?: IntFieldUpdateOperationsInput | number
     pointsPerTeam?: IntFieldUpdateOperationsInput | number
     auctionAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -50337,6 +50367,7 @@ export namespace Prisma {
     eventId?: SortOrder
     name?: SortOrder
     tagline?: SortOrder
+    season?: SortOrder
     teamCount?: SortOrder
     pointsPerTeam?: SortOrder
     auctionAt?: SortOrder
@@ -50348,6 +50379,7 @@ export namespace Prisma {
   }
 
   export type LeagueConfigAvgOrderByAggregateInput = {
+    season?: SortOrder
     teamCount?: SortOrder
     pointsPerTeam?: SortOrder
   }
@@ -50357,6 +50389,7 @@ export namespace Prisma {
     eventId?: SortOrder
     name?: SortOrder
     tagline?: SortOrder
+    season?: SortOrder
     teamCount?: SortOrder
     pointsPerTeam?: SortOrder
     auctionAt?: SortOrder
@@ -50371,6 +50404,7 @@ export namespace Prisma {
     eventId?: SortOrder
     name?: SortOrder
     tagline?: SortOrder
+    season?: SortOrder
     teamCount?: SortOrder
     pointsPerTeam?: SortOrder
     auctionAt?: SortOrder
@@ -50381,6 +50415,7 @@ export namespace Prisma {
   }
 
   export type LeagueConfigSumOrderByAggregateInput = {
+    season?: SortOrder
     teamCount?: SortOrder
     pointsPerTeam?: SortOrder
   }
@@ -55702,6 +55737,7 @@ export namespace Prisma {
     id?: string
     name: string
     tagline?: string | null
+    season?: number | null
     teamCount?: number
     pointsPerTeam?: number
     auctionAt?: Date | string | null
@@ -55716,6 +55752,7 @@ export namespace Prisma {
     id?: string
     name: string
     tagline?: string | null
+    season?: number | null
     teamCount?: number
     pointsPerTeam?: number
     auctionAt?: Date | string | null
@@ -56145,6 +56182,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     tagline?: NullableStringFieldUpdateOperationsInput | string | null
+    season?: NullableIntFieldUpdateOperationsInput | number | null
     teamCount?: IntFieldUpdateOperationsInput | number
     pointsPerTeam?: IntFieldUpdateOperationsInput | number
     auctionAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -56159,6 +56197,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     tagline?: NullableStringFieldUpdateOperationsInput | string | null
+    season?: NullableIntFieldUpdateOperationsInput | number | null
     teamCount?: IntFieldUpdateOperationsInput | number
     pointsPerTeam?: IntFieldUpdateOperationsInput | number
     auctionAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null

@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { Calendar, MapPin } from 'lucide-react';
 import { getLeagueBySlug } from '@/lib/league-server';
 import { LeagueNav } from './_components/LeagueNav';
+import { CricketHero } from '@/components/cricket/CricketHero';
 
 export default async function LeagueLayout(props: { children: React.ReactNode; params: Promise<{ slug: string }> }) {
   const { slug } = await props.params;
@@ -18,7 +19,8 @@ export default async function LeagueLayout(props: { children: React.ReactNode; p
     <div className="min-h-screen bg-light-grey">
       <header className="relative overflow-hidden bg-[#0b1530] text-white">
         <div className="pointer-events-none absolute inset-0 opacity-30 [background:radial-gradient(60%_80%_at_85%_10%,#1e3a8a_0%,transparent_60%),radial-gradient(40%_60%_at_10%_100%,#b45309_0%,transparent_60%)]" />
-        <div className="relative mx-auto max-w-6xl px-4 pb-8 pt-10 sm:px-6 sm:pt-14">
+        <CricketHero compact logoUrl={event.coverImage} name={league.name} season={league.season} />
+        <div className="relative mx-auto max-w-6xl px-4 pb-8 pt-6 sm:px-6 sm:pt-8">
           {event.status !== 'PUBLISHED' && (
             <div className="mb-4 inline-flex rounded-full bg-amber-400/15 px-3 py-1 text-xs font-bold text-amber-300 ring-1 ring-amber-400/30">
               Draft — only admins can see this

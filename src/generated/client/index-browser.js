@@ -303,6 +303,7 @@ exports.Prisma.LeagueConfigScalarFieldEnum = {
   eventId: 'eventId',
   name: 'name',
   tagline: 'tagline',
+  season: 'season',
   teamCount: 'teamCount',
   pointsPerTeam: 'pointsPerTeam',
   auctionAt: 'auctionAt',

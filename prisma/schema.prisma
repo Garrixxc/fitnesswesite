@@ -263,6 +263,7 @@ model LeagueConfig {
   eventId         String    @unique
   name            String // e.g. "Borivali Box Cricket League"
   tagline         String?
+  season          Int? // e.g. 3 → "Season 3" on the hero
   teamCount       Int       @default(4) // mystery owner cards shown before teams are created
   pointsPerTeam   Int       @default(1000) // auction purse
   auctionAt       DateTime?
