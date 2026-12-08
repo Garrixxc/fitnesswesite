@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getLeagueBySlug, getLeaguePlayers, getLeagueTeams } from '@/lib/league-server';
 import { PlayersGrid } from '../_components/PlayersGrid';
+import t from '@/components/cricket/theme.module.css';
 
 export const dynamic = 'force-dynamic';
 
@@ -22,8 +23,8 @@ export default async function LeaguePlayersPage(props: { params: Promise<{ slug:
   return (
     <div>
       <div className="mb-6">
-        <h2 className="font-heading text-3xl font-black text-charcoal">Player pool</h2>
-        <p className="mt-1 text-sm text-charcoal/60">
+        <h2 className={`${t.display} text-4xl text-white sm:text-5xl`}>Player pool</h2>
+        <p className="mt-1 text-sm text-white/65">
           {ctx.league.squadsPublished
             ? 'Auction is done — each card shows the team that bought the player.'
             : 'Every verified player goes under the hammer at the auction. Owners are watching.'}

@@ -9,6 +9,9 @@ import { PlayerCard } from './_components/PlayerCard';
 import { OwnerCard } from './_components/OwnerCard';
 import { LiveMatches } from './_components/LiveMatches';
 import { VideoTile } from './_components/VideoTile';
+import { Reveal } from '@/components/cricket/Motion';
+import t from '@/components/cricket/theme.module.css';
+import { formatPoints } from '@/lib/league';
 
 export const dynamic = 'force-dynamic';
 
@@ -26,9 +29,9 @@ export async function generateMetadata(props: { params: Promise<{ slug: string }
 function SectionHead({ title, href, cta }: { title: string; href?: string; cta?: string }) {
   return (
     <div className="mb-4 flex items-end justify-between gap-4">
-      <h2 className="font-heading text-2xl font-black text-charcoal">{title}</h2>
+      <h2 className={`${t.display} text-3xl text-white sm:text-4xl`}>{title}</h2>
       {href && (
-        <Link href={href} className="flex shrink-0 items-center gap-1 text-sm font-semibold text-charcoal/70 hover:text-charcoal">
+        <Link href={href} className="flex shrink-0 items-center gap-1 text-sm font-semibold text-[#f2c14e] hover:text-[#ffd76e]">
           {cta} <ArrowRight className="h-4 w-4" />
         </Link>
       )}
@@ -60,7 +63,7 @@ export default async function LeagueOverviewPage(props: { params: Promise<{ slug
   const stats = [
     { label: 'Players registered', value: players.length },
     { label: 'Team owners', value: ownerSlots },
-    { label: 'Points per team', value: league.pointsPerTeam.toLocaleString('en-IN') },
+    { label: 'Purse per team', value: formatPoints(league.pointsPerTeam) },
     { label: 'Matches', value: matches.length || '—' },
   ];
 
@@ -74,27 +77,27 @@ export default async function LeagueOverviewPage(props: { params: Promise<{ slug
       )}
 
       <section className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-        {stats.map((s) => (
-          <div key={s.label} className="rounded-2xl bg-white p-4 shadow-card ring-1 ring-charcoal/5">
-            <div className="font-heading text-3xl font-black text-charcoal">{s.value}</div>
-            <div className="mt-1 text-xs font-semibold uppercase tracking-wider text-charcoal/50">{s.label}</div>
-          </div>
+        {stats.map((s, i) => (
+          <Reveal key={s.label} delay={i * 0.08} className={`${t.card} rounded-2xl border border-white/10 bg-white/[0.04] p-4 backdrop-blur-sm`}>
+            <div className={`${t.display} ${i === 2 ? t.shimmer : 'text-white'} text-4xl leading-none`}>{s.value}</div>
+            <div className="mt-2 text-[11px] font-bold uppercase tracking-[0.18em] text-white/55">{s.label}</div>
+          </Reveal>
         ))}
       </section>
 
-      <section>
+      <Reveal as="section">
         <SectionHead title="Team owners" href={`${base}/teams`} cta={league.squadsPublished ? 'See squads' : 'All owners'} />
         <div className="grid grid-cols-2 gap-4 md:grid-cols-4 lg:grid-cols-5">
           {Array.from({ length: ownerSlots }, (_, i) => <OwnerCard key={i} team={teams[i] ?? null} index={i} />)}
         </div>
         {auctionDate && !league.squadsPublished && (
-          <p className="mt-4 text-sm text-charcoal/60">
-            🔨 Player auction: <strong className="text-charcoal">{auctionDate}</strong>. Owners bid with {league.pointsPerTeam.toLocaleString('en-IN')} points each.
+          <p className="mt-4 text-sm text-white/65">
+            🔨 Player auction: <strong className="text-white">{auctionDate}</strong>. Owners bid with {formatPoints(league.pointsPerTeam)} points each.
           </p>
         )}
-      </section>
+      </Reveal>
 
-      <section>
+      <Reveal as="section">
         <SectionHead title="Player pool" href={`${base}/players`} cta={`All ${players.length} players`} />
         {players.length ? (
           <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
@@ -111,7 +114,7 @@ export default async function LeagueOverviewPage(props: { params: Promise<{ slug
             </Link>
           </div>
         )}
-      </section>
+      </Reveal>
 
       {upcoming.length > 0 && (
         <section>
@@ -130,7 +133,7 @@ export default async function LeagueOverviewPage(props: { params: Promise<{ slug
       )}
 
       {isAdmin && players.length === 0 && (
-        <p className="text-xs text-charcoal/45">
+        <p className="text-xs text-white/45">
           Admin note: only registrations with a verified payment (status CONFIRMED) show up as player cards.
         </p>
       )}

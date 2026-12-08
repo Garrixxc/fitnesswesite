@@ -3,7 +3,28 @@ import { notFound } from 'next/navigation';
 import { Calendar, MapPin } from 'lucide-react';
 import { getLeagueBySlug } from '@/lib/league-server';
 import { LeagueNav } from './_components/LeagueNav';
+import type { Metadata } from 'next';
 import { CricketHero } from '@/components/cricket/CricketHero';
+import { leagueShareMetadata } from '@/lib/league-share';
+import { StadiumBackdrop, PitchEnd } from '@/components/cricket/Stadium';
+import { ScrollBall } from '@/components/cricket/Motion';
+import { anton } from '@/components/cricket/font';
+import t from '@/components/cricket/theme.module.css';
+
+export async function generateMetadata(props: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await props.params;
+  const ctx = await getLeagueBySlug(slug);
+  if (!ctx) return {};
+  const { event, league } = ctx;
+  return leagueShareMetadata({
+    slug,
+    path: `/events/${slug}/league`,
+    name: league.name,
+    season: league.season,
+    dateLabel: event.startDate.toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Kolkata' }),
+    venue: (event.venue || event.location || event.city || '').split(',').slice(0, 2).join(',').trim(),
+  });
+}
 
 export default async function LeagueLayout(props: { children: React.ReactNode; params: Promise<{ slug: string }> }) {
   const { slug } = await props.params;
@@ -16,8 +37,10 @@ export default async function LeagueLayout(props: { children: React.ReactNode; p
   });
 
   return (
-    <div className="min-h-screen bg-light-grey">
-      <header className="relative overflow-hidden bg-[#0b1530] text-white">
+    <div className={`${anton.variable} relative isolate min-h-screen overflow-x-clip text-white`}>
+      <StadiumBackdrop />
+      <ScrollBall />
+      <header className="relative overflow-hidden text-white">
         <div className="pointer-events-none absolute inset-0 opacity-30 [background:radial-gradient(60%_80%_at_85%_10%,#1e3a8a_0%,transparent_60%),radial-gradient(40%_60%_at_10%_100%,#b45309_0%,transparent_60%)]" />
         <CricketHero compact logoUrl={event.coverImage} name={league.name} season={league.season} />
         <div className="relative mx-auto max-w-6xl px-4 pb-8 pt-6 sm:px-6 sm:pt-8">
@@ -26,8 +49,8 @@ export default async function LeagueLayout(props: { children: React.ReactNode; p
               Draft — only admins can see this
             </div>
           )}
-          <div className="text-xs font-bold uppercase tracking-[0.3em] text-amber-300">Auction League</div>
-          <h1 className="mt-2 font-heading text-3xl font-black leading-tight sm:text-5xl">{league.name}</h1>
+          <div className="text-xs font-bold uppercase tracking-[0.3em] text-amber-300">Auction League{league.season ? ` · Season ${league.season}` : ''}</div>
+          <h1 className={`${t.display} mt-2 text-[2.6rem] leading-[0.95] sm:text-6xl`}>{league.name}</h1>
           {league.tagline && <p className="mt-3 max-w-2xl text-base text-white/70 sm:text-lg">{league.tagline}</p>}
           <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-white/75">
             <span className="flex items-center gap-1.5"><Calendar className="h-4 w-4" />{date}</span>
@@ -54,7 +77,8 @@ export default async function LeagueLayout(props: { children: React.ReactNode; p
         </div>
       </header>
       <LeagueNav base={base} showScorer={canScore} />
-      <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">{props.children}</main>
+      <main className="mx-auto max-w-6xl px-4 pb-20 pt-8 sm:px-6 sm:pt-10">{props.children}</main>
+      <PitchEnd />
     </div>
   );
 }

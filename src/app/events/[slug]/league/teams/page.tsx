@@ -4,6 +4,9 @@ import { notFound } from 'next/navigation';
 import { getLeagueBySlug, getLeaguePlayers, getLeagueTeams } from '@/lib/league-server';
 import { OwnerCard } from '../_components/OwnerCard';
 import { PlayerCard } from '../_components/PlayerCard';
+import { Reveal } from '@/components/cricket/Motion';
+import t from '@/components/cricket/theme.module.css';
+import { formatPoints } from '@/lib/league';
 
 export const dynamic = 'force-dynamic';
 
@@ -31,16 +34,18 @@ export default async function LeagueTeamsPage(props: { params: Promise<{ slug: s
     return (
       <div className="space-y-8">
         <div>
-          <h2 className="font-heading text-3xl font-black text-charcoal">Team owners</h2>
-          <p className="mt-1 max-w-2xl text-sm text-charcoal/60">
-            {ownerSlots} owners will build their squads at a live auction, each with {league.pointsPerTeam.toLocaleString('en-IN')} points to spend.
+          <h2 className={`${t.display} text-4xl text-white sm:text-5xl`}>Team owners</h2>
+          <p className="mt-1 max-w-2xl text-sm text-white/65">
+            {ownerSlots} owners will build their squads at a live auction, each with {formatPoints(league.pointsPerTeam)} points to spend.
             Owners are revealed here one by one.
           </p>
         </div>
         <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-5">
-          {Array.from({ length: ownerSlots }, (_, i) => <OwnerCard key={i} team={teams[i] ?? null} index={i} />)}
+          {Array.from({ length: ownerSlots }, (_, i) => (
+            <Reveal key={i} delay={i * 0.08} from="zoom"><OwnerCard team={teams[i] ?? null} index={i} /></Reveal>
+          ))}
         </div>
-        <div className="rounded-2xl bg-[#0b1530] p-6 text-white">
+        <div className="rounded-2xl border border-[#f2c14e]/30 bg-gradient-to-br from-[#13245a] to-[#0b1530] p-6 text-white">
           <div className="text-xs font-bold uppercase tracking-[0.25em] text-amber-300">The auction</div>
           <p className="mt-2 font-heading text-xl font-bold">
             {auctionDate ? `Bidding opens ${auctionDate}` : 'Auction date coming soon'}
@@ -55,8 +60,8 @@ export default async function LeagueTeamsPage(props: { params: Promise<{ slug: s
   return (
     <div className="space-y-10">
       <div>
-        <h2 className="font-heading text-3xl font-black text-charcoal">Squads</h2>
-        <p className="mt-1 text-sm text-charcoal/60">Auction results — who went where, and for how many points.</p>
+        <h2 className={`${t.display} text-4xl text-white sm:text-5xl`}>Squads</h2>
+        <p className="mt-1 text-sm text-white/65">Auction results — who went where, and for how many points.</p>
       </div>
       {teams.map((team) => {
         const squad = players.filter((p) => p.teamId === team.id).sort((a, b) => Number(b.isCaptain) - Number(a.isCaptain));
@@ -77,7 +82,7 @@ export default async function LeagueTeamsPage(props: { params: Promise<{ slug: s
               </div>
               <div className="text-right text-sm">
                 <div className="font-heading text-2xl font-black">{squad.length}</div>
-                <div className="text-white/70">players · {spent.toLocaleString('en-IN')}/{league.pointsPerTeam.toLocaleString('en-IN')} pts</div>
+                <div className="text-white/70">players · {formatPoints(spent)} / {formatPoints(league.pointsPerTeam)} pts</div>
               </div>
             </div>
             <div className="grid grid-cols-2 gap-4 p-5 sm:grid-cols-3 lg:grid-cols-5">
@@ -89,7 +94,7 @@ export default async function LeagueTeamsPage(props: { params: Promise<{ slug: s
       })}
       {unsold.length > 0 && (
         <section>
-          <h3 className="mb-3 font-heading text-xl font-bold text-charcoal">Unsold ({unsold.length})</h3>
+          <h3 className="mb-3 font-heading text-xl font-bold text-white">Unsold ({unsold.length})</h3>
           <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
             {unsold.map((p) => <PlayerCard key={p.id} player={p} compact />)}
           </div>

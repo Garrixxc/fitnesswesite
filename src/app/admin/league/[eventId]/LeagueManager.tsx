@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { ExternalLink, Loader2, Plus, Trash2, Upload } from 'lucide-react';
 import { uploadImage } from '@/lib/client-upload';
-import { STAGE_LABEL, VIDEO_KIND_LABEL } from '@/lib/league';
+import { STAGE_LABEL, VIDEO_KIND_LABEL, formatPoints } from '@/lib/league';
 
 // ── Types passed from the server page ───────────────────────────────────────
 
@@ -156,7 +156,7 @@ function SettingsTab({ data }: { data: ManagerData }) {
         <div className="sm:col-span-2"><label className={label}>Tagline</label><input className={input} value={f.tagline} onChange={(e) => set('tagline', e.target.value)} placeholder="4 owners. 1 auction. 1 trophy." /></div>
         <div><label className={label}>Season</label><input type="number" min={1} max={99} className={input} value={f.season} onChange={(e) => set('season', e.target.value)} placeholder="3" /></div>
         <div><label className={label}>Number of owners / teams</label><input type="number" min={2} max={16} className={input} value={f.teamCount} onChange={(e) => set('teamCount', e.target.value)} /></div>
-        <div><label className={label}>Auction points per team</label><input type="number" min={10} className={input} value={f.pointsPerTeam} onChange={(e) => set('pointsPerTeam', e.target.value)} /></div>
+        <div><label className={label}>Auction points per team {Number(f.pointsPerTeam) >= 100000 ? `(${formatPoints(Number(f.pointsPerTeam))})` : ''}</label><input type="number" min={10} className={input} value={f.pointsPerTeam} onChange={(e) => set('pointsPerTeam', e.target.value)} /></div>
         <div><label className={label}>Auction date & time (IST)</label><input type="datetime-local" className={input} value={f.auctionAt} onChange={(e) => set('auctionAt', e.target.value)} /></div>
         <div><label className={label}>YouTube channel / live link</label><input className={input} value={f.liveStreamUrl} onChange={(e) => set('liveStreamUrl', e.target.value)} placeholder="https://youtube.com/@..." /></div>
         <div className="sm:col-span-2">
@@ -287,7 +287,7 @@ function AuctionRow({ eventId, player, teams }: { eventId: string; player: Playe
           {teams.map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}
         </select>
       </td>
-      <td className="px-3 py-2"><input type="number" min={0} className={`${input} w-24`} value={points} disabled={!teamId} onChange={(e) => setPoints(e.target.value)} placeholder="pts" /></td>
+      <td className="px-3 py-2"><input type="number" min={0} className={`${input} w-32`} value={points} disabled={!teamId} onChange={(e) => setPoints(e.target.value)} placeholder="pts" /></td>
       <td className="px-3 py-2 text-center"><input type="checkbox" className="h-4 w-4" checked={captain} disabled={!teamId} onChange={(e) => setCaptain(e.target.checked)} /></td>
       <td className="px-3 py-2">
         <button className={`${btn} ${dirty ? 'bg-charcoal text-white' : 'ring-1 ring-charcoal/10 text-charcoal/40'}`} disabled={!dirty || !!api.busy}
@@ -320,8 +320,8 @@ function AuctionTab({ data }: { data: ManagerData }) {
         {summary.map((s) => (
           <div key={s.team.id} className={card} style={{ borderLeft: `5px solid ${s.team.color}` }}>
             <div className="truncate font-semibold text-charcoal">{s.team.name}</div>
-            <div className="mt-1 text-xs text-charcoal/55">{s.count} players · {s.spent} spent</div>
-            <div className={`mt-1 font-heading text-2xl font-black ${s.left < 0 ? 'text-red-600' : 'text-charcoal'}`}>{s.left} <span className="text-sm font-semibold text-charcoal/50">pts left</span></div>
+            <div className="mt-1 text-xs text-charcoal/55">{s.count} players · {formatPoints(s.spent)} spent</div>
+            <div className={`mt-1 font-heading text-2xl font-black ${s.left < 0 ? 'text-red-600' : 'text-charcoal'}`}>{formatPoints(s.left)} <span className="text-sm font-semibold text-charcoal/50">pts left</span></div>
           </div>
         ))}
       </div>
