@@ -102,7 +102,8 @@ export async function uploadImageToS3(file: File, folder: string = 'uploads'): P
 
         // Optimize image with sharp (compress while maintaining quality)
         const optimizedBuffer = await sharp(buffer)
-            .resize(1200, 1200, {
+            // Payment screenshots stay larger so the transaction ID is readable.
+            .resize(folder === 'payments' ? 2000 : 1200, folder === 'payments' ? 2000 : 1200, {
                 fit: 'inside',
                 withoutEnlargement: true,
             })
