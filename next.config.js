@@ -13,6 +13,12 @@ const nextConfig = {
   async redirects() {
     return [
       {
+        // Short share link for the NPL. Temporary (307) so it can point at next season later.
+        source:      '/npl',
+        destination: '/events/box-cricket-auction-league-borivali-2027',
+        permanent:   false,
+      },
+      {
         source:      '/training',
         destination: '/train?tab=plans',
         permanent:   true,  // 308
