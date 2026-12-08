@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import type { PlayerCard as Player, TeamCard } from '@/lib/league-server';
+import { formatPoints } from '@/lib/league';
 
 const ROLE_ICON: Record<string, string> = {
   BATSMAN: '🏏',
@@ -65,7 +66,7 @@ export function PlayerCard({ player, team, compact = false }: { player: Player; 
               {team.shortName || team.name}
             </span>
             {player.points !== null && (
-              <span className="text-[11px] font-bold text-charcoal/60">{player.points} pts</span>
+              <span className="text-[11px] font-bold text-charcoal/60">{formatPoints(player.points, true)} pts</span>
             )}
           </div>
         ) : null}

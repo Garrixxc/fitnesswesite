@@ -196,7 +196,7 @@ export const LeagueConfigSchema = z.object({
   season: z.union([z.literal(''), z.null(), z.coerce.number().int().min(1).max(99)]).optional()
     .transform((v) => (v === '' || v == null ? null : v)),
   teamCount: z.coerce.number().int().min(2).max(16),
-  pointsPerTeam: z.coerce.number().int().min(10).max(1_000_000),
+  pointsPerTeam: z.coerce.number().int().min(10).max(100_000_000),
   auctionAt: z.union([z.string().datetime({ offset: true }), z.literal(''), z.null()]).optional()
     .transform((v) => (v ? new Date(v) : null)),
   squadsPublished: z.boolean(),
@@ -219,7 +219,7 @@ export const LeagueTeamSchema = z.object({
 export const AuctionSaleSchema = z.object({
   registrationId: z.string().min(1),
   teamId: z.string().min(1).nullable(),        // null → back to the unsold pool
-  points: z.coerce.number().int().min(0).max(1_000_000).nullable(),
+  points: z.coerce.number().int().min(0).max(100_000_000).nullable(),
   isCaptain: z.boolean().default(false),
 });
 
@@ -254,3 +254,11 @@ export const VIDEO_KIND_LABEL: Record<string, string> = {
   HIGHLIGHT: 'Highlights',
   OWNER_REVEAL: 'Owner reveal',
 };
+
+/** Auction points in Indian units: 5000000 → "50 Lakh", 250000 → "2.5 Lakh", 12000000 → "1.2 Cr". */
+export function formatPoints(n: number, short = false): string {
+  const trim = (v: number) => (Math.round(v * 100) / 100).toString();
+  if (n >= 10_000_000) return `${trim(n / 10_000_000)}${short ? 'Cr' : ' Cr'}`;
+  if (n >= 100_000) return `${trim(n / 100_000)}${short ? 'L' : ' Lakh'}`;
+  return n.toLocaleString('en-IN');
+}

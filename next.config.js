@@ -6,6 +6,10 @@ const nextConfig = {
   // in a parent directory (/Users/gauravsalvi/pnpm-lock.yaml)
   output: undefined,
   outputFileTracingRoot: path.join(__dirname),
+  // Fonts read from disk by the share-image route
+  outputFileTracingIncludes: {
+    '/api/og/league/[slug]': ['./src/assets/fonts/**'],
+  },
   async redirects() {
     return [
       {

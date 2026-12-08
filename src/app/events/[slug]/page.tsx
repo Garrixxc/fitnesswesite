@@ -13,7 +13,8 @@ import { getCurrentUser, canManageEvent } from '@/lib/auth';
 import { ReviewsSection } from './_components/ReviewsSection';
 import { UpiRegistrationFlow, type UpiRegistrationState } from './_components/UpiRegistrationFlow';
 import { buildUpiLink } from '@/lib/upi';
-import { CricketHero } from '@/components/cricket/CricketHero';
+import { leagueShareMetadata } from '@/lib/league-share';
+import { CricketEventView } from './_components/CricketEventView';
 
 // Bold, energetic sport palette for the hero — saturated, white type on top.
 // Paired with a deeper accent for the gradient finish.
@@ -33,7 +34,9 @@ export async function generateMetadata(props: { params: Promise<{ slug: string }
     where: { slug: params.slug },
     select: {
       title: true, sport: true, city: true, state: true,
-      coverImage: true, startDate: true, status: true,
+      coverImage: true, startDate: true, status: true, venue: true, location: true,
+      league: { select: { name: true, season: true } },
+      registrationTypes: { select: { price: true }, orderBy: { price: 'asc' }, take: 1 },
     }
   });
 
@@ -47,6 +50,24 @@ export async function generateMetadata(props: { params: Promise<{ slug: string }
 
   // Don't index DRAFT events
   const isPublished = event.status === 'PUBLISHED';
+
+  if (event.league) {
+    return {
+      title: `${event.league.name}${event.league.season ? ` Season ${event.league.season}` : ''} — Register (${dateStr})`,
+      description: `${event.league.name}: box cricket auction league on ${dateStr} at ${event.venue || where}. Register, get auctioned, play for the trophy.`,
+      alternates: { canonical: `/events/${params.slug}` },
+      ...leagueShareMetadata({
+        slug: params.slug,
+        path: `/events/${params.slug}`,
+        name: event.league.name,
+        season: event.league.season,
+        dateLabel: dateStr,
+        venue: (event.venue || event.location || where).split(',').slice(0, 2).join(',').trim(),
+        price: event.registrationTypes[0]?.price,
+      }),
+      robots: isPublished ? { index: true, follow: true } : { index: false, follow: false },
+    };
+  }
 
   return {
     title: `${event.title} — ${sportLabel} in ${event.city || 'India'} (${dateStr})`,
@@ -96,7 +117,7 @@ async function getEvent(slug: string) {
     include: {
       registrationTypes: { orderBy: [{ distanceKm: 'asc' }, { price: 'asc' }] },
       organizer: { select: { id: true, name: true, email: true, role: true } },
-      league: { select: { name: true, tagline: true, season: true } },
+      league: { select: { name: true, tagline: true, season: true, teamCount: true, pointsPerTeam: true, liveStreamUrl: true } },
     },
   });
 }
@@ -313,6 +334,29 @@ export default async function EventDetailPage(props: PageProps) {
     ],
   };
 
+  const jsonLd = (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(eventSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
+    </>
+  );
+
+  if (event.league) {
+    return (
+      <>
+        {jsonLd}
+        <CricketEventView
+          event={event as any}
+          user={user}
+          isOwnerOrAdmin={isOwnerOrAdmin}
+          usesUpi={usesUpi}
+          upiData={upiData}
+          upiRegistrationOpen={upiRegistrationOpen}
+        />
+      </>
+    );
+  }
+
   return (
     <main className="relative min-h-screen bg-warm-beige/40 text-charcoal selection:bg-primary selection:text-white">
       {/* Schema.org structured data — drives Google's Event rich results */}
@@ -348,9 +392,7 @@ export default async function EventDetailPage(props: PageProps) {
         <section className="relative mt-2 overflow-hidden rounded-3xl shadow-[0_24px_60px_-30px_rgba(0,0,0,0.35)]">
           {/* Clean cover image — no blend, no blur, full clarity. object-contain on a sport-tinted backdrop
               so posters with white margins (very common for Indian race posters) don't get cropped weirdly. */}
-          {event.league ? (
-            <CricketHero logoUrl={event.coverImage} name={event.league.name} season={event.league.season} />
-          ) : event.coverImage ? (
+          {event.coverImage ? (
             <div
               className="relative aspect-[16/9] w-full"
               style={{ backgroundColor: hero.bg }}
@@ -443,22 +485,6 @@ export default async function EventDetailPage(props: PageProps) {
           <div className="mt-6">
             <EventImageCarousel images={extraImages} alt={event.title} />
           </div>
-        )}
-
-        {/* Auction league hub link */}
-        {event.league && (
-          <Link
-            href={`/events/${event.slug}/league`}
-            className="group mt-6 flex items-center gap-4 rounded-2xl bg-[#0b1530] p-5 text-white transition hover:bg-[#13214a]"
-          >
-            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-amber-400 text-2xl">🏆</span>
-            <span className="min-w-0 flex-1">
-              <span className="block text-xs font-bold uppercase tracking-[0.2em] text-amber-300">League hub</span>
-              <span className="block font-heading text-lg font-bold">{event.league.name}</span>
-              <span className="block text-sm text-white/65">Players, mystery owners, auction results, live scores & videos</span>
-            </span>
-            <ArrowUpRight className="h-5 w-5 shrink-0 text-white/60 transition group-hover:text-white" />
-          </Link>
         )}
 
         {/* Register CTA */}

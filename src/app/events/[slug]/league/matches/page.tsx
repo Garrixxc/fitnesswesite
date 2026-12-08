@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { getLeagueBySlug, getLeagueMatches, getLeagueTeams } from '@/lib/league-server';
 import { pointsTable } from '@/lib/league';
 import { LiveMatches } from '../_components/LiveMatches';
+import t from '@/components/cricket/theme.module.css';
 
 export const dynamic = 'force-dynamic';
 
@@ -25,14 +26,14 @@ export default async function LeagueMatchesPage(props: { params: Promise<{ slug:
   return (
     <div className="space-y-10">
       <section>
-        <h2 className="mb-1 font-heading text-3xl font-black text-charcoal">Matches</h2>
-        <p className="mb-5 text-sm text-charcoal/60">Scores update automatically while a match is live.</p>
+        <h2 className={`${t.display} mb-1 text-4xl text-white sm:text-5xl`}>Matches</h2>
+        <p className="mb-5 text-sm text-white/65">Scores update automatically while a match is live.</p>
         <LiveMatches slug={ctx.event.slug} initial={matches} emptyText="Fixtures will be announced after the auction." />
       </section>
 
       {showTable && (
         <section>
-          <h2 className="mb-4 font-heading text-2xl font-black text-charcoal">Points table</h2>
+          <h2 className={`${t.display} mb-4 text-3xl text-white`}>Points table</h2>
           <div className="overflow-x-auto rounded-2xl bg-white shadow-card ring-1 ring-charcoal/5">
             <table className="w-full min-w-[520px] text-sm">
               <thead>

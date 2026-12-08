@@ -39,7 +39,7 @@ export function LiveMatches({ slug, initial, filter = 'all', emptyText }: {
     ? matches.filter((m) => m.status === 'LIVE' || m.status === 'INNINGS_BREAK')
     : matches;
 
-  if (!shown.length) return emptyText ? <p className="text-sm text-charcoal/55">{emptyText}</p> : null;
+  if (!shown.length) return emptyText ? <p className="rounded-2xl border border-dashed border-white/15 p-6 text-center text-sm text-white/60">{emptyText}</p> : null;
   return (
     <div className="grid gap-4 sm:grid-cols-2">
       {shown.map((m) => <MatchCard key={m.id} m={m} />)}

@@ -4,6 +4,7 @@ import { useMemo, useState } from 'react';
 import { PLAYER_ROLES } from '@/lib/cricket';
 import type { PlayerCard as Player, TeamCard } from '@/lib/league-server';
 import { PlayerCard } from './PlayerCard';
+import { Reveal } from '@/components/cricket/Motion';
 
 export function PlayersGrid({ players, teams }: { players: Player[]; teams: TeamCard[] }) {
   const [role, setRole] = useState<string>('ALL');
@@ -26,21 +27,25 @@ export function PlayersGrid({ players, teams }: { players: Player[]; teams: Team
           {[{ value: 'ALL', label: 'All' }, ...PLAYER_ROLES].map((r) => (
             <button key={r.value} type="button" onClick={() => setRole(r.value)}
               className={`rounded-full px-3.5 py-1.5 text-sm font-semibold transition ${
-                role === r.value ? 'bg-charcoal text-white' : 'bg-white text-charcoal/70 ring-1 ring-charcoal/10 hover:text-charcoal'
+                role === r.value ? 'bg-[#f2c14e] text-[#0b1530]' : 'bg-white/10 text-white/75 ring-1 ring-white/10 hover:text-white'
               }`}>
               {r.label} <span className="opacity-60">{r.value === 'ALL' ? players.length : counts[r.value] ?? 0}</span>
             </button>
           ))}
         </div>
         <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search players"
-          className="w-full rounded-full border border-charcoal/10 bg-white px-4 py-2 text-sm focus:border-charcoal focus:outline-none sm:w-64" />
+          className="w-full rounded-full border border-white/15 bg-white/10 px-4 py-2 text-sm text-white placeholder:text-white/40 focus:border-[#f2c14e] focus:outline-none sm:w-64" />
       </div>
       {shown.length ? (
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
-          {shown.map((p) => <PlayerCard key={p.id} player={p} team={p.teamId ? teamById.get(p.teamId) : null} />)}
+          {shown.map((p, i) => (
+            <Reveal key={p.id} delay={(i % 4) * 0.06} from="zoom">
+              <PlayerCard player={p} team={p.teamId ? teamById.get(p.teamId) : null} />
+            </Reveal>
+          ))}
         </div>
       ) : (
-        <p className="py-10 text-center text-sm text-charcoal/55">No players match.</p>
+        <p className="py-10 text-center text-sm text-white/55">No players match.</p>
       )}
     </div>
   );

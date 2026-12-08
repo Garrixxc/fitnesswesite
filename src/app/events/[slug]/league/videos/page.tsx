@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { getLeagueBySlug, getLeagueVideos } from '@/lib/league-server';
 import { VIDEO_KIND_LABEL } from '@/lib/league';
 import { VideoTile } from '../_components/VideoTile';
+import t from '@/components/cricket/theme.module.css';
 
 export const dynamic = 'force-dynamic';
 
@@ -48,7 +49,7 @@ export default async function LeagueVideosPage(props: { params: Promise<{ slug: 
         if (!list.length) return null;
         return (
           <section key={kind}>
-            <h2 className="mb-4 font-heading text-2xl font-black text-charcoal">{HEADINGS[kind] ?? VIDEO_KIND_LABEL[kind]}</h2>
+            <h2 className={`${t.display} mb-4 text-3xl text-white sm:text-4xl`}>{HEADINGS[kind] ?? VIDEO_KIND_LABEL[kind]}</h2>
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {list.map((v) => <VideoTile key={v.id} video={v} />)}
             </div>
