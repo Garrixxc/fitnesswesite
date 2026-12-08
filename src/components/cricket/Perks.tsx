@@ -86,9 +86,9 @@ const PERKS = [
     key: 'food',
     art: <Plate />,
     glow: '#f97316',
-    title: 'Food on match day',
-    hype: 'Fuelled from the first ball to the last.',
-    body: 'Hot food for every player. You bring the game, we’ll handle the hunger.',
+    title: 'Food on auction day',
+    hype: 'Eat well while the bids fly.',
+    body: 'Food for every player on auction day. Grab a plate and watch the teams fight over you.',
   },
   {
     key: 'drinks',

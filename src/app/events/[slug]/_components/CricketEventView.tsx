@@ -78,7 +78,8 @@ export function CricketEventView({ event, user, isOwnerOrAdmin, usesUpi, upiData
     shortPlace,
     ...(deal ? [`Early bird ₹${deal.finalAmount} · code ${deal.code}`] : [`₹${price} entry`]),
     'Personalised jerseys',
-    'Food & sports drinks',
+    'Food on auction day',
+    'Sports drinks on match day',
     'Awards in multiple categories',
     `${purse} purse`,
     'Register · Get auctioned · Play',
@@ -145,10 +146,7 @@ export function CricketEventView({ event, user, isOwnerOrAdmin, usesUpi, upiData
           ))}
         </section>
 
-        <Perks
-          price={pay}
-          extra={[{ emoji: '🍽️', title: 'Dinner on auction day', body: 'Players and owners eat together the night the bids fly.' }]}
-        />
+        <Perks price={pay} />
 
         {/* The over */}
         <section className="mt-16">
