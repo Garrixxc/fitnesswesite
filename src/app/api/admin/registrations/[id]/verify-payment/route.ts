@@ -10,6 +10,7 @@ export const dynamic = 'force-dynamic';
 
 const BodySchema = z.discriminatedUnion('action', [
   z.object({ action: z.literal('approve') }),
+  z.object({ action: z.literal('unapprove') }),
   z.object({ action: z.literal('reject'), reason: z.string().trim().min(3, 'Give a short reason').max(300) }),
 ]);
 
@@ -18,6 +19,8 @@ const BodySchema = z.discriminatedUnion('action', [
  * Admin approves or rejects a manually submitted UPI payment.
  *  approve → payment COMPLETED, registration CONFIRMED
  *  reject  → payment FAILED (UTR cleared so the player can resubmit), registration stays PENDING
+ *  unapprove → back to waiting: registration PENDING, payment UNDER_REVIEW (card leaves the page)
+ * Approving is the ONLY way a manual-UPI player becomes CONFIRMED (shown on the league page).
  */
 export async function POST(req: Request, props: { params: Promise<{ id: string }> }) {
   const { id } = await props.params;
@@ -36,8 +39,18 @@ export async function POST(req: Request, props: { params: Promise<{ id: string }
     if (!registration?.payment) return errorResponse(404, 'NOT_FOUND', 'Registration or payment not found');
     const payment = registration.payment;
 
-    if (body.action === 'approve') {
-      if (payment.status === 'COMPLETED') return errorResponse(409, 'ALREADY_VERIFIED', 'Already verified');
+    if (body.action === 'unapprove') {
+      if (registration.status !== 'CONFIRMED') return errorResponse(409, 'NOT_APPROVED', 'This player is not approved');
+      await prisma.$transaction([
+        prisma.payment.update({
+          where: { id: payment.id },
+          data: { status: 'UNDER_REVIEW', verifiedAt: null, verifiedById: null },
+        }),
+        prisma.registration.update({ where: { id }, data: { status: 'PENDING' } }),
+      ]);
+    } else if (body.action === 'approve') {
+      if (registration.status === 'CONFIRMED') return errorResponse(409, 'ALREADY_VERIFIED', 'Already approved');
+      if (registration.status === 'CANCELLED') return errorResponse(409, 'CANCELLED', 'Restore the registration first');
       await prisma.$transaction([
         prisma.payment.update({
           where: { id: payment.id },
@@ -73,11 +86,13 @@ export async function POST(req: Request, props: { params: Promise<{ id: string }
 
     await logAdminAction({
       adminUserId: admin.id,
-      action: body.action === 'approve' ? 'payment.upi.approve' : 'payment.upi.reject',
+      action: `payment.upi.${body.action}`,
       entityType: 'Registration',
       entityId: id,
       before: { paymentStatus: payment.status, upiUtr: payment.upiUtr },
-      after: body.action === 'approve' ? { paymentStatus: 'COMPLETED' } : { paymentStatus: 'FAILED', reason: body.reason },
+      after: body.action === 'approve' ? { paymentStatus: 'COMPLETED' }
+        : body.action === 'unapprove' ? { paymentStatus: 'UNDER_REVIEW', status: 'PENDING' }
+        : { paymentStatus: 'FAILED', reason: body.reason },
       req,
     });
 

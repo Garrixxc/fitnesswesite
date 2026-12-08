@@ -12,7 +12,6 @@ import { EventActions } from './_components/EventActions';
 import { getCurrentUser, canManageEvent } from '@/lib/auth';
 import { ReviewsSection } from './_components/ReviewsSection';
 import { UpiRegistrationFlow, type UpiRegistrationState } from './_components/UpiRegistrationFlow';
-import { buildUpiLink } from '@/lib/upi';
 import { getEventPromo } from '@/lib/discount';
 import { leagueShareMetadata } from '@/lib/league-share';
 import { CricketEventView } from './_components/CricketEventView';
@@ -146,21 +145,10 @@ async function getUpiRegistrationData(
       : null,
   ]);
 
-  const upiLink =
-    existing?.referenceCode && existing.payment
-      ? buildUpiLink({
-          upiId: event.upiId,
-          payeeName: event.upiPayeeName,
-          amount: existing.payment.amount,
-          note: `${existing.referenceCode} ${event.title}`,
-        })
-      : null;
-
   return {
     spotsLeft: event.capacity ? Math.max(0, event.capacity - taken) : null,
     prefill: { name: profile?.name ?? '', phone: profile?.phone ?? '' },
     existing: existing as UpiRegistrationState | null,
-    upiLink,
   };
 }
 
@@ -507,7 +495,6 @@ export default async function EventDetailPage(props: PageProps) {
               spotsLeft={upiData.spotsLeft}
               prefill={upiData.prefill}
               existing={upiData.existing}
-              upiLink={upiData.upiLink}
             />
           ) : (
             <EventRegistrationSection

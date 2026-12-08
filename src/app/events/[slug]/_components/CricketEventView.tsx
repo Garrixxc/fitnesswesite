@@ -28,7 +28,6 @@ interface Props {
     spotsLeft: number | null;
     prefill: { name: string; phone: string };
     existing: UpiRegistrationState | null;
-    upiLink: string | null;
   } | null;
   upiRegistrationOpen: boolean;
   promo: EventPromo | null;
@@ -193,7 +192,6 @@ export function CricketEventView({ event, user, isOwnerOrAdmin, usesUpi, upiData
                 spotsLeft={upiData.spotsLeft}
                 prefill={upiData.prefill}
                 existing={upiData.existing}
-                upiLink={upiData.upiLink}
                 promoCode={deal?.code ?? null}
               />
             ) : (

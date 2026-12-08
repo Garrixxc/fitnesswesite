@@ -1,17 +1,18 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Image from 'next/image';
 import { QRCodeSVG } from 'qrcode.react';
 import { toast } from 'sonner';
 import {
-  Loader2, CheckCircle2, Clock, Camera, Copy, Smartphone, AlertTriangle, ShieldCheck, Pencil, Tag, X,
+  Loader2, CheckCircle2, Clock, Camera, Copy, Smartphone, AlertTriangle, ShieldCheck, Tag, X, ImagePlus,
 } from 'lucide-react';
 import {
   PLAYER_ROLES, BATTING_HANDS, BOWLING_STYLES, TSHIRT_SIZES, ROLE_LABEL,
 } from '@/lib/cricket';
 import { uploadImage, UPLOAD_HINT } from '@/lib/client-upload';
+import { buildUpiLink } from '@/lib/upi-link';
 
 export type UpiRegistrationState = {
   id: string;
@@ -40,61 +41,47 @@ interface Props {
   spotsLeft: number | null;
   prefill: { name: string; phone: string };
   existing: UpiRegistrationState | null;
-  upiLink: string | null;
   /** Event coupon to pre-apply for new registrations (e.g. EARLYBIRD). */
   promoCode?: string | null;
 }
 
-type PayInfo = { registrationId: string; referenceCode: string; amount: number; upiLink: string };
-type SavedRegistration = PayInfo & { free?: boolean };
 type AppliedCoupon = { code: string; discountAmount: number; finalAmount: number };
 
 const inputCls =
   'w-full rounded-xl border border-charcoal/15 bg-white px-4 py-2.5 text-sm focus:border-charcoal focus:outline-none focus:ring-4 focus:ring-charcoal/5 transition-all';
 const labelCls = 'mb-1.5 block text-xs font-bold uppercase tracking-wider text-charcoal/55';
 
+/**
+ * Manual-UPI registration on ONE page: details → pay → screenshot → submit.
+ * Nothing is saved until the whole form (with the payment screenshot) is submitted.
+ * The organiser then approves it in Admin → Registrations; only then is the player confirmed.
+ */
 export function UpiRegistrationFlow({
-  event, price, signedIn, registrationOpen, spotsLeft, prefill, existing, upiLink, promoCode,
+  event, price, signedIn, registrationOpen, spotsLeft, prefill, existing, promoCode,
 }: Props) {
   const router = useRouter();
-  const isCricket = event.sport === 'CRICKET';
   const paymentStatus = existing?.payment?.status;
+  const [submitted, setSubmitted] = useState(false);
 
-  const initialPay: PayInfo | null =
-    existing && upiLink && existing.referenceCode && (paymentStatus === 'PENDING' || paymentStatus === 'FAILED')
-      ? { registrationId: existing.id, referenceCode: existing.referenceCode, amount: existing.payment!.amount, upiLink }
-      : null;
-
-  const [pay, setPay] = useState<PayInfo | null>(initialPay);
-  const [editing, setEditing] = useState(false);
-
-  // ── Terminal states ───────────────────────────────────────────────
-  if (existing?.status === 'CONFIRMED' || paymentStatus === 'COMPLETED') {
+  if (existing?.status === 'CONFIRMED') {
     return (
-      <StatusCard tone="success" icon={<CheckCircle2 className="h-12 w-12 text-emerald-600" />} title="You're registered!">
-        <PlayerCard reg={existing!} />
+      <StatusCard tone="success" icon={<CheckCircle2 className="h-12 w-12 text-emerald-600" />} title="You're in!">
+        <PlayerCard reg={existing} />
         <p className="mt-4 text-sm text-charcoal/70">
-          Payment verified. We'll share auction and match-day updates on this page — keep an eye on it.
+          The organiser has approved your registration. Your player card is live on the league page.
         </p>
       </StatusCard>
     );
   }
 
-  if (paymentStatus === 'UNDER_REVIEW') {
+  if (submitted || paymentStatus === 'UNDER_REVIEW') {
     return (
-      <StatusCard tone="info" icon={<Clock className="h-12 w-12 text-amber-600" />} title="Payment submitted — verifying">
-        {existing!.payment!.upiUtr ? (
-          <p className="text-sm text-charcoal/70">
-            We've received your UTR <strong className="font-mono">{existing!.payment!.upiUtr}</strong> for reference{' '}
-            <strong className="font-mono">{existing!.referenceCode}</strong>. We'll match it and confirm your spot, usually
-            within 24 hours. This page will show "Registered" once done.
-          </p>
-        ) : (
-          <p className="text-sm text-charcoal/70">
-            Your coupon covers the full fee, so there's nothing to pay. The organiser will confirm your spot
-            (reference <strong className="font-mono">{existing!.referenceCode}</strong>) shortly.
-          </p>
-        )}
+      <StatusCard tone="info" icon={<Clock className="h-12 w-12 text-amber-600" />} title="Submitted — waiting for approval">
+        {existing && <PlayerCard reg={existing} />}
+        <p className="mt-4 text-sm text-charcoal/70">
+          We have your details and payment screenshot. The organiser will check the payment and approve you,
+          usually within 24 hours. Your player card goes up on the league page once approved.
+        </p>
       </StatusCard>
     );
   }
@@ -109,11 +96,12 @@ export function UpiRegistrationFlow({
 
   if (!signedIn) {
     return (
-      <div className="rounded-3xl border border-charcoal/10 bg-white p-6 text-center shadow-sm md:p-8">
+      <div id="register" className="rounded-3xl border border-charcoal/10 bg-white p-6 text-center shadow-sm md:p-8">
         <h3 className="font-heading text-2xl font-bold text-charcoal">Register as a player</h3>
         <p className="mt-2 text-sm text-charcoal/65">
           Entry fee <strong>₹{price.toLocaleString('en-IN')}</strong>
-          {spotsLeft != null && <> · {spotsLeft} spots left</>}. Sign in to fill your player profile and pay via UPI.
+          {spotsLeft != null && <> · {spotsLeft} spots left</>}. Sign in with Google, then fill one form: your details,
+          the UPI payment and a screenshot of it.
         </p>
         <button
           onClick={() => router.push(`/signin?callbackUrl=${encodeURIComponent(`/events/${event.slug}#register`)}`)}
@@ -125,30 +113,18 @@ export function UpiRegistrationFlow({
     );
   }
 
-  if (pay && !editing) {
-    return (
-      <PaymentStep
-        event={event}
-        pay={pay}
-        failureReason={existing?.payment?.status === 'FAILED' ? existing.payment.failureReason : null}
-        onEdit={() => setEditing(true)}
-        onSubmitted={() => router.refresh()}
-      />
-    );
-  }
-
   return (
-    <RegistrationFormStep
+    <RegistrationForm
       event={event}
-      promoCode={promoCode ?? null}
       price={price}
       spotsLeft={spotsLeft}
-      isCricket={isCricket}
       initial={existing}
       prefill={prefill}
-      onSaved={(p) => {
-        setPay(p.free ? null : p);
-        setEditing(false);
+      promoCode={promoCode ?? null}
+      rejectedReason={paymentStatus === 'FAILED' ? existing?.payment?.failureReason ?? 'Payment could not be verified' : null}
+      onSubmitted={() => {
+        setSubmitted(true);
+        document.getElementById('register')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
         router.refresh();
       }}
     />
@@ -156,19 +132,22 @@ export function UpiRegistrationFlow({
 }
 
 // ─────────────────────────────────────────────────────────────────────
-function RegistrationFormStep({
-  event, price, spotsLeft, isCricket, initial, prefill, onSaved, promoCode,
+function RegistrationForm({
+  event, price, spotsLeft, initial, prefill, promoCode, rejectedReason, onSubmitted,
 }: {
   event: Props['event'];
-  promoCode: string | null;
   price: number;
   spotsLeft: number | null;
-  isCricket: boolean;
   initial: UpiRegistrationState | null;
   prefill: Props['prefill'];
-  onSaved: (p: SavedRegistration) => void;
+  promoCode: string | null;
+  rejectedReason: string | null;
+  onSubmitted: () => void;
 }) {
+  const isCricket = event.sport === 'CRICKET';
   const a = initial?.formAnswers ?? {};
+
+  // ── Coupon ──
   const initialDiscount = initial?.discountCode && initial.discountAmount ? initial.discountAmount : 0;
   const [couponInput, setCouponInput] = useState(initial?.discountCode?.code ?? '');
   const [coupon, setCoupon] = useState<AppliedCoupon | null>(
@@ -222,6 +201,8 @@ function RegistrationFormStep({
     window.addEventListener('apply-coupon', onApply);
     return () => window.removeEventListener('apply-coupon', onApply);
   });
+
+  // ── Details ──
   const [form, setForm] = useState({
     name: initial?.name || prefill.name,
     phone: initial?.phone || prefill.phone,
@@ -234,29 +215,70 @@ function RegistrationFormStep({
     jerseyNumber: a.jerseyNumber?.toString() ?? '',
     experience: a.experience ?? '',
   });
-  const [photoUrl, setPhotoUrl] = useState<string | null>(initial?.photoUrl ?? null);
-  const [uploading, setUploading] = useState(false);
-  const [saving, setSaving] = useState(false);
-  const fileRef = useRef<HTMLInputElement>(null);
   const set = (k: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) =>
     setForm((f) => ({ ...f, [k]: e.target.value }));
 
+  const [photoUrl, setPhotoUrl] = useState<string | null>(initial?.photoUrl ?? null);
+  const [uploadingPhoto, setUploadingPhoto] = useState(false);
+  const photoRef = useRef<HTMLInputElement>(null);
   const onPhoto = async (file?: File) => {
     if (!file) return;
-    setUploading(true);
-    try {
-      setPhotoUrl(await uploadImage(file, 'players'));
-    } catch (e: any) {
-      toast.error(e.message || 'Photo upload failed');
-    } finally {
-      setUploading(false);
-    }
+    setUploadingPhoto(true);
+    try { setPhotoUrl(await uploadImage(file, 'players')); }
+    catch (e: any) { toast.error(e.message || 'Photo upload failed'); }
+    finally { setUploadingPhoto(false); }
   };
+
+  // ── Payment proof ──
+  const [proofUrl, setProofUrl] = useState<string | null>(null);
+  const [uploadingProof, setUploadingProof] = useState(false);
+  const [utr, setUtr] = useState('');
+  const onProof = async (file?: File) => {
+    if (!file) return;
+    setUploadingProof(true);
+    try { setProofUrl(await uploadImage(file, 'payments', 2000)); }
+    catch (e: any) { toast.error(e.message || 'Screenshot upload failed'); }
+    finally { setUploadingProof(false); }
+  };
+
+  const needsPayment = total > 0;
+  const upiLink = useMemo(
+    () => buildUpiLink({
+      upiId: event.upiId,
+      payeeName: event.upiPayeeName,
+      amount: total,
+      note: `${event.title} ${form.name}`.trim(),
+    }),
+    [event.upiId, event.upiPayeeName, event.title, total, form.name],
+  );
+
+  const copy = async (text: string, what: string) => {
+    try { await navigator.clipboard.writeText(text); toast.success(`${what} copied`); }
+    catch { toast.error('Could not copy'); }
+  };
+
+  // What's still missing — shown above the submit button so nobody wonders why it's disabled.
+  const missing: string[] = [];
+  if (isCricket && !photoUrl) missing.push('your photo');
+  if (form.name.trim().length < 2) missing.push('name');
+  if (form.phone.replace(/\D/g, '').length < 10) missing.push('mobile number');
+  if (!form.age) missing.push('age');
+  if (isCricket) {
+    if (!form.role) missing.push('playing role');
+    if (!form.bowlingStyle) missing.push('bowling');
+    if (!form.jerseyName.trim()) missing.push('jersey name');
+    if (form.jerseyNumber === '') missing.push('jersey number');
+    if (!form.tshirtSize) missing.push('T-shirt size');
+  }
+  if (needsPayment && !proofUrl) missing.push('payment screenshot');
+
+  const [saving, setSaving] = useState(false);
+  const busy = saving || uploadingPhoto || uploadingProof || checkingCoupon;
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (isCricket && !photoUrl) {
-      toast.error('Please upload your photo — it is shown during the auction');
+    if (missing.length) {
+      toast.error(`Still needed: ${missing.join(', ')}`);
       return;
     }
     if (couponInput.trim() && couponInput.trim().toUpperCase() !== coupon?.code) {
@@ -265,29 +287,31 @@ function RegistrationFormStep({
     }
     setSaving(true);
     try {
-      const body = {
-        name: form.name,
-        phone: form.phone,
-        age: form.age,
-        photoUrl: photoUrl ?? undefined,
-        couponCode: coupon?.code,
-        answers: isCricket
-          ? {
-              role: form.role, battingHand: form.battingHand, bowlingStyle: form.bowlingStyle,
-              tshirtSize: form.tshirtSize, jerseyName: form.jerseyName, jerseyNumber: form.jerseyNumber,
-              experience: form.experience,
-            }
-          : undefined,
-      };
       const res = await fetch(`/api/events/${event.slug}/upi-register`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(body),
+        body: JSON.stringify({
+          name: form.name,
+          phone: form.phone,
+          age: form.age,
+          photoUrl: photoUrl ?? undefined,
+          couponCode: coupon?.code,
+          proofUrl: proofUrl ?? undefined,
+          utr: utr.trim() || undefined,
+          expectedAmount: total,
+          answers: isCricket
+            ? {
+                role: form.role, battingHand: form.battingHand, bowlingStyle: form.bowlingStyle,
+                tshirtSize: form.tshirtSize, jerseyName: form.jerseyName, jerseyNumber: form.jerseyNumber,
+                experience: form.experience,
+              }
+            : undefined,
+        }),
       });
       const data = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error(data.message || data.error?.message || 'Could not save registration');
-      onSaved(data);
-      toast.success(data.free ? 'Registered — waiting for organiser approval' : 'Details saved — complete your payment');
+      if (!res.ok) throw new Error(data.message || data.error?.message || 'Could not submit your registration');
+      toast.success('Registration submitted — waiting for the organiser to approve');
+      onSubmitted();
     } catch (err: any) {
       toast.error(err.message);
     } finally {
@@ -296,11 +320,11 @@ function RegistrationFormStep({
   };
 
   return (
-    <div id="register" className="rounded-3xl border border-charcoal/10 bg-white p-6 shadow-sm md:p-8">
+    <div id="register" className="scroll-mt-24 rounded-3xl border border-charcoal/10 bg-white p-5 shadow-sm sm:p-6 md:p-8">
       <div className="flex flex-wrap items-end justify-between gap-2">
         <div>
-          <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-charcoal/50">Step 1 of 2</p>
-          <h3 className="font-heading text-2xl font-bold text-charcoal">Player registration</h3>
+          <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-charcoal/50">Player registration</p>
+          <h3 className="font-heading text-2xl font-bold text-charcoal">One form. Three parts.</h3>
         </div>
         <div className="text-right">
           {coupon && <div className="text-sm text-charcoal/45 line-through">₹{price.toLocaleString('en-IN')}</div>}
@@ -309,265 +333,225 @@ function RegistrationFormStep({
         </div>
       </div>
 
-      <form onSubmit={submit} className="mt-6 space-y-6">
-        {isCricket && (
-          <div className="flex items-center gap-4">
-            <button
-              type="button"
-              onClick={() => fileRef.current?.click()}
-              className="relative flex h-28 w-24 shrink-0 items-center justify-center overflow-hidden rounded-2xl border-2 border-dashed border-charcoal/20 bg-light-grey/40 transition hover:border-charcoal/40"
-              aria-label="Upload player photo"
-            >
-              {uploading ? (
-                <Loader2 className="h-6 w-6 animate-spin text-charcoal/50" />
-              ) : photoUrl ? (
-                <Image src={photoUrl} alt="Your photo" fill sizes="96px" className="object-cover" />
-              ) : (
-                <Camera className="h-7 w-7 text-charcoal/40" />
-              )}
-            </button>
-            <div className="text-sm">
-              <p className="font-semibold text-charcoal">Player photo *</p>
-              <p className="text-charcoal/60">Clear, front-facing photo. Shown on your player card during the auction.</p>
-              <p className="mt-0.5 text-xs text-charcoal/45">{UPLOAD_HINT}</p>
-              <input ref={fileRef} type="file" accept="image/jpeg,image/png,image/webp" className="hidden"
-                onChange={(e) => { onPhoto(e.target.files?.[0]); e.target.value = ''; }} />
-            </div>
-          </div>
-        )}
+      <ol className="mt-4 grid grid-cols-4 gap-1.5 text-center text-[10px] font-bold uppercase leading-tight tracking-wider text-charcoal/55 sm:text-[11px]">
+        {['Your details', needsPayment ? 'Pay by UPI' : 'Coupon', needsPayment ? 'Upload screenshot' : 'Submit', 'Organiser approves'].map((t, i) => (
+          <li key={t} className={`rounded-lg px-1 py-2 ${i === 3 ? 'bg-emerald-50 text-emerald-800' : 'bg-light-grey/70'}`}>
+            <span className="block text-sm font-black">{i + 1}</span>{t}
+          </li>
+        ))}
+      </ol>
 
-        <div className="grid gap-4 sm:grid-cols-2">
-          <div><label className={labelCls}>Full name *</label><input required className={inputCls} value={form.name} onChange={set('name')} /></div>
-          <div><label className={labelCls}>Mobile (WhatsApp) *</label><input required type="tel" inputMode="tel" autoComplete="tel" maxLength={18} className={inputCls} value={form.phone} onChange={set('phone')} placeholder="98765 43210" /></div>
-          <div><label className={labelCls}>Age *</label><input required type="number" min={10} max={80} className={inputCls} value={form.age} onChange={set('age')} /></div>
+      {rejectedReason && (
+        <div className="mt-5 flex gap-2 rounded-xl border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900">
+          <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
+          <span>
+            The organiser couldn&apos;t verify your last payment: <strong>{rejectedReason}</strong>. Check the details below,
+            attach the correct screenshot and submit again.
+          </span>
         </div>
+      )}
 
-        {isCricket && (
-          <>
-            <div>
-              <label className={labelCls}>Playing role *</label>
-              <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-                {PLAYER_ROLES.map((r) => (
-                  <button key={r.value} type="button" onClick={() => setForm((f) => ({ ...f, role: r.value }))}
-                    className={`rounded-xl border-2 px-3 py-2.5 text-sm font-semibold transition ${
-                      form.role === r.value ? 'border-charcoal bg-charcoal text-white' : 'border-charcoal/15 hover:border-charcoal/35'
-                    }`}>
-                    {r.label}
-                  </button>
-                ))}
-              </div>
-            </div>
-            <div className="grid gap-4 sm:grid-cols-2">
-              <div>
-                <label className={labelCls}>Batting *</label>
-                <select required className={inputCls} value={form.battingHand} onChange={set('battingHand')}>
-                  {BATTING_HANDS.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
-                </select>
-              </div>
-              <div>
-                <label className={labelCls}>Bowling *</label>
-                <select required className={inputCls} value={form.bowlingStyle} onChange={set('bowlingStyle')}>
-                  <option value="">Select</option>
-                  {BOWLING_STYLES.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
-                </select>
-              </div>
-              <div>
-                <label className={labelCls}>Jersey name *</label>
-                <input required maxLength={14} className={`${inputCls} uppercase`} value={form.jerseyName} onChange={set('jerseyName')} />
-              </div>
-              <div className="grid grid-cols-2 gap-3">
-                <div><label className={labelCls}>Number *</label><input required type="number" min={0} max={999} className={inputCls} value={form.jerseyNumber} onChange={set('jerseyNumber')} /></div>
-                <div>
-                  <label className={labelCls}>T-shirt *</label>
-                  <select required className={inputCls} value={form.tshirtSize} onChange={set('tshirtSize')}>
-                    <option value="">Size</option>
-                    {TSHIRT_SIZES.map((s) => <option key={s} value={s}>{s}</option>)}
-                  </select>
-                </div>
-              </div>
-              <div className="sm:col-span-2">
-                <label className={labelCls}>Cricket experience (optional)</label>
-                <textarea rows={2} maxLength={300} className={inputCls} value={form.experience} onChange={set('experience')}
-                  placeholder="Tournaments played, best performance, etc." />
-              </div>
-            </div>
-          </>
-        )}
-
-        <div>
-          <label className={labelCls}>Coupon code (optional)</label>
-          {coupon ? (
-            <div className="flex items-center justify-between gap-3 rounded-xl border border-emerald-300 bg-emerald-50 px-4 py-2.5 text-sm">
-              <span className="flex items-center gap-2 font-semibold text-emerald-800">
-                <Tag className="h-4 w-4" /> <span className="font-mono">{coupon.code}</span> · −₹{coupon.discountAmount.toLocaleString('en-IN')}
-              </span>
-              <button type="button" onClick={removeCoupon} aria-label="Remove coupon" className="text-emerald-800/70 hover:text-emerald-900">
-                <X className="h-4 w-4" />
+      <form onSubmit={submit} className="mt-6 space-y-8" noValidate>
+        {/* 1 — details */}
+        <section className="space-y-5">
+          <PartHead n={1} title="Your details" />
+          {isCricket && (
+            <div className="flex items-center gap-4">
+              <button type="button" onClick={() => photoRef.current?.click()}
+                className={`relative flex h-28 w-24 shrink-0 items-center justify-center overflow-hidden rounded-2xl border-2 border-dashed transition hover:border-charcoal/40 ${photoUrl ? 'border-emerald-400' : 'border-charcoal/20 bg-light-grey/40'}`}
+                aria-label="Upload player photo">
+                {uploadingPhoto ? <Loader2 className="h-6 w-6 animate-spin text-charcoal/50" />
+                  : photoUrl ? <Image src={photoUrl} alt="Your photo" fill sizes="96px" className="object-cover" />
+                  : <Camera className="h-7 w-7 text-charcoal/40" />}
               </button>
-            </div>
-          ) : (
-            <div className="flex gap-2">
-              <input className={`${inputCls} font-mono uppercase`} value={couponInput} maxLength={40}
-                onChange={(e) => setCouponInput(e.target.value)}
-                onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); applyCoupon(); } }}
-                placeholder="Have a code?" />
-              <button type="button" onClick={() => applyCoupon()} disabled={checkingCoupon || !couponInput.trim()}
-                className="shrink-0 rounded-xl border-2 border-charcoal px-4 text-sm font-bold text-charcoal transition hover:bg-charcoal hover:text-white disabled:opacity-40">
-                {checkingCoupon ? <Loader2 className="h-4 w-4 animate-spin" /> : 'Apply'}
-              </button>
+              <div className="text-sm">
+                <p className="font-semibold text-charcoal">Player photo *</p>
+                <p className="text-charcoal/60">Clear, front-facing photo. Goes on your player card.</p>
+                <p className="mt-0.5 text-xs text-charcoal/45">{UPLOAD_HINT}</p>
+                <input ref={photoRef} type="file" accept="image/jpeg,image/png,image/webp" className="hidden"
+                  onChange={(e) => { onPhoto(e.target.files?.[0]); e.target.value = ''; }} />
+              </div>
             </div>
           )}
-        </div>
 
-        <button type="submit" disabled={saving || uploading || checkingCoupon || (isCricket && !form.role)}
-          className="flex w-full items-center justify-center gap-2 rounded-2xl bg-charcoal px-6 py-4 font-bold text-white shadow-lg transition hover:opacity-90 disabled:opacity-50">
-          {saving ? <><Loader2 className="h-5 w-5 animate-spin" /> Saving…</> : total > 0 ? `Continue to payment · ₹${total.toLocaleString('en-IN')}` : 'Register with coupon'}
-        </button>
+          <div className="grid gap-4 sm:grid-cols-2">
+            <div><label className={labelCls}>Full name *</label><input className={inputCls} value={form.name} onChange={set('name')} autoComplete="name" /></div>
+            <div><label className={labelCls}>Mobile (WhatsApp) *</label><input type="tel" inputMode="tel" autoComplete="tel" maxLength={18} className={inputCls} value={form.phone} onChange={set('phone')} placeholder="98765 43210" /></div>
+            <div><label className={labelCls}>Age *</label><input type="number" inputMode="numeric" min={10} max={80} className={inputCls} value={form.age} onChange={set('age')} /></div>
+          </div>
+
+          {isCricket && (
+            <>
+              <div>
+                <label className={labelCls}>Playing role *</label>
+                <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+                  {PLAYER_ROLES.map((r) => (
+                    <button key={r.value} type="button" onClick={() => setForm((f) => ({ ...f, role: r.value }))}
+                      className={`rounded-xl border-2 px-3 py-2.5 text-sm font-semibold transition ${
+                        form.role === r.value ? 'border-charcoal bg-charcoal text-white' : 'border-charcoal/15 hover:border-charcoal/35'
+                      }`}>
+                      {r.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+              <div className="grid gap-4 sm:grid-cols-2">
+                <div>
+                  <label className={labelCls}>Batting *</label>
+                  <select className={inputCls} value={form.battingHand} onChange={set('battingHand')}>
+                    {BATTING_HANDS.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
+                  </select>
+                </div>
+                <div>
+                  <label className={labelCls}>Bowling *</label>
+                  <select className={inputCls} value={form.bowlingStyle} onChange={set('bowlingStyle')}>
+                    <option value="">Select</option>
+                    {BOWLING_STYLES.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
+                  </select>
+                </div>
+                <div>
+                  <label className={labelCls}>Name on jersey *</label>
+                  <input maxLength={14} className={`${inputCls} uppercase`} value={form.jerseyName} onChange={set('jerseyName')} />
+                </div>
+                <div className="grid grid-cols-2 gap-3">
+                  <div><label className={labelCls}>Number *</label><input type="number" inputMode="numeric" min={0} max={999} className={inputCls} value={form.jerseyNumber} onChange={set('jerseyNumber')} /></div>
+                  <div>
+                    <label className={labelCls}>T-shirt *</label>
+                    <select className={inputCls} value={form.tshirtSize} onChange={set('tshirtSize')}>
+                      <option value="">Size</option>
+                      {TSHIRT_SIZES.map((s) => <option key={s} value={s}>{s}</option>)}
+                    </select>
+                  </div>
+                </div>
+                <div className="sm:col-span-2">
+                  <label className={labelCls}>Cricket experience (optional)</label>
+                  <textarea rows={2} maxLength={300} className={inputCls} value={form.experience} onChange={set('experience')}
+                    placeholder="Tournaments played, best performance, etc." />
+                </div>
+              </div>
+            </>
+          )}
+        </section>
+
+        {/* 2 — coupon + pay */}
+        <section className="space-y-4 border-t border-charcoal/10 pt-7">
+          <PartHead n={2} title={needsPayment ? `Pay ₹${total.toLocaleString('en-IN')} by UPI` : 'Coupon'} />
+          <div>
+            <label className={labelCls}>Coupon code (optional)</label>
+            {coupon ? (
+              <div className="flex items-center justify-between gap-3 rounded-xl border border-emerald-300 bg-emerald-50 px-4 py-2.5 text-sm">
+                <span className="flex items-center gap-2 font-semibold text-emerald-800">
+                  <Tag className="h-4 w-4" /> <span className="font-mono">{coupon.code}</span> · −₹{coupon.discountAmount.toLocaleString('en-IN')}
+                </span>
+                <button type="button" onClick={removeCoupon} aria-label="Remove coupon" className="text-emerald-800/70 hover:text-emerald-900">
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
+            ) : (
+              <div className="flex gap-2">
+                <input className={`${inputCls} font-mono uppercase`} value={couponInput} maxLength={40}
+                  onChange={(e) => setCouponInput(e.target.value)}
+                  onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); applyCoupon(); } }}
+                  placeholder="Have a code?" />
+                <button type="button" onClick={() => applyCoupon()} disabled={checkingCoupon || !couponInput.trim()}
+                  className="shrink-0 rounded-xl border-2 border-charcoal px-4 text-sm font-bold text-charcoal transition hover:bg-charcoal hover:text-white disabled:opacity-40">
+                  {checkingCoupon ? <Loader2 className="h-4 w-4 animate-spin" /> : 'Apply'}
+                </button>
+              </div>
+            )}
+          </div>
+
+          {needsPayment ? (
+            <div className="grid gap-5 rounded-2xl bg-light-grey/50 p-4 sm:p-5 md:grid-cols-[auto_1fr] md:items-center">
+              <div className="mx-auto rounded-2xl border border-charcoal/10 bg-white p-3">
+                <QRCodeSVG value={upiLink} size={184} level="M" marginSize={0} />
+                <p className="mt-2 text-center text-[11px] text-charcoal/55">Scan with GPay · PhonePe · Paytm</p>
+              </div>
+              <div className="space-y-2.5">
+                <a href={upiLink}
+                  className="flex w-full items-center justify-center gap-2 rounded-2xl bg-charcoal px-5 py-3.5 font-bold text-white md:hidden">
+                  <Smartphone className="h-5 w-5" /> Pay ₹{total.toLocaleString('en-IN')} in UPI app
+                </a>
+                <Row label="Amount" value={`₹${total.toLocaleString('en-IN')}`} />
+                <Row label="UPI ID" value={event.upiId} onCopy={() => copy(event.upiId, 'UPI ID')} />
+                {event.upiPayeeName && <Row label="Name" value={event.upiPayeeName} />}
+                <p className="text-xs leading-relaxed text-charcoal/60">
+                  Pay exactly <strong>₹{total.toLocaleString('en-IN')}</strong>, then come back here and upload the screenshot below.
+                  Keep this page open while you pay.
+                </p>
+              </div>
+            </div>
+          ) : (
+            <p className="rounded-xl bg-emerald-50 px-4 py-3 text-sm font-semibold text-emerald-800">
+              Your coupon covers the full fee, so there&apos;s nothing to pay.
+            </p>
+          )}
+        </section>
+
+        {/* 3 — proof */}
+        {needsPayment && (
+          <section className="space-y-4 border-t border-charcoal/10 pt-7">
+            <PartHead n={3} title="Upload payment screenshot" />
+            <label className={`flex cursor-pointer items-center gap-4 rounded-2xl border-2 border-dashed p-4 transition hover:border-charcoal/40 ${
+              proofUrl ? 'border-emerald-400 bg-emerald-50' : 'border-charcoal/20'}`}>
+              <span className={`relative flex h-20 w-16 shrink-0 items-center justify-center overflow-hidden rounded-xl ${proofUrl ? '' : 'bg-light-grey'}`}>
+                {uploadingProof ? <Loader2 className="h-5 w-5 animate-spin text-charcoal/50" />
+                  // eslint-disable-next-line @next/next/no-img-element
+                  : proofUrl ? <img src={proofUrl} alt="Payment screenshot" className="h-full w-full object-cover" />
+                  : <ImagePlus className="h-6 w-6 text-charcoal/40" />}
+              </span>
+              <span className="text-sm">
+                <span className={`block font-semibold ${proofUrl ? 'text-emerald-800' : 'text-charcoal'}`}>
+                  {proofUrl ? 'Screenshot attached — tap to change' : 'Attach payment screenshot *'}
+                </span>
+                <span className="block text-charcoal/60">It should show ₹{total.toLocaleString('en-IN')}, the date and &quot;Paid&quot; / &quot;Successful&quot;.</span>
+                <span className="block text-xs text-charcoal/45">{UPLOAD_HINT}</span>
+              </span>
+              <input type="file" accept="image/jpeg,image/png,image/webp" className="hidden"
+                onChange={(e) => { onProof(e.target.files?.[0]); e.target.value = ''; }} />
+            </label>
+            <div>
+              <label className={labelCls}>UPI transaction ID / UTR (optional)</label>
+              <input inputMode="numeric" className={`${inputCls} font-mono tracking-wider`} value={utr}
+                onChange={(e) => setUtr(e.target.value)} placeholder="12-digit number, if you can find it" />
+              <p className="mt-1 text-xs text-charcoal/55">
+                Helps us match your payment faster. GPay: &quot;UPI transaction ID&quot;, PhonePe: &quot;UTR&quot;, Paytm: &quot;UPI Ref. No.&quot;
+              </p>
+            </div>
+          </section>
+        )}
+
+        <div className="space-y-3 border-t border-charcoal/10 pt-6">
+          {missing.length > 0 && (
+            <p className="rounded-xl bg-light-grey/70 px-4 py-2.5 text-xs text-charcoal/65">
+              <strong className="text-charcoal">Still needed:</strong> {missing.join(', ')}
+            </p>
+          )}
+          <button type="submit" disabled={busy || missing.length > 0}
+            className="flex w-full items-center justify-center gap-2 rounded-2xl bg-emerald-600 px-6 py-4 font-bold text-white shadow-lg transition hover:bg-emerald-700 disabled:bg-charcoal/30 disabled:shadow-none">
+            {saving ? <><Loader2 className="h-5 w-5 animate-spin" /> Submitting…</> : 'Submit registration'}
+          </button>
+          <p className="flex items-center justify-center gap-1.5 text-center text-[11px] text-charcoal/50">
+            <ShieldCheck className="h-3.5 w-3.5 shrink-0" /> The organiser checks your payment and approves you. Your player card goes live after that.
+          </p>
+        </div>
       </form>
     </div>
   );
 }
 
-// ─────────────────────────────────────────────────────────────────────
-function PaymentStep({
-  event, pay, failureReason, onEdit, onSubmitted,
-}: {
-  event: Props['event'];
-  pay: PayInfo;
-  failureReason: string | null;
-  onEdit: () => void;
-  onSubmitted: () => void;
-}) {
-  const [utr, setUtr] = useState('');
-  const [proofUrl, setProofUrl] = useState<string | null>(null);
-  const [uploading, setUploading] = useState(false);
-  const [submitting, setSubmitting] = useState(false);
-  const [done, setDone] = useState(false);
-
-  const copy = async (text: string, what: string) => {
-    try {
-      await navigator.clipboard.writeText(text);
-      toast.success(`${what} copied`);
-    } catch {
-      toast.error('Could not copy');
-    }
-  };
-
-  const submit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!proofUrl) {
-      toast.error('Please attach your payment screenshot');
-      return;
-    }
-    setSubmitting(true);
-    try {
-      const res = await fetch(`/api/registrations/${pay.registrationId}/upi-proof`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ utr, proofUrl }),
-      });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error(data.message || data.error?.message || 'Could not submit');
-      setDone(true);
-      toast.success('Submitted! We will verify and confirm your spot.');
-      onSubmitted();
-    } catch (err: any) {
-      toast.error(err.message);
-    } finally {
-      setSubmitting(false);
-    }
-  };
-
-  if (done) {
-    return (
-      <StatusCard tone="info" icon={<Clock className="h-12 w-12 text-amber-600" />} title="Payment submitted — verifying">
-        <p className="text-sm text-charcoal/70">Thanks! We'll confirm your spot once we've matched your payment.</p>
-      </StatusCard>
-    );
-  }
-
+function PartHead({ n, title }: { n: number; title: string }) {
   return (
-    <div id="register" className="rounded-3xl border border-charcoal/10 bg-white p-6 shadow-sm md:p-8">
-      <div className="flex items-start justify-between gap-3">
-        <div>
-          <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-charcoal/50">Step 2 of 2</p>
-          <h3 className="font-heading text-2xl font-bold text-charcoal">Pay ₹{pay.amount.toLocaleString('en-IN')} via UPI</h3>
-        </div>
-        <button onClick={onEdit} className="flex items-center gap-1 text-sm font-semibold text-charcoal/60 hover:text-charcoal">
-          <Pencil className="h-3.5 w-3.5" /> Edit details
-        </button>
-      </div>
-
-      {failureReason && (
-        <div className="mt-4 flex gap-2 rounded-xl border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900">
-          <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
-          <span>We couldn't verify your last payment: {failureReason}. Please check and resubmit.</span>
-        </div>
-      )}
-
-      <div className="mt-6 grid gap-6 md:grid-cols-[auto_1fr] md:items-center">
-        <div className="mx-auto rounded-2xl border border-charcoal/10 bg-white p-4">
-          <QRCodeSVG value={pay.upiLink} size={196} level="M" marginSize={0} />
-          <p className="mt-2 text-center text-[11px] text-charcoal/55">Scan with GPay · PhonePe · Paytm</p>
-        </div>
-        <div className="space-y-3">
-          <a href={pay.upiLink}
-            className="flex w-full items-center justify-center gap-2 rounded-2xl bg-charcoal px-5 py-3.5 font-bold text-white md:hidden">
-            <Smartphone className="h-5 w-5" /> Pay with UPI app
-          </a>
-          <Row label="UPI ID" value={event.upiId} onCopy={() => copy(event.upiId, 'UPI ID')} />
-          {event.upiPayeeName && <Row label="Name" value={event.upiPayeeName} />}
-          <Row label="Amount" value={`₹${pay.amount.toLocaleString('en-IN')}`} />
-          <Row label="Note / ref" value={pay.referenceCode} mono onCopy={() => copy(pay.referenceCode, 'Reference')} />
-          <p className="text-xs text-charcoal/55">
-            If you pay by typing the UPI ID, add <strong className="font-mono">{pay.referenceCode}</strong> in the payment note.
-          </p>
-        </div>
-      </div>
-
-      <form onSubmit={submit} className="mt-6 space-y-4 border-t border-charcoal/10 pt-6">
-        <div>
-          <label className={labelCls}>UPI transaction ID (UTR) *</label>
-          <input required inputMode="numeric" className={`${inputCls} font-mono tracking-wider`} value={utr}
-            onChange={(e) => setUtr(e.target.value)} placeholder="12-digit number, e.g. 412345678901" />
-          <p className="mt-1 text-xs text-charcoal/55">
-            Find it in your UPI app's payment details — GPay: "UPI transaction ID", PhonePe: "UTR" (not the ID starting with T), Paytm: "UPI Ref. No.".
-          </p>
-        </div>
-        <div>
-          <label className={labelCls}>Payment screenshot *</label>
-          <label className={`flex cursor-pointer items-center gap-2 rounded-xl border border-dashed px-4 py-3 text-sm hover:border-charcoal/40 ${
-            proofUrl ? 'border-emerald-400 bg-emerald-50 text-emerald-800' : 'border-charcoal/25 text-charcoal/70'}`}>
-            {uploading ? <Loader2 className="h-4 w-4 animate-spin" /> : proofUrl ? <CheckCircle2 className="h-4 w-4 text-emerald-600" /> : <Camera className="h-4 w-4" />}
-            {proofUrl ? 'Screenshot attached — tap to change' : 'Attach screenshot of the successful payment'}
-            <input type="file" accept="image/jpeg,image/png,image/webp" className="hidden"
-              onChange={async (e) => {
-                const f = e.target.files?.[0];
-                e.target.value = '';
-                if (!f) return;
-                setUploading(true);
-                try { setProofUrl(await uploadImage(f, 'payments', 2000)); }
-                catch (err: any) { toast.error(err.message); }
-                finally { setUploading(false); }
-              }} />
-          </label>
-        </div>
-        <p className="-mt-2 text-xs text-charcoal/55">Required. It should show the amount, date and UPI transaction ID. {UPLOAD_HINT}.</p>
-        <button type="submit" disabled={submitting || uploading || !proofUrl}
-          className="flex w-full items-center justify-center gap-2 rounded-2xl bg-emerald-600 px-6 py-4 font-bold text-white shadow-lg transition hover:bg-emerald-700 disabled:opacity-50">
-          {submitting ? <><Loader2 className="h-5 w-5 animate-spin" /> Submitting…</> : "I've paid — submit for verification"}
-        </button>
-        <p className="flex items-center justify-center gap-1.5 text-[11px] text-charcoal/50">
-          <ShieldCheck className="h-3.5 w-3.5" /> Your spot is confirmed once the organiser verifies the payment.
-        </p>
-      </form>
+    <div className="flex items-center gap-3">
+      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-charcoal text-sm font-black text-white">{n}</span>
+      <h4 className="font-heading text-lg font-bold text-charcoal">{title}</h4>
     </div>
   );
 }
 
 function Row({ label, value, mono, onCopy }: { label: string; value: string; mono?: boolean; onCopy?: () => void }) {
   return (
-    <div className="flex items-center justify-between gap-3 rounded-xl bg-light-grey/50 px-4 py-2.5">
+    <div className="flex items-center justify-between gap-3 rounded-xl bg-white px-4 py-2.5">
       <span className="text-xs font-bold uppercase tracking-wider text-charcoal/50">{label}</span>
       <span className={`flex min-w-0 items-center gap-2 text-sm font-semibold text-charcoal ${mono ? 'font-mono' : ''}`}>
         <span className="truncate">{value}</span>
@@ -590,7 +574,7 @@ function StatusCard({ tone, icon, title, children }: {
     muted: 'border-charcoal/10 bg-light-grey/50',
   }[tone];
   return (
-    <div id="register" className={`rounded-3xl border-2 p-6 text-center md:p-8 ${cls}`}>
+    <div id="register" className={`scroll-mt-24 rounded-3xl border-2 p-6 text-center md:p-8 ${cls}`}>
       <div className="flex justify-center">{icon}</div>
       <h3 className="mt-3 font-heading text-2xl font-bold text-charcoal">{title}</h3>
       <div className="mt-3">{children}</div>

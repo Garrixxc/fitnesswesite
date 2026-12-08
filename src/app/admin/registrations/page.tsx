@@ -35,43 +35,38 @@ interface Registration {
     } | null;
 }
 
-// One state per row, derived from registration + payment, so the list never shows
-// "Confirmed" next to "Awaiting payment" without saying why.
-type State = 'verify' | 'unpaid' | 'rejected' | 'paid' | 'confirmed' | 'pending' | 'cancelled';
+// One state per row. A player is only on the public page once YOU approve them.
+type State = 'waiting' | 'approved' | 'rejected' | 'incomplete' | 'cancelled';
 
 function stateOf(r: Registration): State {
     if (r.status === 'CANCELLED') return 'cancelled';
+    if (r.status === 'CONFIRMED') return 'approved';
     const p = r.payment;
-    if (!p) return r.status === 'CONFIRMED' ? 'confirmed' : 'pending';
-    if (p.status === 'COMPLETED') return 'paid';
-    if (p.status === 'UNDER_REVIEW') return 'verify';
-    if (p.status === 'FAILED') return 'rejected';
-    return 'unpaid';
+    if (p?.status === 'UNDER_REVIEW' || p?.status === 'COMPLETED') return 'waiting';
+    if (p?.status === 'FAILED') return 'rejected';
+    return 'incomplete';
 }
 
 const STATE: Record<State, { label: string; dot: string }> = {
-    verify: { label: 'To verify', dot: 'bg-amber-400' },
-    unpaid: { label: 'Unpaid', dot: 'bg-charcoal/25' },
-    rejected: { label: 'Rejected', dot: 'bg-red-500' },
-    paid: { label: 'Paid', dot: 'bg-emerald-500' },
-    confirmed: { label: 'Confirmed', dot: 'bg-emerald-500' },
-    pending: { label: 'Pending', dot: 'bg-charcoal/25' },
+    waiting: { label: 'Waiting for your OK', dot: 'bg-amber-400' },
+    approved: { label: 'Approved · on page', dot: 'bg-emerald-500' },
+    rejected: { label: 'Rejected · resubmitting', dot: 'bg-red-500' },
+    incomplete: { label: 'Incomplete · no screenshot', dot: 'bg-charcoal/25' },
     cancelled: { label: 'Cancelled', dot: 'bg-charcoal/15' },
 };
 
-type Tab = 'all' | 'verify' | 'unpaid' | 'confirmed' | 'cancelled';
+type Tab = 'waiting' | 'approved' | 'other' | 'cancelled' | 'all';
 const TABS: { key: Tab; label: string; match: (s: State) => boolean }[] = [
-    { key: 'all', label: 'All', match: (s) => s !== 'cancelled' },
-    { key: 'verify', label: 'To verify', match: (s) => s === 'verify' },
-    { key: 'unpaid', label: 'Unpaid', match: (s) => s === 'unpaid' || s === 'rejected' || s === 'pending' },
-    { key: 'confirmed', label: 'Confirmed', match: (s) => s === 'paid' || s === 'confirmed' },
+    { key: 'waiting', label: 'Waiting for OK', match: (s) => s === 'waiting' },
+    { key: 'approved', label: 'Approved', match: (s) => s === 'approved' },
+    { key: 'other', label: 'Rejected / incomplete', match: (s) => s === 'rejected' || s === 'incomplete' },
     { key: 'cancelled', label: 'Cancelled', match: (s) => s === 'cancelled' },
+    { key: 'all', label: 'All', match: (s) => s !== 'cancelled' },
 ];
 
 const inr = (n: number) => `₹${n.toLocaleString('en-IN')}`;
 const when = (d: string | null | undefined) =>
     d ? new Date(d).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }) : '';
-const isUpi = (r: Registration) => r.payment?.paymentMethod === 'UPI_MANUAL';
 
 function whatsappLink(r: Registration, state: State) {
     const digits = r.phone.replace(/\D/g, '');
@@ -79,11 +74,13 @@ function whatsappLink(r: Registration, state: State) {
     const url = `https://www.athletecult.com/events/${r.event.slug}`;
     const first = r.name.split(' ')[0];
     const text =
-        state === 'paid' || state === 'confirmed'
-            ? `Hi ${first}, your spot in ${r.event.title} is confirmed. See you there! ${url}`
-            : state === 'verify'
-                ? `Hi ${first}, we've received your payment details for ${r.event.title} and are checking them now.`
-                : `Hi ${first}, your registration for ${r.event.title} is saved but the payment isn't complete yet. Please pay and submit your UTR + screenshot here: ${url}`;
+        state === 'approved'
+            ? `Hi ${first}, you're approved for ${r.event.title}! Your player card is live: ${url}/league/players`
+            : state === 'waiting'
+                ? `Hi ${first}, we've received your registration for ${r.event.title} and are checking the payment now.`
+                : state === 'rejected'
+                    ? `Hi ${first}, we couldn't verify your payment for ${r.event.title}${r.payment?.failureReason ? ` (${r.payment.failureReason})` : ''}. Please open the link and submit again with the correct screenshot: ${url}`
+                    : `Hi ${first}, your registration for ${r.event.title} isn't complete yet. Please fill the form, pay by UPI and upload the screenshot here: ${url}`;
     return `https://wa.me/${to}?text=${encodeURIComponent(text)}`;
 }
 
@@ -100,7 +97,7 @@ export default function AdminRegistrationsPage() {
     const [registrations, setRegistrations] = useState<Registration[]>([]);
     const [loading, setLoading] = useState(true);
     const [search, setSearch] = useState('');
-    const [tab, setTab] = useState<Tab>('all');
+    const [tab, setTab] = useState<Tab>('waiting');
     const [eventSlug, setEventSlug] = useState('ALL');
     const [openId, setOpenId] = useState<string | null>(null);
 
@@ -133,10 +130,10 @@ export default function AdminRegistrationsPage() {
         const states = inEvent.map(stateOf);
         return {
             players: states.filter((s) => s !== 'cancelled').length,
-            confirmed: states.filter((s) => s === 'paid' || s === 'confirmed').length,
-            verify: states.filter((s) => s === 'verify').length,
-            unpaid: states.filter((s) => s === 'unpaid' || s === 'rejected' || s === 'pending').length,
-            collected: inEvent.reduce((sum, r) => sum + (r.payment?.status === 'COMPLETED' ? r.payment.amount : 0), 0),
+            approved: states.filter((s) => s === 'approved').length,
+            waiting: states.filter((s) => s === 'waiting').length,
+            other: states.filter((s) => s === 'rejected' || s === 'incomplete').length,
+            collected: inEvent.reduce((sum, r) => sum + (r.status === 'CONFIRMED' && r.payment?.status === 'COMPLETED' ? r.payment.amount : 0), 0),
         };
     }, [inEvent]);
 
@@ -191,10 +188,10 @@ export default function AdminRegistrationsPage() {
                 {/* Ledger */}
                 <dl className="mt-8 grid grid-cols-2 border-y-2 border-charcoal sm:mt-10 sm:grid-cols-3 lg:grid-cols-5">
                     {[
+                        ['Waiting for OK', stats.waiting, stats.waiting > 0],
+                        ['Approved', stats.approved],
+                        ['Not complete', stats.other],
                         ['Players', stats.players],
-                        ['Confirmed', stats.confirmed],
-                        ['To verify', stats.verify, stats.verify > 0],
-                        ['Unpaid', stats.unpaid],
                         ['Collected', inr(stats.collected)],
                     ].map(([label, value, hot], i) => (
                         <div key={label as string}
@@ -217,7 +214,7 @@ export default function AdminRegistrationsPage() {
                                 <button key={t.key} onClick={() => setTab(t.key)}
                                     className={`whitespace-nowrap border-b-2 pb-3 text-sm transition ${active ? 'border-charcoal font-bold text-charcoal' : 'border-transparent font-medium text-charcoal/45 hover:text-charcoal'}`}>
                                     {t.label}
-                                    <sup className={`ml-1 text-[10px] font-bold tabular-nums ${t.key === 'verify' && count > 0 ? 'text-amber-500' : ''}`}>{count}</sup>
+                                    <sup className={`ml-1 text-[10px] font-bold tabular-nums ${t.key === 'waiting' && count > 0 ? 'text-amber-500' : ''}`}>{count}</sup>
                                 </button>
                             );
                         })}
@@ -237,7 +234,7 @@ export default function AdminRegistrationsPage() {
                     <div className="flex items-center gap-2 py-16 text-sm text-charcoal/50"><Loader2 className="h-4 w-4 animate-spin" /> Loading</div>
                 ) : visible.length === 0 ? (
                     <p className="py-16 text-sm text-charcoal/50">
-                        {tab === 'verify' ? 'Nothing to verify. You\'re all caught up.' : 'No registrations here.'}
+                        {tab === 'waiting' ? 'Nobody waiting for approval. You\'re all caught up.' : 'No registrations here.'}
                     </p>
                 ) : (
                     <ul className="divide-y divide-charcoal/10">
@@ -255,7 +252,7 @@ export default function AdminRegistrationsPage() {
 function Row({ r, showEvent, onOpen }: { r: Registration; showEvent: boolean; onOpen: () => void }) {
     const s = stateOf(r);
     const a = r.formAnswers ?? {};
-    const cta = s === 'verify' ? 'Verify' : (s === 'unpaid' || s === 'rejected') && isUpi(r) ? 'Mark paid' : null;
+    const cta = s === 'waiting' ? 'Approve' : null;
     return (
         <li>
             <button onClick={onOpen}
@@ -285,7 +282,7 @@ function Row({ r, showEvent, onOpen }: { r: Registration; showEvent: boolean; on
                 </div>
                 <div className="flex justify-end">
                     {cta ? (
-                        <span className={`rounded-full px-4 py-2 text-xs font-bold transition ${s === 'verify' ? 'bg-charcoal text-white group-hover:bg-charcoal/85' : 'border border-charcoal/20 group-hover:border-charcoal'}`}>{cta}</span>
+                        <span className={`rounded-full px-4 py-2 text-xs font-bold transition bg-emerald-600 text-white group-hover:bg-emerald-700`}>{cta}</span>
                     ) : (
                         <ArrowUpRight className="h-5 w-5 text-charcoal/25 transition group-hover:text-charcoal" />
                     )}
@@ -305,14 +302,14 @@ function Avatar({ r, className }: { r: Registration; className: string }) {
 }
 
 // ─────────────────────────────────────────────────────────────────────
-type Confirming = null | 'paid' | 'reject' | 'cancel' | 'delete';
+type Confirming = null | 'approve' | 'unapprove' | 'reject' | 'cancel' | 'delete';
 
 function Drawer({ r, onClose, onChanged }: { r: Registration; onClose: () => void; onChanged: () => Promise<void> }) {
     const s = stateOf(r);
     const a = r.formAnswers ?? {};
     const p = r.payment;
     const [confirming, setConfirming] = useState<Confirming>(null);
-    const [reason, setReason] = useState('UTR not found in our bank statement');
+    const [reason, setReason] = useState('Payment not found in our bank account');
     const [busy, setBusy] = useState(false);
 
     useEffect(() => { setConfirming(null); }, [r.id]);
@@ -339,11 +336,13 @@ function Drawer({ r, onClose, onChanged }: { r: Registration; onClose: () => voi
         }
     };
 
-    const verify = (action: 'approve' | 'reject') =>
+    const verify = (action: 'approve' | 'reject' | 'unapprove') =>
         run(() => fetch(`/api/admin/registrations/${r.id}/verify-payment`, {
             method: 'POST', headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(action === 'approve' ? { action } : { action, reason }),
-        }), action === 'approve' ? `${r.name} is confirmed` : 'Payment rejected — the player can resubmit');
+            body: JSON.stringify(action === 'reject' ? { action, reason } : { action }),
+        }), action === 'approve' ? `${r.name} approved — their card is on the page`
+            : action === 'unapprove' ? `${r.name} taken off the page`
+            : 'Rejected — the player can submit again');
 
     const setStatus = (status: RegStatus, msg: string) =>
         run(() => fetch('/api/admin/registrations', {
@@ -352,7 +351,7 @@ function Drawer({ r, onClose, onChanged }: { r: Registration; onClose: () => voi
 
     const remove = () => run(() => fetch(`/api/admin/registrations?id=${r.id}`, { method: 'DELETE' }), 'Registration deleted', true);
 
-    const canMarkPaid = isUpi(r) && s !== 'paid' && s !== 'cancelled';
+    const canApprove = s === 'waiting' || s === 'rejected' || s === 'incomplete';
     const details: [string, React.ReactNode][] = [
         ['Phone', r.phone],
         ['Email', r.email],
@@ -403,11 +402,12 @@ function Drawer({ r, onClose, onChanged }: { r: Registration; onClose: () => voi
                                 {p.submittedAt && <KV k="Submitted" v={when(p.submittedAt)} />}
                                 {p.verifiedAt && <KV k="Verified" v={when(p.verifiedAt)} />}
                                 {p.failureReason && s === 'rejected' && <KV k="Rejected" v={p.failureReason} />}
+                                {!p.upiUtr && s === 'waiting' && <KV k="UTR" v="Not given" />}
                             </dl>
-                            {s === 'unpaid' && isUpi(r) && (
+                            {s === 'incomplete' && (
                                 <p className="mt-3 text-xs leading-relaxed text-charcoal/55">
-                                    {r.status === 'CONFIRMED' ? 'Spot was confirmed without a payment record. ' : ''}
-                                    No UTR or screenshot submitted yet. If the money is in the bank, mark it as paid.
+                                    No payment screenshot yet. Ask the player to finish the form on the event page, or approve
+                                    only if you already have the money.
                                 </p>
                             )}
                             {p.proofUrl && (
@@ -441,11 +441,15 @@ function Drawer({ r, onClose, onChanged }: { r: Registration; onClose: () => voi
 
                 {/* Actions */}
                 <footer className="sticky bottom-0 space-y-3 border-t border-charcoal/10 bg-white p-6 md:px-8">
-                    {confirming === 'paid' ? (
+                    {confirming === 'approve' ? (
                         <ConfirmBox
-                            text={`Only confirm if ${inr(p?.amount ?? 0)} from ${r.name} is in the bank account${p?.upiUtr ? ` (UTR ${p.upiUtr})` : ''}. They'll be confirmed and shown on the players page.`}
-                            yes={`Yes, ${inr(p?.amount ?? 0)} received`} busy={busy}
+                            text={`Check your bank first: is ${inr(p?.amount ?? 0)} from ${r.name} there${p?.upiUtr ? ` (UTR ${p.upiUtr})` : ''}? Approving confirms ${r.name.split(' ')[0]} and puts their player card on the league page.`}
+                            yes={`Yes, approve ${r.name.split(' ')[0]}`} busy={busy}
                             onYes={() => verify('approve')} onNo={() => setConfirming(null)} />
+                    ) : confirming === 'unapprove' ? (
+                        <ConfirmBox text={`Take ${r.name} off the players page? They go back to "Waiting for your OK" and you can approve again later.`}
+                            yes="Take off the page" danger busy={busy}
+                            onYes={() => verify('unapprove')} onNo={() => setConfirming(null)} />
                     ) : confirming === 'reject' ? (
                         <div className="space-y-3">
                             <label className="block text-xs font-semibold text-charcoal/60">Reason (the player sees this)</label>
@@ -469,15 +473,10 @@ function Drawer({ r, onClose, onChanged }: { r: Registration; onClose: () => voi
                     ) : (
                         <>
                             <div className="flex gap-2">
-                                {canMarkPaid ? (
-                                    <button onClick={() => setConfirming('paid')}
-                                        className="flex-1 rounded-full bg-charcoal py-3.5 text-sm font-bold text-white transition hover:bg-charcoal/85">
-                                        {s === 'verify' ? 'Verify payment' : 'Mark as paid'}
-                                    </button>
-                                ) : s === 'pending' ? (
-                                    <button disabled={busy} onClick={() => setStatus('CONFIRMED', `${r.name} is confirmed`)}
-                                        className="flex-1 rounded-full bg-charcoal py-3.5 text-sm font-bold text-white transition hover:bg-charcoal/85">
-                                        Confirm spot
+                                {canApprove ? (
+                                    <button onClick={() => setConfirming('approve')}
+                                        className="flex-1 rounded-full bg-emerald-600 py-3.5 text-sm font-bold text-white transition hover:bg-emerald-700">
+                                        ✓ Yes, approve
                                     </button>
                                 ) : s === 'cancelled' ? (
                                     <button disabled={busy} onClick={() => setStatus('PENDING', 'Registration restored')}
@@ -486,12 +485,13 @@ function Drawer({ r, onClose, onChanged }: { r: Registration; onClose: () => voi
                                     </button>
                                 ) : null}
                                 <a href={whatsappLink(r, s)} target="_blank" rel="noopener noreferrer"
-                                    className={`inline-flex items-center justify-center gap-2 rounded-full border-2 border-charcoal/15 px-5 py-3 text-sm font-bold transition hover:border-charcoal ${!canMarkPaid && s !== 'pending' && s !== 'cancelled' ? 'flex-1' : ''}`}>
+                                    className={`inline-flex items-center justify-center gap-2 rounded-full border-2 border-charcoal/15 px-5 py-3 text-sm font-bold transition hover:border-charcoal ${!canApprove && s !== 'cancelled' ? 'flex-1' : ''}`}>
                                     <MessageCircle className="h-4 w-4" /> WhatsApp
                                 </a>
                             </div>
                             <div className="flex flex-wrap gap-x-5 gap-y-2 text-xs font-semibold text-charcoal/45">
-                                {s === 'verify' && <button onClick={() => setConfirming('reject')} className="hover:text-red-600">Reject payment</button>}
+                                {s === 'waiting' && <button onClick={() => setConfirming('reject')} className="hover:text-red-600">Reject</button>}
+                                {s === 'approved' && <button onClick={() => setConfirming('unapprove')} className="hover:text-red-600">Take off the page</button>}
                                 {s !== 'cancelled' && <button onClick={() => setConfirming('cancel')} className="hover:text-red-600">Cancel registration</button>}
                                 <button onClick={() => setConfirming('delete')} className="hover:text-red-600">Delete</button>
                             </div>
