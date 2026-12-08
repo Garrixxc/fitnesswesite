@@ -41,12 +41,24 @@ export const CricketAnswersSchema = z.object({
 
 export type CricketAnswers = z.infer<typeof CricketAnswersSchema>;
 
+/**
+ * Indian mobile → 10 digits. Accepts "98765 43210", "+91 98765-43210", "919876543210", "09876543210".
+ * Only strips a 91 / 0 prefix when the number is longer than 10 digits, so real numbers
+ * starting with 91 (e.g. 9123456789) are kept as they are.
+ */
+export function normalizeIndianMobile(raw: string): string {
+  const digits = raw.replace(/\D/g, '');
+  if (digits.length === 12 && digits.startsWith('91')) return digits.slice(2);
+  if (digits.length === 11 && digits.startsWith('0')) return digits.slice(1);
+  return digits;
+}
+
 export const CricketRegistrationSchema = z.object({
   name: z.string().trim().min(2, 'Full name is required').max(80),
   phone: z
     .string()
-    .transform((v) => v.replace(/[\s-]/g, '').replace(/^\+?91/, ''))
-    .pipe(z.string().regex(/^[6-9]\d{9}$/, 'Enter a valid 10-digit mobile number')),
+    .transform(normalizeIndianMobile)
+    .pipe(z.string().regex(/^[6-9]\d{9}$/, 'Enter a valid 10-digit Indian mobile number (starting with 6, 7, 8 or 9)')),
   age: z.coerce.number().int().min(10, 'Minimum age is 10').max(80),
   photoUrl: z.string().url('Please upload your photo'),
   answers: CricketAnswersSchema,

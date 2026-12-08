@@ -18,9 +18,9 @@ export async function compressImage(file: File, maxDim = 1200): Promise<File> {
   return new File([blob], file.name.replace(/\.\w+$/, '') + '.jpg', { type: 'image/jpeg' });
 }
 
-export async function uploadImage(file: File, folder: UploadFolder): Promise<string> {
+export async function uploadImage(file: File, folder: UploadFolder, maxDim?: number): Promise<string> {
   const fd = new FormData();
-  fd.append('file', await compressImage(file));
+  fd.append('file', await compressImage(file, maxDim));
   fd.append('folder', folder);
   const res = await fetch('/api/upload', { method: 'POST', body: fd });
   const data = await res.json().catch(() => ({}));

@@ -313,7 +313,7 @@ function RegistrationFormStep({
 
         <div className="grid gap-4 sm:grid-cols-2">
           <div><label className={labelCls}>Full name *</label><input required className={inputCls} value={form.name} onChange={set('name')} /></div>
-          <div><label className={labelCls}>Mobile (WhatsApp) *</label><input required type="tel" inputMode="tel" className={inputCls} value={form.phone} onChange={set('phone')} placeholder="98765 43210" /></div>
+          <div><label className={labelCls}>Mobile (WhatsApp) *</label><input required type="tel" inputMode="tel" autoComplete="tel" maxLength={18} className={inputCls} value={form.phone} onChange={set('phone')} placeholder="98765 43210" /></div>
           <div><label className={labelCls}>Age *</label><input required type="number" min={10} max={80} className={inputCls} value={form.age} onChange={set('age')} /></div>
         </div>
 
@@ -506,7 +506,7 @@ function PaymentStep({
           <input required inputMode="numeric" className={`${inputCls} font-mono tracking-wider`} value={utr}
             onChange={(e) => setUtr(e.target.value)} placeholder="12-digit number, e.g. 412345678901" />
           <p className="mt-1 text-xs text-charcoal/55">
-            Find it in your UPI app under the payment details (GPay: "UPI transaction ID").
+            Find it in your UPI app's payment details — GPay: "UPI transaction ID", PhonePe: "UTR" (not the ID starting with T), Paytm: "UPI Ref. No.".
           </p>
         </div>
         <div>
@@ -520,7 +520,7 @@ function PaymentStep({
                 const f = e.target.files?.[0];
                 if (!f) return;
                 setUploading(true);
-                try { setProofUrl(await uploadImage(f, 'payments')); }
+                try { setProofUrl(await uploadImage(f, 'payments', 2000)); }
                 catch (err: any) { toast.error(err.message); }
                 finally { setUploading(false); }
               }} />
