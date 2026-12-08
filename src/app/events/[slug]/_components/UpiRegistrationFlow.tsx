@@ -11,7 +11,7 @@ import {
 import {
   PLAYER_ROLES, BATTING_HANDS, BOWLING_STYLES, TSHIRT_SIZES, ROLE_LABEL,
 } from '@/lib/cricket';
-import { uploadImage } from '@/lib/client-upload';
+import { uploadImage, UPLOAD_HINT } from '@/lib/client-upload';
 
 export type UpiRegistrationState = {
   id: string;
@@ -305,8 +305,9 @@ function RegistrationFormStep({
             <div className="text-sm">
               <p className="font-semibold text-charcoal">Player photo *</p>
               <p className="text-charcoal/60">Clear, front-facing photo. Shown on your player card during the auction.</p>
+              <p className="mt-0.5 text-xs text-charcoal/45">{UPLOAD_HINT}</p>
               <input ref={fileRef} type="file" accept="image/jpeg,image/png,image/webp" className="hidden"
-                onChange={(e) => onPhoto(e.target.files?.[0])} />
+                onChange={(e) => { onPhoto(e.target.files?.[0]); e.target.value = ''; }} />
             </div>
           </div>
         )}
@@ -518,6 +519,7 @@ function PaymentStep({
             <input type="file" accept="image/jpeg,image/png,image/webp" className="hidden"
               onChange={async (e) => {
                 const f = e.target.files?.[0];
+                e.target.value = '';
                 if (!f) return;
                 setUploading(true);
                 try { setProofUrl(await uploadImage(f, 'payments', 2000)); }
@@ -526,7 +528,7 @@ function PaymentStep({
               }} />
           </label>
         </div>
-        <p className="-mt-2 text-xs text-charcoal/55">Required. It should show the amount, date and UPI transaction ID.</p>
+        <p className="-mt-2 text-xs text-charcoal/55">Required. It should show the amount, date and UPI transaction ID. {UPLOAD_HINT}.</p>
         <button type="submit" disabled={submitting || uploading || !proofUrl}
           className="flex w-full items-center justify-center gap-2 rounded-2xl bg-emerald-600 px-6 py-4 font-bold text-white shadow-lg transition hover:bg-emerald-700 disabled:opacity-50">
           {submitting ? <><Loader2 className="h-5 w-5 animate-spin" /> Submitting…</> : "I've paid — submit for verification"}
