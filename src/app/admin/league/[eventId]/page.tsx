@@ -34,7 +34,7 @@ export default async function AdminLeaguePage(props: { params: Promise<{ eventId
     event: { id: event.id, slug: event.slug, title: event.title, status: event.status, startDate: event.startDate.toISOString(), totalRegistrations: event._count.registrations },
     league: event.league
       ? {
-          name: event.league.name, tagline: event.league.tagline, teamCount: event.league.teamCount,
+          name: event.league.name, tagline: event.league.tagline, season: event.league.season, teamCount: event.league.teamCount,
           pointsPerTeam: event.league.pointsPerTeam, auctionAt: event.league.auctionAt?.toISOString() ?? null,
           squadsPublished: event.league.squadsPublished, liveStreamUrl: event.league.liveStreamUrl,
           scorerEmails: event.league.scorerEmails,

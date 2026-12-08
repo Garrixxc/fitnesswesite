@@ -27,7 +27,7 @@ type Player = {
 export type ManagerData = {
   event: { id: string; slug: string; title: string; status: string; startDate: string; totalRegistrations: number };
   league: {
-    name: string; tagline: string | null; teamCount: number; pointsPerTeam: number; auctionAt: string | null;
+    name: string; tagline: string | null; season: number | null; teamCount: number; pointsPerTeam: number; auctionAt: string | null;
     squadsPublished: boolean; liveStreamUrl: string | null; scorerEmails: string[];
   } | null;
   teams: Team[];
@@ -131,6 +131,7 @@ function SettingsTab({ data }: { data: ManagerData }) {
   const [f, setF] = useState({
     name: l?.name ?? data.event.title,
     tagline: l?.tagline ?? '',
+    season: l?.season?.toString() ?? '',
     teamCount: l?.teamCount ?? 4,
     pointsPerTeam: l?.pointsPerTeam ?? 1000,
     auctionAt: toIstInput(l?.auctionAt ?? null),
@@ -153,6 +154,7 @@ function SettingsTab({ data }: { data: ManagerData }) {
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="sm:col-span-2"><label className={label}>League name</label><input className={input} value={f.name} onChange={(e) => set('name', e.target.value)} required /></div>
         <div className="sm:col-span-2"><label className={label}>Tagline</label><input className={input} value={f.tagline} onChange={(e) => set('tagline', e.target.value)} placeholder="4 owners. 1 auction. 1 trophy." /></div>
+        <div><label className={label}>Season</label><input type="number" min={1} max={99} className={input} value={f.season} onChange={(e) => set('season', e.target.value)} placeholder="3" /></div>
         <div><label className={label}>Number of owners / teams</label><input type="number" min={2} max={16} className={input} value={f.teamCount} onChange={(e) => set('teamCount', e.target.value)} /></div>
         <div><label className={label}>Auction points per team</label><input type="number" min={10} className={input} value={f.pointsPerTeam} onChange={(e) => set('pointsPerTeam', e.target.value)} /></div>
         <div><label className={label}>Auction date & time (IST)</label><input type="datetime-local" className={input} value={f.auctionAt} onChange={(e) => set('auctionAt', e.target.value)} /></div>

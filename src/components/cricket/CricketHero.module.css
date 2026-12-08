@@ -1,0 +1,238 @@
+/* Cricket league intro: logo slams down, smoke burst, "Season N" stamp, batsman walks the pitch.
+   Only transform/opacity are animated so it stays smooth on phones. */
+
+.stage {
+  container-type: inline-size;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  height: clamp(340px, 92vw, 480px);
+  background:
+    radial-gradient(70% 55% at 50% 38%, #1d3f80 0%, rgba(29, 63, 128, 0) 70%),
+    radial-gradient(120% 90% at 50% 0%, #0d1d44 0%, #070f24 70%);
+  color: #fff;
+}
+.compact { height: clamp(300px, 80vw, 400px); }
+
+/* Stadium light beams */
+.beam {
+  position: absolute;
+  top: -20%;
+  width: 55%;
+  height: 120%;
+  opacity: 0.22;
+  background: linear-gradient(180deg, rgba(255, 244, 214, 0.9), rgba(255, 244, 214, 0) 75%);
+  clip-path: polygon(46% 0, 54% 0, 100% 100%, 0 100%);
+  pointer-events: none;
+  animation: beamIn 1.2s ease-out both;
+}
+.beamL { left: -18%; transform: rotate(-24deg); }
+.beamR { right: -18%; transform: rotate(24deg); animation-delay: 0.1s; }
+
+/* Pitch */
+.grass {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 22%;
+  background:
+    repeating-linear-gradient(90deg, #15652f 0 44px, #1a7638 44px 88px);
+  box-shadow: inset 0 14px 24px -10px rgba(0, 0, 0, 0.55);
+}
+.grass::before {
+  /* boundary rope */
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.55);
+}
+
+/* Logo + shake */
+.shake {
+  position: absolute;
+  inset: 0;
+  animation: shake 0.42s 0.52s both;
+}
+.logoWrap {
+  position: absolute;
+  left: 50%;
+  top: 7%;
+  width: clamp(150px, 46cqw, 250px);
+  aspect-ratio: 1;
+  translate: -50% 0;
+}
+.compact .logoWrap { width: clamp(130px, 40cqw, 210px); top: 6%; }
+.float { width: 100%; height: 100%; animation: float 4s 1.6s ease-in-out infinite; }
+.logoBtn {
+  display: block;
+  width: 100%;
+  height: 100%;
+  position: relative;
+  border: 0;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  animation: slam 0.75s cubic-bezier(0.55, 0, 0.75, 0.4) both;
+  filter: drop-shadow(0 18px 24px rgba(0, 0, 0, 0.45));
+}
+.ring {
+  position: absolute;
+  left: 50%;
+  top: 88%;
+  width: 100%;
+  aspect-ratio: 3 / 1;
+  border-radius: 50%;
+  border: 3px solid rgba(255, 214, 102, 0.85);
+  translate: -50% -50%;
+  opacity: 0;
+  animation: ring 0.7s 0.52s ease-out both;
+}
+
+/* Smoke */
+.puff {
+  position: absolute;
+  left: 50%;
+  top: 86%;
+  width: 34%;
+  aspect-ratio: 1;
+  margin: -17% 0 0 -17%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(236, 238, 245, 0.85) 0%, rgba(200, 205, 220, 0.4) 38%, rgba(200, 205, 220, 0) 68%);
+  opacity: 0;
+  animation: puff 1.7s var(--d, 0.5s) ease-out both;
+  pointer-events: none;
+}
+.haze {
+  position: absolute;
+  bottom: 14%;
+  width: 70%;
+  height: 34%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(210, 215, 230, 0.16), rgba(210, 215, 230, 0));
+  animation: haze 9s 1.4s ease-in-out infinite alternate both;
+  pointer-events: none;
+}
+
+/* Season stamp */
+.season {
+  position: absolute;
+  left: 50%;
+  top: calc(7% + clamp(150px, 46cqw, 250px) + 6px);
+  translate: -50% 0;
+  display: flex;
+  align-items: baseline;
+  gap: 0.4em;
+  white-space: nowrap;
+  font-weight: 900;
+  font-style: italic;
+  text-transform: uppercase;
+  line-height: 1;
+  animation: stamp 0.55s 0.95s cubic-bezier(0.2, 0.9, 0.3, 1.3) both;
+}
+.compact .season { top: calc(6% + clamp(130px, 40cqw, 210px) + 4px); }
+.seasonLabel {
+  font-size: clamp(14px, 4.4cqw, 22px);
+  letter-spacing: 0.32em;
+  color: #fff;
+}
+.seasonNum {
+  font-size: clamp(34px, 11cqw, 58px);
+  background: linear-gradient(180deg, #ffe7a3 0%, #f2c14e 45%, #b9841f 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 3px 0 rgba(0, 0, 0, 0.35));
+}
+
+/* Batsman + stumps */
+.stumps {
+  position: absolute;
+  right: 12%;
+  bottom: 14%;
+  width: clamp(22px, 6cqw, 30px);
+  opacity: 0.95;
+}
+.walker {
+  position: absolute;
+  left: 0;
+  bottom: 12%;
+  width: clamp(44px, 12cqw, 62px);
+  animation: walk 15s 1.4s linear infinite both;
+}
+.compact .walker { width: clamp(40px, 11cqw, 54px); }
+.bob { animation: bob 0.6s ease-in-out infinite; }
+.legA, .legB, .arm {
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+}
+.legA { animation: stride 0.6s ease-in-out infinite alternate; }
+.legB { animation: stride 0.6s ease-in-out infinite alternate-reverse; }
+.arm { animation: armSwing 0.6s ease-in-out infinite alternate; }
+
+@keyframes slam {
+  0% { transform: translateY(-160%) scale(1.9) rotate(-10deg); opacity: 0; }
+  12% { opacity: 1; }
+  70% { transform: translateY(0) scale(1) rotate(0); }
+  78% { transform: translateY(3%) scale(1.12, 0.88); }
+  88% { transform: translateY(-1%) scale(0.97, 1.03); }
+  100% { transform: none; opacity: 1; }
+}
+@keyframes shake {
+  0%, 100% { transform: none; }
+  20% { transform: translate(-6px, 3px); }
+  40% { transform: translate(5px, -3px); }
+  60% { transform: translate(-3px, 2px); }
+  80% { transform: translate(2px, -1px); }
+}
+@keyframes ring {
+  0% { opacity: 0.9; transform: scale(0.25); }
+  100% { opacity: 0; transform: scale(2.1); }
+}
+@keyframes puff {
+  0% { opacity: 0; transform: translate(0, 0) scale(0.25); }
+  14% { opacity: 0.95; }
+  100% { opacity: 0; transform: translate(var(--tx), var(--ty)) scale(var(--s, 2)); }
+}
+@keyframes haze {
+  0% { transform: translateX(-10%); opacity: 0.6; }
+  100% { transform: translateX(10%); opacity: 1; }
+}
+@keyframes stamp {
+  0% { opacity: 0; transform: scale(2.6) rotate(-8deg); }
+  60% { opacity: 1; transform: scale(0.94) rotate(-3deg); }
+  100% { opacity: 1; transform: scale(1) rotate(-3deg); }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+@keyframes beamIn {
+  from { opacity: 0; }
+}
+@keyframes walk {
+  0% { transform: translateX(-80px); }
+  100% { transform: translateX(calc(100cqw + 80px)); }
+}
+@keyframes bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2px); }
+}
+@keyframes stride {
+  from { transform: rotate(24deg); }
+  to { transform: rotate(-24deg); }
+}
+@keyframes armSwing {
+  from { transform: rotate(-14deg); }
+  to { transform: rotate(10deg); }
+}
+
+@media (max-width: 480px) {
+  .walker { animation-duration: 11s; }
+  .puffExtra { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage *, .stage *::before { animation: none !important; }
+  .puff, .ring, .haze, .walker { display: none; }
+}

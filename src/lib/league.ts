@@ -193,6 +193,8 @@ const optionalText = (max: number) => z.string().trim().max(max).optional()
 export const LeagueConfigSchema = z.object({
   name: z.string().trim().min(3).max(80),
   tagline: optionalText(160),
+  season: z.union([z.literal(''), z.null(), z.coerce.number().int().min(1).max(99)]).optional()
+    .transform((v) => (v === '' || v == null ? null : v)),
   teamCount: z.coerce.number().int().min(2).max(16),
   pointsPerTeam: z.coerce.number().int().min(10).max(1_000_000),
   auctionAt: z.union([z.string().datetime({ offset: true }), z.literal(''), z.null()]).optional()
