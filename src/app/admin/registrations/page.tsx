@@ -189,7 +189,7 @@ export default function AdminRegistrationsPage() {
                 </div>
 
                 {/* Ledger */}
-                <dl className="mt-10 grid grid-cols-2 border-y-2 border-charcoal sm:grid-cols-3 lg:grid-cols-5">
+                <dl className="mt-8 grid grid-cols-2 border-y-2 border-charcoal sm:mt-10 sm:grid-cols-3 lg:grid-cols-5">
                     {[
                         ['Players', stats.players],
                         ['Confirmed', stats.confirmed],
@@ -198,18 +198,18 @@ export default function AdminRegistrationsPage() {
                         ['Collected', inr(stats.collected)],
                     ].map(([label, value, hot], i) => (
                         <div key={label as string}
-                            className={`px-1 py-5 sm:px-5 ${i > 0 ? 'lg:border-l lg:border-charcoal/10' : ''} ${i % 2 === 1 ? 'border-l border-charcoal/10 sm:border-l-0' : ''}`}>
+                            className={`px-3 py-4 sm:px-5 sm:py-5 ${i > 0 ? 'lg:border-l lg:border-charcoal/10' : ''} ${i % 2 === 1 ? 'border-l border-charcoal/10 sm:border-l-0' : ''}`}>
                             <dt className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-charcoal/45">
                                 {hot ? <span className="h-1.5 w-1.5 rounded-full bg-amber-400" /> : null}{label}
                             </dt>
-                            <dd className="mt-2 font-heading text-4xl font-black tabular-nums tracking-tight">{loading ? '–' : value}</dd>
+                            <dd className="mt-1.5 font-heading text-3xl font-black tabular-nums tracking-tight sm:mt-2 sm:text-4xl">{loading ? '–' : value}</dd>
                         </div>
                     ))}
                 </dl>
 
                 {/* Tabs + search */}
                 <div className="mt-8 flex flex-col gap-4 border-b border-charcoal/10 md:flex-row md:items-end md:justify-between">
-                    <nav className="-mb-px flex gap-6 overflow-x-auto">
+                    <nav className="-mb-px flex gap-6 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
                         {TABS.map((t) => {
                             const count = inEvent.filter((r) => t.match(stateOf(r))).length;
                             const active = tab === t.key;
@@ -366,7 +366,7 @@ function Drawer({ r, onClose, onChanged }: { r: Registration; onClose: () => voi
     ];
 
     return (
-        <div className="fixed inset-0 z-50 flex justify-end">
+        <div className="fixed inset-0 z-[60] flex justify-end">
             <button aria-label="Close" onClick={onClose} className="absolute inset-0 bg-charcoal/30 backdrop-blur-[2px] animate-in fade-in" />
             <aside className="relative flex h-full w-full max-w-lg flex-col overflow-y-auto bg-white shadow-2xl animate-in slide-in-from-right duration-200">
                 {/* Identity */}
