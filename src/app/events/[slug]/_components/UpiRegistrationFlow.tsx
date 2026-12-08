@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Image from 'next/image';
 import { QRCodeSVG } from 'qrcode.react';
@@ -41,6 +41,8 @@ interface Props {
   prefill: { name: string; phone: string };
   existing: UpiRegistrationState | null;
   upiLink: string | null;
+  /** Event coupon to pre-apply for new registrations (e.g. EARLYBIRD). */
+  promoCode?: string | null;
 }
 
 type PayInfo = { registrationId: string; referenceCode: string; amount: number; upiLink: string };
@@ -52,7 +54,7 @@ const inputCls =
 const labelCls = 'mb-1.5 block text-xs font-bold uppercase tracking-wider text-charcoal/55';
 
 export function UpiRegistrationFlow({
-  event, price, signedIn, registrationOpen, spotsLeft, prefill, existing, upiLink,
+  event, price, signedIn, registrationOpen, spotsLeft, prefill, existing, upiLink, promoCode,
 }: Props) {
   const router = useRouter();
   const isCricket = event.sport === 'CRICKET';
@@ -138,6 +140,7 @@ export function UpiRegistrationFlow({
   return (
     <RegistrationFormStep
       event={event}
+      promoCode={promoCode ?? null}
       price={price}
       spotsLeft={spotsLeft}
       isCricket={isCricket}
@@ -154,9 +157,10 @@ export function UpiRegistrationFlow({
 
 // ─────────────────────────────────────────────────────────────────────
 function RegistrationFormStep({
-  event, price, spotsLeft, isCricket, initial, prefill, onSaved,
+  event, price, spotsLeft, isCricket, initial, prefill, onSaved, promoCode,
 }: {
   event: Props['event'];
+  promoCode: string | null;
   price: number;
   spotsLeft: number | null;
   isCricket: boolean;
@@ -175,8 +179,8 @@ function RegistrationFormStep({
   const [checkingCoupon, setCheckingCoupon] = useState(false);
   const total = coupon ? coupon.finalAmount : price;
 
-  const applyCoupon = async () => {
-    const code = couponInput.trim();
+  const applyCoupon = async (codeArg?: string, silent = false) => {
+    const code = (codeArg ?? couponInput).trim();
     if (!code) return;
     setCheckingCoupon(true);
     try {
@@ -189,15 +193,35 @@ function RegistrationFormStep({
       if (!res.ok) throw new Error(data.message || data.error?.message || 'This coupon code is not valid');
       setCoupon({ code: data.code, discountAmount: data.discountAmount, finalAmount: data.finalAmount });
       setCouponInput(data.code);
-      toast.success(`Coupon applied — you save ₹${data.discountAmount.toLocaleString('en-IN')}`);
+      toast.success(`${silent ? 'Early bird applied' : 'Coupon applied'} — you save ₹${data.discountAmount.toLocaleString('en-IN')}`);
     } catch (err: any) {
       setCoupon(null);
-      toast.error(err.message);
+      if (silent) setCouponInput('');
+      else toast.error(err.message);
     } finally {
       setCheckingCoupon(false);
     }
   };
   const removeCoupon = () => { setCoupon(null); setCouponInput(''); };
+
+  // Pre-apply the advertised event coupon once, unless this registration already has one.
+  const autoApplied = useRef(false);
+  useEffect(() => {
+    if (autoApplied.current || !promoCode || initial?.discountCode) return;
+    autoApplied.current = true;
+    applyCoupon(promoCode, true);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [promoCode]);
+
+  // The promo banner's "Use code" button asks the form to apply its code.
+  useEffect(() => {
+    const onApply = (e: Event) => {
+      const code = (e as CustomEvent<string>).detail;
+      if (code && coupon?.code !== code.toUpperCase()) applyCoupon(code);
+    };
+    window.addEventListener('apply-coupon', onApply);
+    return () => window.removeEventListener('apply-coupon', onApply);
+  });
   const [form, setForm] = useState({
     name: initial?.name || prefill.name,
     phone: initial?.phone || prefill.phone,
@@ -387,7 +411,7 @@ function RegistrationFormStep({
                 onChange={(e) => setCouponInput(e.target.value)}
                 onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); applyCoupon(); } }}
                 placeholder="Have a code?" />
-              <button type="button" onClick={applyCoupon} disabled={checkingCoupon || !couponInput.trim()}
+              <button type="button" onClick={() => applyCoupon()} disabled={checkingCoupon || !couponInput.trim()}
                 className="shrink-0 rounded-xl border-2 border-charcoal px-4 text-sm font-bold text-charcoal transition hover:bg-charcoal hover:text-white disabled:opacity-40">
                 {checkingCoupon ? <Loader2 className="h-4 w-4 animate-spin" /> : 'Apply'}
               </button>

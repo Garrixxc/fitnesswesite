@@ -76,3 +76,39 @@ export async function evaluateDiscount(
     finalAmount: opts.amount - discountAmount,
   };
 }
+
+export type EventPromo = { code: string; discountAmount: number; finalAmount: number; validUntil: string };
+
+/**
+ * The best live coupon tied to this event, to advertise on the event page.
+ * Only codes linked to the event itself are shown (site-wide codes stay private).
+ */
+export async function getEventPromo(
+  db: Pick<PrismaClient, 'discountCode'>,
+  eventId: string,
+  price: number,
+  now = new Date(),
+): Promise<EventPromo | null> {
+  if (price <= 0) return null;
+  const codes = await db.discountCode.findMany({
+    where: {
+      active: true,
+      validFrom: { lte: now },
+      validUntil: { gt: now },
+      applicableEvents: { some: { id: eventId } },
+    },
+    select: { code: true, type: true, value: true, maxDiscount: true, minAmount: true, usageLimit: true, usageCount: true, validUntil: true },
+  });
+  const best = codes
+    .filter((c) => (c.minAmount == null || price >= c.minAmount) && (c.usageLimit == null || c.usageCount < c.usageLimit))
+    .map((c) => ({ c, off: computeDiscount(c, price) }))
+    .filter((x) => x.off > 0)
+    .sort((a, b) => b.off - a.off)[0];
+  if (!best) return null;
+  return {
+    code: best.c.code,
+    discountAmount: best.off,
+    finalAmount: price - best.off,
+    validUntil: best.c.validUntil.toISOString(),
+  };
+}

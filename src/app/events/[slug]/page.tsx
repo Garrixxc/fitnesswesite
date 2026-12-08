@@ -13,6 +13,7 @@ import { getCurrentUser, canManageEvent } from '@/lib/auth';
 import { ReviewsSection } from './_components/ReviewsSection';
 import { UpiRegistrationFlow, type UpiRegistrationState } from './_components/UpiRegistrationFlow';
 import { buildUpiLink } from '@/lib/upi';
+import { getEventPromo } from '@/lib/discount';
 import { leagueShareMetadata } from '@/lib/league-share';
 import { CricketEventView } from './_components/CricketEventView';
 
@@ -342,6 +343,7 @@ export default async function EventDetailPage(props: PageProps) {
   );
 
   if (event.league) {
+    const promo = await getEventPromo(prisma, event.id, event.registrationTypes[0]?.price ?? 0);
     return (
       <>
         {jsonLd}
@@ -352,6 +354,7 @@ export default async function EventDetailPage(props: PageProps) {
           usesUpi={usesUpi}
           upiData={upiData}
           upiRegistrationOpen={upiRegistrationOpen}
+          promo={promo}
         />
       </>
     );

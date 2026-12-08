@@ -21,7 +21,7 @@ export function leagueShareMetadata(opts: {
     opts.price ? `₹${opts.price} entry` : null,
   ].filter(Boolean).join(' · ') + '. Register, get auctioned, play for the trophy.';
   const image = {
-    url: `${SITE}/api/og/league/${opts.slug}?v=${opts.season ?? 1}`,
+    url: `${SITE}/api/og/league/${opts.slug}?v=${opts.season ?? 1}b`,
     width: 1200,
     height: 630,
     type: 'image/jpeg',

@@ -6,6 +6,9 @@ import { Reveal, ScrollBall, Countdown, BowledBall, SixHit } from '@/components/
 import { anton } from '@/components/cricket/font';
 import t from '@/components/cricket/theme.module.css';
 import { formatPoints } from '@/lib/league';
+import type { EventPromo } from '@/lib/discount';
+import { EarlyBirdBanner } from '@/components/cricket/Promo';
+import { Perks } from '@/components/cricket/Perks';
 import { EventActions } from './EventActions';
 import { EventRegistrationSection } from './EventRegistrationSection';
 import { UpiRegistrationFlow, type UpiRegistrationState } from './UpiRegistrationFlow';
@@ -28,10 +31,11 @@ interface Props {
     upiLink: string | null;
   } | null;
   upiRegistrationOpen: boolean;
+  promo: EventPromo | null;
 }
 
 /** Full stadium-themed page for cricket league events (logo slam hero, scoreboard, the over, SIX!). */
-export function CricketEventView({ event, user, isOwnerOrAdmin, usesUpi, upiData, upiRegistrationOpen }: Props) {
+export function CricketEventView({ event, user, isOwnerOrAdmin, usesUpi, upiData, upiRegistrationOpen, promo }: Props) {
   const league = event.league;
   const price = event.registrationTypes[0]?.price ?? 0;
   const purse = formatPoints(league.pointsPerTeam);
@@ -42,9 +46,17 @@ export function CricketEventView({ event, user, isOwnerOrAdmin, usesUpi, upiData
   const place = event.venue || event.location || event.city || '';
   const shortPlace = place.split(',').slice(0, 2).join(',').trim();
   const base = `/events/${event.slug}/league`;
+  // Only advertise the coupon while registration is open
+  const deal = upiRegistrationOpen ? promo : null;
+  const pay = deal ? deal.finalAmount : price;
+  const dealEnds = deal
+    ? new Date(deal.validUntil).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', timeZone: 'Asia/Kolkata' })
+    : null;
 
   const facts = [
-    { big: `₹${price}`, small: 'Entry per player' },
+    deal
+      ? { big: `₹${deal.finalAmount}`, small: `Early bird entry · ₹${price} after ${dealEnds}` }
+      : { big: `₹${price}`, small: 'Entry per player' },
     { big: purse, small: 'Points purse per team' },
     { big: String(league.teamCount), small: 'Teams · mystery owners' },
     { big: upiData?.spotsLeft != null ? String(upiData.spotsLeft) : '1', small: upiData?.spotsLeft != null ? 'Spots left' : 'Trophy up for grabs' },
@@ -52,7 +64,9 @@ export function CricketEventView({ event, user, isOwnerOrAdmin, usesUpi, upiData
 
   const over = [
     { title: 'Register', body: 'Fill in your details, playing role and a photo for your player card.' },
-    { title: `Pay ₹${price}`, body: 'Scan the UPI QR, then upload the payment screenshot. Coupon? Apply it first.' },
+    deal
+      ? { title: `Pay ₹${deal.finalAmount}`, body: `Code ${deal.code} takes ₹${deal.discountAmount} off until ${dealEnds}. Scan the UPI QR, then upload the payment screenshot.` }
+      : { title: `Pay ₹${price}`, body: 'Scan the UPI QR, then upload the payment screenshot. Coupon? Apply it first.' },
     { title: 'Get verified', body: 'We check the payment and your player card goes live on the league page.' },
     { title: 'Owners reveal', body: `${league.teamCount} team owners are revealed one by one. Who’s bidding for you?` },
     { title: 'The auction', body: `Owners bid for players with ${purse} points each. Every player goes under the hammer.` },
@@ -63,7 +77,10 @@ export function CricketEventView({ event, user, isOwnerOrAdmin, usesUpi, upiData
     `${league.name}${league.season ? ` · Season ${league.season}` : ''}`,
     dateShort,
     shortPlace,
-    `₹${price} entry`,
+    ...(deal ? [`Early bird ₹${deal.finalAmount} · code ${deal.code}`] : [`₹${price} entry`]),
+    'Personalised jerseys',
+    'Food & sports drinks',
+    'Awards in multiple categories',
     `${purse} purse`,
     'Register · Get auctioned · Play',
   ];
@@ -95,13 +112,19 @@ export function CricketEventView({ event, user, isOwnerOrAdmin, usesUpi, upiData
           </div>
           <div className="mt-6 flex flex-wrap gap-3">
             <a href="#register" className="rounded-full bg-[#f2c14e] px-6 py-3 text-sm font-black uppercase tracking-wider text-[#0b1530] shadow-[0_10px_30px_-10px_rgba(242,193,78,0.8)] transition hover:bg-[#ffd76e] active:scale-95">
-              Register · ₹{price}
+              Register · {deal && <span className="mr-1 opacity-50 line-through">₹{price}</span>}₹{pay}
             </a>
             <Link href={base} className="rounded-full bg-white/10 px-6 py-3 text-sm font-bold text-white ring-1 ring-white/20 transition hover:bg-white/20 active:scale-95">
               League hub
             </Link>
           </div>
         </Reveal>
+
+        {deal && (
+          <Reveal className="mt-8" from="zoom">
+            <EarlyBirdBanner code={deal.code} price={price} finalAmount={deal.finalAmount} validUntil={deal.validUntil} />
+          </Reveal>
+        )}
 
         <Reveal className="mt-8" from="zoom">
           <Countdown to={when.toISOString()} />
@@ -122,6 +145,11 @@ export function CricketEventView({ event, user, isOwnerOrAdmin, usesUpi, upiData
             </Reveal>
           ))}
         </section>
+
+        <Perks
+          price={pay}
+          extra={[{ emoji: '🍽️', title: 'Dinner on auction day', body: 'Players and owners eat together the night the bids fly.' }]}
+        />
 
         {/* The over */}
         <section className="mt-16">
@@ -150,6 +178,11 @@ export function CricketEventView({ event, user, isOwnerOrAdmin, usesUpi, upiData
             <h2 className={`${t.display} text-4xl sm:text-5xl`}>Your turn to bat</h2>
             <p className="mt-1 text-white/65">Register in two minutes. Your player card goes live once the payment is verified.</p>
           </Reveal>
+          {deal && (
+            <div className="mt-5">
+              <EarlyBirdBanner compact code={deal.code} price={price} finalAmount={deal.finalAmount} validUntil={deal.validUntil} />
+            </div>
+          )}
           <div className="mt-6 text-charcoal">
             {usesUpi && upiData ? (
               <UpiRegistrationFlow
@@ -161,6 +194,7 @@ export function CricketEventView({ event, user, isOwnerOrAdmin, usesUpi, upiData
                 prefill={upiData.prefill}
                 existing={upiData.existing}
                 upiLink={upiData.upiLink}
+                promoCode={deal?.code ?? null}
               />
             ) : (
               <EventRegistrationSection event={event as any} user={user} />
