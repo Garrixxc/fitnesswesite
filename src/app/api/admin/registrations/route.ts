@@ -91,6 +91,17 @@ export async function PATCH(req: NextRequest) {
             return errorResponse(404, 'NOT_FOUND', 'Registration not found');
         }
 
+        if (!['PENDING', 'CONFIRMED', 'CANCELLED', 'WAITLISTED'].includes(status)) {
+            return errorResponse(400, 'BAD_REQUEST', 'Invalid status');
+        }
+        // Manual-UPI players are confirmed only through "Approve" (verify-payment).
+        if (status === 'CONFIRMED') {
+            const pay = await prisma.payment.findUnique({ where: { registrationId: id }, select: { paymentMethod: true } });
+            if (pay?.paymentMethod === 'UPI_MANUAL') {
+                return errorResponse(400, 'USE_APPROVE', 'Use "Yes, approve" to confirm this player');
+            }
+        }
+
         const updated = await prisma.registration.update({
             where: { id },
             data: { status },

@@ -46,6 +46,14 @@ export async function POST(req: NextRequest) {
             );
         }
 
+        // Events that take manual UPI are confirmed only by the organiser's approval.
+        if (registrationType.event.upiId) {
+            return NextResponse.json(
+                { message: 'This event takes payment by UPI on the event page' },
+                { status: 400 }
+            );
+        }
+
         // Check if user already registered for this event
         const existingRegistration = await prisma.registration.findFirst({
             where: {

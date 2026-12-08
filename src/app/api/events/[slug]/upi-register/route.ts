@@ -1,11 +1,12 @@
 import { NextResponse } from 'next/server';
 import { z } from 'zod';
+import { Prisma } from '@/generated/client';
 import { prisma } from '@/lib/prisma';
 import { requireAuth, AuthError, errorResponse } from '@/lib/rbac';
 import { rateLimit } from '@/lib/rate-limit';
 import { logger } from '@/lib/logger';
 import { CricketRegistrationSchema } from '@/lib/cricket';
-import { buildUpiLink, generateReferenceCode } from '@/lib/upi';
+import { generateReferenceCode, normalizeUtr } from '@/lib/upi';
 import { evaluateDiscount } from '@/lib/discount';
 
 export const dynamic = 'force-dynamic';
@@ -19,10 +20,18 @@ const BasicRegistrationSchema = z.object({
   answers: z.record(z.string(), z.unknown()).optional(),
 });
 
+const ProofSchema = z.object({
+  proofUrl: z.string().url('Attach your payment screenshot').startsWith('https://', 'Attach your payment screenshot').optional(),
+  utr: z.string().trim().max(40).optional(),
+  expectedAmount: z.coerce.number().optional(),
+});
+
 /**
  * POST /api/events/[slug]/upi-register
- * Creates (or updates, while unpaid) a pending registration for an event that collects
- * payment via manual UPI. Returns the UPI link + reference code the player pays with.
+ * One-shot registration for manual-UPI events: player details + payment screenshot together.
+ * Nothing is stored until the whole submission is valid. The result is a PENDING registration
+ * with its payment UNDER_REVIEW; only an admin approval (verify-payment) confirms the player.
+ * A player whose payment was rejected can submit again.
  */
 export async function POST(req: Request, props: { params: Promise<{ slug: string }> }) {
   const { slug } = await props.params;
@@ -56,6 +65,13 @@ export async function POST(req: Request, props: { params: Promise<{ slug: string
       return errorResponse(400, 'VALIDATION_ERROR', first?.message || 'Invalid input');
     }
     const data = parsed.data;
+    const proof = ProofSchema.safeParse(body);
+    if (!proof.success) return errorResponse(400, 'VALIDATION_ERROR', proof.error.issues[0]?.message || 'Invalid input');
+    let utr: string | null = null;
+    if (proof.data.utr) {
+      utr = normalizeUtr(proof.data.utr);
+      if (!utr) return errorResponse(400, 'INVALID_UTR', 'UTR should be the 12-digit number from your UPI app (or leave it empty)');
+    }
 
     const option =
       event.registrationTypes.find((t) => t.id === body.registrationTypeId) ?? event.registrationTypes[0];
@@ -70,7 +86,10 @@ export async function POST(req: Request, props: { params: Promise<{ slug: string
       return errorResponse(409, 'ALREADY_REGISTERED', 'You are already registered for this event');
     }
     if (existing?.payment?.status === 'UNDER_REVIEW') {
-      return errorResponse(409, 'UNDER_REVIEW', 'Your payment is being verified. We will confirm shortly.');
+      return errorResponse(409, 'UNDER_REVIEW', 'Your registration is already submitted and waiting for approval.');
+    }
+    if (existing?.payment?.status === 'COMPLETED') {
+      return errorResponse(409, 'ALREADY_REGISTERED', 'Your payment is already verified');
     }
 
     // Capacity: count everyone who hasn't been cancelled, excluding this user's own row.
@@ -93,8 +112,14 @@ export async function POST(req: Request, props: { params: Promise<{ slug: string
       discountCodeId = coupon.discountCodeId;
       discountAmount = coupon.discountAmount;
     }
-    const amount = option.price - discountAmount;
+    const amount = Math.max(0, option.price - discountAmount);
     const free = amount <= 0;
+    if (proof.data.expectedAmount != null && proof.data.expectedAmount !== amount) {
+      return errorResponse(409, 'AMOUNT_CHANGED', `The fee is now ₹${amount}. Please check the amount you paid and submit again.`);
+    }
+    if (!free && !proof.data.proofUrl) {
+      return errorResponse(400, 'PROOF_REQUIRED', 'Attach the screenshot of your UPI payment');
+    }
 
     const regData = {
       userId: user.id,
@@ -110,24 +135,45 @@ export async function POST(req: Request, props: { params: Promise<{ slug: string
       status: 'PENDING' as const,
     };
 
-    const registration = existing
-      ? await prisma.registration.update({
-          where: { id: existing.id },
-          data: { ...regData, referenceCode: existing.referenceCode ?? generateReferenceCode() },
-        })
-      : await prisma.registration.create({
-          data: { ...regData, eventId: event.id, email: user.email, referenceCode: generateReferenceCode() },
+    const paymentData = {
+      amount,
+      currency: event.currency,
+      paymentMethod: 'UPI_MANUAL',
+      status: 'UNDER_REVIEW' as const,
+      upiUtr: free ? null : utr,
+      proofUrl: free ? null : proof.data.proofUrl!,
+      submittedAt: new Date(),
+      failureReason: null,
+      verifiedAt: null,
+      verifiedById: null,
+    };
+
+    let registration;
+    try {
+      registration = await prisma.$transaction(async (tx) => {
+        const reg = existing
+          ? await tx.registration.update({
+              where: { id: existing.id },
+              data: { ...regData, referenceCode: existing.referenceCode ?? generateReferenceCode() },
+            })
+          : await tx.registration.create({
+              data: { ...regData, eventId: event.id, email: user.email, referenceCode: generateReferenceCode() },
+            });
+        await tx.payment.upsert({
+          where: { registrationId: reg.id },
+          create: { registrationId: reg.id, ...paymentData },
+          update: paymentData,
         });
+        return reg;
+      });
+    } catch (e) {
+      if (e instanceof Prisma.PrismaClientKnownRequestError && e.code === 'P2002') {
+        return errorResponse(409, 'UTR_USED', 'This UTR has already been used. Please check the number, or leave it empty.');
+      }
+      throw e;
+    }
 
-    // A 100% coupon needs no payment, but the organiser still approves the spot.
-    const freeFields = free ? { status: 'UNDER_REVIEW' as const, submittedAt: new Date(), failureReason: null } : {};
-    await prisma.payment.upsert({
-      where: { registrationId: registration.id },
-      create: { registrationId: registration.id, amount, currency: event.currency, status: 'PENDING', paymentMethod: 'UPI_MANUAL', ...freeFields },
-      update: { amount, paymentMethod: 'UPI_MANUAL', ...freeFields },
-    });
-
-    logger.info('UPI registration saved', { registrationId: registration.id, eventId: event.id });
+    logger.info('UPI registration submitted', { registrationId: registration.id, eventId: event.id, free });
 
     return NextResponse.json({
       registrationId: registration.id,
@@ -136,14 +182,7 @@ export async function POST(req: Request, props: { params: Promise<{ slug: string
       free,
       discountAmount,
       couponCode: discountCodeId ? couponCode.toUpperCase() : null,
-      upiId: event.upiId,
-      payeeName: event.upiPayeeName,
-      upiLink: buildUpiLink({
-        upiId: event.upiId,
-        payeeName: event.upiPayeeName,
-        amount,
-        note: `${registration.referenceCode} ${event.title}`,
-      }),
+      status: 'UNDER_REVIEW',
     });
   } catch (error: any) {
     if (error instanceof AuthError) return errorResponse(error.status, error.code, error.message);
