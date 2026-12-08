@@ -47,7 +47,9 @@ export function CricketHero({ logoUrl, name, season, compact }: Props) {
           <div className={s.float}>
             <button type="button" className={s.logoBtn} onClick={() => setRun((n) => n + 1)} aria-label="Replay intro">
               {logoUrl ? (
-                <Image src={logoUrl} alt="" fill priority sizes="(max-width: 640px) 46vw, 250px" className="object-contain" />
+                <span className={s.logoCard}>
+                  <Image src={logoUrl} alt="" fill priority sizes="(max-width: 640px) 46vw, 250px" className="object-contain" />
+                </span>
               ) : (
                 <span className="flex h-full w-full items-center justify-center rounded-full bg-amber-400 text-center text-lg font-black uppercase text-[#0b1530]">{name}</span>
               )}

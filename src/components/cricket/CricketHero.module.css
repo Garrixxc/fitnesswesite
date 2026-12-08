@@ -76,6 +76,15 @@
   animation: slam 0.75s cubic-bezier(0.55, 0, 0.75, 0.4) both;
   filter: drop-shadow(0 18px 24px rgba(0, 0, 0, 0.45));
 }
+/* The logo file has a white square background: present it as a badge card */
+.logoCard {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 18%;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(255, 214, 102, 0.9), 0 0 28px rgba(255, 214, 102, 0.35);
+}
 .ring {
   position: absolute;
   left: 50%;
